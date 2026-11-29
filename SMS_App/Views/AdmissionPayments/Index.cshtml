@@ -6,7 +6,7 @@
 <partial name="_AdmissionStaffAlerts" />
 <form method="get" class="row g-2 align-items-end mb-3">
     <div class="col-md-3">
-        <label class="form-label small mb-1">Status</label>
+        <label class="form-label small mb-1">@L["Status"]</label>
         <select name="status" class="form-select form-select-sm">
             @foreach (var st in Enum.GetValues<AdmissionPaymentStatus>())
             {
@@ -15,19 +15,19 @@
         </select>
     </div>
     <div class="col-md-3">
-        <label class="form-label small mb-1">Session</label>
-        <select name="sessionId" asp-items="Model.SessionList" class="form-select form-select-sm"><option value="">All</option></select>
+        <label class="form-label small mb-1">@L["Session"]</label>
+        <select name="sessionId" asp-items="Model.SessionList" class="form-select form-select-sm"><option value="">@L["All"]</option></select>
     </div>
     <div class="col-md-6">
-        <button class="btn btn-sm btn-primary">Filter</button>
-        <a asp-action="Index" asp-route-all="true" class="btn btn-sm btn-outline-secondary">All statuses</a>
-        <a asp-action="Index" class="btn btn-sm btn-outline-warning">Waiting for verification</a>
+        <button class="btn btn-sm btn-primary">@L["Filter"]</button>
+        <a asp-action="Index" asp-route-all="true" class="btn btn-sm btn-outline-secondary">@L["All statuses"]</a>
+        <a asp-action="Index" class="btn btn-sm btn-outline-warning">@L["Waiting for verification"]</a>
     </div>
 </form>
 <table class="table table-responsive-sm table-striped shadow">
-    <thead class="table-info"><tr><th>Submitted</th><th>Application</th><th>Applicant</th><th>Class</th><th>Method</th><th>Reference</th><th class="text-end">Amount</th><th>Status</th><th></th></tr></thead>
+    <thead class="table-info"><tr><th>@L["Submitted"]</th><th>@L["Application"]</th><th>@L["Applicant"]</th><th>@L["Class"]</th><th>@L["Method"]</th><th>@L["Reference"]</th><th class="text-end">@L["Amount"]</th><th>@L["Status"]</th><th></th></tr></thead>
     <tbody>
-        @if (!Model.Payments.Any()) { <tr><td colspan="9" class="text-center text-muted">No payments.</td></tr> }
+        @if (!Model.Payments.Any()) { <tr><td colspan="9" class="text-center text-muted">@L["No payments."]</td></tr> }
         @foreach (var p in Model.Payments)
         {
             <tr>
@@ -39,7 +39,7 @@
                 <td>@p.TransactionReference</td>
                 <td class="text-end">@((p.VerifiedAmount ?? p.Amount).ToString("0.00"))</td>
                 <td><span class="badge @AdmissionDisplay.PaymentBadge(p.Status)">@AdmissionDisplay.Name(p.Status)</span></td>
-                <td><a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Open</a></td>
+                <td><a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">@L["Open"]</a></td>
             </tr>
         }
     </tbody>

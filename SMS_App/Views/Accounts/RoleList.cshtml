@@ -10,11 +10,11 @@
         <thead>
             <tr>
                 <th>#</th>
-                <th>Role Name</th>
+                <th>@L["Role Name"]</th>
                 <th>
-                    <a class="p-2 btn-sm btn-info rounded-pill" asp-action="CreateRole" asp-controller="Accounts"><i class="fa fa-plus"></i> Add</a>
+                    <a class="p-2 btn-sm btn-info rounded-pill" asp-action="CreateRole" asp-controller="Accounts"><i class="fa fa-plus"></i> @L["Add"]</a>
                 </th>
-                <th>Total User</th>
+                <th>@L["Total User"]</th>
             </tr>
         </thead>
         <tbody>
@@ -26,7 +26,7 @@
                         <td>@(++sl)</td>
                         <td>@role.IdentityRole.Name</td>
                         <td>
-                            <a class="p-2 btn-sm btn-info rounded-pill" asp-action="EditRole" asp-controller="Accounts" asp-route-id="@role.IdentityRole.Id"> Edit</a>
+                            <a class="p-2 btn-sm btn-info rounded-pill" asp-action="EditRole" asp-controller="Accounts" asp-route-id="@role.IdentityRole.Id"> @L["Edit"]</a>
                              | Delete
                         </td>
                         @if (role.Users != null)
@@ -35,7 +35,7 @@
                         }
                         else
                         {
-                            <td>None <a class="btn-sm btn-info btn" asp-controller="Accounts" asp-action="AddOrRemoveUser" asp-route-id="@role.IdentityRole.Id">Add user</a></td>
+                            <td>@L["None"] <a class="btn-sm btn-info btn" asp-controller="Accounts" asp-action="AddOrRemoveUser" asp-route-id="@role.IdentityRole.Id">@L["Add user"]</a></td>
                         }
                     </tr>
                 }

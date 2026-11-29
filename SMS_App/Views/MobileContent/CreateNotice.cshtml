@@ -9,7 +9,7 @@
     <div class="col-md-8 offset-md-2">
         <form asp-action="CreateNotice" method="post">
             <fieldset class="border border-info p-3">
-                <legend class="float-none w-auto text-primary px-2" style="font-size: 1.1rem;">Notice</legend>
+                <legend class="float-none w-auto text-primary px-2" style="font-size: 1.1rem;">@L["Notice"]</legend>
                 <div class="form-group row">
                     <label asp-for="Title" class="col-sm-3 col-form-label"></label>
                     <div class="col-sm-9">
@@ -27,7 +27,7 @@
                 <div class="form-group row">
                     <label asp-for="Url" class="col-sm-3 col-form-label"></label>
                     <div class="col-sm-9">
-                        <input asp-for="Url" class="form-control" maxlength="500" placeholder="Optional link or route" />
+                        <input asp-for="Url" class="form-control" maxlength="500" placeholder="@L["Optional link or route"]" />
                     </div>
                 </div>
                 <div class="form-group row">

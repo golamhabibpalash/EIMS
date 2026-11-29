@@ -28,8 +28,8 @@
         <div class="col-md-12">
             <select asp-for="UserType" class="form-control">
                 <option selected disabled>-Select User Type-</option>
-                <option value="s">Student</option>
-                <option value="e">Employee</option>
+                <option value="s">@L["Student"]</option>
+                <option value="e">@L["Employee"]</option>
             </select>
             <span asp-validation-for="ReferenceId" class="text-danger"></span>
         </div>
@@ -45,36 +45,36 @@
     <div id="registerDetail" style="display:none">
         <div class="form-group row">
             <div class="col-md-12">
-                <input asp-for="Email" class="form-control" placeholder="Email" readonly />
+                <input asp-for="Email" class="form-control" placeholder="@L["Email"]" readonly />
                 <span asp-validation-for="Email" class="text-danger"></span>
             </div>
         </div>
         <div class="form-group row">
             <div class="col-md-12">
-                <input asp-for="Phone" class="form-control" readonly  placeholder="Phone"/>
+                <input asp-for="Phone" class="form-control" readonly  placeholder="@L["Phone"]"/>
                 <span asp-validation-for="Phone" class="text-danger"></span>
             </div>
         </div>
         <div class="form-group row">
             <div class="col-md-12">
-                <input asp-for="Password" class="form-control" placeholder="Password" />
+                <input asp-for="Password" class="form-control" placeholder="@L["Password"]" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
         </div>
         <div class="form-group row">
             <div class="col-md-12">
-                <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm Password" />
+                <input asp-for="ConfirmPassword" class="form-control" placeholder="@L["Confirm Password"]" />
                 <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
             </div>
         </div>
         <div class="form-group row">
             <div class="col-md-12 text-center">
-                <button type="submit" class="btn btn-primary">Register</button>
+                <button type="submit" class="btn btn-primary">@L["Register"]</button>
             </div>
         </div>
     </div>
     <div class="col-md-12 text-center text-light">
-        <span>Already registerd! <a class="btn btn-sm btn-light btn-outline-info" asp-action="login" asp-controller="Accounts" asp-route-userType="@ViewBag.userType">Login</a></span>
+        <span>@L["Already registerd!"] <a class="btn btn-sm btn-light btn-outline-info" asp-action="login" asp-controller="Accounts" asp-route-userType="@ViewBag.userType">@L["Login"]</a></span>
     </div>
 </form>
 

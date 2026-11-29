@@ -30,19 +30,19 @@
     <div class="col-12 mb-2">
         @if (canCreate)
         {
-            <a asp-action="CreateNotice" class="btn btn-info btn-sm">Add Notice</a>
+            <a asp-action="CreateNotice" class="btn btn-info btn-sm">@L["Add Notice"]</a>
         }
     </div>
     <table class="table table-bordered table-striped table-responsive-sm" id="myTable">
         <thead>
             <tr>
                 <th>#</th>
-                <th>Title</th>
-                <th>Order</th>
-                <th>Published</th>
-                <th>From</th>
-                <th>To</th>
-                <th>Action</th>
+                <th>@L["Title"]</th>
+                <th>@L["Order"]</th>
+                <th>@L["Published"]</th>
+                <th>@L["From"]</th>
+                <th>@L["To"]</th>
+                <th>@L["Action"]</th>
             </tr>
         </thead>
         <tbody>
@@ -59,13 +59,13 @@
                     <td>
                         @if (canEdit)
                         {
-                            <a asp-action="EditNotice" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Edit</a>
+                            <a asp-action="EditNotice" asp-route-id="@item.Id" class="btn btn-primary btn-sm">@L["Edit"]</a>
                         }
                         @if (canDelete)
                         {
                             <form asp-action="DeleteNotice" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this notice?');">
                                 @Html.AntiForgeryToken()
-                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                <button type="submit" class="btn btn-danger btn-sm">@L["Delete"]</button>
                             </form>
                         }
                     </td>
@@ -74,7 +74,7 @@
             @if (items.Count == 0)
             {
                 <tr>
-                    <td colspan="7" class="text-center text-muted">No notices have been added.</td>
+                    <td colspan="7" class="text-center text-muted">@L["No notices have been added."]</td>
                 </tr>
             }
         </tbody>

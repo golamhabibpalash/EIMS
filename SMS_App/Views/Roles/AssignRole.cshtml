@@ -1,14 +1,14 @@
 ﻿
-<h3>Role Assignment</h3>
+<h3>@L["Role Assignment"]</h3>
 <hr />
 <div class="row">
     <div class="col-md-10 offset-1">
         <form asp-action="AssignRole" method="post">
             <div class="form-group row">
-                <label class="col-md-2 col-form-label text-right"> User List</label>
+                <label class="col-md-2 col-form-label text-right"> @L["User List"]</label>
                 <div class="col-md-6">
                     <select class="form-control" name="appUser">
-                        <option disabled selected>Select User</option>
+                        <option disabled selected>@L["Select User"]</option>
                         @foreach (var item in ViewBag.users)
                         {
                             <option value="@item.Email">@item.Email</option>
@@ -17,10 +17,10 @@
                 </div>
             </div>
             <div class="form-group row">
-                <label class="col-md-2 col-form-label text-right"> Role List</label>
+                <label class="col-md-2 col-form-label text-right"> @L["Role List"]</label>
                 <div class="col-md-6">
                     <select class="form-control" name="appRole">
-                        <option disabled selected>Select Role</option>
+                        <option disabled selected>@L["Select Role"]</option>
                         @foreach (var item in ViewBag.roles)
                         {
                     <option value="@item.NormalizedName">@item.NormalizedName</option>
@@ -29,7 +29,7 @@
                 </div>
             </div>
             
-            <button type="submit">Assign Role</button>
+            <button type="submit">@L["Assign Role"]</button>
         </form>
         @if (ViewBag.msg != null)
         {

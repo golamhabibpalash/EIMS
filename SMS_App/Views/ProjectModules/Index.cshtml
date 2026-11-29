@@ -11,20 +11,20 @@
     <div class="col-md-4">
         <div class="p-2 rounded-2 bg-navy-blue" id="projectModuleCreateUpdateForm">
             <fieldset class="border p-3 shadow">
-                <legend class="text-light" style="width:inherit" id="create_update_title_id">Create Project Module</legend>
+                <legend class="text-light" style="width:inherit" id="create_update_title_id">@L["Create Project Module"]</legend>
                 <form asp-action="Create" method="post" id="createUpdateForm">
                     <input type="hidden" asp-for="ProjectModule.Id" />
                     <div class="form-group row">
                         <label asp-for="ProjectModule.ModuleName" class="col-sm-3 col-form-label text-right text-sm-left"></label>
                         <div class="col-sm-9">
-                            <input asp-for="ProjectModule.ModuleName" class="form-control" placeholder="Module Name">
+                            <input asp-for="ProjectModule.ModuleName" class="form-control" placeholder="@L["Module Name"]">
                             <span asp-validation-for="ProjectModule.ModuleName"></span>
                         </div>
                     </div>
                     <div class="form-group row">
                         <label asp-for="ProjectModule.Remarks" class="col-sm-3 col-form-label text-right text-sm-left"></label>
                         <div class="col-sm-9">
-                            <input asp-for="ProjectModule.Remarks" class="form-control" placeholder="Description">
+                            <input asp-for="ProjectModule.Remarks" class="form-control" placeholder="@L["Description"]">
                         </div>
                     </div>
                     <div class="form-group row">
@@ -36,7 +36,7 @@
 
                     <div class="form-group row">
                         <div class="col-sm-10 text-right">
-                            <input type="submit" class="btn btn-primary" id="submitId" value="Create" />
+                            <input type="submit" class="btn btn-primary" id="submitId" value="@L["Create"]" />
                         </div>
                     </div>
                 </form>
@@ -47,19 +47,19 @@
     <div class="col-md-8">
         <div class="card mb-4">
             <div class="card-header">
-                <h3 class="card-title"><i class="fa fa-list"></i> Module List</h3>
+                <h3 class="card-title"><i class="fa fa-list"></i> @L["Module List"]</h3>
             </div>
             <div class="card-body">
                 <table class="table table-responsive-sm table-striped rounded rounded-2 datatable">
                     <thead class="table-info">
                         <tr>
                             <th>#</th>
-                            <th>Module Name</th>
-                            <th>Status</th>
-                            <th>Remarks</th>
-                            <th>Created By</th>
-                            <th>Last Updated By</th>
-                            <th>Action</th>
+                            <th>@L["Module Name"]</th>
+                            <th>@L["Status"]</th>
+                            <th>@L["Remarks"]</th>
+                            <th>@L["Created By"]</th>
+                            <th>@L["Last Updated By"]</th>
+                            <th>@L["Action"]</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -108,13 +108,13 @@
                                         <span>@updatedBy</span>
                                     </td>
                                     <td class="d-flex">
-                                        <button class="btn btn-sm btn-warning updateBtn" data-moduleId="@item.Id" data-remarks="@item.Remarks" data-status="@item.Status" data-moduleName="@item.ModuleName">Edit</button>
+                                        <button class="btn btn-sm btn-warning updateBtn" data-moduleId="@item.Id" data-remarks="@item.Remarks" data-status="@item.Status" data-moduleName="@item.ModuleName">@L["Edit"]</button>
                                         <form id="delete" asp-action="Delete" method="post">
                                             <input type="hidden" asp-for="ProjectModule.Id" value="@item.Id" />
                                             <input type="hidden" asp-for="ProjectModule.ModuleName" value="@item.ModuleName" />
                                             <input type="hidden" asp-for="ProjectModule.Remarks" value="@item.Remarks" />
                                             <input type="hidden" asp-for="ProjectModule.Status" value="@item.Status" />
-                                            <input type="submit" class="btn btn-danger btn-sm" value="x" id="deleteBtnId" />
+                                            <input type="submit" class="btn btn-danger btn-sm" value="@L["x"]" id="deleteBtnId" />
                                         </form>
                                     </td>
                                 </tr>

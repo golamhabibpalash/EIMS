@@ -33,34 +33,34 @@
             <div class="row">
                 <div class="col-md-2">
                     <select class="form-control form-control-sm" asp-items="Model.AcademicSessionList" asp-for="AcademicSessionId" onchange="sessionChanged()">
-                        <option selected disabled>Select Session</option>
+                        <option selected disabled>@L["Select Session"]</option>
                     </select>
                 </div>
                 <div class="col-md-2">
                     <select class="form-control form-control-sm" asp-items="Model.AcademicExamGroupList" asp-for="ExamGroupId" onchange="examGroupChanged()">
-                        <option selected disabled>Select Exam Group</option>
+                        <option selected disabled>@L["Select Exam Group"]</option>
                     </select>
                 </div>
                 <div class="col-md-2">
                     <select class="form-control form-control-sm" asp-for="AcademicClassId" asp-items="Model.AcademicClassList" onchange="academicClassDropDownChanged()">
-                        <option selected disabled>Select Academic Class</option>
+                        <option selected disabled>@L["Select Academic Class"]</option>
                     </select>
                 </div>
                 <div class="col-md-2">
                     <select class="form-control form-control-sm" asp-for="AcademicSectionId" asp-items="Model.AcademicSectionList">
-                        <option selected disabled>Select Academic Section</option>
+                        <option selected disabled>@L["Select Academic Section"]</option>
                     </select>
                 </div>
                 <div class="col-md-1">
-                    <input type="submit" class="btn btn-info btn-sm" value="Search" onclick="reloadData()">
+                    <input type="submit" class="btn btn-info btn-sm" value="@L["Search"]" onclick="reloadData()">
                 </div>
             </div>
             <div>
                 @if (ViewBag.IsLoading == true)
                 {
-                    <a style="display:none" class="btn btn-sm btn-success processResultBtn" asp-controller="ExamResults" asp-action="ProcessResult" asp-route-classId="ViewBag.classId" data-classId="ViewBag.classId" asp-route-groupId="ViewBag.examGroupId" data-groupId="ViewBag.examGroupId" onclick="reloadData()">Process Result</a>
+                    <a style="display:none" class="btn btn-sm btn-success processResultBtn" asp-controller="ExamResults" asp-action="ProcessResult" asp-route-classId="ViewBag.classId" data-classId="ViewBag.classId" asp-route-groupId="ViewBag.examGroupId" data-groupId="ViewBag.examGroupId" onclick="reloadData()">@L["Process Result"]</a>
 
-                    <a style="display:none" class="btn btn-sm btn-danger deleteResultBtn" asp-controller="ExamResults" asp-action="DeleteResult" asp-route-classId="ViewBag.classId" data-classId="ViewBag.classId" asp-route-groupId="ViewBag.examGroupId" data-groupId="ViewBag.examGroupId" onclick="reloadData()">Delete Result</a>
+                    <a style="display:none" class="btn btn-sm btn-danger deleteResultBtn" asp-controller="ExamResults" asp-action="DeleteResult" asp-route-classId="ViewBag.classId" data-classId="ViewBag.classId" asp-route-groupId="ViewBag.examGroupId" data-groupId="ViewBag.examGroupId" onclick="reloadData()">@L["Delete Result"]</a>
                 }
             </div>
         </div>
@@ -75,8 +75,8 @@
                     <th colspan="@Model.TotalColumn" class="text-center">@Model.ExamTitle</th>
                 </tr>
                 <tr>
-                    <th rowspan="2" class="text-center">Class Roll</th>
-                    <th rowspan="2" class="text-center text-nowrapl">Student Name</th>
+                    <th rowspan="2" class="text-center">@L["Class Roll"]</th>
+                    <th rowspan="2" class="text-center text-nowrapl">@L["Student Name"]</th>
                     @foreach (var sub in Model.Subjects)
                     {
                         int colCount = 2 + sub.ExamTypes.Count;
@@ -86,14 +86,14 @@
                             <p><small>(Highest @sub.HighestMark from @sub.TotalMarks)</small></p>
                         </th>
                     }
-                    <th rowspan="2" class="vertical">cGPA</th>
-                    <th rowspan="2" class="vertical">Final Grade</th>
-                    <th rowspan="2" class="vertical">Total Marks</th>
-                    <th rowspan="2" class="vertical">Attendance(%)</th>
-                    <th rowspan="2" class="">Status</th>
-                    <th rowspan="2" class="vertical">Fail/s</th>
-                    <th rowspan="2" class="vertical">Rank</th>
-                    <th rowspan="2" class="vertical">Previous Rank</th>
+                    <th rowspan="2" class="vertical">@L["cGPA"]</th>
+                    <th rowspan="2" class="vertical">@L["Final Grade"]</th>
+                    <th rowspan="2" class="vertical">@L["Total Marks"]</th>
+                    <th rowspan="2" class="vertical">@L["Attendance(%)"]</th>
+                    <th rowspan="2" class="">@L["Status"]</th>
+                    <th rowspan="2" class="vertical">@L["Fail/s"]</th>
+                    <th rowspan="2" class="vertical">@L["Rank"]</th>
+                    <th rowspan="2" class="vertical">@L["Previous Rank"]</th>
                 </tr>
                 <tr>
                     @foreach (var item in Model.Subjects)
@@ -102,8 +102,8 @@
                         {
                             <th class="vertical">@type.ExamType (@type.TotalMarks)</th>
                         }
-                        <th class="vertical">marks</th>
-                        <th class="vertical">Grade Point</th>
+                        <th class="vertical">@L["marks"]</th>
+                        <th class="vertical">@L["Grade Point"]</th>
                     }
                 </tr>
             </thead>

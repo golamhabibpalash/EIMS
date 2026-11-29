@@ -14,7 +14,7 @@
 
 <div class="">
     <div class="col-md-12 text-end">
-        <button class="btn btn-primary" id="CreateId" data-bs-toggle="modal" data-bs-target="#createUpdateModal" onclick="examinationAddButtonClicked(0)"><i class="fa fa-plus"></i> Add</button>
+        <button class="btn btn-primary" id="CreateId" data-bs-toggle="modal" data-bs-target="#createUpdateModal" onclick="examinationAddButtonClicked(0)"><i class="fa fa-plus"></i> @L["Add"]</button>
     </div>
 </div>
 <div class="accordion" id="sessionAccordion">
@@ -53,20 +53,20 @@
                                                         </tr>
                                                         <tr>
                                                             <th class="text-center" style="width:2%">#</th>
-                                                            <th style="width:15%">Subject</th>
-                                                            <th style="width:15%">Exam Category</th>
-                                                            <th style="width:10%">Academic Section</th>
-                                                            <th style="width:10%">Teacher</th>
-                                                            <th style="width:10%">Total Students</th>
-                                                            <th style="width:10%">Total Marks</th>
+                                                            <th style="width:15%">@L["Subject"]</th>
+                                                            <th style="width:15%">@L["Exam Category"]</th>
+                                                            <th style="width:10%">@L["Academic Section"]</th>
+                                                            <th style="width:10%">@L["Teacher"]</th>
+                                                            <th style="width:10%">@L["Total Students"]</th>
+                                                            <th style="width:10%">@L["Total Marks"]</th>
                                                             @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
                                                             {
-                                                                <th style="width:10%">Lock</th>
+                                                                <th style="width:10%">@L["Lock"]</th>
                                                             }
                                                             <th class="p-0 text-center" style="width:10%">
                                                                 @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
                                                                 {
-                                                                    <button class="btn btn-primary" id="CreateId" data-bs-toggle="modal" data-bs-target="#createUpdateModal" onclick="examinationAddButtonClicked(@itemByGroup.Id)"><i class="fa fa-plus"></i> Add</button>
+                                                                    <button class="btn btn-primary" id="CreateId" data-bs-toggle="modal" data-bs-target="#createUpdateModal" onclick="examinationAddButtonClicked(@itemByGroup.Id)"><i class="fa fa-plus"></i> @L["Add"]</button>
                                                                 }
                                                             </th>
                                                         </tr>
@@ -83,7 +83,7 @@
                                                                     <td>
                                                                         @if (row.SectionName == null)
                                                                         {
-                                                                            <span>All</span>
+                                                                            <span>@L["All"]</span>
                                                                         }
                                                                         else
                                                                         {
@@ -105,10 +105,10 @@
                                                                             {
                                                                             <a class="btn btn-sm examEditBtn" id="editBtn_@exam.Id" data-examid="@exam.Id" data-groupid="@itemByGroup.Id" data-classid="@exam.ClassId" data-subjectid="@row.SubjectId" data-sectionid="@row.SectionId" data-employeeid="@row.EmployeeId" data-status="@row.IsLocked" data-marks="@row.TotalMarks" data-category="@row.ExaminationDto?.ExamCategory" data-bs-toggle="modal" data-bs-target="#createUpdateModal" onclick="EditExamClick(@exam.Id)"><i class="fas fa-edit text-dark"></i> </a>
                                                                             }
-                                                                            <a class="btn btn-sm mr-1" asp-action="Details" asp-route-id="@exam.Id" data-bs-toggle="tooltip" data-placement="top" title="Details"><i class="fas fa-info-circle text-info"></i> </a>
+                                                                            <a class="btn btn-sm mr-1" asp-action="Details" asp-route-id="@exam.Id" data-bs-toggle="tooltip" data-placement="top" title="@L["Details"]"><i class="fas fa-info-circle text-info"></i> </a>
 @if (User.IsInRole("SuperAdmin"))
                                                                              {
-                                                                                 <button type="button" class="btn btn-group-sm" data-id="@exam.Id" data-bs-toggle="tooltip" data-placement="right" title="Delete" onclick="DeleteExam(@exam.Id); return false;">
+                                                                                 <button type="button" class="btn btn-group-sm" data-id="@exam.Id" data-bs-toggle="tooltip" data-placement="right" title="@L["Delete"]" onclick="DeleteExam(@exam.Id); return false;">
                                                                                      <i class="fas fa-trash text-danger"></i>
                                                                                  </button>
                                                                              }
@@ -142,8 +142,8 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header d-flex justify-content-between">
-                <h5 class="modal-title" id="createUpdateModalLabel">Add New Exam</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="createUpdateModalLabel">@L["Add New Exam"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Close"]"></button>
             </div>
             <div class="modal-body">
                 <form asp-action="Edit" method="post">
@@ -208,14 +208,14 @@
                         <label class="col-md-2 col-form-label text-md-end" asp-for="Status"></label>
                         <div class="col-md-4">
                             <input type="checkbox" class="btn-check" asp-for="Status" autocomplete="off">
-                            <label class="btn btn-outline-primary" asp-for="Status">Status</label>
+                            <label class="btn btn-outline-primary" asp-for="Status">@L["Status"]</label>
                         </div>
                     </div>
                     <div class="form-group row">
                         <div class="offset-md-3 col-md-9 text-md-end d-flex justify-content-end">
-                            <button type="button" class="btn btn-close btn-sm btn-secondary" data-bs-dismiss="modal" aria-label="Close">Close</button>
-                            <button type="button" class="btn btn-sm btn-primary" id="examAddBtn" onclick="ExamAddBtnClick()">Add Exam</button>
-                            <button type="submit" class="btn btn-sm btn-success" id="updateFormSubmitBtn" style="">Update</button>
+                            <button type="button" class="btn btn-close btn-sm btn-secondary" data-bs-dismiss="modal" aria-label="@L["Close"]">@L["Close"]</button>
+                            <button type="button" class="btn btn-sm btn-primary" id="examAddBtn" onclick="ExamAddBtnClick()">@L["Add Exam"]</button>
+                            <button type="submit" class="btn btn-sm btn-success" id="updateFormSubmitBtn" style="">@L["Update"]</button>
                         </div>
                     </div>
                 </form>
@@ -229,13 +229,13 @@
                             <thead>
                                 <tr>
                                     <td>#</td>
-                                    <td>Subject</td>
-                                    <td>Exam Category</td>
-                                    <td>Class</td>
-                                    <td>Section</td>
-                                    <td>Teacher</td>
-                                    <td>Marks</td>
-                                    <td>Action</td>
+                                    <td>@L["Subject"]</td>
+                                    <td>@L["Exam Category"]</td>
+                                    <td>@L["Class"]</td>
+                                    <td>@L["Section"]</td>
+                                    <td>@L["Teacher"]</td>
+                                    <td>@L["Marks"]</td>
+                                    <td>@L["Action"]</td>
                                 </tr>
                             </thead>
                             <tbody id="tableBodyId">
@@ -243,8 +243,8 @@
                             <tfoot>
                                 <tr>
                                     <td colspan="8" class="text-end">
-                                        <span class="btn btn-sm btn-danger" onclick="ClearBtnClicked()">Clear</span>
-                                        <button class="btn btn-sm btn-light" id="submitBtn">Submit</button>
+                                        <span class="btn btn-sm btn-danger" onclick="ClearBtnClicked()">@L["Clear"]</span>
+                                        <button class="btn btn-sm btn-light" id="submitBtn">@L["Submit"]</button>
                                     </td>
                                 </tr>
                             </tfoot>
@@ -258,10 +258,10 @@
 <div id="loading" class="d-none position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-75" style="z-index: 9999;">
     <div class="text-center text-white">
         <div class="spinner-border text-primary mb-4" style="width: 4rem; height: 4rem;" role="status">
-            <span class="visually-hidden">Loading...</span>
+            <span class="visually-hidden">@L["Loading..."]</span>
         </div>
-        <h4 class="mb-2">Creating Exam...</h4>
-        <p class="mb-3 text-light" id="loading-status">Please wait while we create exam records for students.</p>
+        <h4 class="mb-2">@L["Creating Exam..."]</h4>
+        <p class="mb-3 text-light" id="loading-status">@L["Please wait while we create exam records for students."]</p>
         <div class="progress w-50 mx-auto" style="height: 8px;">
             <div id="loading-progress" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width: 0%"></div>
         </div>

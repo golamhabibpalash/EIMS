@@ -29,22 +29,22 @@
 
 <div class="card shadow-sm mb-3 no-print">
     <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
-        <h5 class="mb-0"><i class="fa fa-money-bill-wave me-2"></i> Due Payment</h5>
+        <h5 class="mb-0"><i class="fa fa-money-bill-wave me-2"></i> @L["Due Payment"]</h5>
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="btn btn-outline-secondary btn-sm" id="printBtn" @(hasRows ? "" : "disabled")
-                    title="Print the list as shown">
-                <i class="fa fa-print"></i> Print
+                    title="@L["Print the list as shown"]">
+                <i class="fa fa-print"></i> @L["Print"]
             </button>
             <div class="btn-group btn-group-sm">
                 <button type="button" class="btn btn-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
                         id="exportBtn" @(hasRows ? "" : "disabled")
                         title="@(hasRows ? "Download the list in its current order and search" : "Load a list first")">
-                    <i class="fa fa-download"></i> Export
+                    <i class="fa fa-download"></i> @L["Export"]
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="exportBtn">
-                    <li><a class="dropdown-item export-link" href="#" data-format="xlsx"><i class="fa fa-file-excel text-success me-2"></i> Excel (.xlsx)</a></li>
-                    <li><a class="dropdown-item export-link" href="#" data-format="csv"><i class="fa fa-file-csv text-primary me-2"></i> CSV</a></li>
-                    <li><a class="dropdown-item export-link" href="#" data-format="pdf"><i class="fa fa-file-pdf text-danger me-2"></i> PDF</a></li>
+                    <li><a class="dropdown-item export-link" href="#" data-format="xlsx"><i class="fa fa-file-excel text-success me-2"></i> @L["Excel (.xlsx)"]</a></li>
+                    <li><a class="dropdown-item export-link" href="#" data-format="csv"><i class="fa fa-file-csv text-primary me-2"></i> @L["CSV"]</a></li>
+                    <li><a class="dropdown-item export-link" href="#" data-format="pdf"><i class="fa fa-file-pdf text-danger me-2"></i> @L["PDF"]</a></li>
                 </ul>
             </div>
         </div>
@@ -54,7 +54,7 @@
         <form id="dueForm" asp-action="DuePayment" method="post" novalidate>
             <div class="row g-2 align-items-end">
                 <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6">
-                    <label for="AcademicSessionId" class="form-label mb-1 small text-muted">Session</label>
+                    <label for="AcademicSessionId" class="form-label mb-1 small text-muted">@L["Session"]</label>
                     <select class="form-select form-select-sm" asp-for="AcademicSessionId">
                         @foreach (var s in Model.AcademicSessionList)
                         {
@@ -64,68 +64,68 @@
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6">
-                    <label for="AcademicClassId" class="form-label mb-1 small text-muted">Class</label>
+                    <label for="AcademicClassId" class="form-label mb-1 small text-muted">@L["Class"]</label>
                     <select class="form-select form-select-sm" asp-for="AcademicClassId" asp-items="Model.AcademicClassList">
-                        <option value="0">All classes</option>
+                        <option value="0">@L["All classes"]</option>
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6">
-                    <label for="AcademicSectionId" class="form-label mb-1 small text-muted">Section</label>
+                    <label for="AcademicSectionId" class="form-label mb-1 small text-muted">@L["Section"]</label>
                     <select class="form-select form-select-sm" asp-for="AcademicSectionId" asp-items="Model.AcademicSectionList"
                             disabled="@(Model.AcademicClassId > 0 ? null : "disabled")">
-                        <option value="0">All sections</option>
+                        <option value="0">@L["All sections"]</option>
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6">
-                    <label for="Category" class="form-label mb-1 small text-muted">Category</label>
+                    <label for="Category" class="form-label mb-1 small text-muted">@L["Category"]</label>
                     <select class="form-select form-select-sm" asp-for="Category">
-                        <option value="all">All</option>
-                        <option value="residential">Residential</option>
-                        <option value="nonResidential">Non-residential</option>
+                        <option value="all">@L["All"]</option>
+                        <option value="residential">@L["Residential"]</option>
+                        <option value="nonResidential">@L["Non-residential"]</option>
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6">
-                    <label for="Status" class="form-label mb-1 small text-muted">Student status</label>
+                    <label for="Status" class="form-label mb-1 small text-muted">@L["Student status"]</label>
                     <select class="form-select form-select-sm" asp-for="Status">
-                        <option value="2">All</option>
-                        <option value="1">Active</option>
-                        <option value="0">Inactive</option>
+                        <option value="2">@L["All"]</option>
+                        <option value="1">@L["Active"]</option>
+                        <option value="0">@L["Inactive"]</option>
                     </select>
                 </div>
             </div>
 
             <fieldset class="row g-2 align-items-end mt-1">
-                <legend class="visually-hidden">Fee period</legend>
+                <legend class="visually-hidden">@L["Fee period"]</legend>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
-                    <label for="FromDate" class="form-label mb-1 small text-muted">Fee period from</label>
+                    <label for="FromDate" class="form-label mb-1 small text-muted">@L["Fee period from"]</label>
                     <input type="date" class="form-control form-control-sm" id="FromDate" name="FromDate" value="@Iso(Model.FromDate)"
                            min="@Model.SessionYear-01-01" max="@Model.SessionYear-12-31" />
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
-                    <label for="ToDate" class="form-label mb-1 small text-muted">to</label>
+                    <label for="ToDate" class="form-label mb-1 small text-muted">@L["to"]</label>
                     <input type="date" class="form-control form-control-sm" id="ToDate" name="ToDate" value="@Iso(Model.ToDate)"
                            min="@Model.SessionYear-01-01" max="@Model.SessionYear-12-31" aria-describedby="periodHelp" />
                 </div>
                 <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
                     <div class="form-check form-switch mb-1">
                         <input class="form-check-input" type="checkbox" role="switch" asp-for="DueOnly">
-                        <label class="form-check-label small" for="DueOnly">Only students with a due</label>
+                        <label class="form-check-label small" for="DueOnly">@L["Only students with a due"]</label>
                     </div>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-6 col-sm-6 text-end">
                     <button type="submit" id="loadBtn" class="btn btn-primary btn-sm w-100">
                         <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
-                        <span class="btn-label"><i class="fa fa-search"></i> Get list</span>
+                        <span class="btn-label"><i class="fa fa-search"></i> @L["Get list"]</span>
                     </button>
                 </div>
                 <div class="col-12">
                     <span asp-validation-for="ToDate" class="text-danger small d-block"></span>
-                    <div class="d-flex flex-wrap align-items-center gap-1 period-presets" role="group" aria-label="Quick fee periods">
-                        <span class="small text-muted me-1">Quick period:</span>
-                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-preset="month">This month</button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-preset="upto">Up to this month</button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-preset="last3">Last 3 months</button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-preset="all">Whole session</button>
+                    <div class="d-flex flex-wrap align-items-center gap-1 period-presets" role="group" aria-label="@L["Quick fee periods"]">
+                        <span class="small text-muted me-1">@L["Quick period:"]</span>
+                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-preset="month">@L["This month"]</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-preset="upto">@L["Up to this month"]</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-preset="last3">@L["Last 3 months"]</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-preset="all">@L["Whole session"]</button>
                     </div>
                     <div id="periodHelp" class="form-text mt-1">
                         Fees are charged by month: any month the period touches is included, with only the payments made

@@ -11,7 +11,7 @@
 {
     <div class="alert alert-success alert-dismissible fade show" role="alert">
         @TempData["success"]
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-dismiss="alert" aria-label="@L["Close"]"><span aria-hidden="true">&times;</span></button>
     </div>
 }
 
@@ -35,11 +35,11 @@
                     @if (Model.UsePushMode)
                     {
                         <tr>
-                            <th width="30%">Connection</th>
+                            <th width="30%">@L["Connection"]</th>
                             <td>
-                                <span class="badge badge-info">Push (ADMS)</span>
+                                <span class="badge badge-info">@L["Push (ADMS)"]</span>
                                 <small class="text-muted d-block">
-                                    The device uploads to <code>/iclock/cdata</code> on its own.
+                                    @L["The device uploads to"] <code>/iclock/cdata</code> on its own.
                                     Set its Cloud Server / ADMS address to this site, then match
                                     the serial below. No IP is dialled from the server.
                                 </small>
@@ -48,21 +48,21 @@
                     }
                     else
                     {
-                        <tr><th width="30%">IP : Port</th><td>@Model.IPAddress:@Model.Port</td></tr>
+                        <tr><th width="30%">@L["IP : Port"]</th><td>@Model.IPAddress:@Model.Port</td></tr>
                     }
                     <tr>
-                        <th>Serial Number</th>
+                        <th>@L["Serial Number"]</th>
                         <td>
                             <code>@(Model.SerialNumber ?? "-")</code>
                             @if (Model.UsePushMode)
                             {
-                                <small class="text-muted d-block">Uploads are accepted only for this exact serial.</small>
+                                <small class="text-muted d-block">@L["Uploads are accepted only for this exact serial."]</small>
                             }
                         </td>
                     </tr>
-                    <tr><th>Model / Brand</th><td>@(Model.Model ?? "-") / @Model.Brand</td></tr>
-                    <tr><th>Location</th><td>@(Model.Location ?? "-")</td></tr>
-                    <tr><th>Status</th><td>@(Model.IsActive ? "Active" : "Inactive")</td></tr>
+                    <tr><th>@L["Model / Brand"]</th><td>@(Model.Model ?? "-") / @Model.Brand</td></tr>
+                    <tr><th>@L["Location"]</th><td>@(Model.Location ?? "-")</td></tr>
+                    <tr><th>@L["Status"]</th><td>@(Model.IsActive ? "Active" : "Inactive")</td></tr>
                     <tr>
                         <th>@(Model.UsePushMode ? "Last Check-in" : "Last Sync")</th>
                         <td>
@@ -78,13 +78,13 @@
                     </tr>
                     @if (!string.IsNullOrEmpty(Model.LastError))
                     {
-                        <tr><th>Last Error</th><td class="text-danger">@Model.LastError</td></tr>
+                        <tr><th>@L["Last Error"]</th><td class="text-danger">@Model.LastError</td></tr>
                     }
                     @if (health != null && health.IsOnline)
                     {
-                        <tr><th>Firmware</th><td>@(health.FirmwareVersion ?? "-")</td></tr>
-                        <tr><th>Users on Device</th><td>@health.TotalUsers</td></tr>
-                        <tr><th>Records on Device</th><td>@health.TotalRecords</td></tr>
+                        <tr><th>@L["Firmware"]</th><td>@(health.FirmwareVersion ?? "-")</td></tr>
+                        <tr><th>@L["Users on Device"]</th><td>@health.TotalUsers</td></tr>
+                        <tr><th>@L["Records on Device"]</th><td>@health.TotalRecords</td></tr>
                     }
                 </table>
 
@@ -93,21 +93,21 @@
                     {
                         <form asp-action="TestConnection" asp-route-id="@Model.Id" method="post" class="d-inline">
                             @Html.AntiForgeryToken()
-                            <button type="submit" class="btn btn-outline-secondary"><i class="fa fa-plug"></i> Test Connection</button>
+                            <button type="submit" class="btn btn-outline-secondary"><i class="fa fa-plug"></i> @L["Test Connection"]</button>
                         </form>
                         <form asp-action="SyncUsers" asp-route-id="@Model.Id" method="post" class="d-inline">
                             @Html.AntiForgeryToken()
-                            <button type="submit" class="btn btn-outline-primary" onclick="return confirm('Push all enrolled users to this machine?');"><i class="fa fa-upload"></i> Sync Users</button>
+                            <button type="submit" class="btn btn-outline-primary" onclick="return confirm('Push all enrolled users to this machine?');"><i class="fa fa-upload"></i> @L["Sync Users"]</button>
                         </form>
                     }
                     else
                     {
                         <a asp-controller="MachineEnrollment" asp-action="Index" class="btn btn-outline-primary">
-                            <i class="fa fa-fingerprint"></i> User Enrollment
+                            <i class="fa fa-fingerprint"></i> @L["User Enrollment"]
                         </a>
                     }
-                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-warning"><i class="fa fa-edit"></i> Edit</a>
-                    <a asp-action="Index" class="btn btn-outline-dark">Back to List</a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-warning"><i class="fa fa-edit"></i> @L["Edit"]</a>
+                    <a asp-action="Index" class="btn btn-outline-dark">@L["Back to List"]</a>
                 </div>
             </div>
         </div>

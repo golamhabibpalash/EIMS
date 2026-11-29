@@ -15,16 +15,16 @@
                         }
                         else
                         {
-                            <input id="rollInput" placeholder="Input Student Roll Number" class="form-control" name="stRoll" />
+                            <input id="rollInput" placeholder="@L["Input Student Roll Number"]" class="form-control" name="stRoll" />
                         }
                         <div class="input-group-append">
-                            <button class="btn btn-sm btn-info rounded" type="submit"><i class="fas fa-search"></i> Go</button>
+                            <button class="btn btn-sm btn-info rounded" type="submit"><i class="fas fa-search"></i> @L["Go"]</button>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 text-md-start">
                     <button type="button" class="btn btn-light btn-sm" data-toggle="modal" data-target="#exampleModal">
-                        Select
+                        @L["Select"]
                     </button>
                 </div>
             </div>
@@ -47,30 +47,30 @@
                     <div class="col-md-10 offset-1">
                         <table class="table text-light">
                             <tr>
-                                <td width="140px">Student Name</td>
+                                <td width="140px">@L["Student Name"]</td>
                                 <td>:</td>
                                 <td>@Model.Student.Name</td>
                             </tr>
                             <tr>
-                                <td>Academic Class</td>
+                                <td>@L["Academic Class"]</td>
                                 <td>:</td>
                                 <td>@Model.Student.AcademicClass.Name</td>
                             </tr>
                             @if (Model.Student.AcademicSection != null)
                             {
                                 <tr>
-                                    <td>Academic Section</td>
+                                    <td>@L["Academic Section"]</td>
                                     <td>:</td>
                                     <td>@Model.Student.AcademicSection.Name</td>
                                 </tr>
                             }
                             <tr>
-                                <td>Class Roll</td>
+                                <td>@L["Class Roll"]</td>
                                 <td>:</td>
                                 <td>@Model.Student.ClassRoll</td>
                             </tr>
                             <tr>
-                                <td>Academic Session</td>
+                                <td>@L["Academic Session"]</td>
                                 <td>:</td>
                                 <td>@Model.Student.AcademicSession.Name</td>
                             </tr>
@@ -87,16 +87,16 @@
                         <thead>
                             <tr>
                                 <td>#</td>
-                                <td>Subject Name</td>
-                                <td>Subject Code</td>
-                                <td>Action</td>
+                                <td>@L["Subject Name"]</td>
+                                <td>@L["Subject Code"]</td>
+                                <td>@L["Action"]</td>
                             </tr>
                         </thead>
                         <tbody>
                             <tr class="text-dark table-info">
-                                <td colspan="3">Compulsory Subject</td>
+                                <td colspan="3">@L["Compulsory Subject"]</td>
                                 <td>
-                                    <button class="btn-group-sm">Reset</button>
+                                    <button class="btn-group-sm">@L["Reset"]</button>
                                 </td>
                             </tr>
                             @foreach (var item in Model.EnrolledSubjects.OrderBy(s => s.IsOptional))
@@ -113,7 +113,7 @@
                                 else
                                 {
                                     <tr class="text-dark table-info">
-                                        <td colspan="4">Optional Subject</td>
+                                        <td colspan="4">@L["Optional Subject"]</td>
                                     </tr>
                                     <tr>
                                         <td>@(++sl)</td>
@@ -133,7 +133,7 @@
                             <tfoot>
                                 <tr>
                                     <td colspan="4" class="text-right">
-                                        <span class="btn btn-sm btn-group-sm btn-primary" onclick="loadSubjectDropdown(@Model.StudentId)" id="editBtn" data-toggle="modal" data-target="#editOptionalMadal">Set Optional Subject</span>
+                                        <span class="btn btn-sm btn-group-sm btn-primary" onclick="loadSubjectDropdown(@Model.StudentId)" id="editBtn" data-toggle="modal" data-target="#editOptionalMadal">@L["Set Optional Subject"]</span>
                                     </td>
                                 </tr>
                             </tfoot>
@@ -147,7 +147,7 @@
                     <div class="d-flex justify-content-center align-items-center" id="centeredButtonId">
                         <form asp-action="DefaultEnroll" asp-controller="SubjectEnrollment" method="get">
                             <input type="hidden" asp-for="StudentId" />
-                            <button type="submit" class="btn btn-primary">Enroll Now</button>
+                            <button type="submit" class="btn btn-primary">@L["Enroll Now"]</button>
                         </form>
                     </div>
                 }
@@ -163,12 +163,12 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content text-center">
             <div class="modal-header text-center">
-                <h4 class="text-center">Select Student</h4>
+                <h4 class="text-center">@L["Select Student"]</h4>
             </div>
             <div class="modal-body">
                 <form action="/" method="post">
                     <div class="form-group row">
-                        <label class="col-md-4 text-md-end col-form-label">Academic Class</label>
+                        <label class="col-md-4 text-md-end col-form-label">@L["Academic Class"]</label>
                         <div class="col-md-8">
                             <select class="form-control" asp-items="ViewBag.AcademicClassList" id="modalAcademicClassId">
                                 <option selected disabled>-Select Class-</option>
@@ -176,7 +176,7 @@
                         </div>
                     </div>
                     <div class="form-group row">
-                        <label class="col-md-4 text-md-end col-form-label">Student</label>
+                        <label class="col-md-4 text-md-end col-form-label">@L["Student"]</label>
                         <div class="col-md-8">
                             <select class="form-control" id="studentListId">
                                 <option selected disabled>-Select Student-</option>
@@ -187,7 +187,7 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">@L["Close"]</button>
             </div>
         </div>
     </div>
@@ -200,12 +200,12 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content text-center">
                 <div class="modal-header text-center">
-                    <h4 class="text-center">Select Subject</h4>
+                    <h4 class="text-center">@L["Select Subject"]</h4>
                 </div>
                 <form asp-action="SetOptionalSubject" asp-controller="SubjectEnrollment" method="post">
                     <div class="modal-body">
                         <div class="form-group row">
-                            <label class="col-md-4 text-md-end col-form-label">Select Subject</label>
+                            <label class="col-md-4 text-md-end col-form-label">@L["Select Subject"]</label>
                             <div class="col-md-8">
                                 <input type="hidden" asp-for="StudentId" />
                                 <select class="form-control" id="subjectListId" name="subjectId" asp-items="ViewBag.AcademicSubjectList">
@@ -216,8 +216,8 @@
 
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-info">Submit</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">@L["Close"]</button>
+                        <button type="submit" class="btn btn-info">@L["Submit"]</button>
                     </div>
                 </form>
             </div>

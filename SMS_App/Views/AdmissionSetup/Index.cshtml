@@ -5,21 +5,21 @@
 }
 <partial name="_AdmissionStaffAlerts" />
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <div class="small text-muted">An admission session holds the public notice, eligibility, guidelines, dates, fees, classes and documents for one admission round.</div>
+    <div class="small text-muted">@L["An admission session holds the public notice, eligibility, guidelines, dates, fees, classes and documents for one admission round."]</div>
     <div class="d-flex gap-2">
         <a asp-action="Index" asp-route-includeArchived="@(!Model.IncludeArchived)" class="btn btn-sm btn-outline-secondary">@(Model.IncludeArchived ? "Hide archived" : "Show archived")</a>
-        <a asp-action="Settings" class="btn btn-sm btn-outline-primary"><i class="fa fa-gear"></i> Portal settings</a>
-        <a asp-action="Create" class="btn btn-sm btn-info"><i class="fa fa-plus"></i> New admission session</a>
+        <a asp-action="Settings" class="btn btn-sm btn-outline-primary"><i class="fa fa-gear"></i> @L["Portal settings"]</a>
+        <a asp-action="Create" class="btn btn-sm btn-info"><i class="fa fa-plus"></i> @L["New admission session"]</a>
     </div>
 </div>
 <table class="table table-responsive-sm table-striped shadow">
     <thead class="table-info">
-        <tr><th>Title</th><th>Academic session</th><th>Application window</th><th>Classes</th><th>Status</th><th>Public state</th><th></th></tr>
+        <tr><th>@L["Title"]</th><th>@L["Academic session"]</th><th>@L["Application window"]</th><th>@L["Classes"]</th><th>@L["Status"]</th><th>@L["Public state"]</th><th></th></tr>
     </thead>
     <tbody>
         @if (!Model.Sessions.Any())
         {
-            <tr><td colspan="7" class="text-center text-muted">No admission sessions yet. Create one to publish an admission notice.</td></tr>
+            <tr><td colspan="7" class="text-center text-muted">@L["No admission sessions yet. Create one to publish an admission notice."]</td></tr>
         }
         @foreach (var s in Model.Sessions)
         {
@@ -31,7 +31,7 @@
                 <td>@string.Join(", ", s.Programs.OrderBy(p => p.AcademicClass?.ClassSerial).Select(p => p.AcademicClass?.Name))</td>
                 <td>@s.Status</td>
                 <td><span class="badge @AdmissionDisplay.WindowBadge(state)">@AdmissionDisplay.Name(state)</span></td>
-                <td class="text-end"><a asp-action="Details" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">Open</a></td>
+                <td class="text-end"><a asp-action="Details" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">@L["Open"]</a></td>
             </tr>
         }
     </tbody>

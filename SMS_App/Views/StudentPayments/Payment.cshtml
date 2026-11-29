@@ -143,16 +143,16 @@
                             }
                             else
                             {
-                                <input id="rollInput" placeholder="Input Student Roll Number" class="form-control form-control-sm" name="stRoll" />
+                                <input id="rollInput" placeholder="@L["Input Student Roll Number"]" class="form-control form-control-sm" name="stRoll" />
                             }
                             <div class="input-group-append">
-                                <button class="btn btn-info" type="submit"><i class="fas fa-search"></i> Go</button>
+                                <button class="btn btn-info" type="submit"><i class="fas fa-search"></i> @L["Go"]</button>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-4 text-md-start">
                         <button type="button" class="btn btn-light" data-toggle="modal" data-target="#exampleModal">
-                            Select
+                            @L["Select"]
                         </button>
                     </div>
                 </div>
@@ -186,7 +186,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group row pt-2">
-                                    <label class="col-md-2 col-form-label text-md-end">Date </label>
+                                    <label class="col-md-2 col-form-label text-md-end">@L["Date"] </label>
                                     <div class="col-md-4">
                                         <input type="date"
                                                asp-for="StudentPayment.PaidDate"
@@ -197,7 +197,7 @@
                                         <span asp-validation-for="StudentPayment.PaidDate" class="text-danger col-form-label"></span>
                                     </div>
 
-                                    <label class="col-md-2 col-form-label text-md-end text-left">Session</label>
+                                    <label class="col-md-2 col-form-label text-md-end text-left">@L["Session"]</label>
                                     <div class="col-md-4">
                                         <select class="form-control" id="sessionDropdown">
                                             @if (Model.AvailableSessions != null)
@@ -218,7 +218,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group row pt-2">
-                                    <label class="col-md-2 col-form-label text-md-end text-left">Class</label>
+                                    <label class="col-md-2 col-form-label text-md-end text-left">@L["Class"]</label>
                                     <div class="col-md-4">
                                         <select class="form-control" id="classDropdown">
                                             @if (Model.AvailableClasses != null)
@@ -238,40 +238,40 @@
                                         </select>
                                     </div>                               
 
-                                    <label class="col-md-2 col-form-label text-md-end text-left">Payment For </label>
+                                    <label class="col-md-2 col-form-label text-md-end text-left">@L["Payment For"] </label>
                                     <div class="col-md-4">
                                         <select class="form-control" id="feeHeadDropdown"  asp-for="StudentPayment.StudentPaymentDetails[0].StudentFeeHeadId">
-                                            <option selected disabled>Select Payment</option>
+                                            <option selected disabled>@L["Select Payment"]</option>
                                         </select>
                                         <span asp-validation-for="ClassFeeHeadId" class="text-danger col-form-label"></span>
                                     </div>
                                 </div>
                                 <div class="form-group row">
-                                    <label class="col-md-2 col-form-label text-md-end text-left">Amount</label>
+                                    <label class="col-md-2 col-form-label text-md-end text-left">@L["Amount"]</label>
                                     <div class="col-md-4">
-                                        <input class="form-control form-control-sm text-dark font-weight-bolder text-right" placeholder="Amount" asp-for="StudentPayment.StudentPaymentDetails[0].PaidAmount" />
+                                        <input class="form-control form-control-sm text-dark font-weight-bolder text-right" placeholder="@L["Amount"]" asp-for="StudentPayment.StudentPaymentDetails[0].PaidAmount" />
                                         <input type="hidden" id="academicClassId" value="@Model.StudentPayment.Student.AcademicClassId" />
                                         <input type="hidden" asp-for="StudentPayment.StudentPaymentDetails[0].ClassFeeId" />
                                     </div>
-                                    <label class="col-md-2 col-form-label text-md-end text-left">Total</label>
+                                    <label class="col-md-2 col-form-label text-md-end text-left">@L["Total"]</label>
                                     <div class="col-md-4">
                                         <input asp-for="StudentPayment.TotalPayment" class="form-control form-control-sm text-right text-dark font-weight-bolder" />
                                     </div>
                                     <span asp-validation-for="StudentPayment.TotalPayment" class="text-danger col-form-label"></span>
                                 </div>
                                 <div class="form-group row">
-                                    <label class="col-md-2 col-form-label text-md-end text-left">Remark</label>
+                                    <label class="col-md-2 col-form-label text-md-end text-left">@L["Remark"]</label>
                                     <div class="col-md-4">
                                         <input asp-for="StudentPayment.Remarks" class="form-control form-control-sm" />
                                         <span asp-validation-for="StudentPayment.Remarks" class="text-danger col-form-label"></span>
                                     </div>
 
-                                    <label asp-for="IsSMSSend" class="offset-md-2 col-md-4 col-form-label"><input asp-for="IsSMSSend" checked="checked" /> Send SMS Notification</label>
+                                    <label asp-for="IsSMSSend" class="offset-md-2 col-md-4 col-form-label"><input asp-for="IsSMSSend" checked="checked" /> @L["Send SMS Notification"]</label>
                                     <span asp-validation-for="IsSMSSend" class="text-danger col-form-label"></span>
                                 </div>
                                 <div class="form-group row">
                                     <div class="col-md-12 offset-md-4">
-                                        <input type="submit" class="btn-block btn btn-info col-md-4" value="Submit" id="submitBtn" />
+                                        <input type="submit" class="btn-block btn btn-info col-md-4" value="@L["Submit"]" id="submitBtn" />
                                     </div>
                                 </div>
                                 <div class="form-group row">
@@ -306,13 +306,13 @@
             <div class="card-body">
                 <form>
                     <div class="form-group row">
-                        <label for="receipt" class="col-sm-2 col-form-label">Receipt</label>
+                        <label for="receipt" class="col-sm-2 col-form-label">@L["Receipt"]</label>
                         <div class="col-sm-10">
                             <input type="text" readonly class="form-control-plaintext" id="updateReceipt" value="">
                         </div>
                     </div>
                     <div class="form-group row">
-                        <label for="paidDate" class="col-sm-2 col-form-label">Paid Date</label>
+                        <label for="paidDate" class="col-sm-2 col-form-label">@L["Paid Date"]</label>
                         <div class="col-sm-10">
                             <input type="text" readonly class="form-control-plaintext" id="updatePaidDate" value="">
                         </div>
@@ -326,25 +326,25 @@
                     <div class="form-group row">
                         <label for="updateRemarks" class="col-sm-2 col-form-label">Remarks*</label>
                         <div class="col-sm-10">
-                            <input type="text" class="form-control" id="updateRemarks" placeholder="Input remarks">
+                            <input type="text" class="form-control" id="updateRemarks" placeholder="@L["Input remarks"]">
                         </div>
                     </div>
                     <div class="form-group row">
                         <label for="updateRemarks" class="col-sm-2 col-form-label"></label>
                         <div class="col-sm-10">
-                            <input type="checkbox" > <span class="col-form-label">Send SMS Notification</span>
+                            <input type="checkbox" > <span class="col-form-label">@L["Send SMS Notification"]</span>
                         </div>
                     </div>
                     <div class="form-group row">
                         <div class="offset-2 col-sm-10">
-                            <button class="btn btn-info btn-block">Update</button>
+                            <button class="btn btn-info btn-block">@L["Update"]</button>
                         </div>
                     </div>
                 </form>
 
             </div>
             <div class="card-footer">
-                <span class="font-weight-bolder">Last Updated: <span class="font-italic font-weight-normal" id="modalFooterUpdateDate"> </span>; Last Updated By: <span class="font-italic font-weight-normal" id="modalFooterUpdateBy"> </span></span>
+                <span class="font-weight-bolder">@L["Last Updated:"] <span class="font-italic font-weight-normal" id="modalFooterUpdateDate"> </span>; Last Updated By: <span class="font-italic font-weight-normal" id="modalFooterUpdateBy"> </span></span>
             </div>
         </div>
     </div>
@@ -364,15 +364,15 @@
 
                     <form asp-action="ReceiptPaymentExport" asp-controller="Reports" method="get">
                         <input type="hidden" id="exportClassRollId" name="classRoll" />
-                        <div class="btn-group btn-sm mr-2 " role="group" aria-label="First group">
+                        <div class="btn-group btn-sm mr-2 " role="group" aria-label="@L["First group"]">
                             <input type="hidden" name="myFileName" value="Payment Receipt @Model.StudentPayment.Id" />
                             <input type="hidden" id="paymentIdExport" name="paymentId" />
-                            <button type="submit" name="reportType" value="pdf" class="btn-sm btn btn-danger" data-toggle="tooltip" title="Export PDF" data-placement="left"><i class="fas fa-file-pdf"></i></button>
-                            <button type="submit" name="reportType" value="xls" class="btn-sm btn btn-success" data-toggle="tooltip" title="Export xls" data-placement="top"><i class="fas fa-file-excel"></i></button>
-                            <button type="submit" name="reportType" value="word" class="btn-sm btn btn-primary" data-toggle="tooltip" title="Export doc" data-placement="top"><i class="fas fa-file-word"></i></button>
+                            <button type="submit" name="reportType" value="pdf" class="btn-sm btn btn-danger" data-toggle="tooltip" title="@L["Export PDF"]" data-placement="left"><i class="fas fa-file-pdf"></i></button>
+                            <button type="submit" name="reportType" value="xls" class="btn-sm btn btn-success" data-toggle="tooltip" title="@L["Export xls"]" data-placement="top"><i class="fas fa-file-excel"></i></button>
+                            <button type="submit" name="reportType" value="word" class="btn-sm btn btn-primary" data-toggle="tooltip" title="@L["Export doc"]" data-placement="top"><i class="fas fa-file-word"></i></button>
                         </div>
                     </form>
-                    <button type="button" class="btn btn-sm btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-sm btn-danger" data-bs-dismiss="modal">@L["Close"]</button>
                 </div>
             </div>
         </div>
@@ -384,12 +384,12 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content text-center">
             <div class="modal-header text-center">
-                <h4 class="text-center">Select Student</h4>
+                <h4 class="text-center">@L["Select Student"]</h4>
             </div>
             <div class="modal-body">
                 <form action="/" method="post">
                     <div class="form-group row">
-                        <label class="col-md-4 text-md-end col-form-label">Academic Class</label>
+                        <label class="col-md-4 text-md-end col-form-label">@L["Academic Class"]</label>
                         <div class="col-md-8">
                             <select class="form-control" asp-items="ViewBag.AcademicClassList" id="modalAcademicClassId">
                                 <option selected disabled>-Select Class-</option>
@@ -397,7 +397,7 @@
                         </div>
                     </div>
                     <div class="form-group row">
-                        <label class="col-md-4 text-md-end col-form-label">Student</label>
+                        <label class="col-md-4 text-md-end col-form-label">@L["Student"]</label>
                         <div class="col-md-8">
                             <select class="form-control" id="studentListId">
                                 <option selected disabled>-Select Student-</option>
@@ -407,7 +407,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">@L["Close"]</button>
             </div>
         </div>
     </div>

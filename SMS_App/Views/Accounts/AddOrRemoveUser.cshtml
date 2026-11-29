@@ -8,7 +8,7 @@
 
 <div class="row mt-2">
     <div class="col-md-2 offset-md-1">
-        <span class="text-md-end">Role Name</span>
+        <span class="text-md-end">@L["Role Name"]</span>
     </div>
     <div class="col-md-6">
         <span class="h4">@ViewBag.RoleName</span>
@@ -23,11 +23,11 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <td colspan="2" class="text-center bg-blue-sky">Application User List</td>
+                            <td colspan="2" class="text-center bg-blue-sky">@L["Application User List"]</td>
                         </tr>
                         <tr>
-                            <td><input type="checkbox" class="checkAll" /> Check All</td>
-                            <td>Applicaiton User ( <input type="checkbox" class="onlyEmployeeCheck" /> All Employee )  ( <input type="checkbox" class="onlyStudentCheck" /> All Student )</td>
+                            <td><input type="checkbox" class="checkAll" /> @L["Check All"]</td>
+                            <td>Applicaiton User ( <input type="checkbox" class="onlyEmployeeCheck" /> All Employee )  ( <input type="checkbox" class="onlyStudentCheck" /> @L["All Student )"]</td>
                         </tr>
                     </thead>
                     <tbody>
@@ -59,7 +59,7 @@
                         }
                         <tr>
                             <td></td>
-                            <td><button class="btn btn-info">Update</button></td>
+                            <td><button class="btn btn-info">@L["Update"]</button></td>
                         </tr>
                     </tbody>
                 </table>

@@ -44,8 +44,8 @@
 <div class="inst-create container-fluid py-2">
     <p class="text-muted mb-3">
         Enter your institute's details once. They appear on reports, ID cards, certificates and the login page,
-        and can be changed later from <strong>Institute Profile</strong>. Fields marked
-        <span class="text-danger">*</span> are required.
+        and can be changed later from <strong>@L["Institute Profile"]</strong>. Fields marked
+        <span class="text-danger">*</span> @L["are required."]
     </p>
 
     <form asp-action="Create" method="post" enctype="multipart/form-data" id="instituteForm" novalidate>
@@ -56,8 +56,8 @@
                 @* ---------- Basic information ---------- *@
                 <div class="card shadow-sm mb-3">
                     <div class="card-header">
-                        <h2 class="section-title"><i class="fas fa-school"></i> Basic Information</h2>
-                        <p class="section-help">How the institute is named on every page and document.</p>
+                        <h2 class="section-title"><i class="fas fa-school"></i> @L["Basic Information"]</h2>
+                        <p class="section-help">@L["How the institute is named on every page and document."]</p>
                     </div>
                     <div class="card-body">
                         <div class="form-group mb-3">
@@ -68,26 +68,26 @@
                         <div class="row">
                             <div class="col-md-6 form-group mb-3">
                                 <label asp-for="ShortName" class="form-label"></label>
-                                <input asp-for="ShortName" class="form-control" placeholder="e.g. DMCPS" />
-                                <small class="form-text text-muted">Used where space is short, such as ID cards.</small>
+                                <input asp-for="ShortName" class="form-control" placeholder="@L["e.g. DMCPS"]" />
+                                <small class="form-text text-muted">@L["Used where space is short, such as ID cards."]</small>
                                 <span asp-validation-for="ShortName" class="text-danger small d-block"></span>
                             </div>
                             <div class="col-md-6 form-group mb-3">
                                 <label asp-for="EIIN" class="form-label"></label>
-                                <input asp-for="EIIN" class="form-control" inputmode="numeric" placeholder="e.g. 108265" />
-                                <small class="form-text text-muted">Educational Institute Identification Number.</small>
+                                <input asp-for="EIIN" class="form-control" inputmode="numeric" placeholder="@L["e.g. 108265"]" />
+                                <small class="form-text text-muted">@L["Educational Institute Identification Number."]</small>
                                 <span asp-validation-for="EIIN" class="text-danger small d-block"></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6 form-group mb-3">
                                 <label asp-for="BranchName" class="form-label"></label>
-                                <input asp-for="BranchName" class="form-control" placeholder="e.g. Main Campus" />
+                                <input asp-for="BranchName" class="form-control" placeholder="@L["e.g. Main Campus"]" />
                                 <span asp-validation-for="BranchName" class="text-danger small"></span>
                             </div>
                             <div class="col-md-6 form-group mb-3">
                                 <label asp-for="Slogan" class="form-label"></label>
-                                <input asp-for="Slogan" class="form-control" placeholder="e.g. Knowledge is power" />
+                                <input asp-for="Slogan" class="form-control" placeholder="@L["e.g. Knowledge is power"]" />
                                 <span asp-validation-for="Slogan" class="text-danger small"></span>
                             </div>
                         </div>
@@ -97,8 +97,8 @@
                 @* ---------- Contact ---------- *@
                 <div class="card shadow-sm mb-3">
                     <div class="card-header">
-                        <h2 class="section-title"><i class="fas fa-address-book"></i> Contact</h2>
-                        <p class="section-help">Printed on documents so parents can reach the institute.</p>
+                        <h2 class="section-title"><i class="fas fa-address-book"></i> @L["Contact"]</h2>
+                        <p class="section-help">@L["Printed on documents so parents can reach the institute."]</p>
                     </div>
                     <div class="card-body">
                         <div class="row">
@@ -109,7 +109,7 @@
                             </div>
                             <div class="col-md-6 form-group mb-3">
                                 <label asp-for="Phone2" class="form-label"></label>
-                                <input asp-for="Phone2" type="tel" class="form-control" inputmode="tel" placeholder="Optional second number" />
+                                <input asp-for="Phone2" type="tel" class="form-control" inputmode="tel" placeholder="@L["Optional second number"]" />
                                 <span asp-validation-for="Phone2" class="text-danger small"></span>
                             </div>
                         </div>
@@ -121,7 +121,7 @@
                         <div class="form-group mb-0">
                             <label asp-for="Address" class="form-label"></label>
                             <textarea asp-for="Address" class="form-control" rows="2" autocomplete="street-address"
-                                      placeholder="House, road, area, district"></textarea>
+                                      placeholder="@L["House, road, area, district"]"></textarea>
                             <span asp-validation-for="Address" class="text-danger small"></span>
                         </div>
                     </div>
@@ -130,8 +130,8 @@
                 @* ---------- School hours ---------- *@
                 <div class="card shadow-sm mb-3">
                     <div class="card-header">
-                        <h2 class="section-title"><i class="fas fa-clock"></i> School Hours</h2>
-                        <p class="section-help">Used by attendance: arriving after the late time counts as late.</p>
+                        <h2 class="section-title"><i class="fas fa-clock"></i> @L["School Hours"]</h2>
+                        <p class="section-help">@L["Used by attendance: arriving after the late time counts as late."]</p>
                     </div>
                     <div class="card-body">
                         <div class="row">
@@ -160,8 +160,8 @@
             <div class="col-lg-4">
                 <div class="card shadow-sm mb-3">
                     <div class="card-header">
-                        <h2 class="section-title"><i class="fas fa-image"></i> Branding</h2>
-                        <p class="section-help">Optional. PNG, JPG, GIF, WEBP, SVG, ICO or BMP, up to 5 MB each.</p>
+                        <h2 class="section-title"><i class="fas fa-image"></i> @L["Branding"]</h2>
+                        <p class="section-help">@L["Optional. PNG, JPG, GIF, WEBP, SVG, ICO or BMP, up to 5 MB each."]</p>
                     </div>
                     <div class="card-body">
                         @foreach (var image in images)
@@ -177,8 +177,8 @@
                                     <div class="image-preview @image.Shape" aria-hidden="true">
                                         <i class="fas fa-cloud-upload-alt fa-lg"></i>
                                     </div>
-                                    <div class="image-name">Click or drop an image here</div>
-                                    <button type="button" class="btn btn-link btn-sm text-danger image-remove d-none p-0 mt-1">Remove</button>
+                                    <div class="image-name">@L["Click or drop an image here"]</div>
+                                    <button type="button" class="btn btn-link btn-sm text-danger image-remove d-none p-0 mt-1">@L["Remove"]</button>
                                 </div>
                                 <small id="@(image.Field)Hint" class="form-text text-muted">@image.Hint</small>
                                 <span class="text-danger small d-block" role="alert" data-slot-error="@image.Field">@serverError</span>
@@ -191,7 +191,7 @@
 
         <div class="form-actions d-flex justify-content-end">
             <button type="submit" id="saveButton" class="btn btn-primary px-4">
-                <i class="fas fa-save me-1 mr-1"></i> Save Institute Profile
+                <i class="fas fa-save me-1 mr-1"></i> @L["Save Institute Profile"]
             </button>
         </div>
     </form>

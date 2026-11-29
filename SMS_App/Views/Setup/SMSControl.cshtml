@@ -17,7 +17,7 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header text-primary font-weight-bolder h4">
-                    SMS Service
+                    @L["SMS Service"]
                     <label class="switch">
                         <input asp-for="SMSService" type="checkbox">
                         <span class="slider round"></span>
@@ -31,7 +31,7 @@
         <div class="col-md-6">
             <div class="card">
                 <div class="card-header text-primary font-weight-bolder h4">
-                    Attendance SMS Service
+                    @L["Attendance SMS Service"]
                     <label class="switch">
                         <input asp-for="AttendanceSMSService" type="checkbox">
                         <span class="slider round"></span>
@@ -42,14 +42,14 @@
                     <table class="table table-sm table-bordered text-center mb-0">
                         <tr>
                             <td rowspan="3" class="align-middle font-weight-bold h5">
-                                Checkin SMS <br />
+                                @L["Checkin SMS"] <br />
                                 <label class="switch">
-                                    <input asp-for="CheckInSMSService" title="CheckIn SMS Switch" />
+                                    <input asp-for="CheckInSMSService" title="@L["CheckIn SMS Switch"]" />
                                     <span class="slider round"></span>
                                 </label>
                             </td>
                             <td class="font-weight-bold">
-                                Employee <br />
+                                @L["Employee"] <br />
                                 <label class="col-form-label">
 
                                     <label class="switch">
@@ -62,7 +62,7 @@
                         </tr>
                         <tr>
                             <td class="font-weight-bold">
-                                Students (Boys) <br />
+                                @L["Students (Boys)"] <br />
                                 <label class="col-form-label">
 
                                     <label class="switch">
@@ -75,7 +75,7 @@
                         </tr>
                         <tr>
                             <td class="font-weight-bold">
-                                Students (Girls) <br />
+                                @L["Students (Girls)"] <br />
                                 <label class="col-form-label">
                                     <label class="switch">
                                         <input asp-for="CheckInSMSServiceForGirlsStudent" type="checkbox">
@@ -87,14 +87,14 @@
 
                         <tr>
                             <td rowspan="3" class="align-middle h5 font-weight-bold">
-                                Checkout SMS<br />
+                                @L["Checkout SMS"]<br />
                                 <label class="switch">
                                     <input asp-for="CheckOutSMSService" />
                                     <span class="slider round"></span>
                                 </label>
                             </td>
                             <td class="font-weight-bold">
-                                Employee <br />
+                                @L["Employee"] <br />
                                 <label class="col-form-label">
                                     <label class="switch">
                                         <input asp-for="CheckOutSMSServiceForEmployees" type="checkbox">
@@ -105,7 +105,7 @@
                         </tr>
                         <tr>
                             <td class="font-weight-bold">
-                                Students (Boys) <br />
+                                @L["Students (Boys)"] <br />
                                 <label class="col-form-label">
                                     <label class="switch">
                                         <input asp-for="CheckOutSMSServiceForMaleStudent" type="checkbox">
@@ -116,7 +116,7 @@
                         </tr>
                         <tr>
                             <td class="font-weight-bold">
-                                Students (Girls) <br />
+                                @L["Students (Girls)"] <br />
                                 <label class="col-form-label">
                                     <label class="switch">
                                         <input asp-for="CheckOutSMSServiceForGirlsStudent" type="checkbox">
@@ -128,14 +128,14 @@
 
                         <tr>
                             <td rowspan="2" class="align-middle h5 font-weight-bold">
-                                Absent Notification<br />
+                                @L["Absent Notification"]<br />
                                 <label class="switch">
                                     <input asp-for="AbsentNotification" />
                                     <span class="slider round"></span>
                                 </label>
                             </td>
                             <td class="font-weight-bold">
-                                Absent Student Notification <br />
+                                @L["Absent Student Notification"] <br />
                                 <label class="col-form-label">
                                     <label class="switch">
                                         <input asp-for="AbsentNotificationStudent" type="checkbox">
@@ -146,7 +146,7 @@
                         </tr>
                         <tr>
                             <td class="font-weight-bold">
-                                Absent Employee Notification <br />
+                                @L["Absent Employee Notification"] <br />
                                 <label class="col-form-label">
                                     <label class="switch">
                                         <input asp-for="AbsentNotificationEmployee" type="checkbox">
@@ -158,10 +158,10 @@
 
                         <tr>
                             <td rowspan="1" class="align-middle h5 font-weight-bold">
-                                Others Attendance SMS Service<br />
+                                @L["Others Attendance SMS Service"]<br />
                             </td>
                             <td class="font-weight-bold">
-                                Summary SMS Service <br />
+                                @L["Summary SMS Service"] <br />
                                 <label class="col-form-label">
                                     <label class="switch">
                                         <input asp-for="CheckInSMSSummary" type="checkbox">
@@ -176,15 +176,15 @@
         </div>
         <div class="col-md-6">
             <div class="card">
-                <div class="card-header text-primary font-weight-bolder h4">Other SMS Service</div>
+                <div class="card-header text-primary font-weight-bolder h4">@L["Other SMS Service"]</div>
                 <div class="card-body p-0">
                     <table class="table table-sm table-bordered text-center mb-0">
                         <tr>
                             <td rowspan="2" class="align-middle h5 font-weight-bold">
-                                Payment Related SMS<br />
+                                @L["Payment Related SMS"]<br />
                             </td>
                             <td class="font-weight-bold">
-                                Payment SMS Service <br />
+                                @L["Payment SMS Service"] <br />
                                 <label class="col-form-label">
                                     <label class="switch">
                                         <input asp-for="PaymentSMSService" type="checkbox">
@@ -195,7 +195,7 @@
                         </tr>
                         <tr>
                             <td class="font-weight-bold">
-                                Daily Collection SMS<br />
+                                @L["Daily Collection SMS"]<br />
                                 <label class="col-form-label">
                                     <label class="switch">
                                         <input asp-for="DailyCollectionSMSService" type="checkbox">
@@ -213,16 +213,16 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header text-center">
-                    <input type="submit" value="Submit" class="btn btn-sm btn-primary rounded-1" />
-                    <input type="button" class="btn-danger btn btn-sm rounded-1" value="Cancel" />
-                    <a asp-action="TestSms" class="btn btn-sm btn-info rounded-1"><i class="fa fa-flask"></i> Dry-run SMS test</a>
+                    <input type="submit" value="@L["Submit"]" class="btn btn-sm btn-primary rounded-1" />
+                    <input type="button" class="btn-danger btn btn-sm rounded-1" value="@L["Cancel"]" />
+                    <a asp-action="TestSms" class="btn btn-sm btn-info rounded-1"><i class="fa fa-flask"></i> @L["Dry-run SMS test"]</a>
                 </div>
             </div>
         </div>
     </div>
 </form>
 <dl class="row p-2">
-    <dt class="col-md-2">Last Modified by:</dt>
+    <dt class="col-md-2">@L["Last Modified by:"]</dt>
     @{
         ApplicationUser aUser = await _userManager.FindByIdAsync(Model.EditedBy);
         if (aUser != null)
@@ -231,7 +231,7 @@
         }
     }
     <dd class="col-md-9">@lastEditedUser</dd>
-    <dt class="col-md-2">Last Modified date:</dt>
+    <dt class="col-md-2">@L["Last Modified date:"]</dt>
     <dd class="col-md-9 text-md-start">@Model.EditedAt.ToString("dd MMM yyyy hh:mm:ss tt")</dd>
 </dl>
 

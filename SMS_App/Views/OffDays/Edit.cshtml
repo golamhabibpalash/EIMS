@@ -11,11 +11,11 @@
             @Html.AntiForgeryToken()
             <input type="hidden" asp-for="Id" />
             <fieldset class="border p-3">
-                <legend class="" style="width:inherit">Holiday Information</legend>
+                <legend class="" style="width:inherit">@L["Holiday Information"]</legend>
                 <div class="form-group row">
                     <label asp-for="OffDayName" class="col-sm-3 col-form-label text-right text-sm-left"></label>
                     <div class="col-sm-9">
-                        <input asp-for="OffDayName" class="form-control" placeholder="Holiday Name">
+                        <input asp-for="OffDayName" class="form-control" placeholder="@L["Holiday Name"]">
                         <span class="text-danger" asp-validation-for="OffDayName"></span>
                     </div>
                 </div>
@@ -36,7 +36,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-sm-3 col-form-label text-right text-sm-left">Single day</label>
+                    <label class="col-sm-3 col-form-label text-right text-sm-left">@L["Single day"]</label>
                     <div class="col-sm-1">
                         <input class="" type="checkbox" id="SingleDayId">
                     </div>
@@ -44,21 +44,21 @@
                 <div class="form-group row">
                     <label asp-for="OffDayEndDate" class="col-sm-3 col-form-label text-right text-sm-left"></label>
                     <div class="col-sm-9">
-                        <input type="date" asp-for="OffDayEndDate" class="form-control" placeholder="Holiday End Date">
+                        <input type="date" asp-for="OffDayEndDate" class="form-control" placeholder="@L["Holiday End Date"]">
                         <span class="text-danger" asp-validation-for="OffDayEndDate"></span>
                     </div>
                 </div>
                 <div class="form-group row">
                     <label asp-for="Description" class="col-sm-3 col-form-label text-right text-sm-left"></label>
                     <div class="col-sm-9">
-                        <input asp-for="Description" class="form-control" placeholder="Description">
+                        <input asp-for="Description" class="form-control" placeholder="@L["Description"]">
                     </div>
                 </div>
 
                 <div class="form-group row">
                     <div class="col-sm-10 text-right">
-                        <button type="submit" class="btn btn-warning">Submit</button>
-                        <a asp-action="Index" class="btn btn-success btn-sm rounded-1" data-toggle="tooltip" data-placement="top" title="List"><i class="fa fa-list"></i></a>
+                        <button type="submit" class="btn btn-warning">@L["Submit"]</button>
+                        <a asp-action="Index" class="btn btn-success btn-sm rounded-1" data-toggle="tooltip" data-placement="top" title="@L["List"]"><i class="fa fa-list"></i></a>
                         @*<partial name="_Edit_Back" model="@Model.Id" />*@
                     </div>
                 </div>

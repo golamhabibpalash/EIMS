@@ -15,29 +15,29 @@
 
             <div class="d-flex flex-wrap gap-3 mb-3 small text-muted">
                 <span><partial name="_StatusBadge" model="Model.Ticket.Status" /></span>
-                <span><strong>Type:</strong> @Model.Ticket.TicketType</span>
-                <span><strong>Raised:</strong> @Model.Ticket.RaiseDate.ToString("dd MMM yyyy hh:mm tt")</span>
-                <span><strong>By:</strong> @Model.RaisedByName</span>
+                <span><strong>@L["Type:"]</strong> @Model.Ticket.TicketType</span>
+                <span><strong>@L["Raised:"]</strong> @Model.Ticket.RaiseDate.ToString("dd MMM yyyy hh:mm tt")</span>
+                <span><strong>@L["By:"]</strong> @Model.RaisedByName</span>
                 @if (Model.Ticket.ClosedAt.HasValue)
                 {
-                    <span><strong>Closed:</strong> @Model.Ticket.ClosedAt.Value.ToString("dd MMM yyyy hh:mm tt")</span>
+                    <span><strong>@L["Closed:"]</strong> @Model.Ticket.ClosedAt.Value.ToString("dd MMM yyyy hh:mm tt")</span>
                 }
             </div>
 
             <p style="white-space: pre-wrap;">@Model.Ticket.Description</p>
 
             <div class="text-end">
-                <a asp-action="Index" class="btn btn-sm btn-secondary">Back to list</a>
-                <a asp-action="Edit" asp-route-id="@Model.Ticket.Id" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-action="Index" class="btn btn-sm btn-secondary">@L["Back to list"]</a>
+                <a asp-action="Edit" asp-route-id="@Model.Ticket.Id" class="btn btn-sm btn-warning">@L["Edit"]</a>
             </div>
         </fieldset>
 
         <fieldset class="border p-3 shadow">
-            <legend class="float-none w-auto text-primary px-2" style="font-size:1.1rem;">Discussion</legend>
+            <legend class="float-none w-auto text-primary px-2" style="font-size:1.1rem;">@L["Discussion"]</legend>
 
             @if (!Model.Comments.Any())
             {
-                <p class="text-muted">No discussion yet. Start it below.</p>
+                <p class="text-muted">@L["No discussion yet. Start it below."]</p>
             }
             else
             {
@@ -70,10 +70,10 @@
                 <div class="mb-2">
                     <label asp-for="NewComment" class="form-label"></label>
                     <textarea name="newComment" class="form-control" rows="3"
-                              placeholder="Reply, add detail, or ask a question."></textarea>
+                              placeholder="@L["Reply, add detail, or ask a question."]"></textarea>
                 </div>
                 <div class="text-end">
-                    <button type="submit" class="btn btn-sm btn-primary">Post Comment</button>
+                    <button type="submit" class="btn btn-sm btn-primary">@L["Post Comment"]</button>
                 </div>
             </form>
         </fieldset>
@@ -83,7 +83,7 @@
         @if (Model.CanManage)
         {
             <fieldset class="border p-3 shadow mb-3">
-                <legend class="float-none w-auto text-primary px-2" style="font-size:1.1rem;">Developer Action</legend>
+                <legend class="float-none w-auto text-primary px-2" style="font-size:1.1rem;">@L["Developer Action"]</legend>
                 <form asp-action="ChangeStatus" asp-route-id="@Model.Ticket.Id" method="post">
                     <div class="mb-2">
                         <label asp-for="NewStatus" class="form-label"></label>
@@ -92,17 +92,17 @@
                     <div class="mb-2">
                         <label asp-for="StatusNote" class="form-label"></label>
                         <textarea name="statusNote" class="form-control" rows="2"
-                                  placeholder="Optional - added to the discussion with the change."></textarea>
+                                  placeholder="@L["Optional - added to the discussion with the change."]"></textarea>
                     </div>
                     <div class="text-end">
-                        <button type="submit" class="btn btn-sm btn-success">Update Status</button>
+                        <button type="submit" class="btn btn-sm btn-success">@L["Update Status"]</button>
                     </div>
                 </form>
             </fieldset>
         }
 
         <fieldset class="border p-3 shadow mb-3">
-            <legend class="float-none w-auto text-primary px-2" style="font-size:1.1rem;">Attachments</legend>
+            <legend class="float-none w-auto text-primary px-2" style="font-size:1.1rem;">@L["Attachments"]</legend>
             @if (Model.Attachments.Any())
             {
                 var imageAttachments = Model.Attachments.Where(f => (f.ContentType ?? "").StartsWith("image/")).ToList();
@@ -126,9 +126,9 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="text-truncate" style="max-width:60%;" title="@file.OriginalFileName">@file.OriginalFileName</span>
                                 <span class="small text-nowrap">
-                                    <a asp-action="ViewAttachment" asp-route-id="@file.Id" target="_blank">View</a>
+                                    <a asp-action="ViewAttachment" asp-route-id="@file.Id" target="_blank">@L["View"]</a>
                                     &middot;
-                                    <a asp-action="DownloadAttachment" asp-route-id="@file.Id">Download</a>
+                                    <a asp-action="DownloadAttachment" asp-route-id="@file.Id">@L["Download"]</a>
                                 </span>
                             </div>
                             <div class="small text-muted">@(Math.Round(file.FileSize / 1024.0, 1)) KB</div>
@@ -138,7 +138,7 @@
             }
             else
             {
-                <p class="text-muted mb-0">No files attached.</p>
+                <p class="text-muted mb-0">@L["No files attached."]</p>
             }
         </fieldset>
     </div>

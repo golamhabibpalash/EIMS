@@ -30,20 +30,20 @@
     <div class="col-12 mb-2">
         @if (canCreate)
         {
-            <a asp-action="CreateSlider" class="btn btn-info btn-sm">Add Slider</a>
+            <a asp-action="CreateSlider" class="btn btn-info btn-sm">@L["Add Slider"]</a>
         }
     </div>
     <table class="table table-bordered table-striped table-responsive-sm" id="myTable">
         <thead>
             <tr>
                 <th>#</th>
-                <th>Image</th>
-                <th>Title</th>
-                <th>Order</th>
-                <th>Published</th>
-                <th>From</th>
-                <th>To</th>
-                <th>Action</th>
+                <th>@L["Image"]</th>
+                <th>@L["Title"]</th>
+                <th>@L["Order"]</th>
+                <th>@L["Published"]</th>
+                <th>@L["From"]</th>
+                <th>@L["To"]</th>
+                <th>@L["Action"]</th>
             </tr>
         </thead>
         <tbody>
@@ -66,13 +66,13 @@
                     <td>
                         @if (canEdit)
                         {
-                            <a asp-action="EditSlider" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Edit</a>
+                            <a asp-action="EditSlider" asp-route-id="@item.Id" class="btn btn-primary btn-sm">@L["Edit"]</a>
                         }
                         @if (canDelete)
                         {
                             <form asp-action="DeleteSlider" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this slider?');">
                                 @Html.AntiForgeryToken()
-                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                <button type="submit" class="btn btn-danger btn-sm">@L["Delete"]</button>
                             </form>
                         }
                     </td>
@@ -81,7 +81,7 @@
             @if (items.Count == 0)
             {
                 <tr>
-                    <td colspan="8" class="text-center text-muted">No sliders have been added.</td>
+                    <td colspan="8" class="text-center text-muted">@L["No sliders have been added."]</td>
                 </tr>
             }
         </tbody>

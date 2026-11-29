@@ -11,10 +11,10 @@
             <div class="col-md-12">
                 <form asp-action="AdmitCard" method="post">
                     <fieldset class="border border-info p-2">
-                        <legend class="w-auto text-primary">Admit Card</legend>
+                        <legend class="w-auto text-primary">@L["Admit Card"]</legend>
 
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Exam Type</label>
+                            <label class="col-sm-3 col-form-label">@L["Exam Type"]</label>
                             <div class="col-sm-9">
                                 <select id="ExamTypeId" name="examTypeId" class="form-control" asp-items="ViewBag.ExamType">
                                     <option disabled selected>-Select Exam Type-</option>
@@ -23,7 +23,7 @@
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Exam Month</label>
+                            <label class="col-sm-3 col-form-label">@L["Exam Month"]</label>
                             <div class="col-sm-9">
                                 <select id="monthId" name="monthId" class="form-control">
                                     <option disabled selected>--Select Month--</option>
@@ -35,7 +35,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="classId" class="col-sm-3 col-form-label">Academic Class</label>
+                            <label for="classId" class="col-sm-3 col-form-label">@L["Academic Class"]</label>
                             <div class="col-sm-9">
                                 <select id="AcademicClassId" class="form-control" asp-items="ViewBag.AcademicClass">
                                     <option disabled selected>-Select Class-</option>
@@ -44,7 +44,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="classId" class="col-sm-3 col-form-label">Academic Section</label>
+                            <label for="classId" class="col-sm-3 col-form-label">@L["Academic Section"]</label>
                             <div class="col-sm-9">
                                 <select id="AcademicSectionId" class="form-control">
                                     <option value="0">Section</option>
@@ -52,7 +52,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Exam</label>
+                            <label class="col-sm-3 col-form-label">@L["Exam"]</label>
                             <div class="col-sm-9">
                                 <select id="ExamGroupId" name="examGroupId" class="form-control">
                                     <option value="0">-Select Exam-</option>
@@ -60,7 +60,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="StudentId" class="col-sm-3 col-form-label">Student</label>
+                            <label for="StudentId" class="col-sm-3 col-form-label">@L["Student"]</label>
                             <div class="col-sm-9">
                                 <select id="StudentId" name="studentId" class="form-control">
                                     <option value="0" selected>All Students</option>
@@ -68,7 +68,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="SheetSize" class="col-sm-3 col-form-label">Paper Size</label>
+                            <label for="SheetSize" class="col-sm-3 col-form-label">@L["Paper Size"]</label>
                             <div class="col-sm-9">
                                 <select id="SheetSize" name="sheet" class="form-control">
                                     <option value="Legal" selected>Legal &mdash; 3 cards per page</option>
@@ -78,7 +78,7 @@
                             </div>
                         </div>
                         <div class="text-end">
-                            <span id="myButton" class="btn btn-sm btn-info">Load Report</span>
+                            <span id="myButton" class="btn btn-sm btn-info">@L["Load Report"]</span>
                         </div>
                     </fieldset>
                 </form>
@@ -87,7 +87,7 @@
 
         <div class="row">
             <div class="col-md-12" id="InvalidForm" style="display:none">
-                <div><h2 class="text-danger"> Please Select all the field</h2></div>
+                <div><h2 class="text-danger"> @L["Please Select all the field"]</h2></div>
             </div>
         </div>
     </div>
@@ -97,7 +97,7 @@
         </div>
         <div class="row" id="exportOptions" style="display:none">
             <div class="col-md-12 d-flex justify-content-end gap-2">
-                <button type="button" id="printButton" class="btn-sm btn btn-primary" data-toggle="tooltip" title="Print Admit Cards" data-placement="left"><i class="fas fa-print"></i> Print</button>
+                <button type="button" id="printButton" class="btn-sm btn btn-primary" data-toggle="tooltip" title="@L["Print Admit Cards"]" data-placement="left"><i class="fas fa-print"></i> @L["Print"]</button>
                 <form asp-action="AdmitCardExport" asp-controller="Reports" method="get" target="_blank">
                     <input type="hidden" id="exportAcademicClassId" name="academicClassId" />
                     <input type="hidden" id="exportAcademicSectionId" name="academicSectionId" />
@@ -108,14 +108,14 @@
                     <input type="hidden" id="exportSheet" name="sheet" />
                     <input type="hidden" name="download" value="true" />
                     <input type="hidden" name="fileName" value="Admit Cards" />
-                    <button type="submit" class="btn-sm btn btn-danger" data-toggle="tooltip" title="Export PDF" data-placement="left"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                    <button type="submit" class="btn-sm btn btn-danger" data-toggle="tooltip" title="@L["Export PDF"]" data-placement="left"><i class="fas fa-file-pdf"></i> @L["Export PDF"]</button>
                 </form>
             </div>
         </div>
     </div>
     <div class="col-md-8 text-center" id="loading" style="display:none">
         <div class="d-flex justify-content-center h-100 align-content-center align-items-center">
-            <h2 class="text-danger"><span class="spinner-border" role="status" aria-hidden="true"></span> Please wait while the data is loading...</h2>
+            <h2 class="text-danger"><span class="spinner-border" role="status" aria-hidden="true"></span> @L["Please wait while the data is loading..."]</h2>
         </div>
     </div>
 </div>

@@ -32,7 +32,7 @@
             <form id="frmSearchByUserId" asp-action="UserProfile" asp-controller="Administrations" method="get" class="">
                 <div class="row">
                     <div class="col-md-5 text-start d-flex align-items-center">
-                        <label class="text-light me-2 mb-0 text-nowrap">Select User:</label>
+                        <label class="text-light me-2 mb-0 text-nowrap">@L["Select User:"]</label>
                         <select class="form-control select2" asp-items="ViewBag.UserList" id="ddUserId" data-placeholder="Search user...">
                             <option></option>
                         </select>
@@ -45,10 +45,10 @@
                             }
                             else
                             {
-                                <input id="UserIdInput" placeholder="Input User Id" class="form-control" name="userId" />
+                                <input id="UserIdInput" placeholder="@L["Input User Id"]" class="form-control" name="userId" />
                             }
                             <div class="input-group-append">
-                                <button class="btn btn-info rounded" type="submit"><i class="fas fa-search"></i> Go</button>
+                                <button class="btn btn-info rounded" type="submit"><i class="fas fa-search"></i> @L["Go"]</button>
                             </div>
                         </div>
                     </div>
@@ -66,7 +66,7 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title">
-                        <span class="h4">User Information</span>
+                        <span class="h4">@L["User Information"]</span>
                     </div>
                 </div>
                 <div class="card-body">
@@ -74,14 +74,14 @@
                     {
                         @* Accounts with no employee record (e.g. a new school's admin) still get their permissions here. *@
                         <dl class="row p-2">
-                            <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">User :</dt>
+                            <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">@L["User :"]</dt>
                             <dd class="col-sm-8 col-8 border-bottom">@account.UserName</dd>
-                            <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">Email :</dt>
+                            <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">@L["Email :"]</dt>
                             <dd class="col-sm-8 col-8 border-bottom">@account.Email</dd>
-                            <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">Phone :</dt>
+                            <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">@L["Phone :"]</dt>
                             <dd class="col-sm-8 col-8 border-bottom">@account.PhoneNumber</dd>
                         </dl>
-                        <p class="text-muted small mb-0">This account is not linked to an employee record.</p>
+                        <p class="text-muted small mb-0">@L["This account is not linked to an employee record."]</p>
                     }
                     else
                     {
@@ -94,13 +94,13 @@
                         <div class="col-md-12">
                             <dl class="row p-2">
                                 <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">
-                                    ID :
+                                    @L["ID :"]
                                 </dt>
                                 <dd class="col-sm-8 col-8 border-bottom">
                                     @Model.Employee.Id.ToString().PadLeft(5, '0')
                                 </dd>
                                 <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">
-                                    Name :
+                                    @L["Name :"]
                                 </dt>
                                 <dd class="col-sm-8 col-8 border-bottom">
                                     @Html.DisplayFor(model => model.Employee.EmployeeName)
@@ -113,31 +113,31 @@
                                     @Html.DisplayFor(model => model.Employee.EmployeeNameBangla)
                                 </dd>
                                 <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">
-                                    Designation :
+                                    @L["Designation :"]
                                 </dt>
                                 <dd class="col-sm-8 col-8 border-bottom">
                                     @Html.DisplayFor(model => model.Employee.Designation.DesignationName)
                                 </dd>
                                 <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">
-                                    Joining Date :
+                                    @L["Joining Date :"]
                                 </dt>
                                 <dd class="col-sm-8 col-8 border-bottom">
                                     @Model.Employee.JoiningDate.ToString("dd MMM yyyy")
                                 </dd>
                                 <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">
-                                    Phone :
+                                    @L["Phone :"]
                                 </dt>
                                 <dd class="col-sm-8 col-8 border-bottom">
                                     @Model.Employee.Phone
                                 </dd>
                                 <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">
-                                    Email :
+                                    @L["Email :"]
                                 </dt>
                                 <dd class="col-sm-8 col-8 border-bottom">
                                     @Model.Employee.Email
                                 </dd>
                                 <dt class="col-sm-4 col-4 text-md-end text-sm-right text-right">
-                                    Status :
+                                    @L["Status :"]
                                 </dt>
                                 <dd class="col-sm-8 col-8 border-bottom">
                                     @if (Model.Employee.Status)
@@ -155,7 +155,7 @@
                     }
                 </div>
                 <div class="card-footer">
-                    <div class="card-title text-center">Roles</div>
+                    <div class="card-title text-center">@L["Roles"]</div>
                     <div class="card-body">
                         @for (int j = 0; j < Model.UserRoleClaimsVM.ApplicationRoles.Count; j++)
                         {
@@ -165,7 +165,7 @@
                             </div>
                         }
                     </div>
-                    <div class="card-footer">To update user role go to <a class="btn-sm" asp-action="Rolelist" asp-controller="Accounts">here</a></div>
+                    <div class="card-footer">@L["To update user role go to"] <a class="btn-sm" asp-action="Rolelist" asp-controller="Accounts">@L["here"]</a></div>
                 </div>
             </div>
         </div>
@@ -174,10 +174,10 @@
                 <div class="card">
                     <ul class="nav nav-tabs">
                         <li class="nav-item active">
-                            <a class="nav-link active" data-toggle="tab" href="#claimPermission">Page Permission</a>
+                            <a class="nav-link active" data-toggle="tab" href="#claimPermission">@L["Page Permission"]</a>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" data-toggle="tab" href="#profile">Profile</a>
+                            <a class="nav-link" data-toggle="tab" href="#profile">@L["Profile"]</a>
                         </li>
                     </ul>
 
@@ -204,7 +204,7 @@
                                                                             <div class="card-header">
                                                                                 <h5 class=" text-info">
                                                                                     @sModule.SubModuleName
-                                                                                    <label class="h6 text-dark">( <input type="checkbox" class="checkAll" /> All )</label>
+                                                                                    <label class="h6 text-dark">( <input type="checkbox" class="checkAll" /> @L["All )"]</label>
                                                                                 </h5>
                                                                             </div>
                                                                             <div class="card-body" style="height:130px;overflow-y:auto">
@@ -231,7 +231,7 @@
                                                 m++;
                                             }
                                             <div class="row">
-                                                <input type="submit" value="Update" class="btn btn-info btn-sm" />
+                                                <input type="submit" value="@L["Update"]" class="btn btn-info btn-sm" />
                                             </div>
                                         </form>
                                     }
@@ -242,7 +242,7 @@
                             <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
                                 <div class="">
                                     <div class="jumbotron text-center">
-                                        <h2>This portion is under construction</h2>
+                                        <h2>@L["This portion is under construction"]</h2>
                                     </div>
                                 </div>
                             </div>

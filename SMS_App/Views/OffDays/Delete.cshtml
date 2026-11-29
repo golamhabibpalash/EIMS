@@ -8,23 +8,23 @@
 <div class="row">
     <div class="col-md-12">
         <fieldset class="border p-3">
-            <legend class="" style="width:inherit">Holiday Information</legend>
+            <legend class="" style="width:inherit">@L["Holiday Information"]</legend>
             <section class="landing row">
                 <div class=" col-md-10">
                     <dl class="row">
-                        <dt class="col-sm-3 text-right">Holiday Name</dt>
+                        <dt class="col-sm-3 text-right">@L["Holiday Name"]</dt>
                         <dd class="col-sm-9">@Model.OffDayName</dd>
                     </dl>
                     <dl class="row">
-                        <dt class="col-sm-3 text-right">Start Date</dt>
+                        <dt class="col-sm-3 text-right">@L["Start Date"]</dt>
                         <dd class="col-sm-9">@Model.OffDayStartingDate.ToString("dd MMM yyyy")</dd>
                     </dl>
                     <dl class="row">
-                        <dt class="col-sm-3 text-right">End Date</dt>
+                        <dt class="col-sm-3 text-right">@L["End Date"]</dt>
                         <dd class="col-sm-9">@Model.OffDayEndDate.ToString("dd MMM yyyy")</dd>
                     </dl>
                     <dl class="row">
-                        <dt class="col-sm-3 text-right">Total days</dt>
+                        <dt class="col-sm-3 text-right">@L["Total days"]</dt>
                         <dd class="col-sm-9">@Model.TotalDays</dd>
                     </dl>
                 </div>

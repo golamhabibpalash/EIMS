@@ -10,7 +10,7 @@
 {
     <div class="alert alert-success alert-dismissible fade show" role="alert">
         @TempData["success"]
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-dismiss="alert" aria-label="@L["Close"]"><span aria-hidden="true">&times;</span></button>
     </div>
 }
 
@@ -18,12 +18,12 @@
     <div class="col-md-12">
         <form asp-action="Index" method="get" class="form-inline">
             <select name="userType" class="form-control mr-2 mb-1" onchange="this.form.submit()">
-                <option value="all" selected="@(((string)ViewBag.UserType) == "all")">All</option>
-                <option value="employees" selected="@(((string)ViewBag.UserType) == "employees")">Employees Only</option>
-                <option value="students" selected="@(((string)ViewBag.UserType) == "students")">Students Only</option>
+                <option value="all" selected="@(((string)ViewBag.UserType) == "all")">@L["All"]</option>
+                <option value="employees" selected="@(((string)ViewBag.UserType) == "employees")">@L["Employees Only"]</option>
+                <option value="students" selected="@(((string)ViewBag.UserType) == "students")">@L["Students Only"]</option>
             </select>
-            <input type="text" name="search" value="@ViewBag.Search" class="form-control mr-2 mb-1" placeholder="Search by name/roll..." />
-            <button type="submit" class="btn btn-info mb-1"><i class="fa fa-search"></i> Search</button>
+            <input type="text" name="search" value="@ViewBag.Search" class="form-control mr-2 mb-1" placeholder="@L["Search by name/roll..."]" />
+            <button type="submit" class="btn btn-info mb-1"><i class="fa fa-search"></i> @L["Search"]</button>
             <span class="ml-3 text-muted small">Assign the Machine User ID that matches the ID used on the fingerprint device, then use Device &gt; Sync Users to push them.</span>
         </form>
     </div>
@@ -47,10 +47,10 @@
             <thead class="table-info">
                 <tr>
                     <th>#</th>
-                    <th>Name</th>
-                    <th>Designation</th>
-                    <th>Phone</th>
-                    <th width="25%">Machine User ID</th>
+                    <th>@L["Name"]</th>
+                    <th>@L["Designation"]</th>
+                    <th>@L["Phone"]</th>
+                    <th width="25%">@L["Machine User ID"]</th>
                     <th></th>
                 </tr>
             </thead>
@@ -67,7 +67,7 @@
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="id" value="@item.Id" />
                             <input type="text" name="machineUserId" value="@item.MachineUserId" class="form-control form-control-sm mr-1" style="width:130px" />
-                            <button type="submit" class="btn btn-outline-primary btn-sm">Save</button>
+                            <button type="submit" class="btn btn-outline-primary btn-sm">@L["Save"]</button>
                         </form>
                     </td>
                 </tr>
@@ -83,11 +83,11 @@
                 <thead class="table-info">
                     <tr>
                         <th>#</th>
-                        <th>Name</th>
-                        <th>Class</th>
-                        <th>Roll</th>
-                        <th>Unique ID</th>
-                        <th width="25%">Machine User ID</th>
+                        <th>@L["Name"]</th>
+                        <th>@L["Class"]</th>
+                        <th>@L["Roll"]</th>
+                        <th>@L["Unique ID"]</th>
+                        <th width="25%">@L["Machine User ID"]</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -106,7 +106,7 @@
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="id" value="@item.Id" />
                                 <input type="text" name="machineUserId" value="@item.MachineUserId" class="form-control form-control-sm mr-1" style="width:130px" />
-                                <button type="submit" class="btn btn-outline-primary btn-sm">Save</button>
+                                <button type="submit" class="btn btn-outline-primary btn-sm">@L["Save"]</button>
                             </form>
                         </td>
                     </tr>
@@ -117,7 +117,7 @@
     }
 </div>
 
-<a asp-controller="AttendanceMachineDevices" asp-action="Index" class="btn btn-outline-info mt-2"><i class="fa fa-fingerprint"></i> Manage Devices</a>
+<a asp-controller="AttendanceMachineDevices" asp-action="Index" class="btn btn-outline-info mt-2"><i class="fa fa-fingerprint"></i> @L["Manage Devices"]</a>
 
 @section Scripts {
     <script>

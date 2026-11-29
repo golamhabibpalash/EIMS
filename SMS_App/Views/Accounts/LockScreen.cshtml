@@ -8,14 +8,14 @@
             <img src="@ViewBag.UserImage" alt="User Image" class="rounded-circle lockscreen-img" onerror="this.src='/Images/Employee/maleEmployee.png'">
             <div class="lockscreen-name">@ViewBag.UserName</div>
             <div class="lockscreen-status">
-                <span class="badge bg-warning"><i class="fa fa-lock"></i> Locked</span>
+                <span class="badge bg-warning"><i class="fa fa-lock"></i> @L["Locked"]</span>
             </div>
         </div>
         
         <div class="lockscreen-form">
             <form id="unlockForm" method="post">
                 <div class="input-group mb-3">
-                    <input type="password" name="password" id="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+                    <input type="password" name="password" id="password" class="form-control" placeholder="@L["Enter your password"]" required autocomplete="current-password">
                     <button type="submit" class="btn btn-primary">
                         <i class="fa fa-arrow-right"></i>
                     </button>
@@ -26,7 +26,7 @@
         
         <div class="lockscreen-footer">
             <a asp-action="Login" asp-controller="Accounts" class="btn btn-outline-secondary btn-sm">
-                <i class="fa fa-sign-out"></i> Sign in as different user
+                <i class="fa fa-sign-out"></i> @L["Sign in as different user"]
             </a>
         </div>
     </div>

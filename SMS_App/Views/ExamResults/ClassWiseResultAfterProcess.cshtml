@@ -60,21 +60,21 @@
             <div class="form-row">
                 <div class="col-md-2">
                     <select class="form-control" asp-items="ViewBag.ExamGroupList" name="examGroupId" id="examGroupId">
-                        <option selected disabled>Select Exam Group</option>
+                        <option selected disabled>@L["Select Exam Group"]</option>
                     </select>
                 </div>
                 <div class="col-md-2">
                     <select class="form-control" asp-items="ViewBag.AcademicClassList" name="classId" id="AcademicClassId">
-                        <option selected disabled>Select Academic Class</option>
+                        <option selected disabled>@L["Select Academic Class"]</option>
                     </select>
                 </div>
                 <div>
-                    <input type="submit" class="btn btn-info btn-sm" value="Search" onclick="reloadData()">
+                    <input type="submit" class="btn btn-info btn-sm" value="@L["Search"]" onclick="reloadData()">
                 </div>
                 @if (Model != null)
                 {
                     <div>
-                        <input type="submit" class="btn btn-danger btn-sm" value="Delete" onclick="deleteBtnClicked()">
+                        <input type="submit" class="btn btn-danger btn-sm" value="@L["Delete"]" onclick="deleteBtnClicked()">
                     </div>
                 }
             </div>
@@ -100,7 +100,7 @@
             {
                 <div class="small text-muted">@heading.InstituteAddress</div>
             }
-            <h5 class="mt-2 mb-1">Class-Wise Result</h5>
+            <h5 class="mt-2 mb-1">@L["Class-Wise Result"]</h5>
             <div class="fw-semibold">@heading.DetailsLine</div>
         </div>
     }
@@ -109,31 +109,31 @@
             <thead>
                 <tr>
                     <th class="no-sort" rowspan="2">#</th>
-                    <th rowspan="2">Class Roll</th>
-                    <th rowspan="2">Name</th>
+                    <th rowspan="2">@L["Class Roll"]</th>
+                    <th rowspan="2">@L["Name"]</th>
                     @foreach (var item in subjectNames)
                     {
                         <th colspan="3" class="text-nowrap text-center">@item <br /></th>
                     }
-                    <th rowspan="2">Total Marks</th>
-                    <th rowspan="2">CGPA</th>
-                    <th rowspan="2">Grade</th>
-                    <th rowspan="2">Status</th>
-                    <th rowspan="2">Total Fail</th>
-                    <th rowspan="2">Attendance</th>
-                    <th rowspan="2">Rank</th>
-                    <th rowspan="2">Previous Rank</th>
-                    <th rowspan="2">Gender</th>
-                    <th rowspan="2">Section</th>
-                    <th class="no-sort" rowspan="2">Phone 1</th>
-                    <th class="no-sort" rowspan="2">Phone 2</th>
+                    <th rowspan="2">@L["Total Marks"]</th>
+                    <th rowspan="2">@L["CGPA"]</th>
+                    <th rowspan="2">@L["Grade"]</th>
+                    <th rowspan="2">@L["Status"]</th>
+                    <th rowspan="2">@L["Total Fail"]</th>
+                    <th rowspan="2">@L["Attendance"]</th>
+                    <th rowspan="2">@L["Rank"]</th>
+                    <th rowspan="2">@L["Previous Rank"]</th>
+                    <th rowspan="2">@L["Gender"]</th>
+                    <th rowspan="2">@L["Section"]</th>
+                    <th class="no-sort" rowspan="2">@L["Phone 1"]</th>
+                    <th class="no-sort" rowspan="2">@L["Phone 2"]</th>
                 </tr>
                 <tr>
                     @foreach (var item in subjectNames)
                     {
-                        <th>Mark</th>
-                        <th>GPA</th>
-                        <th>Grade</th>
+                        <th>@L["Mark"]</th>
+                        <th>@L["GPA"]</th>
+                        <th>@L["Grade"]</th>
                     }
                 </tr>
             </thead>

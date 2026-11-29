@@ -15,7 +15,7 @@
                 <label asp-for="AcademicClassId" class="control-label col-form-label col-md-3 text-md-end "></label>
                 <div class="col-md-9">
                     <select asp-for="AcademicClassId" class="form-control" asp-items="ViewBag.AcademicClassId">
-                        <option selected disabled>Select Class</option>
+                        <option selected disabled>@L["Select Class"]</option>
                     </select>
                     <span asp-validation-for="SubjectName" class="text-danger"></span>
                 </div>
@@ -30,7 +30,7 @@
             <div class="form-group row">
                 <label asp-for="SubjectCode" class="control-label  col-form-label col-md-3 text-md-end"></label>
                 <div class="col-md-9">
-                    <input asp-for="SubjectCode" class="form-control rounded" placeholder="Ex: 103" />
+                    <input asp-for="SubjectCode" class="form-control rounded" placeholder="@L["Ex: 103"]" />
                     <span asp-validation-for="SubjectCode" class="text-danger"></span>
                 </div>
             </div>
@@ -38,16 +38,16 @@
                 <label asp-for="AcademicSubjectTypeId" class="control-label col-form-label col-md-3 text-md-end  "></label>
                 <div class="col-md-9">
                     <select asp-for="AcademicSubjectTypeId" class="form-control rounded" asp-items="ViewBag.AcademicSubjectTypeId">
-                        <option selected disabled>Select Subject Type</option>
+                        <option selected disabled>@L["Select Subject Type"]</option>
                     </select>
                 </div>
             </div>
             <div class="form-group row">
                 <label asp-for="SubjectFor" class="control-label  col-form-label col-md-3 text-md-end"></label>
                 <div class="col-md-9 input-group">
-                    <input asp-for="SubjectFor" class="form-control rounded" placeholder="please Input C for College & S for School" aria-label="Amount (to the nearest dollar)">
+                    <input asp-for="SubjectFor" class="form-control rounded" placeholder="please Input C for College & S for School" aria-label="@L["Amount (to the nearest dollar)"]">
                     <div class="input-group-append">
-                        <span class="input-group-text" title="s for School and c for College" data-toggle="tooltip" data-placement="top"><i class="fa fa-info-circle"></i></span>
+                        <span class="input-group-text" title="@L["s for School and c for College"]" data-toggle="tooltip" data-placement="top"><i class="fa fa-info-circle"></i></span>
                     </div>
                     <span asp-validation-for="SubjectFor" class="text-danger"></span>
                 </div>
@@ -56,8 +56,8 @@
                 <label asp-for="ReligionId" class="control-label  col-form-label col-md-3 text-md-end"></label>
                 <div class="col-md-9">
                     <select asp-for="ReligionId" class="form-control rounded" asp-items="ViewBag.ReligionList">
-                        <option selected disabled>Select Religion</option>
-                        <option value="">All Religion</option>
+                        <option selected disabled>@L["Select Religion"]</option>
+                        <option value="">@L["All Religion"]</option>
                     </select>
                     <span asp-validation-for="ReligionId" class="text-danger"></span>
                 </div>
@@ -74,7 +74,7 @@
                 <div class="col-md-9">
                     @*<input asp-for="QuestionFormatId" class="form-control" />*@
                     <select asp-for="QuestionFormatId" class="form-control" asp-items="ViewBag.QuestionFormatId">
-                        <option selected disabled>Select Question Format</option>
+                        <option selected disabled>@L["Select Question Format"]</option>
                     </select>
                     <span asp-validation-for="QuestionFormatId" class="text-danger"></span>
                 </div>

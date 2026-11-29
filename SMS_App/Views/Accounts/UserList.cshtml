@@ -21,14 +21,14 @@
             <thead>
                 <tr>
                     <th>#</th>
-                    <th>User</th>
-                    <th>Phone</th>
-                    <th>Email</th>
-                    <th>User Type</th>
-                    <th>RefId</th>
+                    <th>@L["User"]</th>
+                    <th>@L["Phone"]</th>
+                    <th>@L["Email"]</th>
+                    <th>@L["User Type"]</th>
+                    <th>@L["RefId"]</th>
 
                     <th>
-                        <a class="p-2 btn-sm btn-info rounded-pill" asp-action="Register"><i class="fa fa-plus"></i> Add</a>
+                        <a class="p-2 btn-sm btn-info rounded-pill" asp-action="Register"><i class="fa fa-plus"></i> @L["Add"]</a>
                     </th>
                 </tr>
             </thead>
@@ -46,16 +46,16 @@
                         <td>@userType</td>
                         <td>@item.ReferenceId</td>
                         <td>
-                            <a class="btn btn-sm btn-warning rounded mr-1" asp-action="EditUser" asp-route-id="@item.Id" data-toggle="tooltip" data-placement="top" title="Edit"><i class="fa fa-edit"></i> </a>
+                            <a class="btn btn-sm btn-warning rounded mr-1" asp-action="EditUser" asp-route-id="@item.Id" data-toggle="tooltip" data-placement="top" title="@L["Edit"]"><i class="fa fa-edit"></i> </a>
                             @if (User.IsInRole("SuperAdmin"))
                             {
-                                <a class="btn btn-sm rounded btn-info mr-1" asp-action="Impersonate" asp-route-id="@item.Id" data-toggle="tooltip" data-placement="top" title="Login as this user for testing"><i class="fa fa-user-secret"></i> </a>
+                                <a class="btn btn-sm rounded btn-info mr-1" asp-action="Impersonate" asp-route-id="@item.Id" data-toggle="tooltip" data-placement="top" title="@L["Login as this user for testing"]"><i class="fa fa-user-secret"></i> </a>
                             }
                             @if (canResetPassword)
                             {
-                                <a class="btn btn-sm rounded btn-secondary mr-1" asp-controller="UserPasswords" asp-action="Reset" asp-route-id="@item.Id" data-toggle="tooltip" data-placement="top" title="Set a new password"><i class="fa fa-key"></i> </a>
+                                <a class="btn btn-sm rounded btn-secondary mr-1" asp-controller="UserPasswords" asp-action="Reset" asp-route-id="@item.Id" data-toggle="tooltip" data-placement="top" title="@L["Set a new password"]"><i class="fa fa-key"></i> </a>
                             }
-                            <a class="btn btn-sm rounded btn-danger" asp-action="DeleteUser" asp-route-id="@item.Id" data-toggle="tooltip" data-placement="right" title="Delete"><i class="fa fa-trash"></i> </a>
+                            <a class="btn btn-sm rounded btn-danger" asp-action="DeleteUser" asp-route-id="@item.Id" data-toggle="tooltip" data-placement="right" title="@L["Delete"]"><i class="fa fa-trash"></i> </a>
                         </td>
                     </tr>
                 }

@@ -5,50 +5,50 @@
             <div class="col-md-12">
                 <form asp-action="StudentResult" method="post">
                     <fieldset class="border border-info p-2">
-                        <legend class="w-auto text-primary">Mark Sheets Info</legend>
+                        <legend class="w-auto text-primary">@L["Mark Sheets Info"]</legend>
 
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Academic Session</label>
+                            <label class="col-sm-3 col-form-label">@L["Academic Session"]</label>
                             <div class="col-sm-9">
                                 <select id="aAcademicSession" name="aAcademicSession" asp-items="ViewBag.SessionList" class="form-control">
-                                    <option value="" disabled selected>Select Session</option>
+                                    <option value="" disabled selected>@L["Select Session"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Exam Group</label>
+                            <label class="col-sm-3 col-form-label">@L["Exam Group"]</label>
                             <div class="col-sm-9">
                                 <select id="aExamGroup" name="aExamGroup" asp-items="ViewBag.ExamGroupList" class="form-control">
-                                    <option value="" disabled selected>Select Group</option>
+                                    <option value="" disabled selected>@L["Select Group"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Academic Class</label>
+                            <label class="col-sm-3 col-form-label">@L["Academic Class"]</label>
                             <div class="col-sm-9">
                                 <select id="aAcademicClass" name="aAcademicClass" class="form-control">
-                                    <option value="" disabled selected>Select Class</option>
+                                    <option value="" disabled selected>@L["Select Class"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Academic Section</label>
+                            <label class="col-sm-3 col-form-label">@L["Academic Section"]</label>
                             <div class="col-sm-9">
                                 <select id="aAcademicSection" name="aAcademicSection" asp-items="ViewBag.SectionList" class="form-control">
-                                    <option value="" disabled selected>Select Section</option>
+                                    <option value="" disabled selected>@L["Select Section"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Students</label>
+                            <label class="col-sm-3 col-form-label">@L["Students"]</label>
                             <div class="col-sm-9">
                                 <select id="aStudentId" name="aStudent" asp-items="ViewBag.StudentList" class="form-control">
-                                    <option value="" disabled selected>Select Student</option>
+                                    <option value="" disabled selected>@L["Select Student"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="text-end">
-                            <span id="loadReportBtn" class="btn btn-sm btn-info">Load Report</span>
+                            <span id="loadReportBtn" class="btn btn-sm btn-info">@L["Load Report"]</span>
                         </div>
                     </fieldset>
                 </form>
@@ -57,7 +57,7 @@
 
         <div class="row">
             <div class="col-md-12" id="InvalidForm" style="display:none">
-                <div><h2 class="text-danger"> Please Input the field</h2></div>
+                <div><h2 class="text-danger"> @L["Please Input the field"]</h2></div>
             </div>
         </div>
     </div>
@@ -68,7 +68,7 @@
         <div class="row" id="exportOptions" style="display:none">
             <div class="col-md-12 d-flex justify-content-end">
                 <form asp-action="MarkSheetReportExport" asp-controller="Reports" method="get">
-                    <div class="btn-group btn-sm mr-2 " role="group" aria-label="First group">
+                    <div class="btn-group btn-sm mr-2 " role="group" aria-label="@L["First group"]">
                         <input type="hidden" name="fileName" id="exportFileName" value="Mark_Sheet_@DateTime.Now.ToString("dd_MMM_yyyy")" />
                         <input type="hidden" id="exportSessionId" name="fromDate" />
                         <input type="hidden" id="exportToDate" name="toDate" />
@@ -76,9 +76,9 @@
                         <input type="hidden" id="exportClassId" name="academicClassId" />
                         <input type="hidden" id="exportsectionId" name="sectionId" />
                         <input type="hidden" id="exportStudentId" name="studentId" />
-                        <button type="submit" name="reportType" value="pdf" class="btn-sm btn btn-danger" data-toggle="tooltip" title="Export PDF" data-placement="left"><i class="fas fa-file-pdf"></i></button>
-                        <button type="submit" name="reportType" value="xls" class="btn-sm btn btn-success" data-toggle="tooltip" title="Export xls" data-placement="top"><i class="fas fa-file-excel"></i></button>
-                        <button type="submit" name="reportType" value="word" class="btn-sm btn btn-primary" data-toggle="tooltip" title="Export doc" data-placement="top"><i class="fas fa-file-word"></i></button>
+                        <button type="submit" name="reportType" value="pdf" class="btn-sm btn btn-danger" data-toggle="tooltip" title="@L["Export PDF"]" data-placement="left"><i class="fas fa-file-pdf"></i></button>
+                        <button type="submit" name="reportType" value="xls" class="btn-sm btn btn-success" data-toggle="tooltip" title="@L["Export xls"]" data-placement="top"><i class="fas fa-file-excel"></i></button>
+                        <button type="submit" name="reportType" value="word" class="btn-sm btn btn-primary" data-toggle="tooltip" title="@L["Export doc"]" data-placement="top"><i class="fas fa-file-word"></i></button>
                     </div>
                 </form>
             </div>
@@ -86,7 +86,7 @@
     </div>
     <div class="col-md-8 text-center" id="loading" style="display:none">
         <div class="d-flex justify-content-center h-100 align-content-center align-items-center">
-            <h2 class="text-danger"><span class="spinner-border" role="status" aria-hidden="true"></span> Please wait while the data is loading...
+            <h2 class="text-danger"><span class="spinner-border" role="status" aria-hidden="true"></span> @L["Please wait while the data is loading..."]
                 <br />
 
                 <span id="loading-timer" class="mt-2 h4 text-warning"></span>

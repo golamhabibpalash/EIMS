@@ -21,25 +21,25 @@
     <div class="row g-3 mb-3 due-summary no-print">
         <div class="col-lg-3 col-sm-6">
             <div class="card shadow-sm h-100"><div class="card-body py-2">
-                <div class="due-label">Students</div>
+                <div class="due-label">@L["Students"]</div>
                 <div class="due-value" id="sumCount">@dues.Count</div>
             </div></div>
         </div>
         <div class="col-lg-3 col-sm-6">
             <div class="card shadow-sm h-100"><div class="card-body py-2">
-                <div class="due-label">Total payable</div>
+                <div class="due-label">@L["Total payable"]</div>
                 <div class="due-value" id="sumPayable">@DueListExport.Amount(totalPayable)</div>
             </div></div>
         </div>
         <div class="col-lg-3 col-sm-6">
             <div class="card shadow-sm h-100 due-paid"><div class="card-body py-2">
-                <div class="due-label">Total paid</div>
+                <div class="due-label">@L["Total paid"]</div>
                 <div class="due-value text-success" id="sumPaid">@DueListExport.Amount(totalPaid)</div>
             </div></div>
         </div>
         <div class="col-lg-3 col-sm-6">
             <div class="card shadow-sm h-100 due-total"><div class="card-body py-2">
-                <div class="due-label">Total due</div>
+                <div class="due-label">@L["Total due"]</div>
                 <div class="due-value text-danger" id="sumDue">@DueListExport.Amount(totalDue)</div>
             </div></div>
         </div>
@@ -71,17 +71,17 @@
                     <thead class="table-light">
                         <tr>
                             <th class="no-sort" scope="col">#</th>
-                            <th data-sort-key="roll" scope="col">Roll</th>
-                            <th data-sort-key="uniqueId" class="sort-text" scope="col">Unique ID</th>
-                            <th data-sort-key="name" scope="col">Student name</th>
-                            <th data-sort-key="class" scope="col">Class</th>
-                            <th data-sort-key="section" scope="col">Section</th>
-                            <th data-sort-key="phone" class="sort-text" scope="col">Contact no</th>
-                            <th data-sort-key="status" scope="col">Status</th>
-                            <th data-sort-key="payable" class="amount sum-payable" scope="col">Payable</th>
-                            <th data-sort-key="paid" class="amount sum-paid" scope="col">Paid</th>
-                            <th data-sort-key="due" class="amount sum-due default-sort" scope="col">Due</th>
-                            <th class="no-sort text-center" scope="col">Action</th>
+                            <th data-sort-key="roll" scope="col">@L["Roll"]</th>
+                            <th data-sort-key="uniqueId" class="sort-text" scope="col">@L["Unique ID"]</th>
+                            <th data-sort-key="name" scope="col">@L["Student name"]</th>
+                            <th data-sort-key="class" scope="col">@L["Class"]</th>
+                            <th data-sort-key="section" scope="col">@L["Section"]</th>
+                            <th data-sort-key="phone" class="sort-text" scope="col">@L["Contact no"]</th>
+                            <th data-sort-key="status" scope="col">@L["Status"]</th>
+                            <th data-sort-key="payable" class="amount sum-payable" scope="col">@L["Payable"]</th>
+                            <th data-sort-key="paid" class="amount sum-paid" scope="col">@L["Paid"]</th>
+                            <th data-sort-key="due" class="amount sum-due default-sort" scope="col">@L["Due"]</th>
+                            <th class="no-sort text-center" scope="col">@L["Action"]</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -97,7 +97,7 @@
                                     @st.Name
                                     @if (st.IsResidential)
                                     {
-                                        <i class="fa fa-home text-info ms-1" title="Residential" aria-label="Residential"></i>
+                                        <i class="fa fa-home text-info ms-1" title="@L["Residential"]" aria-label="@L["Residential"]"></i>
                                     }
                                 </td>
                                 <td>@(st.AcademicClass?.Name ?? "N/A")</td>
@@ -111,11 +111,11 @@
                                 <td data-order="@(st.Status ? 0 : 1)">
                                     @if (st.Status)
                                     {
-                                        <span class="badge bg-success-subtle text-success-emphasis">Active</span>
+                                        <span class="badge bg-success-subtle text-success-emphasis">@L["Active"]</span>
                                     }
                                     else
                                     {
-                                        <span class="badge bg-secondary-subtle text-secondary-emphasis">Inactive</span>
+                                        <span class="badge bg-secondary-subtle text-secondary-emphasis">@L["Inactive"]</span>
                                     }
                                 </td>
                                 <td class="amount" data-order="@Raw(item.PayableAmount)">@DueListExport.Amount(item.PayableAmount)</td>
@@ -123,25 +123,25 @@
                                 <td class="amount fw-semibold @(item.TotalDue > 0 ? "text-danger" : "text-success")"
                                     data-order="@Raw(item.TotalDue)">@DueListExport.Amount(item.TotalDue)</td>
                                 <td class="text-center row-actions">
-                                    <a class="btn btn-outline-info btn-sm py-0 px-1" target="_blank" title="Payment statement (PDF)" aria-label="Payment statement for @st.Name"
+                                    <a class="btn btn-outline-info btn-sm py-0 px-1" target="_blank" title="@L["Payment statement (PDF)"]" aria-label="Payment statement for @st.Name"
                                        asp-action="StudentPaymentInfoExport" asp-controller="Reports" asp-route-reportType="pdf"
                                        asp-route-fileName="payment_report_@st.ClassRoll" asp-route-classRoll="@st.ClassRoll"
                                        asp-route-fromDate="@st.AdmissionDate.ToString("dd-MM-yyyy")" asp-route-toDate="@DateTime.Today.ToString("dd-MM-yyyy")">
                                         <i class="fa fa-eye"></i>
                                     </a>
-                                    <a class="btn btn-outline-primary btn-sm py-0 px-1" title="Student financial details" aria-label="Financial details for @st.Name"
+                                    <a class="btn btn-outline-primary btn-sm py-0 px-1" title="@L["Student financial details"]" aria-label="Financial details for @st.Name"
                                        asp-action="Details" asp-controller="Students" asp-fragment="financials" asp-route-tabName="financials" asp-route-id="@st.Id">
                                         <i class="fa fa-info"></i>
                                     </a>
-                                    <a class="btn btn-success btn-sm py-0 px-2" title="Take payment" aria-label="Take payment from @st.Name"
-                                       asp-action="Payment" asp-controller="StudentPayments" asp-route-stRoll="@st.ClassRoll">Pay</a>
+                                    <a class="btn btn-success btn-sm py-0 px-2" title="@L["Take payment"]" aria-label="Take payment from @st.Name"
+                                       asp-action="Payment" asp-controller="StudentPayments" asp-route-stRoll="@st.ClassRoll">@L["Pay"]</a>
                                 </td>
                             </tr>
                         }
                     </tbody>
                     <tfoot>
                         <tr>
-                            <th colspan="8" class="text-end">Total (<span id="footCount">@dues.Count</span> students)</th>
+                            <th colspan="8" class="text-end">Total (<span id="footCount">@dues.Count</span> @L["students)"]</th>
                             <th class="amount" id="footPayable">@DueListExport.Amount(totalPayable)</th>
                             <th class="amount" id="footPaid">@DueListExport.Amount(totalPaid)</th>
                             <th class="amount text-danger" id="footDue">@DueListExport.Amount(totalDue)</th>
@@ -160,13 +160,13 @@ else
             @if (Model.IsFromPost)
             {
                 <i class="fa fa-check-circle fa-2x text-success mb-2"></i>
-                <h6 class="mb-1">No dues found</h6>
+                <h6 class="mb-1">@L["No dues found"]</h6>
                 <p class="mb-0 small">@(Model.DueOnly ? "No student matching these filters has an outstanding due." : "No student matches these filters.") Try other filters.</p>
             }
             else
             {
                 <i class="fa fa-filter fa-2x mb-2"></i>
-                <h6 class="mb-1">Choose filters and select <strong>Get list</strong></h6>
+                <h6 class="mb-1">@L["Choose filters and select"] <strong>@L["Get list"]</strong></h6>
                 <p class="mb-0 small">@Model.EmptyHint</p>
             }
         </div>

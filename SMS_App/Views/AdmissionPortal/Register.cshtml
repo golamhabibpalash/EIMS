@@ -5,7 +5,7 @@
 <div class="row justify-content-center">
     <div class="col-md-8 col-lg-6">
         <h1 class="h3">Create a guardian account / অ্যাকাউন্ট খুলুন</h1>
-        <p class="text-muted small">One account can apply for more than one child. Use a mobile number you can receive SMS on - the school sends updates to it.</p>
+        <p class="text-muted small">@L["One account can apply for more than one child. Use a mobile number you can receive SMS on - the school sends updates to it."]</p>
         <div class="card adm-card"><div class="card-body">
             <form asp-action="Register" method="post">
                 <input type="hidden" asp-for="ReturnUrl" />
@@ -29,7 +29,7 @@
                     <div class="col-sm-6 mb-3">
                         <label asp-for="Password" class="form-label"></label>
                         <input asp-for="Password" class="form-control" autocomplete="new-password" />
-                        <div class="form-text">At least 6 characters.</div>
+                        <div class="form-text">@L["At least 6 characters."]</div>
                         <span asp-validation-for="Password" class="text-danger small"></span>
                     </div>
                     <div class="col-sm-6 mb-3">
@@ -38,8 +38,8 @@
                         <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary w-100 mb-2">Create account</button>
-                <div class="small text-center"><a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">I already have an account</a></div>
+                <button type="submit" class="btn btn-primary w-100 mb-2">@L["Create account"]</button>
+                <div class="small text-center"><a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">@L["I already have an account"]</a></div>
             </form>
         </div></div>
     </div>

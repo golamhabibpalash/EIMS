@@ -17,10 +17,10 @@
                     <input id="rollInput"
                         name="stRoll"
                         class="form-control form-control-sm"
-                        placeholder="Input Student Roll Number"
+                        placeholder="@L["Input Student Roll Number"]"
                         value="@ViewBag.roll" />
                     <button class="btn btn-info text-white" type="submit">
-                    <i class="fas fa-search me-1"></i> Go
+                    <i class="fas fa-search me-1"></i> @L["Go"]
                     </button>
                 </div>
                 </div>
@@ -29,7 +29,7 @@
                 <div class="col-auto ps-0">
                 <button type="button" class="btn btn-info text-white"
                         data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    <i class="fas fa-list me-1"></i> Select
+                    <i class="fas fa-list me-1"></i> @L["Select"]
                 </button>
                 </div>
 
@@ -45,12 +45,12 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content text-center">
             <div class="modal-header text-center">
-                <h4 class="text-center">Select Student</h4>
+                <h4 class="text-center">@L["Select Student"]</h4>
             </div>
             <div class="modal-body">
                 <form action="/" method="post">
                     <div class="form-group row">
-                        <label class="col-md-4 text-md-end col-form-label">Academic Class</label>
+                        <label class="col-md-4 text-md-end col-form-label">@L["Academic Class"]</label>
                         <div class="col-md-8">
                             <select class="form-control" asp-items="ViewBag.AcademicClassList" id="modalAcademicClassId">
                                 <option selected disabled>-Select Class-</option>
@@ -58,7 +58,7 @@
                         </div>
                     </div>
                     <div class="form-group row">
-                        <label class="col-md-4 text-md-end col-form-label">Student</label>
+                        <label class="col-md-4 text-md-end col-form-label">@L["Student"]</label>
                         <div class="col-md-8">
                             <select class="form-control" id="studentListId">
                                 <option selected disabled>-Select Student-</option>
@@ -69,7 +69,7 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">@L["Close"]</button>
             </div>
         </div>
     </div>

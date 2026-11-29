@@ -43,26 +43,26 @@
                 }
                 <span class="fw-semibold">@schoolName</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#admNav" aria-controls="admNav" aria-expanded="false" aria-label="Menu">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#admNav" aria-controls="admNav" aria-expanded="false" aria-label="@L["Menu"]">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="admNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" asp-controller="Admission" asp-action="Index">Admission notices</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Admission" asp-action="Manual">How to apply</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Admission" asp-action="Track">Track application</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Admission" asp-action="Index">@L["Admission notices"]</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Admission" asp-action="Manual">@L["How to apply"]</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Admission" asp-action="Track">@L["Track application"]</a></li>
                     @if (!string.IsNullOrEmpty(guardianName))
                     {
-                        <li class="nav-item"><a class="nav-link" asp-controller="AdmissionPortal" asp-action="Index"><i class="fa fa-user"></i> My applications</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="AdmissionPortal" asp-action="Index"><i class="fa fa-user"></i> @L["My applications"]</a></li>
                         <li class="nav-item">
                             <form asp-controller="AdmissionPortal" asp-action="Logout" method="post" class="d-inline">
-                                <button type="submit" class="btn btn-link nav-link">Sign out</button>
+                                <button type="submit" class="btn btn-link nav-link">@L["Sign out"]</button>
                             </form>
                         </li>
                     }
                     else
                     {
-                        <li class="nav-item"><a class="nav-link" asp-controller="AdmissionPortal" asp-action="Login">Sign in</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="AdmissionPortal" asp-action="Login">@L["Sign in"]</a></li>
                     }
                 </ul>
             </div>
@@ -74,14 +74,14 @@
         {
             <div class="alert alert-success alert-dismissible fade show prewrap" role="status">
                 @TempData["success"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Close"]"></button>
             </div>
         }
         @if (TempData["fail"] != null)
         {
             <div class="alert alert-danger alert-dismissible fade show prewrap" role="alert">
                 @TempData["fail"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Close"]"></button>
             </div>
         }
         @RenderBody()
@@ -96,8 +96,8 @@
 
     @if (!string.IsNullOrEmpty(settings.WhatsAppNumber))
     {
-        <a class="btn btn-success rounded-pill shadow help-fab no-print" href="@AdmissionDisplay.WhatsAppLink(settings.WhatsAppNumber)" target="_blank" rel="noopener" aria-label="Chat with the school on WhatsApp">
-            <i class="fab fa-whatsapp"></i> Help
+        <a class="btn btn-success rounded-pill shadow help-fab no-print" href="@AdmissionDisplay.WhatsAppLink(settings.WhatsAppNumber)" target="_blank" rel="noopener" aria-label="@L["Chat with the school on WhatsApp"]">
+            <i class="fab fa-whatsapp"></i> @L["Help"]
         </a>
     }
 

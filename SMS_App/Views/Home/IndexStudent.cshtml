@@ -26,12 +26,12 @@
                 <div class="flex-grow-1">
                     <h4 class="mb-1">@Model.Student?.Name</h4>
                     <div class="text-muted">
-                        Class: <strong>@Model.Student?.AcademicClass?.Name</strong>
+                        @L["Class:"] <strong>@Model.Student?.AcademicClass?.Name</strong>
                         &nbsp;|&nbsp; Roll: <strong>@Model.Student?.ClassRoll</strong>
                         &nbsp;|&nbsp; Session: <strong>@Model.SessionName</strong>
                     </div>
                 </div>
-                <a asp-controller="Students" asp-action="Profile" asp-route-id="@Model.Student?.UniqueId" class="btn btn-navy-blue btn-sm"><i class="fa fa-id-card"></i> Full Profile</a>
+                <a asp-controller="Students" asp-action="Profile" asp-route-id="@Model.Student?.UniqueId" class="btn btn-navy-blue btn-sm"><i class="fa fa-id-card"></i> @L["Full Profile"]</a>
             </div>
         </div>
     </div>
@@ -43,7 +43,7 @@
             <div class="card-body" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
-                        <p class="stat-label text-success">My Attendance</p>
+                        <p class="stat-label text-success">@L["My Attendance"]</p>
                         <h2 class="stat-number" style="color: #007c03;">@Model.Attendance.OverallAttendance.ToString("N1")%</h2>
                     </div>
                     <div class="stat-icon-wrap" style="background: linear-gradient(135deg, #007c03, #015902); color: white;">
@@ -52,15 +52,15 @@
                 </div>
                 <div class="detail-row">
                     <div class="detail-item">
-                        <label>Present</label>
+                        <label>@L["Present"]</label>
                         <strong class="text-success">@Model.Attendance.DaysPresent days</strong>
                     </div>
                     <div class="detail-item">
-                        <label>Absent</label>
+                        <label>@L["Absent"]</label>
                         <strong class="text-danger">@Model.Attendance.DaysAbsent days</strong>
                     </div>
                     <div class="detail-item">
-                        <label>Today</label>
+                        <label>@L["Today"]</label>
                         <strong>@(string.IsNullOrEmpty(Model.Attendance.TodaysAttendance) ? "-" : Model.Attendance.TodaysAttendance)</strong>
                     </div>
                 </div>
@@ -73,7 +73,7 @@
             <div class="card-body" style="background: linear-gradient(135deg, #e7f1ff, #bbd4f8);">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
-                        <p class="stat-label text-primary">My Result</p>
+                        <p class="stat-label text-primary">@L["My Result"]</p>
                         <h2 class="stat-number text-primary">@Model.Result.CurrentGrade</h2>
                     </div>
                     <div class="stat-icon-wrap" style="background: linear-gradient(135deg, #0d6efd, #0a58ca); color: white;">
@@ -82,15 +82,15 @@
                 </div>
                 <div class="detail-row">
                     <div class="detail-item">
-                        <label>Exam</label>
+                        <label>@L["Exam"]</label>
                         <strong>@Model.Result.CurrentExamName</strong>
                     </div>
                     <div class="detail-item">
-                        <label>CGPA</label>
+                        <label>@L["CGPA"]</label>
                         <strong>@Model.Result.CurrentCGPA.ToString("N2")</strong>
                     </div>
                     <div class="detail-item">
-                        <label>Rank</label>
+                        <label>@L["Rank"]</label>
                         <strong>@(Model.Result.CurrentClassRank > 0 ? Model.Result.CurrentClassRank.ToString() : "-")</strong>
                     </div>
                 </div>
@@ -103,7 +103,7 @@
             <div class="card-body" style="background: linear-gradient(135deg, #fff3e0, #ffe0b2);">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
-                        <p class="stat-label" style="color: #fd7e14;">My Fees</p>
+                        <p class="stat-label" style="color: #fd7e14;">@L["My Fees"]</p>
                         <h2 class="stat-number" style="color: #fd7e14;">৳ @due.ToString("N0")</h2>
                     </div>
                     <div class="stat-icon-wrap" style="background: linear-gradient(135deg, #fd7e14, #d63384); color: white;">
@@ -112,17 +112,17 @@
                 </div>
                 <div class="detail-row">
                     <div class="detail-item">
-                        <label>Due amount</label>
+                        <label>@L["Due amount"]</label>
                         <strong class="@(due > 0 ? "text-danger" : "text-success")">৳ @due.ToString("N0")</strong>
                     </div>
                     <div class="detail-item">
-                        <label>Paid</label>
+                        <label>@L["Paid"]</label>
                         <strong>৳ @Model.Payment.TotalPaid.ToString("N0")</strong>
                     </div>
                 </div>
             </div>
             <a asp-controller="Students" asp-action="Profile" asp-route-id="@Model.Student?.UniqueId" class="stat-footer-link text-decoration-none">
-                <span><i class="fa fa-arrow-right me-2"></i>Payment details</span>
+                <span><i class="fa fa-arrow-right me-2"></i>@L["Payment details"]</span>
                 <i class="fa fa-chevron-right"></i>
             </a>
         </div>

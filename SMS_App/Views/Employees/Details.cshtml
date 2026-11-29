@@ -53,71 +53,71 @@
             <small class="text-muted">@(Model.Designation?.DesignationName)</small><br />
             @if (Model.Status)
             {
-                <span class="badge bg-success">Active</span>
+                <span class="badge bg-success">@L["Active"]</span>
             }
             else
             {
-                <span class="badge bg-secondary">Inactive</span>
+                <span class="badge bg-secondary">@L["Inactive"]</span>
             }
         </div>
         <div class="nav flex-column nav-pills" id="emp-tab" role="tablist" aria-orientation="vertical">
-            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pane-personal" type="button" role="tab">Personal Information</button>
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-official" type="button" role="tab">Official Information</button>
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-address" type="button" role="tab">Address</button>
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-other" type="button" role="tab">Other Information</button>
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pane-personal" type="button" role="tab">@L["Personal Information"]</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-official" type="button" role="tab">@L["Official Information"]</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-address" type="button" role="tab">@L["Address"]</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-other" type="button" role="tab">@L["Other Information"]</button>
         </div>
     </div>
     <div class="col-md-9">
         <div class="tab-content" id="emp-tabContent">
             <div class="tab-pane fade show active bg-Teal shadow rounded p-2" id="pane-personal" role="tabpanel">
                 <table class="table table-responsive-sm text-light mb-0">
-                    <tr><td>Employee Name</td><td>:</td><td>@Model.EmployeeName</td></tr>
-                    <tr><td>Name (Bangla)</td><td>:</td><td>@Model.EmployeeNameBangla</td></tr>
-                    <tr><td>Date of Birth</td><td>:</td><td>@Model.DOB.ToString("dd MMM yyyy")</td></tr>
-                    <tr><td>Gender</td><td>:</td><td>@(Model.Gender?.Name ?? "N/A")</td></tr>
-                    <tr><td>Blood Group</td><td>:</td><td>@(Model.BloodGroup?.Name ?? "N/A")</td></tr>
-                    <tr><td>Religion</td><td>:</td><td>@(Model.Religion?.Name ?? "N/A")</td></tr>
-                    <tr><td>Nationality</td><td>:</td><td>@(Model.Nationality?.Name ?? "N/A")</td></tr>
-                    <tr><td>National ID</td><td>:</td><td>@Model.NIDNo</td></tr>
-                    <tr><td>Phone number</td><td>:</td><td>@Model.Phone</td></tr>
-                    <tr><td>Email</td><td>:</td><td>@Model.Email</td></tr>
+                    <tr><td>@L["Employee Name"]</td><td>:</td><td>@Model.EmployeeName</td></tr>
+                    <tr><td>@L["Name (Bangla)"]</td><td>:</td><td>@Model.EmployeeNameBangla</td></tr>
+                    <tr><td>@L["Date of Birth"]</td><td>:</td><td>@Model.DOB.ToString("dd MMM yyyy")</td></tr>
+                    <tr><td>@L["Gender"]</td><td>:</td><td>@(Model.Gender?.Name ?? "N/A")</td></tr>
+                    <tr><td>@L["Blood Group"]</td><td>:</td><td>@(Model.BloodGroup?.Name ?? "N/A")</td></tr>
+                    <tr><td>@L["Religion"]</td><td>:</td><td>@(Model.Religion?.Name ?? "N/A")</td></tr>
+                    <tr><td>@L["Nationality"]</td><td>:</td><td>@(Model.Nationality?.Name ?? "N/A")</td></tr>
+                    <tr><td>@L["National ID"]</td><td>:</td><td>@Model.NIDNo</td></tr>
+                    <tr><td>@L["Phone number"]</td><td>:</td><td>@Model.Phone</td></tr>
+                    <tr><td>@L["Email"]</td><td>:</td><td>@Model.Email</td></tr>
                 </table>
             </div>
             <div class="tab-pane fade bg-Teal shadow rounded p-2" id="pane-official" role="tabpanel">
                 <table class="table table-responsive-sm text-light mb-0">
-                    <tr><td>Employee ID</td><td>:</td><td>@Model.Id.ToString().PadLeft(5, '0')</td></tr>
-                    <tr><td>Designation</td><td>:</td><td>@(Model.Designation?.DesignationName ?? "N/A")</td></tr>
-                    <tr><td>Employee Type</td><td>:</td><td>@ViewBag.EmpTypeName</td></tr>
-                    <tr><td>Joining Date</td><td>:</td><td>@Model.JoiningDate.ToString("dd MMM yyyy")</td></tr>
-                    <tr><td>Status</td><td>:</td><td>@(Model.Status ? "Active" : "Inactive")</td></tr>
+                    <tr><td>@L["Employee ID"]</td><td>:</td><td>@Model.Id.ToString().PadLeft(5, '0')</td></tr>
+                    <tr><td>@L["Designation"]</td><td>:</td><td>@(Model.Designation?.DesignationName ?? "N/A")</td></tr>
+                    <tr><td>@L["Employee Type"]</td><td>:</td><td>@ViewBag.EmpTypeName</td></tr>
+                    <tr><td>@L["Joining Date"]</td><td>:</td><td>@Model.JoiningDate.ToString("dd MMM yyyy")</td></tr>
+                    <tr><td>@L["Status"]</td><td>:</td><td>@(Model.Status ? "Active" : "Inactive")</td></tr>
                 </table>
             </div>
             <div class="tab-pane fade bg-Teal shadow rounded p-2" id="pane-address" role="tabpanel">
                 <table class="table table-responsive-sm text-light mb-0">
-                    <tr><td>Present Address</td><td>:</td><td>@Model.PresentAddress, Thana/Upazila: @presentUpazila, Dist: @presentDistrict, Div: @presentDivision</td></tr>
-                    <tr><td>Permanent Address</td><td>:</td><td>@Model.PermanentAddress, Thana/Upazila: @permanentUpazila, Dist: @permanentDistrict, Div: @permanentDivision</td></tr>
+                    <tr><td>@L["Present Address"]</td><td>:</td><td>@Model.PresentAddress, Thana/Upazila: @presentUpazila, Dist: @presentDistrict, Div: @presentDivision</td></tr>
+                    <tr><td>@L["Permanent Address"]</td><td>:</td><td>@Model.PermanentAddress, Thana/Upazila: @permanentUpazila, Dist: @permanentDistrict, Div: @permanentDivision</td></tr>
                 </table>
             </div>
             <div class="tab-pane fade bg-Teal shadow rounded p-2" id="pane-other" role="tabpanel">
                 <table class="table table-responsive-sm text-light mb-0">
-                    <tr><td>Nominee Name</td><td>:</td><td>@(string.IsNullOrEmpty(Model.Nominee) ? "N/A" : Model.Nominee)</td></tr>
-                    <tr><td>Nominee Phone</td><td>:</td><td>@(string.IsNullOrEmpty(Model.NomineePhone) ? "N/A" : Model.NomineePhone)</td></tr>
+                    <tr><td>@L["Nominee Name"]</td><td>:</td><td>@(string.IsNullOrEmpty(Model.Nominee) ? "N/A" : Model.Nominee)</td></tr>
+                    <tr><td>@L["Nominee Phone"]</td><td>:</td><td>@(string.IsNullOrEmpty(Model.NomineePhone) ? "N/A" : Model.NomineePhone)</td></tr>
                     <tr>
-                        <td>NID Card</td>
+                        <td>@L["NID Card"]</td>
                         <td>:</td>
                         <td>
                             @if (!string.IsNullOrEmpty(Model.NIDCard))
                             {
-                                <a class="link-light" href="/Images/Employee/NID/@Model.NIDCard" target="_blank" rel="noopener">View NID card</a>
+                                <a class="link-light" href="/Images/Employee/NID/@Model.NIDCard" target="_blank" rel="noopener">@L["View NID card"]</a>
                             }
                             else
                             {
-                                <text>N/A</text>
+                                <text>@L["N/A"]</text>
                             }
                         </td>
                     </tr>
                     <tr>
-                        <td>Documents</td>
+                        <td>@L["Documents"]</td>
                         <td>:</td>
                         <td>
                             @if (Model.Documents != null && Model.Documents.Any())
@@ -140,7 +140,7 @@
                             }
                             else
                             {
-                                <text>No documents attached.</text>
+                                <text>@L["No documents attached."]</text>
                             }
                         </td>
                     </tr>

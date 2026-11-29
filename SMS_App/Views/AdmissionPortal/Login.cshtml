@@ -19,14 +19,14 @@
                     <input asp-for="Password" class="form-control" autocomplete="current-password" />
                     <span asp-validation-for="Password" class="text-danger small"></span>
                 </div>
-                <button type="submit" class="btn btn-primary w-100 mb-2">Sign in</button>
+                <button type="submit" class="btn btn-primary w-100 mb-2">@L["Sign in"]</button>
                 <div class="d-flex justify-content-between small">
-                    <a asp-action="ForgotPassword">Forgot password?</a>
-                    <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">New here? Create an account</a>
+                    <a asp-action="ForgotPassword">@L["Forgot password?"]</a>
+                    <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">@L["New here? Create an account"]</a>
                 </div>
             </form>
         </div></div>
-        <p class="small text-muted mt-2">This sign-in is for parents and guardians applying for admission. School staff and students use the main EIMS login.</p>
+        <p class="small text-muted mt-2">@L["This sign-in is for parents and guardians applying for admission. School staff and students use the main EIMS login."]</p>
     </div>
 </div>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

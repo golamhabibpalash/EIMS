@@ -20,23 +20,23 @@
                 <form asp-action="StudentPaymentReport" method="post">
                     <fieldset class="border border-info p-2">
                         <legend class="float-none w-auto text-primary px-2"
-                        style="font-size: 1.1rem; position: relative;">Student Payments Details</legend>
+                        style="font-size: 1.1rem; position: relative;">@L["Student Payments Details"]</legend>
 
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Date From</label>
+                            <label class="col-sm-3 col-form-label">@L["Date From"]</label>
                             <div class="col-sm-9">
                                 <input class="form-control" type="date" id="sFromDate" name="fromDate" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
                             </div>
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Date To</label>
+                            <label class="col-sm-3 col-form-label">@L["Date To"]</label>
                             <div class="col-sm-9">
                                 <input class="form-control" type="date" id="sToDate" name="fromDate" value="@DateTime.Today.ToString("yyyy-MM-dd")" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="classId" class="col-sm-3 col-form-label">Academic Class</label>
+                            <label for="classId" class="col-sm-3 col-form-label">@L["Academic Class"]</label>
                             <div class="col-sm-9">
                                 <select id="AcademicClassId" class="form-control" asp-items="ViewBag.AcademicClass">
                                     <option disabled selected value="">-Select Class-</option>
@@ -45,15 +45,15 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="classId" class="col-sm-3 col-form-label">Academic Section</label>
+                            <label for="classId" class="col-sm-3 col-form-label">@L["Academic Section"]</label>
                             <div class="col-sm-9">
                                 <select id="AcademicSectionId" class="form-control">
-                                    <option value="">Section</option>
+                                    <option value="">@L["Section"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="classId" class="col-sm-3 col-form-label">Payment Category</label>
+                            <label for="classId" class="col-sm-3 col-form-label">@L["Payment Category"]</label>
                             <div class="col-sm-9">
                                 <select id="PaymentCategoryId" class="form-control" asp-items="@items">
                                     <option disabled selected >-Select Payment Category-</option>
@@ -61,7 +61,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="classId" class="col-sm-3 col-form-label">Payment Type</label>
+                            <label for="classId" class="col-sm-3 col-form-label">@L["Payment Type"]</label>
                             <div class="col-sm-9">
                                 <select id="PaymentTypeId" class="form-control" >
                                     <option disabled selected >-Select Payment Type-</option>
@@ -69,7 +69,7 @@
                             </div>
                         </div>
                         <div class="text-end">
-                            <span id="loadReportBtn" class="btn btn-sm btn-info">Load Report</span>
+                            <span id="loadReportBtn" class="btn btn-sm btn-info">@L["Load Report"]</span>
                         </div>
                     </fieldset>
                 </form>
@@ -78,7 +78,7 @@
 
         <div class="row">
             <div class="col-md-12" id="InvalidForm" style="display:none">
-                <div><h2 class="text-danger"> Please Select the field</h2></div>
+                <div><h2 class="text-danger"> @L["Please Select the field"]</h2></div>
             </div>
         </div>
     </div>
@@ -89,7 +89,7 @@
     </div>
     <div class="col-md-8 text-center" id="loading" style="display:none">
         <div class="d-flex justify-content-center h-100 align-content-center align-items-center">
-            <h2 class="text-danger"><span class="spinner-border" role="status" aria-hidden="true"></span> Please wait while the data is loading...</h2>
+            <h2 class="text-danger"><span class="spinner-border" role="status" aria-hidden="true"></span> @L["Please wait while the data is loading..."]</h2>
         </div>
     </div>
 </div>

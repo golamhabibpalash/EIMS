@@ -21,10 +21,10 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Name</th>
-                        <th>Formation</th>
-                        <th>Q. Count</th>
-                        <th>Edit</th>
+                        <th>@L["Name"]</th>
+                        <th>@L["Formation"]</th>
+                        <th>@L["Q. Count"]</th>
+                        <th>@L["Edit"]</th>
                     </tr>
                 </thead>
                 <tbody id="tableBody">
@@ -43,30 +43,30 @@
         }
         else
         {
-            <h3>There has no any formation available</h3>
+            <h3>@L["There has no any formation available"]</h3>
         }
     </div>
     <div class="col-md-4 card bg-blue">
-        <div class="card-header text-center"><span class="h6">Create Question Format</span> </div>
+        <div class="card-header text-center"><span class="h6">@L["Create Question Format"]</span> </div>
 
         <form id="FormationForm" method="post">
             <input type="hidden" id="id" name="id" disabled/>
             <div class="card-body shadow">
                 <div class="form-group">
-                    <label for="formGroupExampleInput"> Formation Name <i class="fa fa-info-circle" data-placement="top" title="Give any kind of name" data-toggle="tooltip"></i></label>
-                    <input type="text" class="form-control" id="Name" name="Name" placeholder="Name of the formation; eg:1:3 / 1:4">
+                    <label for="formGroupExampleInput"> @L["Formation Name"] <i class="fa fa-info-circle" data-placement="top" title="@L["Give any kind of name"]" data-toggle="tooltip"></i></label>
+                    <input type="text" class="form-control" id="Name" name="Name" placeholder="@L["Name of the formation; eg:1:3 / 1:4"]">
                 </div>
                 <div class="form-group">
-                    <label for="formGroupExampleInput2">Number of Question <i class="fa fa-info-circle" data-placement="top" title="Number of question for an uddipak" data-toggle="tooltip"></i> </label>
-                    <input type="text" class="form-control" id="NumberOfQuestion" name="NumberOfQuestion" placeholder="How many question? 3/4">
+                    <label for="formGroupExampleInput2">@L["Number of Question"] <i class="fa fa-info-circle" data-placement="top" title="@L["Number of question for an uddipak"]" data-toggle="tooltip"></i> </label>
+                    <input type="text" class="form-control" id="NumberOfQuestion" name="NumberOfQuestion" placeholder="@L["How many question? 3/4"]">
                 </div>
                 <div class="form-group">
-                    <label for="formGroupExampleInput2"> Formation  <i class="fa fa-info-circle" data-placement="top" title="mark of every question one by one" data-toggle="tooltip"></i> </label>
-                    <input type="text" class="form-control" id="QFormat" name="QFormat" placeholder="e.g:1,2,3,4 or 2,4,4 ">
+                    <label for="formGroupExampleInput2"> @L["Formation"]  <i class="fa fa-info-circle" data-placement="top" title="@L["mark of every question one by one"]" data-toggle="tooltip"></i> </label>
+                    <input type="text" class="form-control" id="QFormat" name="QFormat" placeholder="@L["e.g:1,2,3,4 or 2,4,4 "]">
                 </div>
             </div>
             <div class="card-footer text-right">
-                <button type="submit" class="btn btn-light btn-sm">Submit</button>
+                <button type="submit" class="btn btn-light btn-sm">@L["Submit"]</button>
             </div>
         </form>
     </div>

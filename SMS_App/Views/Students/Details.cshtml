@@ -120,13 +120,13 @@
             <div class="col-md-12">
                 <dl class="row p-2">
                     <dt class="col-sm-4 col-4 text-md-end text-sm-right text-md-end">
-                        Unique ID :
+                        @L["Unique ID :"]
                     </dt>
                     <dd class="col-sm-8 col-8 border-bottom">
                         @Html.DisplayFor(model => model.Student.UniqueId)
                     </dd>
                     <dt class="col-sm-4 col-4 text-md-end text-sm-right text-md-end">
-                        Name :
+                        @L["Name :"]
                     </dt>
                     <dd class="col-sm-8 col-8 border-bottom">
                         @Html.DisplayFor(model => model.Student.Name)
@@ -138,19 +138,19 @@
                         @Html.DisplayFor(model => model.Student.NameBangla)
                     </dd>
                     <dt class="col-sm-4 col-4 text-md-end text-sm-right text-md-end">
-                        Session :
+                        @L["Session :"]
                     </dt>
                     <dd class="col-sm-8 col-8 border-bottom">
                         @Html.DisplayFor(model => model.Student.AcademicSession.Name)
                     </dd>
                     <dt class="col-sm-4 col-4 text-md-end text-sm-right text-md-end">
-                        Class :
+                        @L["Class :"]
                     </dt>
                     <dd class="col-sm-8 col-8 border-bottom">
                         @Html.DisplayFor(model => model.Student.AcademicClass.Name)
                     </dd>
                     <dt class="col-sm-4 col-4 text-md-end text-sm-right text-md-end">
-                        Section :
+                        @L["Section :"]
                     </dt>
                     <dd class="col-sm-8 col-8 border-bottom">
                         @if (Model.Student.AcademicSectionId != null)
@@ -159,22 +159,22 @@
                         }
                         else
                         {
-                            <span>No Section</span>
+                            <span>@L["No Section"]</span>
                         }
                     </dd>
                     <dt class="col-sm-4 col-4 text-md-end text-sm-right text-md-end">
-                        Roll :
+                        @L["Roll :"]
                     </dt>
                     <dd class="col-sm-8 col-8 border-bottom">
                         @Html.DisplayFor(model => model.Student.ClassRoll)
                     </dd>
                     <dt class="col-sm-4 col-4 text-md-end text-sm-right text-md-end">
-                        Admission Date :
+                        @L["Admission Date :"]
                     </dt>
                     <dd class="col-sm-8 col-8 border-bottom">
                         @Model.Student.AdmissionDate.ToString("dd MMM yyyy")
                     </dd>
-                    <dt class="col-sm-4 col-4 text-md-end text-sm-right text-md-end">Status : </dt>
+                    <dt class="col-sm-4 col-4 text-md-end text-sm-right text-md-end">@L["Status :"] </dt>
                     @{ 
                         studentStatus = Model.Student.Status ? "Active" : "Inactive";
                     }
@@ -188,34 +188,34 @@
             <div class="card-header">
                 <ul class="nav nav-tabs card-header-tabs" id="bologna-list">
                     <li class="nav-item bg-navy-blue text-light border">
-                        <a class="nav-link text-warning active" href="#personal" id="personalTab" role="tab" aria-controls="personal" aria-selected="true">Personal Information</a>
+                        <a class="nav-link text-warning active" href="#personal" id="personalTab" role="tab" aria-controls="personal" aria-selected="true">@L["Personal Information"]</a>
                     </li>
                     <li class="nav-item bg-navy-blue border">
-                        <a class="nav-link text-warning" href="#academic" role="tab" aria-controls="academic" aria-selected="true">Academic Information</a>
+                        <a class="nav-link text-warning" href="#academic" role="tab" aria-controls="academic" aria-selected="true">@L["Academic Information"]</a>
                     </li>
                     <li class="nav-item bg-navy-blue border">
-                        <a class="nav-link text-warning" role="tab" aria-controls="financials" aria-selected="true" href="#financials">Student Financials</a>
+                        <a class="nav-link text-warning" role="tab" aria-controls="financials" aria-selected="true" href="#financials">@L["Student Financials"]</a>
                     </li>
                     <li class="nav-item bg-navy-blue border">
-                        <a class="nav-link text-warning" role="tab" aria-controls="attendance" aria-selected="true" href="#attendance">Attendance</a>
+                        <a class="nav-link text-warning" role="tab" aria-controls="attendance" aria-selected="true" href="#attendance">@L["Attendance"]</a>
                     </li>
                     <li class="nav-item bg-navy-blue border">
-                        <a class="nav-link text-warning" role="tab" aria-controls="results" aria-selected="true" href="#results">Results</a>
+                        <a class="nav-link text-warning" role="tab" aria-controls="results" aria-selected="true" href="#results">@L["Results"]</a>
                     </li>
                     <li class="nav-item bg-navy-blue border">
-                        <a class="nav-link text-warning" role="tab" aria-controls="documents" aria-selected="true" href="#documents">Documents</a>
+                        <a class="nav-link text-warning" role="tab" aria-controls="documents" aria-selected="true" href="#documents">@L["Documents"]</a>
                     </li>
                     @if (showCertTabs)
                     {
                         <li class="nav-item bg-navy-blue border">
-                            <a class="nav-link text-warning" role="tab" aria-controls="testimonials" aria-selected="true" href="#testimonials">Testimonials</a>
+                            <a class="nav-link text-warning" role="tab" aria-controls="testimonials" aria-selected="true" href="#testimonials">@L["Testimonials"]</a>
                         </li>
                         <li class="nav-item bg-navy-blue border">
-                            <a class="nav-link text-warning" role="tab" aria-controls="transfercerts" aria-selected="true" href="#transfercerts">Transfer Certificates</a>
+                            <a class="nav-link text-warning" role="tab" aria-controls="transfercerts" aria-selected="true" href="#transfercerts">@L["Transfer Certificates"]</a>
                         </li>
                     }
                     <li class="nav-item bg-navy-blue border">
-                        <a class="nav-link text-warning" role="tab" aria-controls="activities" aria-selected="true" href="#activities">Activities</a>
+                        <a class="nav-link text-warning" role="tab" aria-controls="activities" aria-selected="true" href="#activities">@L["Activities"]</a>
                     </li>
                 </ul>
             </div>
@@ -230,7 +230,7 @@
                             <table class="table table-responsive">
                                 <tbody class="text-left">
                                     <tr>
-                                        <td class="text-end">Name</td>
+                                        <td class="text-end">@L["Name"]</td>
                                         <td>:</td>
                                         <td class="text-start">@Model.Student.Name</td>
                                     </tr>
@@ -240,22 +240,22 @@
                                         <td class="text-start">@Model.Student.NameBangla</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-end">Session</td>
+                                        <td class="text-end">@L["Session"]</td>
                                         <td>:</td>
                                         <td class="text-start">@Model.Student.AcademicSession.Name</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-end">Class</td>
+                                        <td class="text-end">@L["Class"]</td>
                                         <td>:</td>
                                         <td class="text-start">@Model.Student.AcademicClass.Name</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-end">Class Roll</td>
+                                        <td class="text-end">@L["Class Roll"]</td>
                                         <td>:</td>
                                         <td class="text-start">@Model.Student.ClassRoll</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-end">Section</td>
+                                        <td class="text-end">@L["Section"]</td>
                                         <td>:</td>
                                         <td class="text-start">
                                             @if (Model?.Student != null && Model.Student.AcademicSection != null)
@@ -264,42 +264,42 @@
                                             }
                                             else
                                             {
-                                                <text>N/A</text>
+                                                <text>@L["N/A"]</text>
                                             }
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td class="text-end">Admission Date</td>
+                                        <td class="text-end">@L["Admission Date"]</td>
                                         <td>:</td>
                                         <td class="text-start">@Model.Student.AdmissionDate.ToString("dd MMM yyyy")</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-end">Blood Group</td>
+                                        <td class="text-end">@L["Blood Group"]</td>
                                         <td>:</td>
                                         <td class="text-start">@Model.Student.BloodGroup.Name</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-end">Gender</td>
+                                        <td class="text-end">@L["Gender"]</td>
                                         <td>:</td>
                                         <td class="text-start">@Model.Student.Gender.Name</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-end">Nationality</td>
+                                        <td class="text-end">@L["Nationality"]</td>
                                         <td>:</td>
                                         <td class="text-start">@Model.Student.Nationality.Name</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-end">Religion</td>
+                                        <td class="text-end">@L["Religion"]</td>
                                         <td>:</td>
                                         <td class="text-start">@Model.Student.Religion.Name</td>
                                     </tr>
                                     <tr>
-                                        <td class="text-end">Birth Certificate</td>
+                                        <td class="text-end">@L["Birth Certificate"]</td>
                                         <td>:</td>
                                         @if (string.IsNullOrEmpty(Model.Student.BirthCertificateNo))
                                         {
                                             <td>
-                                                N/A
+                                                @L["N/A"]
                                             </td>
                                         }
                                         else
@@ -311,12 +311,12 @@
                                         }
                                     </tr>
                                     <tr>
-                                        <td>Previous School</td>
+                                        <td>@L["Previous School"]</td>
                                         <td>:</td>
                                         @if (string.IsNullOrEmpty(Model.Student.PreviousSchool))
                                         {
                                             <td>
-                                                N/A
+                                                @L["N/A"]
                                             </td>
                                         }
                                         else
@@ -328,15 +328,15 @@
                                         }
                                     </tr>
                                     <tr>
-                                        <td>Residential</td>
+                                        <td>@L["Residential"]</td>
                                         <td>:</td>
                                             @if (Model.Student.IsResidential)
                                             {
-                                                <td>Residential</td>
+                                                <td>@L["Residential"]</td>
                                             }
                                             else
                                             {
-                                                <td>Non Residential</td>
+                                                <td>@L["Non Residential"]</td>
                                             }
                                     </tr>
                                 </tbody>
@@ -358,9 +358,9 @@
                                                 <thead class="table-info">
                                                     <tr>
                                                         <td>#</td>
-                                                        <td class="text-left">Payment Type</td>
-                                                        <td>Amount</td>
-                                                        <td class="text-md-end">Total</td>
+                                                        <td class="text-left">@L["Payment Type"]</td>
+                                                        <td>@L["Amount"]</td>
+                                                        <td class="text-md-end">@L["Total"]</td>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -378,7 +378,7 @@
                                                 </tbody>
                                                 <tfoot class="bg-info text-light">
                                                     <tr class="font-weight-bolder">
-                                                        <td colspan="3">Total</td>
+                                                        <td colspan="3">@L["Total"]</td>
                                                         <td class="text-md-end">@paymentScheduleTotal</td>
                                                     </tr>
                                                 </tfoot>
@@ -390,7 +390,7 @@
                             <div class="col-md-6 ">
                                 <div class="card p-0 shadow">
                                     <div class="card-header bg-info">
-                                        <span class="card-title h4 font-weight-bold text-light">Schedule wise paid</span>
+                                        <span class="card-title h4 font-weight-bold text-light">@L["Schedule wise paid"]</span>
                                     </div>
                                     <div class="card-body p-0">
                                         @if (Model.StudentPaymentSchedulePaidVMs.Count > 0 && Model.StudentPaymentSchedulePaidVMs != null)
@@ -399,8 +399,8 @@
                                                 <thead class="table-info">
                                                     <tr>
                                                         <td>#</td>
-                                                        <td class="text-left">Payment Type</td>
-                                                        <td class="text-md-end">Amount</td>
+                                                        <td class="text-left">@L["Payment Type"]</td>
+                                                        <td class="text-md-end">@L["Amount"]</td>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -416,7 +416,7 @@
                                                 </tbody>
                                                 <tfoot class="bg-info">
                                                     <tr class="font-weight-bolder text-light">
-                                                        <td colspan="2">Total</td>
+                                                        <td colspan="2">@L["Total"]</td>
                                                         <td class="text-md-end">@paidScheduleTotal</td>
                                                     </tr>
                                                 </tfoot>
@@ -432,11 +432,11 @@
                             <div class="col-md-12 bg-navy-blue well">
                                 <div class="">
                                     <div class="col-md-6 text-left">
-                                        <h5 class="h5 text-light">Current Due Amount : <span class="text-warning font-weight-bolder">@Model.CurrentDue tk</span></h5>
+                                        <h5 class="h5 text-light">@L["Current Due Amount :"] <span class="text-warning font-weight-bolder">@Model.CurrentDue tk</span></h5>
                                         @* <h5 class="h5 text-light">Total Due Amount : <span class="text-warning font-weight-bolder">@Model.TotalDue tk</span></h5> *@
                                     </div>
                                     <div class="col-md-6 text-md-end">
-                                        <a asp-action="Payment" asp-controller="StudentPayments" asp-route-stRoll="@Model.Student.ClassRoll" class="btn btn-warning text-primary font-weight-bolder">Make Payment</a>
+                                        <a asp-action="Payment" asp-controller="StudentPayments" asp-route-stRoll="@Model.Student.ClassRoll" class="btn btn-warning text-primary font-weight-bolder">@L["Make Payment"]</a>
                                     </div>
                                 </div>
                             </div>
@@ -446,7 +446,7 @@
                                 <div class="card">
                                     <div class="card-header">
                                         <div class="text-center">
-                                            <span class="h4 font-weight-bold">Payment History</span>
+                                            <span class="h4 font-weight-bold">@L["Payment History"]</span>
                                         </div>
                                     </div>
                                     <div class="">
@@ -454,13 +454,13 @@
                                             <thead class="bg-blue-sky">
                                                 <tr>
                                                     <td>#</td>
-                                                    <td>Receipt No</td>
-                                                    <td>Paid For</td>
-                                                    <td>Payment Date</td>
-                                                    <td class="text-md-end">Amount</td>
-                                                    <td>Remarks</td>
-                                                    <td>Received By</td>
-                                                    <td>Received Date</td>
+                                                    <td>@L["Receipt No"]</td>
+                                                    <td>@L["Paid For"]</td>
+                                                    <td>@L["Payment Date"]</td>
+                                                    <td class="text-md-end">@L["Amount"]</td>
+                                                    <td>@L["Remarks"]</td>
+                                                    <td>@L["Received By"]</td>
+                                                    <td>@L["Received Date"]</td>
                                                     @*<td>Action</td>*@
                                                 </tr>
                                             </thead>
@@ -490,10 +490,10 @@
                                             </tbody>
                                             <tfoot class="bg-blue-sky">
                                                 <tr>
-                                                    <td colspan="4" class="text-md-end">Total Paid</td>
+                                                    <td colspan="4" class="text-md-end">@L["Total Paid"]</td>
 
                                                     <td class="text-md-end font-weight-bolder">@totalPaid</td>
-                                                    <td colspan="3" class="text-left">Tk</td>
+                                                    <td colspan="3" class="text-left">@L["Tk"]</td>
                                                 </tr>
                                             </tfoot>
                                         </table>
@@ -508,7 +508,7 @@
                             <div class="col-md-12" style="display:flex;flex-direction:column;justify-content:center">
                                 <div>
                                     <a class="btn btn-warning font-weight-bolder btn-outline-info" asp-action="StudentPaymentInfoExport" asp-controller="Reports" asp-route-reportType="pdf" asp-route-fileName="@fileName" asp-route-classRoll="@Model.Student.ClassRoll" asp-route-fromDate="@todate.ToString("yyyy-MM-dd")" asp-route-toDate="@DateTime.Today.ToString("yyyy-MM-dd")" target="_blank">
-                                        <span class="fa fa-file"></span> Get Report
+                                        <span class="fa fa-file"></span> @L["Get Report"]
                                     </a>
                                 </div>
                             </div>
@@ -525,12 +525,12 @@
                                 <div class="card-body p-1">
                                     <table>
                                         <tr>
-                                            <td class="text-left">Total Attended</td>
+                                            <td class="text-left">@L["Total Attended"]</td>
                                             <td>:</td>
                                             <td class="text-left">@item.AttendanceCount (@item.TotalDays) Days</td>
                                         </tr>
                                         <tr>
-                                            <td class="text-left">Attendance Percentage</td>
+                                            <td class="text-left">@L["Attendance Percentage"]</td>
                                             <td>:</td>
                                             <td class="text-left">@item.PresentPercentage%</td>
                                         </tr>
@@ -560,8 +560,8 @@
                         {
                             <div class="text-center text-muted py-5">
                                 <i class="fa fa-graduation-cap fa-3x mb-3 opacity-50"></i>
-                                <h5 class="mb-1">No published result yet</h5>
-                                <p class="mb-0">This student's result appears here once an exam is processed and published.</p>
+                                <h5 class="mb-1">@L["No published result yet"]</h5>
+                                <p class="mb-0">@L["This student's result appears here once an exam is processed and published."]</p>
                             </div>
                         }
                         else
@@ -570,14 +570,14 @@
                                 @if (hasResult)
                                 {
                                     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-                                        <h5 class="mb-0"><i class="fa fa-award text-primary me-1"></i> Latest published result</h5>
+                                        <h5 class="mb-0"><i class="fa fa-award text-primary me-1"></i> @L["Latest published result"]</h5>
                                         <span class="badge bg-primary fs-6 fw-normal">@r.CurrentExamName</span>
                                     </div>
                                     <div class="row g-3 mb-3">
                                         <div class="col-6 col-md-3">
                                             <div class="result-stat p-3 h-100 d-flex justify-content-between align-items-start" style="border-left-color:#0d6efd;">
                                                 <div>
-                                                    <div class="stat-label text-uppercase text-muted">CGPA</div>
+                                                    <div class="stat-label text-uppercase text-muted">@L["CGPA"]</div>
                                                     <div class="stat-value text-primary">@r.CurrentCGPA.ToString("0.00")</div>
                                                     @if (r.LastSemesterCGPA > 0)
                                                     {
@@ -591,7 +591,7 @@
                                                         }
                                                         else
                                                         {
-                                                            <span class="result-delta text-muted">no change</span>
+                                                            <span class="result-delta text-muted">@L["no change"]</span>
                                                         }
                                                     }
                                                 </div>
@@ -601,7 +601,7 @@
                                         <div class="col-6 col-md-3">
                                             <div class="result-stat p-3 h-100 d-flex justify-content-between align-items-start" style="border-left-color:#198754;">
                                                 <div>
-                                                    <div class="stat-label text-uppercase text-muted">Grade</div>
+                                                    <div class="stat-label text-uppercase text-muted">@L["Grade"]</div>
                                                     <div class="mt-1"><span class="badge @GradeBadgeClass(r.CurrentGrade) fs-5">@r.CurrentGrade</span></div>
                                                 </div>
                                                 <i class="fa fa-certificate stat-icon text-success"></i>
@@ -610,7 +610,7 @@
                                         <div class="col-6 col-md-3">
                                             <div class="result-stat p-3 h-100 d-flex justify-content-between align-items-start" style="border-left-color:#fd7e14;">
                                                 <div>
-                                                    <div class="stat-label text-uppercase text-muted">Class Rank</div>
+                                                    <div class="stat-label text-uppercase text-muted">@L["Class Rank"]</div>
                                                     <div class="stat-value text-warning">@(r.CurrentClassRank > 0 ? r.CurrentClassRank.ToString() : "N/A")</div>
                                                 </div>
                                                 <i class="fa fa-trophy stat-icon text-warning"></i>
@@ -619,7 +619,7 @@
                                         <div class="col-6 col-md-3">
                                             <div class="result-stat p-3 h-100 d-flex justify-content-between align-items-start" style="border-left-color:#0dcaf0;">
                                                 <div>
-                                                    <div class="stat-label text-uppercase text-muted">Obtained Marks</div>
+                                                    <div class="stat-label text-uppercase text-muted">@L["Obtained Marks"]</div>
                                                     <div class="stat-value text-info">@r.CurrentObtainMarks.ToString("0.##")</div>
                                                 </div>
                                                 <i class="fa fa-pen stat-icon text-info"></i>
@@ -630,7 +630,7 @@
                                     {
                                         <div class="alert alert-danger py-2 d-flex align-items-center mb-3">
                                             <i class="fa fa-triangle-exclamation me-2"></i>
-                                            <span>Failed in <strong>@r.CurrentTotalFail</strong> subject(s) in this exam.</span>
+                                            <span>@L["Failed in"] <strong>@r.CurrentTotalFail</strong> @L["subject(s) in this exam."]</span>
                                         </div>
                                     }
                                 }
@@ -639,7 +639,7 @@
                                 {
                                     <div class="card result-section shadow-sm mb-3">
                                         <div class="card-header bg-light d-flex flex-wrap justify-content-between align-items-center">
-                                            <span><i class="fa fa-chart-line text-primary me-1"></i> Academic session progress</span>
+                                            <span><i class="fa fa-chart-line text-primary me-1"></i> @L["Academic session progress"]</span>
                                             <span class="text-muted small">@sessions.Count session(s) &middot; @trends.Count subject(s)</span>
                                         </div>
                                         <div class="card-body">
@@ -648,27 +648,27 @@
                                             </div>
                                             @if (sessions.Count < 2)
                                             {
-                                                <p class="text-muted small mb-0 mt-2"><i class="fa fa-circle-info me-1"></i>A trend line appears once results from more than one academic session are published.</p>
+                                                <p class="text-muted small mb-0 mt-2"><i class="fa fa-circle-info me-1"></i>@L["A trend line appears once results from more than one academic session are published."]</p>
                                             }
                                         </div>
                                     </div>
 
                                     <div class="card result-section shadow-sm mb-3">
-                                        <div class="card-header bg-light"><i class="fa fa-table-list text-primary me-1"></i> Session summary</div>
+                                        <div class="card-header bg-light"><i class="fa fa-table-list text-primary me-1"></i> @L["Session summary"]</div>
                                         <div class="card-body p-0">
                                             <div class="table-responsive">
                                                 <table class="table table-sm table-hover table-striped align-middle mb-0">
                                                     <thead class="table-light">
                                                         <tr>
-                                                            <th>Academic Session</th>
-                                                            <th>Class</th>
-                                                            <th class="text-center">Exams</th>
-                                                            <th>Latest Exam</th>
-                                                            <th class="text-end">CGPA</th>
-                                                            <th class="text-center">Grade</th>
-                                                            <th class="text-end">Rank</th>
-                                                            <th class="text-end">Marks</th>
-                                                            <th class="text-center">Fail</th>
+                                                            <th>@L["Academic Session"]</th>
+                                                            <th>@L["Class"]</th>
+                                                            <th class="text-center">@L["Exams"]</th>
+                                                            <th>@L["Latest Exam"]</th>
+                                                            <th class="text-end">@L["CGPA"]</th>
+                                                            <th class="text-center">@L["Grade"]</th>
+                                                            <th class="text-end">@L["Rank"]</th>
+                                                            <th class="text-end">@L["Marks"]</th>
+                                                            <th class="text-center">@L["Fail"]</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -698,23 +698,23 @@
                                                     </tbody>
                                                 </table>
                                             </div>
-                                            <p class="text-muted small mb-0 p-2">Marks are summed across all published exams in the session; CGPA, grade and rank come from the latest exam in that session.</p>
+                                            <p class="text-muted small mb-0 p-2">@L["Marks are summed across all published exams in the session; CGPA, grade and rank come from the latest exam in that session."]</p>
                                         </div>
                                     </div>
 
                                     <div class="card result-section shadow-sm mb-3">
-                                        <div class="card-header bg-light"><i class="fa fa-arrow-trend-up text-primary me-1"></i> Subject-wise progress</div>
+                                        <div class="card-header bg-light"><i class="fa fa-arrow-trend-up text-primary me-1"></i> @L["Subject-wise progress"]</div>
                                         <div class="card-body p-0">
                                             <div class="table-responsive">
                                                 <table class="table table-sm table-hover align-middle mb-0">
                                                     <thead class="table-light">
                                                         <tr>
-                                                            <th>Subject</th>
+                                                            <th>@L["Subject"]</th>
                                                             @foreach (var session in sessions)
                                                             {
                                                                 <th class="text-end">@session.SessionName</th>
                                                             }
-                                                            <th class="text-end">Change</th>
+                                                            <th class="text-end">@L["Change"]</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -770,7 +770,7 @@
                                             <div class="table-responsive">
                                                 <table class="table table-sm table-hover table-striped align-middle mb-0">
                                                     <thead class="table-light">
-                                                        <tr><th>Subject</th><th>Code</th><th class="text-end">Total</th><th class="text-end">Obtained</th><th class="text-center">Grade</th><th class="text-end">GPA</th></tr>
+                                                        <tr><th>@L["Subject"]</th><th>@L["Code"]</th><th class="text-end">@L["Total"]</th><th class="text-end">@L["Obtained"]</th><th class="text-center">@L["Grade"]</th><th class="text-end">@L["GPA"]</th></tr>
                                                     </thead>
                                                     <tbody>
                                                         @foreach (var s in r.CurrentExamDetails)
@@ -817,8 +817,8 @@
                                     <thead class="bg-navy-blue">
                                         <tr>
                                             <td>#</td>
-                                            <td>Activity Date</td>
-                                            <td>Activity Status</td>
+                                            <td>@L["Activity Date"]</td>
+                                            <td>@L["Activity Status"]</td>
                                         </tr>
                                     </thead>
                                     <tbody>

@@ -24,22 +24,22 @@
                     </th>
 
                     <th>
-                        Academic Class
+                        @L["Academic Class"]
                     </th>
                     <th>
-                        Academic Session
+                        @L["Academic Session"]
                     </th>
                     <th>
                         @Html.DisplayNameFor(model => model.Amount)
                     </th>
                     <th>
-                        Created By
+                        @L["Created By"]
                     </th>
                     <th>
-                        Updated By
+                        @L["Updated By"]
                     </th>
                     <th>
-                        <a class="p-2 btn-sm btn-warning btn-round" asp-action="Create"><i class="fa fa-plus"></i> Add</a>
+                        <a class="p-2 btn-sm btn-warning btn-round" asp-action="Create"><i class="fa fa-plus"></i> @L["Add"]</a>
                     </th>
                 </tr>
             </thead>
@@ -100,11 +100,11 @@
 <div class="row">
     <table class="table">
         <tr>
-            <td>Last Edited BY: </td>
+            <td>@L["Last Edited BY:"] </td>
             <td></td>
         </tr>
         <tr>
-            <td>Last Edited Date: </td>
+            <td>@L["Last Edited Date:"] </td>
             <td></td>
         </tr>
     </table>

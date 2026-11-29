@@ -14,27 +14,27 @@
     <div class="col-md-4 m-3">
         <fieldset style="border: 1px solid" class="p-3">
             <legend  class="float-none w-auto text-primary px-2"
-                        style="font-size: 1.1rem; position: relative;" style="width:fit-content">Select month and class</legend>
+                        style="font-size: 1.1rem; position: relative;" style="width:fit-content">@L["Select month and class"]</legend>
             <form asp-action="attendanceReport" method="post">
                 <div class="form-group row">
-                    <label class="col-md-3">Select Month</label>
+                    <label class="col-md-3">@L["Select Month"]</label>
                     <div class="col-md-9">
                         <select asp-items="ViewBag.Monthlist" name="monthId" class="form-control" required>
-                            <option selected disabled>Select a month</option>
+                            <option selected disabled>@L["Select a month"]</option>
                         </select>
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-md-3">Academic Class</label>
+                    <label class="col-md-3">@L["Academic Class"]</label>
                     <div class="col-md-9">
                         <select asp-items="ViewBag.AcademicClasslist" name="classId" class="form-control" required>
-                            <option selected disabled>Select a Class</option>
+                            <option selected disabled>@L["Select a Class"]</option>
                         </select>
                     </div>
                 </div>
                 <div class="form-group row">
                     <div class="col-md-2 offset-9 offset-sm-6">
-                        <input class="btn btn-info" type="submit" value="Get Report" />
+                        <input class="btn btn-info" type="submit" value="@L["Get Report"]" />
                     </div>
                 </div>
             </form>
@@ -75,8 +75,8 @@
                                 </td>
                             </tr>
                             <tr class="bg-blue-sky  table-borderless">
-                                <td>Roll</td>
-                                <td>Student Name</td>
+                                <td>@L["Roll"]</td>
+                                <td>@L["Student Name"]</td>
                                 @if (ViewBag.daysInMonth != null)
                                 {                                    
                                     for (int i = 1; i <= ViewBag.daysInMonth; i++)
@@ -105,7 +105,7 @@
                                         }
                                     }
                                 }
-                                <td>Total</td>
+                                <td>@L["Total"]</td>
                                 <td>%</td>
                             </tr>
                         </thead>
@@ -156,8 +156,8 @@
             <div class="row">
                 <div class="col-md-10 p-2">
                     <p class="lead">
-                        <button id="csv" class="btn btn-info">TO CSV</button>
-                        <button id="pdf" class="btn btn-danger">TO PDF</button>
+                        <button id="csv" class="btn btn-info">@L["TO CSV"]</button>
+                        <button id="pdf" class="btn btn-danger">@L["TO PDF"]</button>
                     </p>
                 </div>
             </div>

@@ -12,7 +12,7 @@
             <div class="form-group row">
                 <label asp-for="Name" class="control-label col-form-label text-right col-md-3"></label>
                 <div class="col-md-9">
-                    <input asp-for="Name" class="form-control" placeholder="Main Gate, Library..." />
+                    <input asp-for="Name" class="form-control" placeholder="@L["Main Gate, Library..."]" />
                     <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
             </div>
@@ -22,7 +22,7 @@
                     <input asp-for="IPAddress" class="form-control" placeholder="192.168.1.201" />
                     <span asp-validation-for="IPAddress" class="text-danger"></span>
                 </div>
-                <label asp-for="Port" class="control-label col-form-label text-right col-md-1">Port</label>
+                <label asp-for="Port" class="control-label col-form-label text-right col-md-1">@L["Port"]</label>
                 <div class="col-md-3">
                     <input asp-for="Port" class="form-control" />
                     <span asp-validation-for="Port" class="text-danger"></span>
@@ -38,7 +38,7 @@
             <div class="form-group row">
                 <label asp-for="Model" class="control-label col-form-label text-right col-md-3"></label>
                 <div class="col-md-4">
-                    <input asp-for="Model" class="form-control" placeholder="K40, K50A..." />
+                    <input asp-for="Model" class="form-control" placeholder="@L["K40, K50A..."]" />
                     <span asp-validation-for="Model" class="text-danger"></span>
                 </div>
                 <label asp-for="Brand" class="control-label col-form-label text-right col-md-2"></label>

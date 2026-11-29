@@ -27,23 +27,23 @@
 
 <div class="card shadow-sm mb-3">
     <div class="card-header d-flex align-items-center justify-content-between flex-wrap">
-        <h5 class="mb-0"><i class="fa fa-users mr-2"></i> Students</h5>
+        <h5 class="mb-0"><i class="fa fa-users mr-2"></i> @L["Students"]</h5>
         <div class="d-flex align-items-center flex-wrap">
             <button type="button" id="toggleFilters" class="btn btn-outline-primary btn-sm mr-2"
                     data-bs-toggle="collapse" data-toggle="collapse"
                     data-bs-target="#studentFilters" data-target="#studentFilters"
                     aria-expanded="@(hasExplicitFilters ? "true" : "false")" aria-controls="studentFilters">
-                <i class="fa fa-filter"></i> Filters
+                <i class="fa fa-filter"></i> @L["Filters"]
                 <span class="badge bg-primary" id="activeFilterCount" style="margin-left:4px;display:none;"></span>
             </button>
             <div class="btn-group btn-group-sm">
-                <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i> Add Student</a>
+                <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i> @L["Add Student"]</a>
                 <a asp-action="BulkUpload" class="btn btn-outline-secondary"
-                   title="Import many students from a CSV or Excel file"><i class="fa fa-upload"></i> Bulk Upload</a>
+                   title="@L["Import many students from a CSV or Excel file"]"><i class="fa fa-upload"></i> @L["Bulk Upload"]</a>
                 <button type="button" id="openExportBtn" class="btn btn-success"
-                        title="Choose columns and format, then download the filtered list"><i class="fa fa-file-excel"></i> Export</button>
+                        title="@L["Choose columns and format, then download the filtered list"]"><i class="fa fa-file-excel"></i> @L["Export"]</button>
                 <a id="openIdCardsBtn" class="btn btn-info" target="_blank"
-                   title="Generate printable ID cards for the filtered students"><i class="fa fa-id-card"></i> ID Cards</a>
+                   title="@L["Generate printable ID cards for the filtered students"]"><i class="fa fa-id-card"></i> @L["ID Cards"]</a>
             </div>
         </div>
     </div>
@@ -52,44 +52,44 @@
         <div class="card-body py-2">
             <div class="row g-2 align-items-end">
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6 mb-2">
-                    <label for="aAcademicSessionId" class="form-label mb-0 small text-muted">Session</label>
+                    <label for="aAcademicSessionId" class="form-label mb-0 small text-muted">@L["Session"]</label>
                     <select class="form-control form-control-sm filter-select" name="AcademicSessionId" id="aAcademicSessionId"
                             asp-items="@ViewBag.academicSessionId"></select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6 mb-2">
-                    <label for="aAcademicClassId" class="form-label mb-0 small text-muted">Class</label>
+                    <label for="aAcademicClassId" class="form-label mb-0 small text-muted">@L["Class"]</label>
                     <select class="form-control form-control-sm filter-select" name="AcademicClassId" id="aAcademicClassId"
                             asp-items="@ViewBag.academicClassId">
-                        <option value="">All</option>
+                        <option value="">@L["All"]</option>
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6 mb-2">
-                    <label for="aAcademicSectionId" class="form-label mb-0 small text-muted">Section</label>
+                    <label for="aAcademicSectionId" class="form-label mb-0 small text-muted">@L["Section"]</label>
                     <select class="form-control form-control-sm filter-select" id="aAcademicSectionId" name="AcademicSectionId"
                             asp-items="ViewBag.SectionList">
-                        <option value="">All</option>
+                        <option value="">@L["All"]</option>
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6 mb-2">
-                    <label for="aCategoryId" class="form-label mb-0 small text-muted">Category</label>
+                    <label for="aCategoryId" class="form-label mb-0 small text-muted">@L["Category"]</label>
                     <select class="form-control form-control-sm filter-select" id="aCategoryId" name="aCategory" asp-items="ViewBag.aCategory">
-                        <option value="">All</option>
+                        <option value="">@L["All"]</option>
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6 mb-2">
-                    <label for="aStatusType" class="form-label mb-0 small text-muted">Status</label>
+                    <label for="aStatusType" class="form-label mb-0 small text-muted">@L["Status"]</label>
                     <select class="form-control form-control-sm filter-select" name="aStatus" id="aStatusType" asp-items="ViewBag.aStatus">
                         <option value="">Active &amp; Inactive</option>
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-12 mb-2">
-                    <label for="nameRoll" class="form-label mb-0 small text-muted">Keyword</label>
+                    <label for="nameRoll" class="form-label mb-0 small text-muted">@L["Keyword"]</label>
                     <input type="text" class="form-control form-control-sm" id="nameRoll"
-                           placeholder="Name / Roll / ID / Phone" value="@selSearch">
+                           placeholder="@L["Name / Roll / ID / Phone"]" value="@selSearch">
                 </div>
                 <div class="col-12 col-lg-auto mb-2 d-flex align-items-center">
-                    <button type="button" class="btn btn-primary btn-sm mr-2" id="findButton"><i class="fa fa-search"></i> Find</button>
-                    <a class="btn btn-outline-warning btn-sm" asp-action="Index" asp-route-reset="true"><i class="fa fa-undo"></i> Reset</a>
+                    <button type="button" class="btn btn-primary btn-sm mr-2" id="findButton"><i class="fa fa-search"></i> @L["Find"]</button>
+                    <a class="btn btn-outline-warning btn-sm" asp-action="Index" asp-route-reset="true"><i class="fa fa-undo"></i> @L["Reset"]</a>
                 </div>
             </div>
         </div>
@@ -102,19 +102,19 @@
             <table class="table table-hover table-striped table-bordered align-middle w-100" id="studentsTable">
                 <thead class="table-dark">
                     <tr>
-                        <th>Photo</th>
-                        <th>Unique ID</th>
-                        <th>Roll</th>
-                        <th>Name</th>
+                        <th>@L["Photo"]</th>
+                        <th>@L["Unique ID"]</th>
+                        <th>@L["Roll"]</th>
+                        <th>@L["Name"]</th>
                         <th>নাম</th>
-                        <th>Class</th>
-                        <th>Section</th>
-                        <th>Student Phone</th>
-                        <th>Guardian Phone</th>
-                        <th>Session</th>
-                        <th>Gender</th>
-                        <th>Status</th>
-                        <th class="text-nowrap">Actions</th>
+                        <th>@L["Class"]</th>
+                        <th>@L["Section"]</th>
+                        <th>@L["Student Phone"]</th>
+                        <th>@L["Guardian Phone"]</th>
+                        <th>@L["Session"]</th>
+                        <th>@L["Gender"]</th>
+                        <th>@L["Status"]</th>
+                        <th class="text-nowrap">@L["Actions"]</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
@@ -128,9 +128,9 @@
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-navy-blue text-light">
-                <h5 class="modal-title" id="exportModalLabel"><i class="fa fa-file-excel"></i> Export Students</h5>
+                <h5 class="modal-title" id="exportModalLabel"><i class="fa fa-file-excel"></i> @L["Export Students"]</h5>
                 <button type="button" class="close text-light" style="background:none;border:0;font-size:1.5rem;line-height:1;"
-                        data-bs-dismiss="modal" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        data-bs-dismiss="modal" data-dismiss="modal" aria-label="@L["Close"]"><span aria-hidden="true">&times;</span></button>
             </div>
             <div class="modal-body">
                 <p class="text-muted mb-2">
@@ -139,14 +139,14 @@
                 </p>
                 <div class="d-flex align-items-center mb-2">
                     <div class="btn-group btn-group-sm mr-3">
-                        <button type="button" class="btn btn-outline-primary" id="exportSelectAll">Select all</button>
-                        <button type="button" class="btn btn-outline-secondary" id="exportClear">Clear</button>
+                        <button type="button" class="btn btn-outline-primary" id="exportSelectAll">@L["Select all"]</button>
+                        <button type="button" class="btn btn-outline-secondary" id="exportClear">@L["Clear"]</button>
                     </div>
                     <div class="ml-auto">
-                        <label class="mr-2 mb-0"><strong>Format:</strong></label>
-                        <label class="mr-2 mb-0"><input type="radio" name="exportFormat" value="csv" checked> CSV</label>
-                        <label class="mr-2 mb-0"><input type="radio" name="exportFormat" value="xlsx"> Excel (.xlsx)</label>
-                        <label class="mb-0"><input type="radio" name="exportFormat" value="pdf"> PDF</label>
+                        <label class="mr-2 mb-0"><strong>@L["Format:"]</strong></label>
+                        <label class="mr-2 mb-0"><input type="radio" name="exportFormat" value="csv" checked> @L["CSV"]</label>
+                        <label class="mr-2 mb-0"><input type="radio" name="exportFormat" value="xlsx"> @L["Excel (.xlsx)"]</label>
+                        <label class="mb-0"><input type="radio" name="exportFormat" value="pdf"> @L["PDF"]</label>
                     </div>
                 </div>
                 <div class="row">
@@ -169,9 +169,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <span class="mr-auto text-muted small"><span id="exportSelectedCount">0</span> column(s) selected</span>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-success" id="doExportBtn"><i class="fa fa-download"></i> Download</button>
+                <span class="mr-auto text-muted small"><span id="exportSelectedCount">0</span> @L["column(s) selected"]</span>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-dismiss="modal">@L["Cancel"]</button>
+                <button type="button" class="btn btn-success" id="doExportBtn"><i class="fa fa-download"></i> @L["Download"]</button>
             </div>
         </div>
     </div>

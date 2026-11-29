@@ -13,15 +13,15 @@
                 </div>
                 <div class="card-body">
                     <dl class="row small mb-3">
-                        <dt class="col-4">User Name</dt><dd class="col-8">@Model.UserName</dd>
-                        <dt class="col-4">Type</dt><dd class="col-8">@Model.UserType</dd>
+                        <dt class="col-4">@L["User Name"]</dt><dd class="col-8">@Model.UserName</dd>
+                        <dt class="col-4">@L["Type"]</dt><dd class="col-8">@Model.UserType</dd>
                         @if (!string.IsNullOrEmpty(Model.Email))
                         {
-                            <dt class="col-4">Email</dt><dd class="col-8">@Model.Email</dd>
+                            <dt class="col-4">@L["Email"]</dt><dd class="col-8">@Model.Email</dd>
                         }
                         @if (!string.IsNullOrEmpty(Model.PhoneNumber))
                         {
-                            <dt class="col-4">Phone</dt><dd class="col-8">@Model.PhoneNumber</dd>
+                            <dt class="col-4">@L["Phone"]</dt><dd class="col-8">@Model.PhoneNumber</dd>
                         }
                     </dl>
 
@@ -37,10 +37,10 @@
                             <label asp-for="NewPassword" class="form-label"></label>
                             <div class="input-group">
                                 <input asp-for="NewPassword" class="form-control" autocomplete="new-password" autofocus />
-                                <button type="button" class="btn btn-outline-secondary" id="togglePw" aria-label="Show password">Show</button>
-                                <button type="button" class="btn btn-outline-secondary" id="generatePw">Generate</button>
+                                <button type="button" class="btn btn-outline-secondary" id="togglePw" aria-label="@L["Show password"]">@L["Show"]</button>
+                                <button type="button" class="btn btn-outline-secondary" id="generatePw">@L["Generate"]</button>
                             </div>
-                            <small class="text-muted">At least 5 characters.</small>
+                            <small class="text-muted">@L["At least 5 characters."]</small>
                             <span asp-validation-for="NewPassword" class="text-danger d-block"></span>
                         </div>
 
@@ -51,18 +51,18 @@
                         </div>
 
                         <div class="alert alert-info small" id="generatedNote" style="display:none">
-                            Generated password: <strong id="generatedValue" class="font-monospace"></strong>
-                            <button type="button" class="btn btn-sm btn-link p-0 ms-2 ml-2" id="copyPw">Copy</button>
-                            <div>Note it down or copy it now; it is not shown again after saving.</div>
+                            @L["Generated password:"] <strong id="generatedValue" class="font-monospace"></strong>
+                            <button type="button" class="btn btn-sm btn-link p-0 ms-2 ml-2" id="copyPw">@L["Copy"]</button>
+                            <div>@L["Note it down or copy it now; it is not shown again after saving."]</div>
                         </div>
 
                         <p class="small text-muted">
-                            The user's old password stops working as soon as you save. Tell them the new password in person or by phone.
+                            @L["The user's old password stops working as soon as you save. Tell them the new password in person or by phone."]
                         </p>
 
                         <div class="d-flex justify-content-between">
-                            <a asp-action="Index" asp-route-search="@Model.Search" asp-route-type="@Model.Type" asp-route-page="@Model.Page" asp-route-pageSize="@Model.PageSize" class="btn btn-outline-secondary">Cancel</a>
-                            <button type="submit" class="btn btn-warning">Save New Password</button>
+                            <a asp-action="Index" asp-route-search="@Model.Search" asp-route-type="@Model.Type" asp-route-page="@Model.Page" asp-route-pageSize="@Model.PageSize" class="btn btn-outline-secondary">@L["Cancel"]</a>
+                            <button type="submit" class="btn btn-warning">@L["Save New Password"]</button>
                         </div>
                     </form>
                 </div>

@@ -31,24 +31,24 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Subject</td>
+                        <td>@L["Subject"]</td>
                         <td>:</td>
                         <td>@Model.AcademicSubject.SubjectName (@Model.AcademicSubject.SubjectCode)</td>
                     </tr>
                     <tr>
-                        <td>Exam Category</td>
+                        <td>@L["Exam Category"]</td>
                         <td>:</td>
                         <td>@Model.ExamCategory</td>
                     </tr>
                     <tr>
-                        <td>Class</td>
+                        <td>@L["Class"]</td>
                         <td>:</td>
                         <td>
                             @Model.AcademicClass.Name
                             (
                             @if (Model.AcademicSection == null)
                             {
-                                <span>All Section</span>
+                                <span>@L["All Section"]</span>
                             }
                             else
                             {
@@ -58,27 +58,27 @@
                         </td>
                     </tr>
                     <tr>
-                        <td>Session</td>
+                        <td>@L["Session"]</td>
                         <td>:</td>
                         <td>@Model.AcademicExamGroup.AcademicSession.Name</td>
                     </tr>
                     <tr>
-                        <td>Month</td>
+                        <td>@L["Month"]</td>
                         <td>:</td>
                         <td>@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(@Model.AcademicExamGroup.ExamMonthId)</td>
                     </tr>
                     <tr>
-                        <td>Students</td>
+                        <td>@L["Students"]</td>
                         <td>:</td>
                         <td>@Model.AcademicExamDetails.Count()</td>
                     </tr>
                     <tr>
-                        <td>Teacher</td>
+                        <td>@L["Teacher"]</td>
                         <td>:</td>
                         <td>@Model.Employee.EmployeeName</td>
                     </tr>
                     <tr>
-                        <td>Total Marks</td>
+                        <td>@L["Total Marks"]</td>
                         <td>:</td>
                         <td>@Model.TotalMarks</td>
                     </tr>
@@ -87,13 +87,13 @@
         </fieldset>
         <div class="row">
             <span class="wall text-center">
-                <button class="btn btn-block btn-info" data-bs-toggle="modal" data-bs-target=".addStudentModal">Add Student</button>
+                <button class="btn btn-block btn-info" data-bs-toggle="modal" data-bs-target=".addStudentModal">@L["Add Student"]</button>
             </span>
         </div>
         <div class="row mt-1">
             <span class="wall text-center">
                 <a class="btn btn-block btn-success" asp-action="ExportMarkEntrySheet" asp-route-id="@Model.Id" target="_blank">
-                    <i class="fa fa-download"></i> Export Mark Entry Sheet
+                    <i class="fa fa-download"></i> @L["Export Mark Entry Sheet"]
                 </a>
             </span>
         </div>
@@ -101,7 +101,7 @@
             <div class="col-md-12 text-center">
                 <div class="card">
                     <div class="card-header">
-                        <span class="card-title h4">Question Image</span>
+                        <span class="card-title h4">@L["Question Image"]</span>
                     </div>
                     <div class="card-body">
                         @*<img src="~/Images/Question/q_1_21__37_0.jpg" class="img-fluid" alt="Alternate Text" />*@
@@ -111,14 +111,14 @@
         </div>
         <div class="row">
             <div class="col-md-12 text-center mh-100">
-                <a class="btn btn-info btn-sm" asp-action="Index" asp-controller="AcademicExams">Back to Exam List</a>
+                <a class="btn btn-info btn-sm" asp-action="Index" asp-controller="AcademicExams">@L["Back to Exam List"]</a>
             </div>
         </div>
     </div>
     <div class="col-md-8 p-2">
         <div class="row">
             <div class="col-md-12 text-center">
-                <h3 class="well well-sm bg-info text-light">Mark Distribution <span class="text-danger">@examLocked</span></h3>
+                <h3 class="well well-sm bg-info text-light">@L["Mark Distribution"] <span class="text-danger">@examLocked</span></h3>
             </div>
         </div>
         
@@ -127,10 +127,10 @@
                 <div class="custom-control custom-switch">
                     <input type="checkbox" class="custom-control-input" id="mergeModeToggle" onchange="toggleMergeMode()" />
                     <label class="custom-control-label" for="mergeModeToggle">
-                        <strong>Merge Mode</strong> - Show all sections together (same Session, Class, Subject, Exam Type)
+                        <strong>@L["Merge Mode"]</strong> - Show all sections together (same Session, Class, Subject, Exam Type)
                     </label>
                 </div>
-                <small class="text-muted">Enable to input marks for all sections of the same exam at once</small>
+                <small class="text-muted">@L["Enable to input marks for all sections of the same exam at once"]</small>
             </div>
         </div>
         
@@ -138,7 +138,7 @@
             <div class="col-md-12">
                 <div class="card bg-light">
                     <div class="card-body p-2">
-                        <h5 class="card-title">OCR Mark Import</h5>
+                        <h5 class="card-title">@L["OCR Mark Import"]</h5>
                         <p class="card-text small mb-2">Upload an image of handwritten marksheet to auto-fill marks. Expected format: ClassRoll | CQ | MCQ | Prac columns</p>
                         <div class="row align-items-center">
                             <div class="col-md-4">
@@ -152,7 +152,7 @@
                                 </select>
                             </div>
                             <div class="col-md-3">
-                                <button type="button" class="btn btn-primary btn-sm" id="processOcrBtn" onclick="processOCRImage()">Process OCR</button>
+                                <button type="button" class="btn btn-primary btn-sm" id="processOcrBtn" onclick="processOCRImage()">@L["Process OCR"]</button>
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -173,12 +173,12 @@
                 <thead class="table-info font-weight-bolder">
                     <tr>
                         <td>#</td>
-                        <td>Class Roll</td>
-                        <td>Student Name</td>
-                        <td>Marks</td>
-                        <td>Is Present</td>
-                        <td>Remarks</td>
-                        <td>Updated by</td>
+                        <td>@L["Class Roll"]</td>
+                        <td>@L["Student Name"]</td>
+                        <td>@L["Marks"]</td>
+                        <td>@L["Is Present"]</td>
+                        <td>@L["Remarks"]</td>
+                        <td>@L["Updated by"]</td>
                         <td>
                             <i class="fa fa-edit"></i>
                         </td>
@@ -210,11 +210,11 @@
                                 <label class="switch m-0">
                                     @if (Model.Status)
                                     {
-                                        <input disabled asp-for="AcademicExamDetails[detailId].Status" title="Is Present" />
+                                        <input disabled asp-for="AcademicExamDetails[detailId].Status" title="@L["Is Present"]" />
                                     }
                                     else
                                     {
-                                        <input asp-for="AcademicExamDetails[detailId].Status" title="Is Present" />
+                                        <input asp-for="AcademicExamDetails[detailId].Status" title="@L["Is Present"]" />
                                     }
                                     <span class="slider round"></span>
                                 </label>
@@ -222,18 +222,18 @@
                             <td style="padding:0px">
                                 @if (Model.Status)
                                 {
-                                    <input disabled asp-for="AcademicExamDetails[detailId].Remarks" placeholder="write here if any comment" style="width:100%;height:30px;text-align:left;border:none" />
+                                    <input disabled asp-for="AcademicExamDetails[detailId].Remarks" placeholder="@L["write here if any comment"]" style="width:100%;height:30px;text-align:left;border:none" />
                                 }
                                 else
                                 {
-                                    <input asp-for="AcademicExamDetails[detailId].Remarks" placeholder="write here if any comment" style="width:100%;height:30px;text-align:left;border:none" />
+                                    <input asp-for="AcademicExamDetails[detailId].Remarks" placeholder="@L["write here if any comment"]" style="width:100%;height:30px;text-align:left;border:none" />
                                 }
                             </td>
                             <td>
                                 @updatedBy
                             </td>
                             <td>
-                                <i class="fa fa-trash text-danger btn-sm btn p-0 m-0" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete From this exam list" data-examDetailId="@Model.AcademicExamDetails[detailId].Id" onclick="confirmDelete(this)"></i>
+                                <i class="fa fa-trash text-danger btn-sm btn p-0 m-0" data-bs-toggle="tooltip" data-bs-placement="top" title="@L["Delete From this exam list"]" data-examDetailId="@Model.AcademicExamDetails[detailId].Id" onclick="confirmDelete(this)"></i>
                             </td>
                         </tr>
                         detailId++;
@@ -245,11 +245,11 @@
                 <div class="col-md-12 text-center">
                     @if (Model.Status)
                     {
-                        <input disabled class="btn btn-info" type="submit" value="Submit" />
+                        <input disabled class="btn btn-info" type="submit" value="@L["Submit"]" />
                     }
                     else
                     {
-                        <input class="btn btn-info" type="submit" value="Submit" onclick="submitForm()" />
+                        <input class="btn btn-info" type="submit" value="@L["Submit"]" onclick="submitForm()" />
                     }
                 </div>
             </div>
@@ -263,13 +263,13 @@
         <div class="modal-content">
             <div class="card">
                 <div class="card-header text-center">
-                    <span class="card-title">Add Student in the <span class="h6"> @Model.AcademicSubject.SubjectName (@Model.AcademicSubject.SubjectCode)</span></span>
+                    <span class="card-title">@L["Add Student in the"] <span class="h6"> @Model.AcademicSubject.SubjectName (@Model.AcademicSubject.SubjectCode)</span></span>
                 </div>
                 <div class="card-body">
                     <form  asp-action="AddStudentToExistingExam" asp-controller="AcademicExams" method="post">
                         <input type="hidden" name="AcademicExamId" value="@Model.Id" />
                         <div class="form-group row">
-                            <label for="" class="col-sm-3 col-form-label text-right">Student</label>
+                            <label for="" class="col-sm-3 col-form-label text-right">@L["Student"]</label>
                             <div class="col-sm-9">
                                 <select class="form-control select2" name="StudentId">
                                     <option value="">-Select Student-</option>
@@ -284,21 +284,21 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-form-label col-sm-3 text-right">Marks</label>
+                            <label class="col-form-label col-sm-3 text-right">@L["Marks"]</label>
                             <div class="col-sm-9">
                                 <input type="number" class="form-control"  name="ObtainMarks" max="@Model.TotalMarks" inputmode="numeric" pattern="[0-9]*" placeholder="0"/>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-form-label col-sm-3 text-right">Remarks</label>
+                            <label class="col-form-label col-sm-3 text-right">@L["Remarks"]</label>
                             <div class="col-sm-9">
                                 <input type="text" class="form-control" name="Remarks"/>
                             </div>
                         </div>
                         <div class="form-group row">
                             <div class="col-sm-12 text-right">
-                                <button type="submit" class="btn btn-primary">Submit</button>
-                                <button type="button" class="btn btn-success" onclick="addAllStudents(this)">Add All Students</button>
+                                <button type="submit" class="btn btn-primary">@L["Submit"]</button>
+                                <button type="button" class="btn btn-success" onclick="addAllStudents(this)">@L["Add All Students"]</button>
                             </div>
                         </div>
                         <div id="bulkResult" class="mt-2" style="display:none;"></div>

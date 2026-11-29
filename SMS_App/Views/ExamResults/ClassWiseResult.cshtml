@@ -43,7 +43,7 @@
     <div class="col-12">
         <form asp-action="ClassWiseResult" asp-controller="ExamResults" method="post" id="searchForm">
             <select class="form-control d-inline-block" name="sessionId" id="sessionId" style="width: 180px; vertical-align: middle;" required>
-                <option value="" selected disabled>Session</option>
+                <option value="" selected disabled>@L["Session"]</option>
                 @if (ViewBag.SessionList != null)
                 {
                     @foreach (var item in (SelectList)ViewBag.SessionList)
@@ -53,7 +53,7 @@
                 }
             </select>
             <select class="form-control d-inline-block" name="examGroupId" id="examGroupId" style="width: 240px; vertical-align: middle;" required>
-                <option value="" selected disabled>Exam Group</option>
+                <option value="" selected disabled>@L["Exam Group"]</option>
                 @if (ViewBag.ExamGroupList != null)
                 {
                     @foreach (var item in (SelectList)ViewBag.ExamGroupList)
@@ -63,7 +63,7 @@
                 }
             </select>
             <select class="form-control d-inline-block" name="classId" id="AcademicClassId" style="width: 160px; vertical-align: middle;" required>
-                <option value="" selected disabled>Class</option>
+                <option value="" selected disabled>@L["Class"]</option>
                 @if (ViewBag.AcademicClassList != null)
                 {
                     @foreach (var item in (SelectList)ViewBag.AcademicClassList)
@@ -73,7 +73,7 @@
                 }
             </select>
             <select class="form-control d-inline-block" name="sectionId" id="sectionId" style="width: 160px; vertical-align: middle;">
-                <option value="">Section</option>
+                <option value="">@L["Section"]</option>
                 @if (ViewBag.SectionList != null)
                 {
                     @foreach (var item in (SelectList)ViewBag.SectionList)
@@ -87,8 +87,8 @@
             </button>
             @if (ViewBag.IsLoading == true)
             {
-                <a style="display:none" class="btn btn-success processResultBtn" asp-controller="ExamResults" asp-action="ProcessResult" asp-route-classId="ViewBag.classId" data-classId="ViewBag.classId" asp-route-groupId="ViewBag.examGroupId" data-groupId="ViewBag.examGroupId" onclick="showLoadingImage()">Process</a>
-                <a style="display:none" class="btn btn-danger deleteResultBtn" asp-controller="ExamResults" asp-action="DeleteResult" asp-route-classId="ViewBag.classId" data-classId="ViewBag.classId" asp-route-groupId="ViewBag.examGroupId" data-groupId="ViewBag.examGroupId" onclick="showLoadingImage()">Delete</a>
+                <a style="display:none" class="btn btn-success processResultBtn" asp-controller="ExamResults" asp-action="ProcessResult" asp-route-classId="ViewBag.classId" data-classId="ViewBag.classId" asp-route-groupId="ViewBag.examGroupId" data-groupId="ViewBag.examGroupId" onclick="showLoadingImage()">@L["Process"]</a>
+                <a style="display:none" class="btn btn-danger deleteResultBtn" asp-controller="ExamResults" asp-action="DeleteResult" asp-route-classId="ViewBag.classId" data-classId="ViewBag.classId" asp-route-groupId="ViewBag.examGroupId" data-groupId="ViewBag.examGroupId" onclick="showLoadingImage()">@L["Delete"]</a>
             }
         </form>
     </div>
@@ -120,8 +120,8 @@
                         {
                             <tr class="table-info align-middle" id="headerTr">
                                 <th class="align-middle">#</th>
-                                <th class="align-middle">Class Roll</th>
-                                <th class="align-middle">Student Name</th>
+                                <th class="align-middle">@L["Class Roll"]</th>
+                                <th class="align-middle">@L["Student Name"]</th>
                                 @foreach (var exDetail in exam.ExaminationResultDetailsVMs)
                                 {
                                     <th class="p-0 m-0">
@@ -130,24 +130,24 @@
                                                 <td colspan="3" class="text-nowrap text-center">@exDetail.SubjectName <br />(Highest @exDetail.HighestObtainMark of @exDetail.ExamMarks)</td>
                                             </tr>
                                             <tr>
-                                                <td>Marks</td>
-                                                <td>GPA</td>
-                                                <td>Grade</td>
+                                                <td>@L["Marks"]</td>
+                                                <td>@L["GPA"]</td>
+                                                <td>@L["Grade"]</td>
                                             </tr>
                                         </table>
                                     </th>
                                 }
-                                <th class="align-middle">Total Marks   </th>
-                                <th class="align-middle">CGPA  </th>
-                                <th class="align-middle">Grade  </th>
-                                <th class="align-middle">Status  </th>
-                                <th class="align-middle">Fail/s  </th>
-                                <th class="align-middle">Attendance %  </th>
-                                <th class="align-middle">Rank  </th>
-                                <th class="align-middle">Previous Rank  </th>
-                                <th class="align-middle">Gender  </th>
-                                <th class="align-middle">Phone 1 </th>
-                                <th class="align-middle">Phone 2 </th>
+                                <th class="align-middle">@L["Total Marks"]   </th>
+                                <th class="align-middle">@L["CGPA"]  </th>
+                                <th class="align-middle">@L["Grade"]  </th>
+                                <th class="align-middle">@L["Status"]  </th>
+                                <th class="align-middle">@L["Fail/s"]  </th>
+                                <th class="align-middle">@L["Attendance %"]  </th>
+                                <th class="align-middle">@L["Rank"]  </th>
+                                <th class="align-middle">@L["Previous Rank"]  </th>
+                                <th class="align-middle">@L["Gender"]  </th>
+                                <th class="align-middle">@L["Phone 1"] </th>
+                                <th class="align-middle">@L["Phone 2"] </th>
                             </tr>
                         }
                         <tr class="align-middle text-center">

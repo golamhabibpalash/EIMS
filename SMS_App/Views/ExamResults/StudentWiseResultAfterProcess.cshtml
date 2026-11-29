@@ -6,14 +6,14 @@
 <div class="row">
     <div class="col-md-12">
         <div class="well text-center">
-            <h4 class="text-danger">Page is under construction</h4>
+            <h4 class="text-danger">@L["Page is under construction"]</h4>
         </div>
     </div>
 </div>
 <div class="row">
     <div class="col-md-3">
         <fieldset class="border border-info p-2">
-            <legend class="w-auto text-primary">Search Exam for Result</legend>
+            <legend class="w-auto text-primary">@L["Search Exam for Result"]</legend>
             <form method="post">
                 @*<div class="form-group row">
                         <label class="col-md-3 col-form-label">Search Exam</label>
@@ -28,7 +28,7 @@
                     </div>*@
 
                 <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Exam Type</label>
+                    <label class="col-md-4 col-form-label">@L["Exam Type"]</label>
                     <div class="col-md-8">
                         <select id="examTypeId" asp-items="ViewBag.ExamType" class="form-control" onchange="getExamGroup()">
                             <option selected disabled>-Select Exam Type-</option>
@@ -36,7 +36,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Month</label>
+                    <label class="col-md-4 col-form-label">@L["Month"]</label>
                     <div class="col-md-8">
                         <select id="monthId" name="monthId" class="form-control" onchange="getExamGroup()">
                             <option disabled>--Select Month--</option>
@@ -48,7 +48,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Exam Group</label>
+                    <label class="col-md-4 col-form-label">@L["Exam Group"]</label>
                     <div class="col-md-8">
                         <select class="form-control" id="examGroupId" onchange="getExamList()">
                             <option selected disabled>-Select Exam Group-</option>
@@ -56,7 +56,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Academic Class</label>
+                    <label class="col-md-4 col-form-label">@L["Academic Class"]</label>
                     <div class="col-md-8">
                         <select asp-items="ViewBag.ClassList" class="form-control" id="academicClassId" onchange="getExamList()">
                             <option value="value">-Select Class-</option>
@@ -64,7 +64,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Academic Section</label>
+                    <label class="col-md-4 col-form-label">@L["Academic Section"]</label>
                     <div class="col-md-8">
                         <select class="form-control">
                             <option value="value">-Select Section-</option>
@@ -72,7 +72,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Exam/Subject Name</label>
+                    <label class="col-md-4 col-form-label">@L["Exam/Subject Name"]</label>
                     <div class="col-md-8">
                         <select class="form-control" id="academicSubjectId">
                             <option selected disabled>-Select Subject-</option>
@@ -81,7 +81,7 @@
                 </div>
                 <div class="form-group row">
                     <div class="col-md-12 text-md-end">
-                        <span class="btn btn-info btn-sm" id="LoadButton">Show Result</span>
+                        <span class="btn btn-info btn-sm" id="LoadButton">@L["Show Result"]</span>
                     </div>
                 </div>
             </form>
@@ -89,7 +89,7 @@
 
         <div class="row">
             <div class="col-md-12" id="InvalidForm" style="display:none">
-                <div><h2 class="text-danger"> Please Select all the field</h2></div>
+                <div><h2 class="text-danger"> @L["Please Select all the field"]</h2></div>
             </div>
         </div>
     </div>
@@ -101,11 +101,11 @@
             <div class="col-md-12 d-flex justify-content-end">
                 <form asp-controller="Reports" asp-action="SubjectWiseMarkSheet" method="get">
                     <input type="hidden" id="exportExamId" name="examId" />
-                    <div class="btn-group btn-sm mr-2 " role="group" aria-label="First group">
+                    <div class="btn-group btn-sm mr-2 " role="group" aria-label="@L["First group"]">
                         <input type="hidden" name="fileName" value="Subject wise mark sheet" />
-                        <button type="submit" name="reportType" value="pdf" class="btn-sm btn btn-danger" data-toggle="tooltip" title="Export PDF" data-placement="left"><i class="fas fa-file-pdf"></i></button>
-                        <button type="submit" name="reportType" value="xls" class="btn-sm btn btn-success" data-toggle="tooltip" title="Export xls" data-placement="top"><i class="fas fa-file-excel"></i></button>
-                        <button type="submit" name="reportType" value="word" class="btn-sm btn btn-primary" data-toggle="tooltip" title="Export doc" data-placement="top"><i class="fas fa-file-word"></i></button>
+                        <button type="submit" name="reportType" value="pdf" class="btn-sm btn btn-danger" data-toggle="tooltip" title="@L["Export PDF"]" data-placement="left"><i class="fas fa-file-pdf"></i></button>
+                        <button type="submit" name="reportType" value="xls" class="btn-sm btn btn-success" data-toggle="tooltip" title="@L["Export xls"]" data-placement="top"><i class="fas fa-file-excel"></i></button>
+                        <button type="submit" name="reportType" value="word" class="btn-sm btn btn-primary" data-toggle="tooltip" title="@L["Export doc"]" data-placement="top"><i class="fas fa-file-word"></i></button>
                     </div>
                 </form>
             </div>
@@ -113,7 +113,7 @@
     </div>
     <div class="col-md-9 text-center" id="loading" style="display:none">
         <div class="d-flex justify-content-center h-100 align-content-center align-items-center">
-            <h2 class="text-danger"><span class="spinner-border" role="status" aria-hidden="true"></span> Please wait while the data is loading...</h2>
+            <h2 class="text-danger"><span class="spinner-border" role="status" aria-hidden="true"></span> @L["Please wait while the data is loading..."]</h2>
         </div>
     </div>
 </div>

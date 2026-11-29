@@ -10,7 +10,7 @@
                 <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
                 <div class="mb-3">
                     <label asp-for="ApplicationNo" class="form-label"></label>
-                    <input asp-for="ApplicationNo" class="form-control text-uppercase" placeholder="e.g. ADM-2027-00012" autocomplete="off" />
+                    <input asp-for="ApplicationNo" class="form-control text-uppercase" placeholder="@L["e.g. ADM-2027-00012"]" autocomplete="off" />
                     <span asp-validation-for="ApplicationNo" class="text-danger small"></span>
                 </div>
                 <div class="mb-3">
@@ -18,7 +18,7 @@
                     <input asp-for="MobileNumber" class="form-control" inputmode="tel" placeholder="01XXXXXXXXX" />
                     <span asp-validation-for="MobileNumber" class="text-danger small"></span>
                 </div>
-                <button type="submit" class="btn btn-primary w-100">Check status</button>
+                <button type="submit" class="btn btn-primary w-100">@L["Check status"]</button>
             </form>
         </div></div>
 
@@ -26,7 +26,7 @@
         {
             if (Model.Result == null)
             {
-                <div class="alert alert-warning">No application matches this number and mobile. Please check both and try again.</div>
+                <div class="alert alert-warning">@L["No application matches this number and mobile. Please check both and try again."]</div>
             }
             else
             {
@@ -34,13 +34,13 @@
                 <div class="card adm-card"><div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div>
-                            <div class="small text-muted">Application</div>
+                            <div class="small text-muted">@L["Application"]</div>
                             <div class="fw-semibold">@a.ApplicationNo · @a.AdmissionProgram?.AcademicClass?.Name</div>
                         </div>
                         <span class="badge @AdmissionDisplay.StatusBadge(a.Status)">@AdmissionDisplay.Name(a.Status)</span>
                     </div>
                     <p class="mb-2">@AdmissionDisplay.GuardianNextStep(a)</p>
-                    <p class="small text-muted mb-0">For details, messages from the school and payment, <a asp-controller="AdmissionPortal" asp-action="Login">sign in</a>.</p>
+                    <p class="small text-muted mb-0">For details, messages from the school and payment, <a asp-controller="AdmissionPortal" asp-action="Login">@L["sign in"]</a>.</p>
                 </div></div>
             }
         }

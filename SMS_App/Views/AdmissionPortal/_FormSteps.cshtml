@@ -2,7 +2,7 @@
 @{
     var labels = new[] { "Student", "Guardian & address", "Previous school", "Documents", "Review & submit" };
 }
-<div class="adm-steps mb-3" aria-label="Application progress">
+<div class="adm-steps mb-3" aria-label="@L["Application progress"]">
     @for (var i = 1; i <= labels.Length; i++)
     {
         var css = i == Model.Step ? "current" : (i < Model.Application.CurrentStep ? "done" : "");

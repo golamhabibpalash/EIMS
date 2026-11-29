@@ -11,14 +11,14 @@
     @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
     {
         <a class="btn btn-sm mr-1" asp-action="Edit" asp-route-id="@Model" asp-route-returnUrl="@listReturnUrl" data-toggle="tooltip" data-placement="top"
-            title="Edit"><i class="fas fa-edit text-dark"></i> </a>
+            title="@L["Edit"]"><i class="fas fa-edit text-dark"></i> </a>
     }
     <a class="btn  btn-sm mr-1" asp-action="Details" asp-route-id="@Model" asp-route-returnUrl="@listReturnUrl" data-toggle="tooltip" data-placement="top"
-        title="Details"><i class="fas fa-info-circle text-info"></i> </a>
+        title="@L["Details"]"><i class="fas fa-info-circle text-info"></i> </a>
     @if (User.IsInRole("SuperAdmin"))
     {
         <a class="btn btn-sm " asp-action="Delete" asp-route-id="@Model" asp-route-returnUrl="@listReturnUrl" data-toggle="tooltip" data-placement="right"
-            title="Delete"><i class="fa fa-trash text-danger"></i> </a>
+            title="@L["Delete"]"><i class="fa fa-trash text-danger"></i> </a>
     }
 </div>
 

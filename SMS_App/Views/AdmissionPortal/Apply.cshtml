@@ -23,7 +23,7 @@
     <div class="alert alert-warning">
         <div class="fw-semibold">The school asked for a correction / সংশোধন প্রয়োজন</div>
         <div class="prewrap">@a.CorrectionReason</div>
-        @if (a.CorrectionDeadline.HasValue) { <div class="small mt-1">Please resubmit by <strong>@a.CorrectionDeadline.Value.ToString("dd MMM yyyy")</strong>.</div> }
+        @if (a.CorrectionDeadline.HasValue) { <div class="small mt-1">@L["Please resubmit by"] <strong>@a.CorrectionDeadline.Value.ToString("dd MMM yyyy")</strong>.</div> }
         @foreach (var d in a.Documents.Where(d => d.VerificationStatus == DocumentVerificationStatus.Rejected))
         {
             <div class="small mt-1"><i class="fa fa-file-circle-xmark"></i> @(d.AdmissionDocumentRequirement?.Name ?? d.OriginalFileName): @d.VerificationRemarks</div>
@@ -60,37 +60,37 @@
             <h2 class="h5">Student information / শিক্ষার্থীর তথ্য</h2>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label" for="Form_Name">Student's name (English) <span class="text-danger">*</span></label>
-                    <input asp-for="Form.Name" class="form-control" placeholder="As on the birth registration" />
+                    <label class="form-label" for="Form_Name">@L["Student's name (English)"] <span class="text-danger">*</span></label>
+                    <input asp-for="Form.Name" class="form-control" placeholder="@L["As on the birth registration"]" />
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="Form_NameBangla">Student's name (বাংলা)</label>
                     <input asp-for="Form.NameBangla" class="form-control" />
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label" for="Form_DOB">Date of birth <span class="text-danger">*</span></label>
+                    <label class="form-label" for="Form_DOB">@L["Date of birth"] <span class="text-danger">*</span></label>
                     <input asp-for="Form.DOB" type="date" value="@(f.DOB?.ToString("yyyy-MM-dd"))" max="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" />
                 </div>
                 <div class="col-md-8">
-                    <label class="form-label" for="Form_BirthCertificateNo">Birth registration number <span class="text-danger">*</span></label>
+                    <label class="form-label" for="Form_BirthCertificateNo">@L["Birth registration number"] <span class="text-danger">*</span></label>
                     <input asp-for="Form.BirthCertificateNo" class="form-control" inputmode="numeric" maxlength="17" placeholder="17 digits" />
-                    <div class="form-text">The 17-digit number on the online birth registration certificate.</div>
+                    <div class="form-text">@L["The 17-digit number on the online birth registration certificate."]</div>
                 </div>
                 <div class="col-sm-6 col-md-3">
-                    <label class="form-label" for="Form_GenderId">Gender <span class="text-danger">*</span></label>
-                    <select asp-for="Form.GenderId" asp-items="Model.GenderList" class="form-select"><option value="">Select</option></select>
+                    <label class="form-label" for="Form_GenderId">@L["Gender"] <span class="text-danger">*</span></label>
+                    <select asp-for="Form.GenderId" asp-items="Model.GenderList" class="form-select"><option value="">@L["Select"]</option></select>
                 </div>
                 <div class="col-sm-6 col-md-3">
-                    <label class="form-label" for="Form_ReligionId">Religion <span class="text-danger">*</span></label>
-                    <select asp-for="Form.ReligionId" asp-items="Model.ReligionList" class="form-select"><option value="">Select</option></select>
+                    <label class="form-label" for="Form_ReligionId">@L["Religion"] <span class="text-danger">*</span></label>
+                    <select asp-for="Form.ReligionId" asp-items="Model.ReligionList" class="form-select"><option value="">@L["Select"]</option></select>
                 </div>
                 <div class="col-sm-6 col-md-3">
-                    <label class="form-label" for="Form_NationalityId">Nationality <span class="text-danger">*</span></label>
-                    <select asp-for="Form.NationalityId" asp-items="Model.NationalityList" class="form-select"><option value="">Select</option></select>
+                    <label class="form-label" for="Form_NationalityId">@L["Nationality"] <span class="text-danger">*</span></label>
+                    <select asp-for="Form.NationalityId" asp-items="Model.NationalityList" class="form-select"><option value="">@L["Select"]</option></select>
                 </div>
                 <div class="col-sm-6 col-md-3">
-                    <label class="form-label" for="Form_BloodGroupId">Blood group</label>
-                    <select asp-for="Form.BloodGroupId" asp-items="Model.BloodGroupList" class="form-select"><option value="">Don't know</option></select>
+                    <label class="form-label" for="Form_BloodGroupId">@L["Blood group"]</label>
+                    <select asp-for="Form.BloodGroupId" asp-items="Model.BloodGroupList" class="form-select"><option value="">@L["Don't know"]</option></select>
                 </div>
             </div>
             <partial name="_FormButtons" model="Model" />
@@ -105,7 +105,7 @@ else if (Model.Step == 2)
             <h2 class="h5">Parents / guardian · পিতা-মাতা / অভিভাবক</h2>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label" for="Form_FatherName">Father's name <span class="text-danger">*</span></label>
+                    <label class="form-label" for="Form_FatherName">@L["Father's name"] <span class="text-danger">*</span></label>
                     <input asp-for="Form.FatherName" class="form-control" />
                 </div>
                 <div class="col-md-6">
@@ -113,19 +113,19 @@ else if (Model.Step == 2)
                     <input asp-for="Form.FatherNameBangla" class="form-control" />
                 </div>
                 <div class="col-sm-4">
-                    <label class="form-label" for="Form_FatherOccupation">Occupation</label>
+                    <label class="form-label" for="Form_FatherOccupation">@L["Occupation"]</label>
                     <input asp-for="Form.FatherOccupation" class="form-control" />
                 </div>
                 <div class="col-sm-4">
-                    <label class="form-label" for="Form_FatherPhone">Mobile</label>
+                    <label class="form-label" for="Form_FatherPhone">@L["Mobile"]</label>
                     <input asp-for="Form.FatherPhone" class="form-control" inputmode="tel" placeholder="01XXXXXXXXX" />
                 </div>
                 <div class="col-sm-4">
-                    <label class="form-label" for="Form_FatherNID">NID</label>
+                    <label class="form-label" for="Form_FatherNID">@L["NID"]</label>
                     <input asp-for="Form.FatherNID" class="form-control" inputmode="numeric" />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label" for="Form_MotherName">Mother's name <span class="text-danger">*</span></label>
+                    <label class="form-label" for="Form_MotherName">@L["Mother's name"] <span class="text-danger">*</span></label>
                     <input asp-for="Form.MotherName" class="form-control" />
                 </div>
                 <div class="col-md-6">
@@ -133,24 +133,24 @@ else if (Model.Step == 2)
                     <input asp-for="Form.MotherNameBangla" class="form-control" />
                 </div>
                 <div class="col-sm-4">
-                    <label class="form-label" for="Form_MotherOccupation">Occupation</label>
+                    <label class="form-label" for="Form_MotherOccupation">@L["Occupation"]</label>
                     <input asp-for="Form.MotherOccupation" class="form-control" />
                 </div>
                 <div class="col-sm-4">
-                    <label class="form-label" for="Form_MotherPhone">Mobile</label>
+                    <label class="form-label" for="Form_MotherPhone">@L["Mobile"]</label>
                     <input asp-for="Form.MotherPhone" class="form-control" inputmode="tel" placeholder="01XXXXXXXXX" />
                 </div>
                 <div class="col-sm-4">
-                    <label class="form-label" for="Form_MotherNID">NID</label>
+                    <label class="form-label" for="Form_MotherNID">@L["NID"]</label>
                     <input asp-for="Form.MotherNID" class="form-control" inputmode="numeric" />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label" for="Form_GuardianPhone">Contact mobile for school updates <span class="text-danger">*</span></label>
+                    <label class="form-label" for="Form_GuardianPhone">@L["Contact mobile for school updates"] <span class="text-danger">*</span></label>
                     <input asp-for="Form.GuardianPhone" class="form-control" inputmode="tel" placeholder="01XXXXXXXXX" />
-                    <div class="form-text">SMS updates and the student's login are sent to this number.</div>
+                    <div class="form-text">@L["SMS updates and the student's login are sent to this number."]</div>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label" for="Form_Email">Email (optional)</label>
+                    <label class="form-label" for="Form_Email">@L["Email (optional)"]</label>
                     <input asp-for="Form.Email" type="email" class="form-control" />
                 </div>
             </div>
@@ -169,22 +169,22 @@ else if (Model.Step == 2)
                     {
                         <div class="form-check mb-2">
                             <input class="form-check-input" type="checkbox" id="sameAddress" />
-                            <label class="form-check-label" for="sameAddress">Same as present address</label>
+                            <label class="form-check-label" for="sameAddress">@L["Same as present address"]</label>
                         </div>
                     }
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label" for="Form_@(kind)AddressArea">Village / area / road</label>
+                            <label class="form-label" for="Form_@(kind)AddressArea">@L["Village / area / road"]</label>
                             <input name="Form.@(kind)AddressArea" id="Form_@(kind)AddressArea" value="@(kind == "Present" ? f.PresentAddressArea : f.PermanentAddressArea)" class="form-control" maxlength="200" />
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="Form_@(kind)AddressPO">Post office</label>
+                            <label class="form-label" for="Form_@(kind)AddressPO">@L["Post office"]</label>
                             <input name="Form.@(kind)AddressPO" id="Form_@(kind)AddressPO" value="@(kind == "Present" ? f.PresentAddressPO : f.PermanentAddressPO)" class="form-control" maxlength="100" />
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label" for="Form_@(kind)DivisionId">Division</label>
+                            <label class="form-label" for="Form_@(kind)DivisionId">@L["Division"]</label>
                             <select name="Form.@(kind)DivisionId" id="Form_@(kind)DivisionId" class="form-select js-division" data-selected="@divisionId">
-                                <option value="">Select</option>
+                                <option value="">@L["Select"]</option>
                                 @foreach (var d in Model.DivisionList)
                                 {
                                     <option value="@d.Value" selected="@(d.Value == divisionId?.ToString())">@d.Text</option>
@@ -192,12 +192,12 @@ else if (Model.Step == 2)
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label" for="Form_@(kind)DistrictId">District <span class="text-danger">*</span></label>
-                            <select name="Form.@(kind)DistrictId" id="Form_@(kind)DistrictId" class="form-select js-district" data-selected="@districtId"><option value="">Select</option></select>
+                            <label class="form-label" for="Form_@(kind)DistrictId">@L["District"] <span class="text-danger">*</span></label>
+                            <select name="Form.@(kind)DistrictId" id="Form_@(kind)DistrictId" class="form-select js-district" data-selected="@districtId"><option value="">@L["Select"]</option></select>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label" for="Form_@(kind)UpazilaId">Upazila / thana <span class="text-danger">*</span></label>
-                            <select name="Form.@(kind)UpazilaId" id="Form_@(kind)UpazilaId" class="form-select js-upazila" data-selected="@upazilaId"><option value="">Select</option></select>
+                            <label class="form-label" for="Form_@(kind)UpazilaId">@L["Upazila / thana"] <span class="text-danger">*</span></label>
+                            <select name="Form.@(kind)UpazilaId" id="Form_@(kind)UpazilaId" class="form-select js-upazila" data-selected="@upazilaId"><option value="">@L["Select"]</option></select>
                         </div>
                     </div>
                 </fieldset>
@@ -212,22 +212,22 @@ else if (Model.Step == 3)
         <input type="hidden" name="step" value="3" />
         <div class="card adm-card"><div class="card-body">
             <h2 class="h5">Previous school / পূর্ববর্তী শিক্ষাপ্রতিষ্ঠান</h2>
-            <p class="small text-muted">Leave empty if the child has not been to school before.</p>
+            <p class="small text-muted">@L["Leave empty if the child has not been to school before."]</p>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label" for="Form_PreviousSchool">School name</label>
+                    <label class="form-label" for="Form_PreviousSchool">@L["School name"]</label>
                     <input asp-for="Form.PreviousSchool" class="form-control" />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label" for="Form_PreviousClass">Class completed</label>
-                    <input asp-for="Form.PreviousClass" class="form-control" placeholder="e.g. Class 5" />
+                    <label class="form-label" for="Form_PreviousClass">@L["Class completed"]</label>
+                    <input asp-for="Form.PreviousClass" class="form-control" placeholder="@L["e.g. Class 5"]" />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label" for="Form_PreviousResult">Result</label>
-                    <input asp-for="Form.PreviousResult" class="form-control" placeholder="e.g. GPA 5.00 / Grade A+ / 85%" />
+                    <label class="form-label" for="Form_PreviousResult">@L["Result"]</label>
+                    <input asp-for="Form.PreviousResult" class="form-control" placeholder="@L["e.g. GPA 5.00 / Grade A+ / 85%"]" />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label" for="Form_PreviousGpa">GPA (if any)</label>
+                    <label class="form-label" for="Form_PreviousGpa">@L["GPA (if any)"]</label>
                     <input asp-for="Form.PreviousGpa" type="number" step="0.01" min="0" max="5" class="form-control" />
                 </div>
             </div>
@@ -239,10 +239,10 @@ else if (Model.Step == 4)
 {
     <div class="card adm-card mb-3"><div class="card-body">
         <h2 class="h5">Upload documents / কাগজপত্র আপলোড</h2>
-        <p class="small text-muted">Upload a clear scan or phone photo of each document. Your other answers are kept if an upload fails - just try again.</p>
+        <p class="small text-muted">@L["Upload a clear scan or phone photo of each document. Your other answers are kept if an upload fails - just try again."]</p>
         @if (!requirements.Any())
         {
-            <p class="mb-0">No documents are required for this admission.</p>
+            <p class="mb-0">@L["No documents are required for this admission."]</p>
         }
         @foreach (var r in requirements)
         {
@@ -278,7 +278,7 @@ else if (Model.Step == 4)
                     {
                         <form asp-action="RemoveDocument" asp-route-id="@a.Id" method="post">
                             <input type="hidden" name="documentId" value="@doc.Id" />
-                            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Remove this document?')">Remove</button>
+                            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Remove this document?')">@L["Remove"]</button>
                         </form>
                     }
                 </div>
@@ -296,14 +296,14 @@ else
         <h2 class="h5">Review your application / আবেদন যাচাই করুন</h2>
         <div class="row g-3 small">
             <div class="col-md-6">
-                <div class="fw-semibold border-bottom mb-1">Student <a asp-action="Apply" asp-route-id="@a.Id" asp-route-step="1" class="ms-1">edit</a></div>
+                <div class="fw-semibold border-bottom mb-1">@L["Student"] <a asp-action="Apply" asp-route-id="@a.Id" asp-route-step="1" class="ms-1">@L["edit"]</a></div>
                 <div>@a.Name @(string.IsNullOrEmpty(a.NameBangla) ? "" : "(" + a.NameBangla + ")")</div>
                 <div>Born @a.DOB?.ToString("dd MMM yyyy") · @a.Gender?.Name · @a.Religion?.Name · @a.Nationality?.Name</div>
                 <div>Birth registration: @a.BirthCertificateNo</div>
                 <div>Photo: @(string.IsNullOrEmpty(a.PhotoFileName) ? "not uploaded" : "uploaded")</div>
             </div>
             <div class="col-md-6">
-                <div class="fw-semibold border-bottom mb-1">Guardian &amp; address <a asp-action="Apply" asp-route-id="@a.Id" asp-route-step="2" class="ms-1">edit</a></div>
+                <div class="fw-semibold border-bottom mb-1">Guardian &amp; address <a asp-action="Apply" asp-route-id="@a.Id" asp-route-step="2" class="ms-1">@L["edit"]</a></div>
                 <div>Father: @a.FatherName @(string.IsNullOrEmpty(a.FatherPhone) ? "" : "· " + a.FatherPhone)</div>
                 <div>Mother: @a.MotherName @(string.IsNullOrEmpty(a.MotherPhone) ? "" : "· " + a.MotherPhone)</div>
                 <div>Contact mobile: @a.GuardianPhone</div>
@@ -311,11 +311,11 @@ else
                 <div>Permanent: @a.PermanentAddressArea, @a.PermanentUpazila?.Name, @a.PermanentDistrict?.Name</div>
             </div>
             <div class="col-md-6">
-                <div class="fw-semibold border-bottom mb-1">Previous school <a asp-action="Apply" asp-route-id="@a.Id" asp-route-step="3" class="ms-1">edit</a></div>
+                <div class="fw-semibold border-bottom mb-1">@L["Previous school"] <a asp-action="Apply" asp-route-id="@a.Id" asp-route-step="3" class="ms-1">@L["edit"]</a></div>
                 <div>@(string.IsNullOrEmpty(a.PreviousSchool) ? "None" : $"{a.PreviousSchool}, {a.PreviousClass}, {a.PreviousResult}")</div>
             </div>
             <div class="col-md-6">
-                <div class="fw-semibold border-bottom mb-1">Documents <a asp-action="Apply" asp-route-id="@a.Id" asp-route-step="4" class="ms-1">edit</a></div>
+                <div class="fw-semibold border-bottom mb-1">@L["Documents"] <a asp-action="Apply" asp-route-id="@a.Id" asp-route-step="4" class="ms-1">@L["edit"]</a></div>
                 @foreach (var r in requirements)
                 {
                     var uploaded = a.Documents.Any(d => d.AdmissionDocumentRequirementId == r.Id);
@@ -328,7 +328,7 @@ else
     @if (Model.MissingItems.Any())
     {
         <div class="alert alert-danger">
-            <div class="fw-semibold">Please complete these before submitting:</div>
+            <div class="fw-semibold">@L["Please complete these before submitting:"]</div>
             <ul class="mb-0">@foreach (var m in Model.MissingItems) { <li>@m</li> }</ul>
         </div>
     }
@@ -336,7 +336,7 @@ else
     {
         <div class="alert alert-warning">
             <div class="fw-semibold">Eligibility check / যোগ্যতা যাচাই</div>
-            <p class="small mb-1">Based on your answers, these published criteria are not met. You can still submit; the school will review your case and decide.</p>
+            <p class="small mb-1">@L["Based on your answers, these published criteria are not met. You can still submit; the school will review your case and decide."]</p>
             <ul class="mb-0">@foreach (var w in Model.EligibilityWarnings) { <li>@w</li> }</ul>
         </div>
     }
@@ -345,17 +345,17 @@ else
         <div class="form-check mb-2">
             <input class="form-check-input" type="checkbox" name="eligibilityAcknowledged" value="true" id="ackEligibility" required />
             <label class="form-check-label" for="ackEligibility">
-                I have read the <a asp-controller="Admission" asp-action="Eligibility" asp-route-id="@Model.Session.Id" target="_blank">admission eligibility</a>. / আমি ভর্তির যোগ্যতা পড়েছি।
+                @L["I have read the"] <a asp-controller="Admission" asp-action="Eligibility" asp-route-id="@Model.Session.Id" target="_blank">@L["admission eligibility"]</a>. / আমি ভর্তির যোগ্যতা পড়েছি।
             </label>
         </div>
         <div class="form-check mb-3">
             <input class="form-check-input" type="checkbox" name="policyAcknowledged" value="true" id="ackPolicy" required />
             <label class="form-check-label" for="ackPolicy">
-                I have read and accept the <a asp-controller="Admission" asp-action="Guidelines" asp-route-id="@Model.Session.Id" target="_blank">admission policy &amp; guidelines</a> (version @Model.Session.PolicyVersion), and the information I gave is true. / আমি নীতিমালা পড়েছি ও তথ্য সঠিক।
+                @L["I have read and accept the"] <a asp-controller="Admission" asp-action="Guidelines" asp-route-id="@Model.Session.Id" target="_blank">admission policy &amp; guidelines</a> (version @Model.Session.PolicyVersion), and the information I gave is true. / আমি নীতিমালা পড়েছি ও তথ্য সঠিক।
             </label>
         </div>
         <div class="d-flex flex-wrap gap-2 justify-content-between">
-            <a asp-action="Apply" asp-route-id="@a.Id" asp-route-step="4" class="btn btn-outline-secondary"><i class="fa fa-arrow-left"></i> Back</a>
+            <a asp-action="Apply" asp-route-id="@a.Id" asp-route-step="4" class="btn btn-outline-secondary"><i class="fa fa-arrow-left"></i> @L["Back"]</a>
             <button type="submit" class="btn btn-success btn-lg" @(Model.MissingItems.Any() ? "disabled" : "")>
                 @(a.Status == AdmissionApplicationStatus.CorrectionRequired ? "Resubmit application" : "Submit application")
             </button>

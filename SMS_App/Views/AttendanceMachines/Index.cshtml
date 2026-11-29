@@ -112,14 +112,14 @@
             <div class="form-group row mb-0">
                 <div class="col-md-2 mb-2">
                     <select class="form-control" name="attendanceFor" id="userTypeId">
-                        <option disabled selected value="">User Type</option>
-                        <option value="employees">Employee</option>
-                        <option value="students">Student</option>
+                        <option disabled selected value="">@L["User Type"]</option>
+                        <option value="employees">@L["Employee"]</option>
+                        <option value="students">@L["Student"]</option>
                     </select>
                 </div>
                 <div class="col-md-2 sessionArea" style="display:none">
                     <select class="form-control mb-2" name="aSessionId" id="aSessionId">
-                        <option disabled selected value="">Select Session</option>
+                        <option disabled selected value="">@L["Select Session"]</option>
                         @foreach (AcademicSession session in academicSessionList)
                         {
                             <option value="@session.Id">@session.Name</option>
@@ -128,8 +128,8 @@
                 </div>
                 <div class="col-md-2 classArea" style="display:none">
                     <select class="form-control mb-2" name="aClassId" id="aClassId">
-                        <option selected disabled>Select Class</option>
-                        <option value="">All Class</option>
+                        <option selected disabled>@L["Select Class"]</option>
+                        <option value="">@L["All Class"]</option>
                         @foreach (AcademicClass academicClass in academicClassList)
                         {
                             <option value="@academicClass.Id">@academicClass.Name</option>
@@ -139,14 +139,14 @@
                 </div>
                 <div class="col-md-2 sectionArea" style="display:none">
                     <select class="form-control mb-2" name="aSectionId" id="aSectionId">
-                        <option selected disabled>Select Section</option>
-                        <option value="">All Section</option>
+                        <option selected disabled>@L["Select Section"]</option>
+                        <option value="">@L["All Section"]</option>
                         
                     </select>
                 </div>
 
                 <div class="col-md-2 dateArea mb-2">
-                    <input type="date" class="form-control" placeholder="dd-mmm-yyyy" name="dateTime" value="@datetime" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                    <input type="date" class="form-control" placeholder="@L["dd-mmm-yyyy"]" name="dateTime" value="@datetime" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
                 </div>
 
                 <div class="col-md-2">
@@ -157,17 +157,17 @@
                         }
                         else
                         {
-                            <option selected disabled value="">Attendance Type</option>
+                            <option selected disabled value="">@L["Attendance Type"]</option>
                         }
-                        <option class="btn-sm" value="all">All</option>
-                        <option class="btn-sm" value="attended">Attended</option>
-                        <option class="btn-sm" value="absent">Absent</option>
+                        <option class="btn-sm" value="all">@L["All"]</option>
+                        <option class="btn-sm" value="attended">@L["Attended"]</option>
+                        <option class="btn-sm" value="absent">@L["Absent"]</option>
                     </select>
                 </div>
 
                 <div class="col-md-auto mb-2" id="submitArea">
-                    <input class="btn btn-info" value="Search" type="submit" />
-                    <button type="button" class="btn btn-outline-info" onclick="window.print()" title="Print"><i class="fa fa-print"></i></button>
+                    <input class="btn btn-info" value="@L["Search"]" type="submit" />
+                    <button type="button" class="btn btn-outline-info" onclick="window.print()" title="@L["Print"]"><i class="fa fa-print"></i></button>
                     @if (Model.Any())
                     {
                         @* Plain links, no dropdown JS: the admin and teacher layouts load different Bootstrap versions. *@
@@ -191,24 +191,24 @@
             <thead>
                 <tr>
                     <th>
-                        Roll
+                        @L["Roll"]
                     </th>
                     <th>
-                        Student Name
+                        @L["Student Name"]
                     </th>
                     <th>
-                        Class
+                        @L["Class"]
                     </th>
                     <th>
                         @Html.DisplayNameFor(model => model.Phone)
                     </th>
 
                     <th>
-                        Punch Time
+                        @L["Punch Time"]
                     </th>
 
                     <th>
-                        Remarks
+                        @L["Remarks"]
                     </th>
                     @*<th id="tableHead_last_th">
                             @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
@@ -228,24 +228,24 @@
             <thead>
                 <tr>
                     <th>
-                        Card
+                        @L["Card"]
                     </th>
                     <th>
-                        Employee Name
+                        @L["Employee Name"]
                     </th>
                     <th>
-                        Designation
+                        @L["Designation"]
                     </th>
                     <th>
                         @Html.DisplayNameFor(model => model.Phone)
                     </th>
 
                     <th>
-                        Time
+                        @L["Time"]
                     </th>
 
                     <th>
-                        Remarks
+                        @L["Remarks"]
                     </th>
                     @*<th id="tableHead_last_th">
                             @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
@@ -305,7 +305,7 @@ else
     <div class="row">
         <div class="col-md-12 text-center">
             <div class="jumbotron">
-                <span>Data not found. To get data, search with type of user and date.</span>
+                <span>@L["Data not found. To get data, search with type of user and date."]</span>
             </div>
         </div>
     </div>

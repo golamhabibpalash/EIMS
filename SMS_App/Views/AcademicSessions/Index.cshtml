@@ -25,7 +25,7 @@
                 <th>
                     <!-- Button trigger modal -->
                     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-                        <a data-toggle="tooltip" data-placement="top" title="Add New Academic Session" class="p-2 btn-sm btn-info rounded-pill" asp-action="Create"><i class="fa fa-plus"></i> Add</a>
+                        <a data-toggle="tooltip" data-placement="top" title="@L["Add New Academic Session"]" class="p-2 btn-sm btn-info rounded-pill" asp-action="Create"><i class="fa fa-plus"></i> @L["Add"]</a>
                     </button>
                 </th>
             </tr>
@@ -72,7 +72,7 @@
         <div class="modal-content">
             <div class="card">
                 <div class="card-header text-center">
-                    <span class="h4 text-dark">Create new Academic Session</span>
+                    <span class="h4 text-dark">@L["Create new Academic Session"]</span>
                 </div>
                 <div class="card-body">
                     <div id="target-div"></div>

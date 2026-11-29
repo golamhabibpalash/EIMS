@@ -20,7 +20,7 @@
                 <label asp-for="DesignationTypeId" class="control-label col-form-label col-md-2 text-right"></label>
                 <div class="col-md-10">
                     <select asp-for="DesignationTypeId" asp-items="@ViewBag.DesignationTypeList" class="form-control">
-                        <option selected disabled>Select Type</option>
+                        <option selected disabled>@L["Select Type"]</option>
                     </select>
                     <span asp-validation-for="DesignationTypeId" class="text-danger"></span>
                 </div>
@@ -29,7 +29,7 @@
                 <label asp-for="EmpTypeId" class="control-label col-form-label col-md-2 text-right"></label>
                 <div class="col-md-10">
                     <select asp-for="EmpTypeId" asp-items="@ViewBag.EmpTypeList" class="form-control">
-                        <option selected disabled>Select Type</option>
+                        <option selected disabled>@L["Select Type"]</option>
                     </select>
                     <span asp-validation-for="EmpTypeId" class="text-danger"></span>
                 </div>

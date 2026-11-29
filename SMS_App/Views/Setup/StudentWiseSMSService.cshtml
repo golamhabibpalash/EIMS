@@ -4,19 +4,19 @@
 }
 <div class="col-md-4">
     <fieldset class="border p-3">
-        <legend class="" style="width:inherit" id="legendTitle">Student Wise SMS Service</legend>
+        <legend class="" style="width:inherit" id="legendTitle">@L["Student Wise SMS Service"]</legend>
         <form asp-action="StudentWiseSMSService" method="get" id="searchForm">
             <div class="form-group row">
-                <label class="col-md-3 col-form-label text-right text-md-start">Academic Class</label>
+                <label class="col-md-3 col-form-label text-right text-md-start">@L["Academic Class"]</label>
                 <div class="col-md-9">
                     <select class="form-control" id="aAcademicClassId" name="academicClassId" asp-items="ViewBag.academicClassId">
-                        <option selected disabled>Select Class</option>
+                        <option selected disabled>@L["Select Class"]</option>
                     </select>
                 </div>
             </div>
             <div class="form-group row">
                 <div class="col-md-12 text-right">
-                    <button type="submit" class="btn btn-primary">Search</button>
+                    <button type="submit" class="btn btn-primary">@L["Search"]</button>
                 </div>
             </div>
         </form>
@@ -37,11 +37,11 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th style="width:30px">Image</th>
-                            <th>Class Roll</th>
-                            <th>Student Name</th>
-                            <th>Class</th>
-                            <th class="text-center">SMS Service (<span><input type="checkbox" id="selectAll" onclick="SelectAllClicked()" /> <label for="selectAll"> Select all </label></span>)</th>
+                            <th style="width:30px">@L["Image"]</th>
+                            <th>@L["Class Roll"]</th>
+                            <th>@L["Student Name"]</th>
+                            <th>@L["Class"]</th>
+                            <th class="text-center">SMS Service (<span><input type="checkbox" id="selectAll" onclick="SelectAllClicked()" /> <label for="selectAll"> @L["Select all"] </label></span>)</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -55,7 +55,7 @@
                                     <td>@Model.Students[j].ClassRoll</td>
                                     <td>@Model.Students[j].Name</td>
                                     <td>@Model.Students[j].AcademicClass.Name</td>
-                                    <td class="text-center"><input type="checkbox" class="smsServiceCheckbox" asp-for="Students[j].SMSService" /> <label asp-for="Students[j].SMSService">Active/InActive</label> <input type="hidden" asp-for="Students[j].Id" /> </td>
+                                    <td class="text-center"><input type="checkbox" class="smsServiceCheckbox" asp-for="Students[j].SMSService" /> <label asp-for="Students[j].SMSService">@L["Active/InActive"]</label> <input type="hidden" asp-for="Students[j].Id" /> </td>
                                 </tr>
                             }
                         }
@@ -63,7 +63,7 @@
                     <tfoot>
                         <tr>
                             <td colspan="6">
-                                <input type="submit" value="Update" class="btn btn-info btn-sm" />
+                                <input type="submit" value="@L["Update"]" class="btn btn-info btn-sm" />
                             </td>
                         </tr>
                     </tfoot>

@@ -7,7 +7,7 @@
     <div class="col-md-6">
         <fieldset class="border border-info p-2">
             <legend  class="float-none w-auto text-primary px-2"
-                        style="font-size: 1.1rem; position: relative;">Grading Information</legend>
+                        style="font-size: 1.1rem; position: relative;">@L["Grading Information"]</legend>
             <form asp-action="Create" method="post">
                 <div class="form-group row">
                     <label class="col-form-label col-sm-4 col-md-3" asp-for="NumberRangeMin"></label>
@@ -26,7 +26,7 @@
                 <div class="form-group row">
                     <label class="col-form-label col-sm-4 col-md-3" asp-for="LetterGrade"></label>
                     <div class=" col-md-3">
-                        <input asp-for="LetterGrade" class="form-control" placeholder="A+/A/...." />
+                        <input asp-for="LetterGrade" class="form-control" placeholder="@L["A+/A/...."]" />
                         <span asp-validation-for="LetterGrade" class="text-danger"></span>
                     </div>
                     @*</div>
@@ -38,9 +38,9 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-form-label col-sm-4 col-md-3" asp-for="gradeComments">Grade Comments</label>
+                    <label class="col-form-label col-sm-4 col-md-3" asp-for="gradeComments">@L["Grade Comments"]</label>
                     <div class=" col-md-9">
-                        <input asp-for="gradeComments" class="form-control" placeholder="Write something about this grade" />
+                        <input asp-for="gradeComments" class="form-control" placeholder="@L["Write something about this grade"]" />
                         <span asp-validation-for="gradeComments" class="text-danger"></span>
                     </div>
                 </div>

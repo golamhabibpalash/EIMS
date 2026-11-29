@@ -20,25 +20,25 @@
                 <tbody>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap" style="width:40%">
-                            <i class="bi bi-envelope me-2 text-primary"></i>Class Roll
+                            <i class="bi bi-envelope me-2 text-primary"></i>@L["Class Roll"]
                         </td>
                         <td class="text-muted">@Model.ClassRoll</td>
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap" style="width:40%">
-                            <i class="bi bi-envelope me-2 text-primary"></i>Email
+                            <i class="bi bi-envelope me-2 text-primary"></i>@L["Email"]
                         </td>
                         <td class="text-muted">@Model.Email</td>
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap">
-                            <i class="bi bi-telephone me-2 text-primary"></i>Phone
+                            <i class="bi bi-telephone me-2 text-primary"></i>@L["Phone"]
                         </td>
                         <td class="text-muted">@Model.PhoneNo.ToString().PadLeft(11, '0')</td>
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap">
-                            <i class="bi bi-person me-2 text-primary"></i>Father
+                            <i class="bi bi-person me-2 text-primary"></i>@L["Father"]
                         </td>
                         <td class="text-muted">
                             @Model.FatherName
@@ -48,13 +48,13 @@
                             }
                             @if (!string.IsNullOrEmpty(Model.FatherNidImage))
                             {
-                                <a class="small" asp-controller="Students" asp-action="ParentNid" asp-route-id="@Model.Id" asp-route-parent="father" target="_blank" rel="noopener">View NID</a>
+                                <a class="small" asp-controller="Students" asp-action="ParentNid" asp-route-id="@Model.Id" asp-route-parent="father" target="_blank" rel="noopener">@L["View NID"]</a>
                             }
                         </td>
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap">
-                            <i class="bi bi-person me-2 text-primary"></i>Mother
+                            <i class="bi bi-person me-2 text-primary"></i>@L["Mother"]
                         </td>
                         <td class="text-muted">
                             @Model.MotherName
@@ -64,37 +64,37 @@
                             }
                             @if (!string.IsNullOrEmpty(Model.MotherNidImage))
                             {
-                                <a class="small" asp-controller="Students" asp-action="ParentNid" asp-route-id="@Model.Id" asp-route-parent="mother" target="_blank" rel="noopener">View NID</a>
+                                <a class="small" asp-controller="Students" asp-action="ParentNid" asp-route-id="@Model.Id" asp-route-parent="mother" target="_blank" rel="noopener">@L["View NID"]</a>
                             }
                         </td>
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap">
-                            <i class="bi bi-telephone me-2 text-primary"></i>Guardian
+                            <i class="bi bi-telephone me-2 text-primary"></i>@L["Guardian"]
                         </td>
                         <td class="text-muted">@Model.GuardianPhone.ToString().PadLeft(11, '0')</td>
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap">
-                            <i class="bi bi-calendar me-2 text-primary"></i>Date of Birth
+                            <i class="bi bi-calendar me-2 text-primary"></i>@L["Date of Birth"]
                         </td>
                         <td class="text-muted">@Model.DOB.ToString("MMM dd, yyyy")</td>
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap">
-                            <i class="bi bi-book me-2 text-primary"></i>Class
+                            <i class="bi bi-book me-2 text-primary"></i>@L["Class"]
                         </td>
                         <td class="text-muted">@Model.AcademicClass.Name</td>
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap">
-                            <i class="bi bi-mortarboard me-2 text-primary"></i>Section
+                            <i class="bi bi-mortarboard me-2 text-primary"></i>@L["Section"]
                         </td>
                         <td class="text-muted">@Model.AcademicSection?.Name</td>
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap">
-                            <i class="bi bi-mortarboard me-2 text-primary"></i>Status
+                            <i class="bi bi-mortarboard me-2 text-primary"></i>@L["Status"]
                         </td>
                         <td class="fw-bold @(studentStatus == "Active" ? "text-success" : "text-danger")">
                             @studentStatus
@@ -102,7 +102,7 @@
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap">
-                            <i class="bi bi-mortarboard me-2 text-primary"></i>Address
+                            <i class="bi bi-mortarboard me-2 text-primary"></i>@L["Address"]
                         </td>
                         <td class="">
                             @Model.PresentAddressArea,@Model.PresentAddressPO, @Model.PresentDistrict?.Name, @Model.PresentDivision?.Name

@@ -13,7 +13,7 @@
                 <div class="col-md-6">
                     <div class="">
                         <fieldset class="border border-info p-2">
-                            <legend class="w-auto text-primary">Exam Information</legend>
+                            <legend class="w-auto text-primary">@L["Exam Information"]</legend>
                             <div class="form-group row">
                                 <label class="col-form-label col-sm-4 col-md-3" asp-for="ExamName"></label>
                                 <div class=" col-sm-8 col-md-9 ">
@@ -71,7 +71,7 @@
                                     </select>
                                     <span asp-validation-for="MonthId" class="text-danger"></span>
                                 </div>
-                                <label class="col-form-label col-md-3 text-sm-left text-md-end" asp-for="MonthId">How Many Exam</label>
+                                <label class="col-form-label col-md-3 text-sm-left text-md-end" asp-for="MonthId">@L["How Many Exam"]</label>
                                 <div class="col-md-3">
                                     <input type="number" id="ExamCount" value="" class="form-control" />
                                     <span asp-validation-for="MonthId" class="text-danger"></span>
@@ -83,14 +83,14 @@
                 <div class="col-md-6">
                     <div id="examListArea">
                         <fieldset class="border border-info p-2">
-                            <legend class="w-auto text-primary">Subject Information</legend>
+                            <legend class="w-auto text-primary">@L["Subject Information"]</legend>
                             <table class="table">
                                 <thead>
                                     <tr>
-                                        <td>SL</td>
-                                        <td>Subject</td>
-                                        <td>Teacher</td>
-                                        <td>Mark</td>
+                                        <td>@L["SL"]</td>
+                                        <td>@L["Subject"]</td>
+                                        <td>@L["Teacher"]</td>
+                                        <td>@L["Mark"]</td>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -142,7 +142,7 @@
 
                             <div class="form-group row">
                                 <div class="col-md-12 text-right">
-                                    <input type="submit" value="Create" class="btn-info btn" />
+                                    <input type="submit" value="@L["Create"]" class="btn-info btn" />
                                 </div>
                             </div>
                         </fieldset>

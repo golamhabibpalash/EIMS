@@ -17,16 +17,16 @@
                 @Html.DisplayNameFor(model => model.Name)
             </th>
             <th>
-                Residential
+                @L["Residential"]
             </th>
             <th>
-                Created by
+                @L["Created by"]
             </th>
             <th>
-                Updated by
+                @L["Updated by"]
             </th>
             <th>
-                <a class="btn btn-info btn-sm" asp-action="Create"> <i class="fa fa-plus"></i> Add New</a>
+                <a class="btn btn-info btn-sm" asp-action="Create"> <i class="fa fa-plus"></i> @L["Add New"]</a>
             </th>
         </tr>
     </thead>
@@ -41,11 +41,11 @@
                 <td>
                     @if (item.IsResidential)
                     {
-                        <span>Residential</span>
+                        <span>@L["Residential"]</span>
                     }
                     else
                     {
-                        <span>Non Residential</span>
+                        <span>@L["Non Residential"]</span>
                     }
                 </td>
                 <td>

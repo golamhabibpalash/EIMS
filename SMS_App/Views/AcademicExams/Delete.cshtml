@@ -4,7 +4,7 @@
     GlobalUI.PageTitle = ViewData["Title"].ToString();
 }
 
-<h1>Delete</h1>
+<h1>@L["Delete"]</h1>
 <div class="row">
     <div class="col-md-12">
         <ul class="list-group">
@@ -12,15 +12,15 @@
         </ul>
     </div>
     <div class="col-md-12">
-        <h2>Do you want to Delete this item!</h2>
+        <h2>@L["Do you want to Delete this item!"]</h2>
         <form asp-action="Delete" method="post">
             <div class="form-group">
                 <input type="hidden" asp-for="Id" value="@Model.Id" />
                 @*<input type="hidden" asp-for="AcademicSessionId" value="@Model.AcademicSessionId" />*@
                 <input type="hidden" asp-for="AcademicSectionId" value="@Model.AcademicSectionId" />
                 <input type="hidden" asp-for="AcademicSubjectId" value="@Model.AcademicSubjectId" />
-                <button type="submit" class="btn btn-danger">Delete</button>
-                <a asp-action="Index" class="btn btn-info">Back to list</a>
+                <button type="submit" class="btn btn-danger">@L["Delete"]</button>
+                <a asp-action="Index" class="btn btn-info">@L["Back to list"]</a>
             </div>
         </form>
     </div>

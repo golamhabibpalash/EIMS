@@ -12,31 +12,31 @@
     <div class="card shadow-sm mb-3"><div class="card-body">
         <div class="mb-3">
             <label asp-for="Requirement.Name" class="form-label">Document name *</label>
-            <input asp-for="Requirement.Name" class="form-control" placeholder="e.g. Birth registration certificate" required />
+            <input asp-for="Requirement.Name" class="form-control" placeholder="@L["e.g. Birth registration certificate"]" required />
         </div>
         <div class="mb-3">
-            <label asp-for="Requirement.Description" class="form-label">Instructions for the guardian</label>
-            <input asp-for="Requirement.Description" class="form-control" placeholder="e.g. Online copy with the 17-digit number clearly visible" />
+            <label asp-for="Requirement.Description" class="form-label">@L["Instructions for the guardian"]</label>
+            <input asp-for="Requirement.Description" class="form-control" placeholder="@L["e.g. Online copy with the 17-digit number clearly visible"]" />
         </div>
         <div class="row g-3">
             <div class="col-md-5">
-                <label asp-for="Requirement.AllowedExtensions" class="form-label">Allowed file types</label>
+                <label asp-for="Requirement.AllowedExtensions" class="form-label">@L["Allowed file types"]</label>
                 <input asp-for="Requirement.AllowedExtensions" class="form-control" />
-                <div class="form-text">Any of .jpg, .jpeg, .png, .pdf</div>
+                <div class="form-text">@L["Any of .jpg, .jpeg, .png, .pdf"]</div>
             </div>
             <div class="col-md-3">
-                <label asp-for="Requirement.MaxSizeKb" class="form-label">Max size (KB)</label>
+                <label asp-for="Requirement.MaxSizeKb" class="form-label">@L["Max size (KB)"]</label>
                 <input asp-for="Requirement.MaxSizeKb" type="number" min="50" max="10240" class="form-control" />
             </div>
             <div class="col-md-2">
-                <label asp-for="Requirement.SortOrder" class="form-label">Order</label>
+                <label asp-for="Requirement.SortOrder" class="form-label">@L["Order"]</label>
                 <input asp-for="Requirement.SortOrder" type="number" class="form-control" />
             </div>
             <div class="col-md-2 pt-md-4">
-                <div class="form-check"><input asp-for="Requirement.IsMandatory" class="form-check-input" /><label asp-for="Requirement.IsMandatory" class="form-check-label">Required</label></div>
+                <div class="form-check"><input asp-for="Requirement.IsMandatory" class="form-check-input" /><label asp-for="Requirement.IsMandatory" class="form-check-label">@L["Required"]</label></div>
             </div>
         </div>
     </div></div>
-    <button type="submit" class="btn btn-primary">Save</button>
-    <a asp-action="Details" asp-route-id="@d.AdmissionSessionId" class="btn btn-outline-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary">@L["Save"]</button>
+    <a asp-action="Details" asp-route-id="@d.AdmissionSessionId" class="btn btn-outline-secondary">@L["Cancel"]</a>
 </form>

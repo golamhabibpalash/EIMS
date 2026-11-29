@@ -12,16 +12,16 @@
             <div class="form-group row">
                 <label asp-for="Name" class="col-form-label col-md-2 text-md-end text-sm-left"></label>
                 <div class="col-md-10">
-                    <input asp-for="Name" class="form-control " placeholder="Ex: Section A" />
+                    <input asp-for="Name" class="form-control " placeholder="@L["Ex: Section A"]" />
                     <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
             </div>
 
             <div class="form-group row">
-                <label asp-for="AcademicSessionId" class="col-form-label col-md-2 text-md-end text-sm-left ">Session</label>
+                <label asp-for="AcademicSessionId" class="col-form-label col-md-2 text-md-end text-sm-left ">@L["Session"]</label>
                 <div class="col-md-4">
                     <select asp-for="AcademicSessionId" class="form-control " asp-items="ViewBag.AcademicSessionId">
-                        <option disabled selected>Select Session</option>
+                        <option disabled selected>@L["Select Session"]</option>
                     </select>
                     <span asp-validation-for="AcademicSessionId" class="text-danger"></span>
                 </div>

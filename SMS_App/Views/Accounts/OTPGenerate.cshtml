@@ -46,7 +46,7 @@
             <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
         </svg>
     </div>
-    <h1>Enter verification code</h1>
+    <h1>@L["Enter verification code"]</h1>
     <p class="otp-help">We sent a 6-digit code @sentTo.</p>
 
     @if (ViewBag.msg != null)
@@ -57,7 +57,7 @@
     <form asp-action="OTPGenerate" asp-controller="Accounts" method="post" id="otpForm" novalidate>
         <div asp-validation-summary="ModelOnly" class="text-warning small"></div>
 
-        <label for="OTP" class="sr-only">Verification code</label>
+        <label for="OTP" class="sr-only">@L["Verification code"]</label>
         <input type="text" id="OTP" name="OTP"
                class="form-control otp-input @(ViewBag.msg != null ? "is-invalid" : "")"
                inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}"
@@ -65,11 +65,11 @@
         <span asp-validation-for="OTP" class="text-warning small d-block mt-1"></span>
         <small id="otpHint" class="sr-only">6 digits</small>
 
-        <button type="submit" id="otpSubmit" class="btn btn-info btn-verify w-100 text-white" disabled>Verify</button>
+        <button type="submit" id="otpSubmit" class="btn btn-info btn-verify w-100 text-white" disabled>@L["Verify"]</button>
     </form>
 
     <div class="otp-links">
-        <div>Didn't get the code? <a asp-action="ForgotPassword" asp-controller="Accounts">Send a new code</a></div>
+        <div>@L["Didn't get the code?"] <a asp-action="ForgotPassword" asp-controller="Accounts">@L["Send a new code"]</a></div>
         <div class="mt-2"><a asp-action="Login" asp-controller="Accounts">&larr; Back to Login</a></div>
     </div>
 </div>

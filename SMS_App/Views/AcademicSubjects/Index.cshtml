@@ -43,7 +43,7 @@
                 @Html.DisplayNameFor(model => model.Status)
             </th>
             <th>
-                Created By
+                @L["Created By"]
             </th>
             <th>
                 <partial name="_Create" />
@@ -79,11 +79,11 @@
                 <td>
                     @if (item.SubjectFor == 'S' || item.SubjectFor == 's')
                     {
-                        <span>School</span>
+                        <span>@L["School"]</span>
                     }
                     else
                     {
-                        <span>College</span>
+                        <span>@L["College"]</span>
                     }
                 </td>
                 <td>

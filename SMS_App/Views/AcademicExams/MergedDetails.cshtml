@@ -35,48 +35,48 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Subject</td>
+                        <td>@L["Subject"]</td>
                         <td>:</td>
                         <td>@Model.SubjectName (@Model.SubjectCode)</td>
                     </tr>
                     <tr>
-                        <td>Exam Category</td>
+                        <td>@L["Exam Category"]</td>
                         <td>:</td>
                         <td>@Model.ExamCategory</td>
                     </tr>
                     <tr>
-                        <td>Class</td>
+                        <td>@L["Class"]</td>
                         <td>:</td>
                         <td>@Model.ClassName</td>
                     </tr>
                     <tr>
-                        <td>Session</td>
+                        <td>@L["Session"]</td>
                         <td>:</td>
                         <td>@Model.SessionName</td>
                     </tr>
                     <tr>
-                        <td>Month</td>
+                        <td>@L["Month"]</td>
                         <td>:</td>
                         <td>@Model.MonthName</td>
                     </tr>
                     <tr>
-                        <td>Total Students</td>
+                        <td>@L["Total Students"]</td>
                         <td>:</td>
                         <td>@Model.MergedExamDetails.Count()</td>
                     </tr>
                     <tr>
-                        <td>Teacher</td>
+                        <td>@L["Teacher"]</td>
                         <td>:</td>
                         <td>@Model.TeacherName</td>
                     </tr>
                     <tr>
-                        <td>Total Marks</td>
+                        <td>@L["Total Marks"]</td>
                         <td>:</td>
                         <td>@Model.TotalMarks</td>
                     </tr>
                     <tr>
                         <td colspan="3">
-                            <strong>Sections Included:</strong>
+                            <strong>@L["Sections Included:"]</strong>
                             <ul class="mb-0 pl-3">
                                 @foreach (var exam in Model.MergedExams)
                                 {
@@ -93,7 +93,7 @@
             <div class="col-md-12">
                 <div class="custom-control custom-switch">
                     <input type="checkbox" class="custom-control-input" id="mergeModeSwitch" checked disabled />
-                    <label class="custom-control-label" for="mergeModeSwitch">Merged View Active</label>
+                    <label class="custom-control-label" for="mergeModeSwitch">@L["Merged View Active"]</label>
                 </div>
             </div>
         </div>
@@ -101,13 +101,13 @@
         <div class="row">
             <div class="col-md-12">
                 <a class="btn btn-info btn-sm btn-block" asp-action="Details" asp-controller="AcademicExams" asp-route-id="@Model.PrimaryExamId" asp-route-mergeMode="false">
-                    <i class="fa fa-th"></i> Switch to Separate View
+                    <i class="fa fa-th"></i> @L["Switch to Separate View"]
                 </a>
             </div>
         </div>
         <div class="row mt-2">
             <div class="col-md-12">
-                <a class="btn btn-secondary btn-sm btn-block" asp-action="Index" asp-controller="AcademicExams">Back to Exam List</a>
+                <a class="btn btn-secondary btn-sm btn-block" asp-action="Index" asp-controller="AcademicExams">@L["Back to Exam List"]</a>
             </div>
         </div>
     </div>
@@ -116,7 +116,7 @@
         <div class="row">
             <div class="col-md-12 text-center">
                 <h3 class="well well-sm bg-info text-light">
-                    Mark Distribution (Merged) <span class="text-danger">@examLocked</span>
+                    @L["Mark Distribution (Merged)"] <span class="text-danger">@examLocked</span>
                 </h3>
             </div>
         </div>
@@ -129,7 +129,7 @@
                 <div class="col-md-12">
                     <div class="card bg-light">
                         <div class="card-body p-2">
-                            <h5 class="card-title">OCR Mark Import</h5>
+                            <h5 class="card-title">@L["OCR Mark Import"]</h5>
                             <p class="card-text small mb-2">Upload an image of handwritten marksheet to auto-fill marks. Expected format: ClassRoll | CQ | MCQ | Prac columns</p>
                             <div class="row align-items-center">
                                 <div class="col-md-4">
@@ -143,7 +143,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <button type="button" class="btn btn-primary btn-sm" onclick="processOCRImage()">Process OCR</button>
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="processOCRImage()">@L["Process OCR"]</button>
                                 </div>
                             </div>
                             <div class="row mt-2">
@@ -164,13 +164,13 @@
                     <thead class="table-info font-weight-bolder">
                         <tr>
                             <th>#</th>
-                            <th>Roll</th>
-                            <th>Student Name</th>
-                            <th>Section</th>
-                            <th>Marks</th>
-                            <th>Present</th>
-                            <th>Remarks</th>
-                            <th>Updated By</th>
+                            <th>@L["Roll"]</th>
+                            <th>@L["Student Name"]</th>
+                            <th>@L["Section"]</th>
+                            <th>@L["Marks"]</th>
+                            <th>@L["Present"]</th>
+                            <th>@L["Remarks"]</th>
+                            <th>@L["Updated By"]</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -250,7 +250,7 @@
                                         <input type="text" 
                                                name="examDetails[@(i-1)].Remarks" 
                                                value="@item.Remarks"
-                                               placeholder="Remarks"
+                                               placeholder="@L["Remarks"]"
                                                class="form-control form-control-sm"
                                                style="height:30px"
                                                onchange="handleRemarksChange(this)"
@@ -268,12 +268,12 @@
                 <div class="col-md-12 text-center">
                     @if (Model.IsLocked)
                     {
-                        <button type="button" class="btn btn-info" disabled>Submit</button>
+                        <button type="button" class="btn btn-info" disabled>@L["Submit"]</button>
                     }
                     else
                     {
                         <button type="button" id="submitAllBtn" class="btn btn-info" onclick="submitMergedForm()">
-                            <i class="fa fa-save"></i> Submit All Marks
+                            <i class="fa fa-save"></i> @L["Submit All Marks"]
                         </button>
                     }
                     <span class="ml-3 text-muted">

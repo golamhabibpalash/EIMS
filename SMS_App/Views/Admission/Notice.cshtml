@@ -21,7 +21,7 @@
             <h2 class="h5">Classes, seats and fees / শ্রেণি, আসন ও ফি</h2>
             <div class="table-responsive">
                 <table class="table table-sm align-middle mb-0">
-                    <thead><tr><th>Class</th><th>Seats</th><th>Age</th><th class="text-end">Admission fee</th></tr></thead>
+                    <thead><tr><th>@L["Class"]</th><th>@L["Seats"]</th><th>@L["Age"]</th><th class="text-end">@L["Admission fee"]</th></tr></thead>
                     <tbody>
                         @foreach (var p in s.Programs)
                         {
@@ -49,15 +49,15 @@
         <div class="card adm-card mb-3"><div class="card-body">
             <h2 class="h5">How the application works / আবেদনের ধাপ</h2>
             <ol class="mb-0">
-                <li>Read the <a asp-action="Eligibility" asp-route-id="@s.Id">eligibility</a> and <a asp-action="Guidelines" asp-route-id="@s.Id">admission guidelines</a>.</li>
-                <li>Create an account with your mobile number, or sign in.</li>
-                <li>Fill in the student, guardian and previous-school details (you can save a draft at any time).</li>
-                <li>Upload the student's photo and the documents listed below.</li>
-                <li>Review everything, accept the guidelines and submit. You will get an application number by SMS.</li>
-                <li>Track your application. If it is approved, pay the admission fee as instructed.</li>
-                <li>The school confirms the admission and sends the student ID.</li>
+                <li>@L["Read the"] <a asp-action="Eligibility" asp-route-id="@s.Id">@L["eligibility"]</a> @L["and"] <a asp-action="Guidelines" asp-route-id="@s.Id">@L["admission guidelines"]</a>.</li>
+                <li>@L["Create an account with your mobile number, or sign in."]</li>
+                <li>@L["Fill in the student, guardian and previous-school details (you can save a draft at any time)."]</li>
+                <li>@L["Upload the student's photo and the documents listed below."]</li>
+                <li>@L["Review everything, accept the guidelines and submit. You will get an application number by SMS."]</li>
+                <li>@L["Track your application. If it is approved, pay the admission fee as instructed."]</li>
+                <li>@L["The school confirms the admission and sends the student ID."]</li>
             </ol>
-            <a asp-action="Manual" class="small">Read the full step-by-step guide</a>
+            <a asp-action="Manual" class="small">@L["Read the full step-by-step guide"]</a>
         </div></div>
 
         @if (s.DocumentRequirements.Any())
@@ -65,7 +65,7 @@
             <div class="card adm-card mb-3"><div class="card-body">
                 <h2 class="h5">Documents to upload / প্রয়োজনীয় কাগজপত্র</h2>
                 <ul class="mb-1">
-                    <li>Student's recent photo (JPG or PNG, up to 1 MB) - <em>required</em></li>
+                    <li>Student's recent photo (JPG or PNG, up to 1 MB) - <em>@L["required"]</em></li>
                     @foreach (var d in s.DocumentRequirements)
                     {
                         <li>@d.Name @(d.IsMandatory ? "- required" : "(optional)") <span class="text-muted small">(@d.AllowedExtensions.Replace(",", ", "), up to @Math.Min(d.MaxSizeKb, settings.MaxUploadSizeKb) KB)</span>
@@ -81,7 +81,7 @@
             <div class="card adm-card mb-3"><div class="card-body">
                 <h2 class="h5">How to pay / ফি পরিশোধ</h2>
                 <div class="prewrap">@s.OfflinePaymentInstructions</div>
-                <p class="small text-muted mb-0 mt-2">A payment is marked paid only after the school verifies it.</p>
+                <p class="small text-muted mb-0 mt-2">@L["A payment is marked paid only after the school verifies it."]</p>
             </div></div>
         }
     </div>
@@ -90,8 +90,8 @@
         <div class="card adm-card mb-3"><div class="card-body">
             <h2 class="h6">Important dates / গুরুত্বপূর্ণ তারিখ</h2>
             <ul class="list-unstyled small mb-0">
-                <li><strong>Applications open:</strong> @s.ApplicationStartDate.ToString("dd MMM yyyy")</li>
-                <li><strong>Deadline:</strong> @s.ApplicationEndDate.ToString("dd MMM yyyy")</li>
+                <li><strong>@L["Applications open:"]</strong> @s.ApplicationStartDate.ToString("dd MMM yyyy")</li>
+                <li><strong>@L["Deadline:"]</strong> @s.ApplicationEndDate.ToString("dd MMM yyyy")</li>
             </ul>
             @if (!string.IsNullOrEmpty(s.ImportantDates)) { <div class="small prewrap mt-2">@s.ImportantDates</div> }
         </div></div>

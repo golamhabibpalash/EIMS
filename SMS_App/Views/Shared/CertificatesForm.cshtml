@@ -38,18 +38,18 @@
                         <label asp-for="Reason" class="form-label"></label>
                         <input asp-for="Reason" class="form-control" />
                     </div>
-                    <div class="col-12"><hr class="my-1" /><small class="text-muted">Optional last-exam line (printed only if filled):</small></div>
-                    <div class="col-md-3 mb-3"><label asp-for="ExamName" class="form-label"></label><input asp-for="ExamName" class="form-control" placeholder="e.g. Monthly Exam" /></div>
+                    <div class="col-12"><hr class="my-1" /><small class="text-muted">@L["Optional last-exam line (printed only if filled):"]</small></div>
+                    <div class="col-md-3 mb-3"><label asp-for="ExamName" class="form-label"></label><input asp-for="ExamName" class="form-control" placeholder="@L["e.g. Monthly Exam"]" /></div>
                     <div class="col-md-2 mb-3"><label asp-for="TotalMarks" class="form-label"></label><input asp-for="TotalMarks" class="form-control" /></div>
                     <div class="col-md-2 mb-3"><label asp-for="Gpa" class="form-label"></label><input asp-for="Gpa" class="form-control" /></div>
                     <div class="col-md-2 mb-3"><label asp-for="Grade" class="form-label"></label><input asp-for="Grade" class="form-control" /></div>
                     <div class="col-md-3 mb-3"><label asp-for="MeritRank" class="form-label"></label><input asp-for="MeritRank" class="form-control" /></div>
                 }
 
-                <div class="col-12"><hr class="my-1" /><small class="text-muted">Signatory (shown on the printed certificate):</small></div>
+                <div class="col-12"><hr class="my-1" /><small class="text-muted">@L["Signatory (shown on the printed certificate):"]</small></div>
                 <div class="col-md-6 mb-3">
                     <label asp-for="SignatoryName" class="form-label"></label>
-                    <input asp-for="SignatoryName" class="form-control" placeholder="e.g. A N M Arif Badal" />
+                    <input asp-for="SignatoryName" class="form-control" placeholder="@L["e.g. A N M Arif Badal"]" />
                 </div>
                 <div class="col-md-6 mb-3">
                     <label asp-for="SignatoryDesignation" class="form-label"></label>
@@ -58,7 +58,7 @@
             </div>
             <div class="mt-2">
                 <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> @(isEdit ? "Update" : "Save")</button>
-                <a asp-controller="@Model.ControllerName" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                <a asp-controller="@Model.ControllerName" asp-action="Index" class="btn btn-outline-secondary">@L["Cancel"]</a>
             </div>
         </form>
     </div>

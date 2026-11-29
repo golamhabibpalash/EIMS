@@ -6,7 +6,7 @@
     var blocker = PaymentManager.GetPaymentBlocker(Model);
     var outstanding = PaymentManager.GetOutstanding(Model);
 }
-<nav class="small mb-2"><a asp-action="Index">My applications</a> / @Model.ApplicationNo</nav>
+<nav class="small mb-2"><a asp-action="Index">@L["My applications"]</a> / @Model.ApplicationNo</nav>
 <div class="card adm-card mb-3"><div class="card-body">
     <div class="d-flex justify-content-between flex-wrap gap-2">
         <div>
@@ -19,7 +19,7 @@
             <div class="small text-muted mt-1">Submitted @Model.SubmittedAt?.ToString("dd MMM yyyy")</div>
         </div>
     </div>
-    <div class="alert alert-info mt-3 mb-3"><i class="fa fa-circle-info"></i> <strong>Next step:</strong> @AdmissionDisplay.GuardianNextStep(Model)</div>
+    <div class="alert alert-info mt-3 mb-3"><i class="fa fa-circle-info"></i> <strong>@L["Next step:"]</strong> @AdmissionDisplay.GuardianNextStep(Model)</div>
 
     @if (Model.Status != AdmissionApplicationStatus.Withdrawn && Model.Status != AdmissionApplicationStatus.Expired)
     {
@@ -39,7 +39,7 @@
     <div class="d-flex flex-wrap gap-2 mt-3">
         @if (Model.Status == AdmissionApplicationStatus.CorrectionRequired)
         {
-            <a asp-action="Apply" asp-route-id="@Model.Id" asp-route-step="1" class="btn btn-warning">Make corrections</a>
+            <a asp-action="Apply" asp-route-id="@Model.Id" asp-route-step="1" class="btn btn-warning">@L["Make corrections"]</a>
         }
         @if (blocker == null)
         {
@@ -50,16 +50,16 @@
 
 @if (Model.Status == AdmissionApplicationStatus.CorrectionRequired)
 {
-    <div class="alert alert-warning prewrap"><strong>What to correct:</strong> @Model.CorrectionReason</div>
+    <div class="alert alert-warning prewrap"><strong>@L["What to correct:"]</strong> @Model.CorrectionReason</div>
 }
 @if ((Model.Status == AdmissionApplicationStatus.Rejected || Model.Status == AdmissionApplicationStatus.Waitlisted) && !string.IsNullOrEmpty(Model.DecisionReason))
 {
-    <div class="alert alert-secondary prewrap"><strong>Message from the school:</strong> @Model.DecisionReason</div>
+    <div class="alert alert-secondary prewrap"><strong>@L["Message from the school:"]</strong> @Model.DecisionReason</div>
 }
 @if (Model.Status == AdmissionApplicationStatus.Enrolled && Model.Student != null)
 {
     <div class="alert alert-success">
-        <strong>Admission confirmed.</strong> Student ID: <strong>@Model.Student.UniqueId</strong>. The student's login details were sent by SMS to @Model.GuardianPhone.
+        <strong>@L["Admission confirmed."]</strong> @L["Student ID:"] <strong>@Model.Student.UniqueId</strong>. The student's login details were sent by SMS to @Model.GuardianPhone.
     </div>
 }
 
@@ -69,7 +69,7 @@
             <h2 class="h6">Payments / ফি</h2>
             @if (Model.AmountDue <= 0 && !Model.Payments.Any())
             {
-                <p class="small text-muted mb-0">No fee is due at this stage.</p>
+                <p class="small text-muted mb-0">@L["No fee is due at this stage."]</p>
             }
             else
             {
@@ -84,7 +84,7 @@
                         </div>
                         <div class="text-end">
                             <span class="badge @AdmissionDisplay.PaymentBadge(p.Status)">@AdmissionDisplay.Name(p.Status)</span>
-                            @if (p.Status == AdmissionPaymentStatus.Verified) { <div><a asp-action="Receipt" asp-route-id="@Model.Id" asp-route-paymentId="@p.Id">Receipt</a></div> }
+                            @if (p.Status == AdmissionPaymentStatus.Verified) { <div><a asp-action="Receipt" asp-route-id="@Model.Id" asp-route-paymentId="@p.Id">@L["Receipt"]</a></div> }
                         </div>
                     </div>
                 }
@@ -108,10 +108,10 @@
 @if (!SMS.BLL.Managers.AdmissionRules.IsClosed(Model.Status) && Model.AmountPaid <= 0)
 {
     <details class="mt-3 small">
-        <summary class="text-muted">Withdraw this application</summary>
+        <summary class="text-muted">@L["Withdraw this application"]</summary>
         <form asp-action="Withdraw" asp-route-id="@Model.Id" method="post" class="mt-2" onsubmit="return confirm('Withdraw this application? This cannot be undone.')">
-            <input name="reason" class="form-control form-control-sm mb-2" placeholder="Reason (optional)" maxlength="500" />
-            <button type="submit" class="btn btn-outline-danger btn-sm">Withdraw application</button>
+            <input name="reason" class="form-control form-control-sm mb-2" placeholder="@L["Reason (optional)"]" maxlength="500" />
+            <button type="submit" class="btn btn-outline-danger btn-sm">@L["Withdraw application"]</button>
         </form>
     </details>
 }

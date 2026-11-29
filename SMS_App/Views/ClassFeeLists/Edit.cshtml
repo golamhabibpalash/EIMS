@@ -19,7 +19,7 @@
                     <label asp-for="StudentFeeHeadId" class="col-md-2 text-md-end col-form-label control-label"></label>
                     <div class="col-md-8">
                         <select asp-for="StudentFeeHeadId" class="form-control" asp-items="ViewBag.StudentFeeHeadId">
-                            <option disabled selected>Select Fee Head</option>
+                            <option disabled selected>@L["Select Fee Head"]</option>
                         </select>
 
                         <span asp-validation-for="StudentFeeHeadId" class="text-danger"></span>
@@ -29,7 +29,7 @@
                     <label asp-for="AcademicSessionId" class="col-md-2 text-md-end col-form-label control-label"></label>
                     <div class="col-md-8">
                         <select asp-for="AcademicSessionId" class="form-control" asp-items="ViewBag.AcademicSessionId">
-                            <option disabled selected>Select Session</option>
+                            <option disabled selected>@L["Select Session"]</option>
                         </select>
                         <span asp-validation-for="AcademicSessionId"></span>
                     </div>
@@ -38,7 +38,7 @@
                     <label asp-for="AcademicClassId" class="col-md-2 text-md-end col-form-label control-label"></label>
                     <div class="col-md-8">
                         <select asp-for="AcademicClassId" class="form-control" asp-items="ViewBag.AcademicClassId">
-                            <option disabled selected value="0">Select Session First</option>
+                            <option disabled selected value="0">@L["Select Session First"]</option>
                         </select>
                         <span asp-validation-for="AcademicClassId"></span>
                     </div>
@@ -46,7 +46,7 @@
                 <div class="form-group row">
                     <label asp-for="Amount" class="col-md-2 text-md-end col-form-label control-label"></label>
                     <div class="col-md-8">
-                        <input asp-for="Amount" class="form-control" placeholder="Ex: 500" />
+                        <input asp-for="Amount" class="form-control" placeholder="@L["Ex: 500"]" />
                         <span asp-validation-for="Amount" class="text-danger"></span>
                     </div>
                 </div>

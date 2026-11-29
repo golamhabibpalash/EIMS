@@ -13,14 +13,14 @@
                 <thead class=" table-primary">
                     <tr>
                         <td>#</td>
-                        <td>Subject Code</td>
-                        <td>Subject Name</td>
-                        <td>Academic Class</td>
-                        <td>Status</td>
-                        <td>Make By</td>
-                        <td>Update By</td>
+                        <td>@L["Subject Code"]</td>
+                        <td>@L["Subject Name"]</td>
+                        <td>@L["Academic Class"]</td>
+                        <td>@L["Status"]</td>
+                        <td>@L["Make By"]</td>
+                        <td>@L["Update By"]</td>
                         <td class="p-0 pt-1">
-                            <button class="btn btn-primary btn-sm addNewBtn" data-bs-toggle="modal" data-bs-target=".bd-example-modal-lg" onclick="refreshModel()">Add New Allocation</button>
+                            <button class="btn btn-primary btn-sm addNewBtn" data-bs-toggle="modal" data-bs-target=".bd-example-modal-lg" onclick="refreshModel()">@L["Add New Allocation"]</button>
                         </td>
                     </tr>
                 </thead>
@@ -63,7 +63,7 @@
     {
         <div class="col-md-12">
             <div class="jumbotron text-center">
-                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target=".bd-example-modal-lg">Add Subject Allocation with class</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target=".bd-example-modal-lg">@L["Add Subject Allocation with class"]</button>
             </div>
         </div>
     }
@@ -76,11 +76,11 @@
             <form asp-action="ClassWiseSubjectAllocationCreate" method="post" id="myForm">
                 <div class="card rounded">
                     <div class="card-header bg-navy-blue">
-                        <h5 id="modalTitle">New Allocation</h5>
+                        <h5 id="modalTitle">@L["New Allocation"]</h5>
                     </div>
                     <div class="card-body pb-0">
                         <div class="form-group row">
-                            <label class="col-md-3 text-md-end col-form-label">Academic Class</label>
+                            <label class="col-md-3 text-md-end col-form-label">@L["Academic Class"]</label>
                             <div class="col-md-9">
                                 <select class="form-control" asp-items="ViewBag.classList" asp-for="AcademicClassId">
                                     <option selected disabled value="-1">-Select Class-</option>
@@ -88,7 +88,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-md-3 text-md-end col-form-label">Academic Subject</label>
+                            <label class="col-md-3 text-md-end col-form-label">@L["Academic Subject"]</label>
                             <div class="col-md-9">
                                 <select class="form-control" asp-items="ViewBag.subjectList" asp-for="AcademicSubjectId">
                                     <option selected disabled value="-1">-Select Subject-</option>
@@ -96,7 +96,7 @@
                             </div>
                         </div>
                         <div class="form-group row float-right">
-                            <span class="btn btn-info btn-sm" id="addBtn" onclick="SubjectAddBtnClick()">Add</span>
+                            <span class="btn btn-info btn-sm" id="addBtn" onclick="SubjectAddBtnClick()">@L["Add"]</span>
                             
                         </div>
                     </div>
@@ -105,18 +105,18 @@
                             <thead>
                                 <tr>
                                     <td>#</td>
-                                    <td>Academic Class</td>
-                                    <td>Academic Subject</td>
-                                    <td>Status</td>
-                                    <td class="text-right">Action</td>
+                                    <td>@L["Academic Class"]</td>
+                                    <td>@L["Academic Subject"]</td>
+                                    <td>@L["Status"]</td>
+                                    <td class="text-right">@L["Action"]</td>
                                 </tr>
                             </thead>
                             <tbody id="tableBodyId">
                             </tbody>
                         </table>
                         <div class="text-center text-md-end">
-                            <input type="button" class="btn-sm btn-danger" onclick="ClearBtnClicked()" value="Clear" />
-                            <button class="btn btn-primary btn-sm">Submit</button>
+                            <input type="button" class="btn-sm btn-danger" onclick="ClearBtnClicked()" value="@L["Clear"]" />
+                            <button class="btn btn-primary btn-sm">@L["Submit"]</button>
                         </div>
                     </div>
                 </div>

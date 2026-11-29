@@ -6,22 +6,22 @@
     <div class="col-md-6">
         <div class="card ">
             <div class="card-header text-center">
-                <h4>User Login</h4>
+                <h4>@L["User Login"]</h4>
             </div>
             <form asp-action="UserLogin" asp-controller="Accounts" method="post" class="p-3">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="input-group mb-3">
                     @if (ViewBag.userId!=null)
                     {
-                    <input required name="userId" type="text" class="form-control userIdInput" placeholder="@ViewBag.userId" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                    <input required name="userId" type="text" class="form-control userIdInput" placeholder="@ViewBag.userId" aria-label="@L["Recipient's username"]" aria-describedby="basic-addon2">
                     }
                     else
                     {
-                    <input required name="userId" type="text" class="form-control userIdInput" placeholder="Input user Id" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                    <input required name="userId" type="text" class="form-control userIdInput" placeholder="@L["Input user Id"]" aria-label="@L["Recipient's username"]" aria-describedby="basic-addon2">
                     }
                     
                     <div class="input-group-append">
-                        <span class="input-group-text p-0" id="basic-addon2"><button type="submit" class="btn btn-sm btn-info pl-3 pr-3">Go</button></span>
+                        <span class="input-group-text p-0" id="basic-addon2"><button type="submit" class="btn btn-sm btn-info pl-3 pr-3">@L["Go"]</button></span>
                     </div>
                 </div>
                 @if (ViewBag.msg!=null)

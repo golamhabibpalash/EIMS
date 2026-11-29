@@ -18,23 +18,23 @@
                         <span class="badge @typeBadge">@typeName</span>
                         @if (Model.EmailConfirmed)
                         {
-                            <span class="badge bg-success"><i class="fa fa-check"></i> Email verified</span>
+                            <span class="badge bg-success"><i class="fa fa-check"></i> @L["Email verified"]</span>
                         }
                         else
                         {
-                            <span class="badge bg-warning text-dark"><i class="fa fa-exclamation-triangle"></i> Email unverified</span>
+                            <span class="badge bg-warning text-dark"><i class="fa fa-exclamation-triangle"></i> @L["Email unverified"]</span>
                         }
                         @if (Model.PhoneNumberConfirmed)
                         {
-                            <span class="badge bg-success"><i class="fa fa-check"></i> Phone verified</span>
+                            <span class="badge bg-success"><i class="fa fa-check"></i> @L["Phone verified"]</span>
                         }
                         else
                         {
-                            <span class="badge bg-warning text-dark"><i class="fa fa-exclamation-triangle"></i> Phone unverified</span>
+                            <span class="badge bg-warning text-dark"><i class="fa fa-exclamation-triangle"></i> @L["Phone unverified"]</span>
                         }
                     </div>
                 </div>
-                <a asp-action="UserList" class="btn btn-secondary btn-sm"><i class="fa fa-arrow-left"></i> Back To List</a>
+                <a asp-action="UserList" class="btn btn-secondary btn-sm"><i class="fa fa-arrow-left"></i> @L["Back To List"]</a>
             </div>
         </div>
 
@@ -51,7 +51,7 @@
                             <span class="input-group-text"><i class="fa fa-user"></i></span>
                             <input asp-for="UserName" class="form-control" readonly />
                         </div>
-                        <small class="text-muted">Login name mirrors the email address and is set from it on save.</small>
+                        <small class="text-muted">@L["Login name mirrors the email address and is set from it on save."]</small>
                     </div>
                 </div>
                 <div class="form-group row mb-2">
@@ -65,7 +65,7 @@
                     </div>
                 </div>
                 <div class="form-group row mb-2">
-                    <label asp-for="PhoneNumber" class="col-sm-3 col-form-label">Phone Number</label>
+                    <label asp-for="PhoneNumber" class="col-sm-3 col-form-label">@L["Phone Number"]</label>
                     <div class="col-sm-9">
                         <div class="input-group">
                             <span class="input-group-text"><i class="fa fa-phone"></i></span>
@@ -75,18 +75,18 @@
                     </div>
                 </div>
                 <div class="form-group row mb-2">
-                    <label asp-for="NormalizedEmail" class="col-sm-3 col-form-label">Normalized Email</label>
+                    <label asp-for="NormalizedEmail" class="col-sm-3 col-form-label">@L["Normalized Email"]</label>
                     <div class="col-sm-9">
                         <input asp-for="NormalizedEmail" class="form-control" readonly />
-                        <small class="text-muted">Auto-derived from the email on save.</small>
+                        <small class="text-muted">@L["Auto-derived from the email on save."]</small>
                     </div>
                 </div>
             </fieldset>
 
             <fieldset class="border p-3 shadow-sm mb-3">
-                <legend class="float-none w-auto text-primary px-2" style="font-size:1.1rem;">Verification</legend>
+                <legend class="float-none w-auto text-primary px-2" style="font-size:1.1rem;">@L["Verification"]</legend>
                 <div class="form-group row mb-2">
-                    <label asp-for="EmailConfirmed" class="col-sm-3 col-form-label">Email Confirmed</label>
+                    <label asp-for="EmailConfirmed" class="col-sm-3 col-form-label">@L["Email Confirmed"]</label>
                     <div class="col-sm-9 d-flex align-items-center">
                         <div class="form-check form-switch">
                             <input asp-for="EmailConfirmed" class="form-check-input" role="switch" />
@@ -94,7 +94,7 @@
                     </div>
                 </div>
                 <div class="form-group row mb-2">
-                    <label asp-for="PhoneNumberConfirmed" class="col-sm-3 col-form-label">Phone Confirmed</label>
+                    <label asp-for="PhoneNumberConfirmed" class="col-sm-3 col-form-label">@L["Phone Confirmed"]</label>
                     <div class="col-sm-9 d-flex align-items-center">
                         <div class="form-check form-switch">
                             <input asp-for="PhoneNumberConfirmed" class="form-check-input" role="switch" />
@@ -104,13 +104,13 @@
             </fieldset>
 
             <fieldset class="border p-3 shadow-sm mb-3">
-                <legend class="float-none w-auto text-primary px-2" style="font-size:1.1rem;">Linking</legend>
+                <legend class="float-none w-auto text-primary px-2" style="font-size:1.1rem;">@L["Linking"]</legend>
                 <div class="form-group row mb-2">
-                    <label asp-for="UserType" class="col-sm-3 col-form-label">User Type</label>
+                    <label asp-for="UserType" class="col-sm-3 col-form-label">@L["User Type"]</label>
                     <div class="col-sm-9">
                         <select asp-for="UserType" class="form-select">
-                            <option value="s">Student</option>
-                            <option value="e">Employee</option>
+                            <option value="s">@L["Student"]</option>
+                            <option value="e">@L["Employee"]</option>
                             @if (Model.UserType != 's' && Model.UserType != 'e')
                             {
                                 <option value="@Model.UserType">Other (@Model.UserType)</option>
@@ -120,9 +120,9 @@
                     </div>
                 </div>
                 <div class="form-group row mb-2">
-                    <label asp-for="ReferenceId" class="col-sm-3 col-form-label">Reference Id</label>
+                    <label asp-for="ReferenceId" class="col-sm-3 col-form-label">@L["Reference Id"]</label>
                     <div class="col-sm-9">
-                        <input asp-for="ReferenceId" type="number" class="form-control" placeholder="Linked student / employee record id" />
+                        <input asp-for="ReferenceId" type="number" class="form-control" placeholder="@L["Linked student / employee record id"]" />
                         <span asp-validation-for="ReferenceId" class="text-danger"></span>
                     </div>
                 </div>
@@ -130,8 +130,8 @@
 
             <div class="form-group row">
                 <div class="col-sm-12 text-end">
-                    <a asp-action="UserList" class="btn btn-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-navy-blue"><i class="fa fa-save"></i> Update User</button>
+                    <a asp-action="UserList" class="btn btn-secondary">@L["Cancel"]</a>
+                    <button type="submit" class="btn btn-navy-blue"><i class="fa fa-save"></i> @L["Update User"]</button>
                 </div>
             </div>
         </form>

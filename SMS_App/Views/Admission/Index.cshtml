@@ -4,19 +4,19 @@
 }
 <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
     <div>
-        <h1 class="h3 mb-0">Admission notices</h1>
+        <h1 class="h3 mb-0">@L["Admission notices"]</h1>
         <div class="text-muted">ভর্তি বিজ্ঞপ্তি</div>
     </div>
     <div class="d-flex gap-2">
-        <a asp-action="Manual" class="btn btn-outline-primary"><i class="fa fa-book-open"></i> How to apply</a>
-        <a asp-action="Track" class="btn btn-outline-secondary"><i class="fa fa-search"></i> Track application</a>
+        <a asp-action="Manual" class="btn btn-outline-primary"><i class="fa fa-book-open"></i> @L["How to apply"]</a>
+        <a asp-action="Track" class="btn btn-outline-secondary"><i class="fa fa-search"></i> @L["Track application"]</a>
     </div>
 </div>
 
 @if (!Model.Notices.Any())
 {
     <div class="card adm-card"><div class="card-body text-center text-muted py-5">
-        There are no admission notices at the moment. Please check again later.<br />এই মুহূর্তে কোনো ভর্তি বিজ্ঞপ্তি নেই।
+        @L["There are no admission notices at the moment. Please check again later."]<br />এই মুহূর্তে কোনো ভর্তি বিজ্ঞপ্তি নেই।
     </div></div>
 }
 

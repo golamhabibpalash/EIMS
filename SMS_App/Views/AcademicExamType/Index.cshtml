@@ -14,9 +14,9 @@
                 <thead class=" table-info">
                     <tr>
                         <td>#</td>
-                        <td>Type Name</td>
-                        <td>Time in a year</td>
-                        <td>Remarks</td>
+                        <td>@L["Type Name"]</td>
+                        <td>@L["Time in a year"]</td>
+                        <td>@L["Remarks"]</td>
                         <td>
                             <partial name="_Create" />
                         </td>
@@ -42,7 +42,7 @@
     else
     {
         <div class="jumbotron col-md-12 text-center">
-            <h2 class="text-warning">Exam Type is not available</h2><br /><partial name="_Create" />
+            <h2 class="text-warning">@L["Exam Type is not available"]</h2><br /><partial name="_Create" />
         </div>
     }
 </div>

@@ -23,14 +23,14 @@
 
 <div class="card shadow-sm mb-3 no-print">
     <div class="card-header d-flex align-items-center justify-content-between flex-wrap">
-        <h5 class="mb-0"><i class="fa fa-id-card mr-2"></i> Student ID Cards</h5>
+        <h5 class="mb-0"><i class="fa fa-id-card mr-2"></i> @L["Student ID Cards"]</h5>
         <div class="btn-group btn-group-sm">
             <button type="button" id="printCardsBtn" class="btn btn-primary" @(Model.Cards.Count == 0 ? "disabled" : "")>
-                <i class="fa fa-print"></i> Print
+                <i class="fa fa-print"></i> @L["Print"]
             </button>
             <a id="downloadPdfBtn" class="btn btn-outline-danger @(Model.Cards.Count == 0 ? "disabled" : "")"
                href="@Url.Action("IdCardsPdf", "Students")?@pdfQs&download=true" target="_blank">
-                <i class="fa fa-file-pdf"></i> Download PDF
+                <i class="fa fa-file-pdf"></i> @L["Download PDF"]
             </a>
         </div>
     </div>
@@ -38,26 +38,26 @@
         <form method="get" asp-action="IdCards" asp-controller="Students" id="idCardFilter">
             <div class="row g-2 align-items-end">
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6 mb-2">
-                    <label class="form-label mb-0 small text-muted">Session</label>
+                    <label class="form-label mb-0 small text-muted">@L["Session"]</label>
                     <select class="form-control form-control-sm" name="academicSessionId" id="fSession"
                             asp-items="@ViewBag.academicSessionId"></select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6 mb-2">
-                    <label class="form-label mb-0 small text-muted">Class</label>
+                    <label class="form-label mb-0 small text-muted">@L["Class"]</label>
                     <select class="form-control form-control-sm" name="academicClassId" id="fClass"
                             asp-items="@ViewBag.academicClassId">
-                        <option value="">Select class</option>
+                        <option value="">@L["Select class"]</option>
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6 mb-2">
-                    <label class="form-label mb-0 small text-muted">Section</label>
+                    <label class="form-label mb-0 small text-muted">@L["Section"]</label>
                     <select class="form-control form-control-sm" name="academicSectionId" id="fSection"
                             asp-items="@(ViewBag.SectionList as Microsoft.AspNetCore.Mvc.Rendering.SelectList)">
-                        <option value="">All sections</option>
+                        <option value="">@L["All sections"]</option>
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6 mb-2">
-                    <label class="form-label mb-0 small text-muted">Design</label>
+                    <label class="form-label mb-0 small text-muted">@L["Design"]</label>
                     <select class="form-control form-control-sm" name="design" id="fDesign">
                         <option value="1" selected="@(designId == 1)">Design 1 &ndash; Classic</option>
                         <option value="2" selected="@(designId == 2)">Design 2 &ndash; Wave</option>
@@ -65,23 +65,23 @@
                     </select>
                 </div>
                 <div class="col-xl-1 col-lg-2 col-md-3 col-6 mb-2">
-                    <label class="form-label mb-0 small text-muted">Color</label>
+                    <label class="form-label mb-0 small text-muted">@L["Color"]</label>
                     <input type="color" class="form-control form-control-sm form-control-color p-1" style="height:31px;"
-                           name="color" id="fColor" value="@Model.AccentColor" title="Pick the card accent colour">
+                           name="color" id="fColor" value="@Model.AccentColor" title="@L["Pick the card accent colour"]">
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-6 col-12 mb-2">
-                    <label class="form-label mb-0 small text-muted">Keyword</label>
+                    <label class="form-label mb-0 small text-muted">@L["Keyword"]</label>
                     <input type="text" class="form-control form-control-sm" name="searchString"
-                           placeholder="Name / Roll / ID / Phone" value="@Model.SearchString">
+                           placeholder="@L["Name / Roll / ID / Phone"]" value="@Model.SearchString">
                 </div>
                 <div class="col-12 col-lg-auto mb-2 d-flex align-items-center">
-                    <button type="submit" class="btn btn-primary btn-sm mr-2"><i class="fa fa-id-card"></i> Generate Cards</button>
-                    <a class="btn btn-outline-warning btn-sm" asp-action="IdCards"><i class="fa fa-undo"></i> Reset</a>
+                    <button type="submit" class="btn btn-primary btn-sm mr-2"><i class="fa fa-id-card"></i> @L["Generate Cards"]</button>
+                    <a class="btn btn-outline-warning btn-sm" asp-action="IdCards"><i class="fa fa-undo"></i> @L["Reset"]</a>
                 </div>
             </div>
             <div class="small text-muted mt-1">
                 <i class="fa fa-info-circle"></i> Pick a design and accent colour. Colour updates the preview instantly;
-                changing the design needs <strong>Generate Cards</strong>.
+                changing the design needs <strong>@L["Generate Cards"]</strong>.
             </div>
         </form>
     </div>
@@ -90,14 +90,14 @@
 @if (!Model.HasQueried)
 {
     <div class="alert alert-info no-print">
-        <i class="fa fa-info-circle"></i> Choose a <strong>design</strong>, a <strong>colour</strong> and a <strong>class</strong>
-        (and optionally a section), or type a keyword, then click <strong>Generate Cards</strong>.
+        <i class="fa fa-info-circle"></i> @L["Choose a"] <strong>@L["design"]</strong>, a <strong>@L["colour"]</strong> @L["and a"] <strong>@L["class"]</strong>
+        (and optionally a section), or type a keyword, then click <strong>@L["Generate Cards"]</strong>.
     </div>
 }
 else if (Model.Cards.Count == 0)
 {
     <div class="alert alert-warning no-print">
-        <i class="fa fa-exclamation-triangle"></i> No students match the selected filters.
+        <i class="fa fa-exclamation-triangle"></i> @L["No students match the selected filters."]
     </div>
 }
 else
@@ -127,10 +127,10 @@ else
                             <div class="idc-name">@Title(c.Name)</div>
                             <div class="idc-role">@c.ClassName@(string.IsNullOrEmpty(c.SectionName) ? "" : " - " + c.SectionName)</div>
                             <div class="idc-info">
-                                <div class="idc-row"><span class="idc-lbl">ID NO</span><span class="idc-sep">:</span><span class="idc-val">@c.UniqueId</span></div>
-                                <div class="idc-row"><span class="idc-lbl">Roll</span><span class="idc-sep">:</span><span class="idc-val">@c.ClassRoll</span></div>
-                                <div class="idc-row"><span class="idc-lbl">Blood</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.BloodGroup) ? "-" : c.BloodGroup)</span></div>
-                                <div class="idc-row"><span class="idc-lbl">Phone</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.PhoneNo) ? "-" : c.PhoneNo)</span></div>
+                                <div class="idc-row"><span class="idc-lbl">@L["ID NO"]</span><span class="idc-sep">:</span><span class="idc-val">@c.UniqueId</span></div>
+                                <div class="idc-row"><span class="idc-lbl">@L["Roll"]</span><span class="idc-sep">:</span><span class="idc-val">@c.ClassRoll</span></div>
+                                <div class="idc-row"><span class="idc-lbl">@L["Blood"]</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.BloodGroup) ? "-" : c.BloodGroup)</span></div>
+                                <div class="idc-row"><span class="idc-lbl">@L["Phone"]</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.PhoneNo) ? "-" : c.PhoneNo)</span></div>
                             </div>
                         </div>
                         <div class="idc-qr">@if (!string.IsNullOrEmpty(c.QrDataUri)) { <img src="@c.QrDataUri" alt="qr" /> }</div>
@@ -155,11 +155,11 @@ else
                             <div class="idc-name text-left">@Title(c.Name)</div>
                             <div class="idc-role text-left">@c.ClassName@(string.IsNullOrEmpty(c.SectionName) ? "" : " - " + c.SectionName)</div>
                             <div class="idc-info">
-                                <div class="idc-row"><span class="idc-lbl">Roll</span><span class="idc-sep">:</span><span class="idc-val">@c.ClassRoll</span></div>
-                                <div class="idc-row"><span class="idc-lbl">Blood</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.BloodGroup) ? "-" : c.BloodGroup)</span></div>
-                                <div class="idc-row"><span class="idc-lbl">Phone</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.PhoneNo) ? "-" : c.PhoneNo)</span></div>
-                                <div class="idc-row"><span class="idc-lbl">Session</span><span class="idc-sep">:</span><span class="idc-val">@c.SessionName</span></div>
-                                <div class="idc-row"><span class="idc-lbl">Address</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.Address) ? "-" : c.Address)</span></div>
+                                <div class="idc-row"><span class="idc-lbl">@L["Roll"]</span><span class="idc-sep">:</span><span class="idc-val">@c.ClassRoll</span></div>
+                                <div class="idc-row"><span class="idc-lbl">@L["Blood"]</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.BloodGroup) ? "-" : c.BloodGroup)</span></div>
+                                <div class="idc-row"><span class="idc-lbl">@L["Phone"]</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.PhoneNo) ? "-" : c.PhoneNo)</span></div>
+                                <div class="idc-row"><span class="idc-lbl">@L["Session"]</span><span class="idc-sep">:</span><span class="idc-val">@c.SessionName</span></div>
+                                <div class="idc-row"><span class="idc-lbl">@L["Address"]</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.Address) ? "-" : c.Address)</span></div>
                             </div>
                         </div>
                     </div>
@@ -178,11 +178,11 @@ else
                         <div class="idc-name">@Title(c.Name)</div>
                         <div class="idc-role">@c.ClassName@(string.IsNullOrEmpty(c.SectionName) ? "" : " - " + c.SectionName)</div>
                         <div class="idc-info">
-                            <div class="idc-row"><span class="idc-lbl">ID NO</span><span class="idc-sep">:</span><span class="idc-val">@c.UniqueId</span></div>
-                            <div class="idc-row"><span class="idc-lbl">Roll</span><span class="idc-sep">:</span><span class="idc-val">@c.ClassRoll</span></div>
-                            <div class="idc-row"><span class="idc-lbl">Blood</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.BloodGroup) ? "-" : c.BloodGroup)</span></div>
-                            <div class="idc-row"><span class="idc-lbl">Phone</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.PhoneNo) ? "-" : c.PhoneNo)</span></div>
-                            <div class="idc-row"><span class="idc-lbl">Address</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.Address) ? "-" : c.Address)</span></div>
+                            <div class="idc-row"><span class="idc-lbl">@L["ID NO"]</span><span class="idc-sep">:</span><span class="idc-val">@c.UniqueId</span></div>
+                            <div class="idc-row"><span class="idc-lbl">@L["Roll"]</span><span class="idc-sep">:</span><span class="idc-val">@c.ClassRoll</span></div>
+                            <div class="idc-row"><span class="idc-lbl">@L["Blood"]</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.BloodGroup) ? "-" : c.BloodGroup)</span></div>
+                            <div class="idc-row"><span class="idc-lbl">@L["Phone"]</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.PhoneNo) ? "-" : c.PhoneNo)</span></div>
+                            <div class="idc-row"><span class="idc-lbl">@L["Address"]</span><span class="idc-sep">:</span><span class="idc-val">@(string.IsNullOrEmpty(c.Address) ? "-" : c.Address)</span></div>
                         </div>
                         <div class="idc-qr">@if (!string.IsNullOrEmpty(c.QrDataUri)) { <img src="@c.QrDataUri" alt="qr" /> }</div>
                     </div>
@@ -201,28 +201,28 @@ else
             </div>
             <div class="idc-back-title">Terms &amp; Conditions</div>
             <ul class="idc-terms">
-                <li>This card is the property of the institute and is non-transferable.</li>
-                <li>The holder must carry this card at all times within the campus.</li>
-                <li>If found, please return this card to the institute office.</li>
-                <li>Loss of this card must be reported to the office immediately.</li>
+                <li>@L["This card is the property of the institute and is non-transferable."]</li>
+                <li>@L["The holder must carry this card at all times within the campus."]</li>
+                <li>@L["If found, please return this card to the institute office."]</li>
+                <li>@L["Loss of this card must be reported to the office immediately."]</li>
             </ul>
             <div class="idc-back-contact">
                 @if (!string.IsNullOrWhiteSpace(Model.Institute?.Phone1))
                 {
-                    <div><span class="idc-lbl">Phone</span><span class="idc-sep">:</span> @Model.Institute.Phone1</div>
+                    <div><span class="idc-lbl">@L["Phone"]</span><span class="idc-sep">:</span> @Model.Institute.Phone1</div>
                 }
                 @if (!string.IsNullOrWhiteSpace(Model.Institute?.Email))
                 {
-                    <div><span class="idc-lbl">E-mail</span><span class="idc-sep">:</span> @Model.Institute.Email</div>
+                    <div><span class="idc-lbl">@L["E-mail"]</span><span class="idc-sep">:</span> @Model.Institute.Email</div>
                 }
                 @if (!string.IsNullOrWhiteSpace(Model.Institute?.Address))
                 {
-                    <div><span class="idc-lbl">Address</span><span class="idc-sep">:</span> @Model.Institute.Address</div>
+                    <div><span class="idc-lbl">@L["Address"]</span><span class="idc-sep">:</span> @Model.Institute.Address</div>
                 }
             </div>
             <div class="idc-sign">
                 <div class="idc-sign-line"></div>
-                <div class="idc-sign-label">Authorised Signature</div>
+                <div class="idc-sign-label">@L["Authorised Signature"]</div>
             </div>
             @if (!string.IsNullOrWhiteSpace(Model.Institute?.Slogan))
             {

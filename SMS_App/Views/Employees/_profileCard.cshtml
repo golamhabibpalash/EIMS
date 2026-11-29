@@ -48,9 +48,9 @@
                     <address class="pt-2">
                         <span class="text-capitalize">@Model.PresentAddress</span>, @Model.PresentUpazila.Name,<br />
                         @Model.PresentDistrict.Name<br /> <br />
-                        <abbr title="Phone"><i class="fa fa-phone fa-lg text-info"></i></abbr> @Model.Phone <br />
+                        <abbr title="@L["Phone"]"><i class="fa fa-phone fa-lg text-info"></i></abbr> @Model.Phone <br />
 
-                        <abbr title="Email"><i class="fa fa-envelope text-primary fa-lg"></i></abbr>
+                        <abbr title="@L["Email"]"><i class="fa fa-envelope text-primary fa-lg"></i></abbr>
                         @if (Model.Email.Length > 25)
                         {
                             <span style="font-size:10px">@Model.Email</span>
@@ -64,11 +64,11 @@
                     <div class="btn-group">
                         @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
                         {
-                            <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@Model.Id" title="Update">
+                            <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@Model.Id" title="@L["Update"]">
                                 <i class="fa fa-edit"></i>
                             </a>
                         }
-                        <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@Model.Id" title="Details">
+                        <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@Model.Id" title="@L["Details"]">
                             <i class="fa fa-info"></i>
                         </a>
                     </div>

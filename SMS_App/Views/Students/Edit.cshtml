@@ -25,14 +25,14 @@
 {
     <div class="alert alert-success alert-dismissible fade show" role="alert">
         @TempData["statusSuccess"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Close"]"></button>
     </div>
 }
 @if (TempData["statusError"] != null)
 {
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
         @TempData["statusError"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Close"]"></button>
     </div>
 }
 <div class="row">
@@ -46,7 +46,7 @@
             <input type="hidden" asp-for="Status" value="@Model.Status" />
             <div class="row">
                 <div class="col-md-10 offset-md-2">
-                    <h6 class="alert-info p-2">Academic Information</h6>
+                    <h6 class="alert-info p-2">@L["Academic Information"]</h6>
                 </div>
             </div>
 
@@ -54,7 +54,7 @@
                 <label asp-for="AcademicSessionId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="AcademicSessionId" class="form-control input-sm" asp-items="Model.AcademicSessionList">
-                        <option disabled selected>Select Academic Session</option>
+                        <option disabled selected>@L["Select Academic Session"]</option>
                     </select>
                 </div>
                 <label asp-for="AcademicClassId" class="col-form-label text-md-end col-md-2"></label>
@@ -68,7 +68,7 @@
                 <label asp-for="AcademicSectionId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="AcademicSectionId" class="form-control input-sm" asp-items="Model.AcademicSectionList">
-                        <option selected disabled>Select Section</option>
+                        <option selected disabled>@L["Select Section"]</option>
                     </select>
                     <span asp-validation-for="AcademicSectionId" class="text-danger"></span>
                 </div>
@@ -87,7 +87,7 @@
                     <span asp-validation-for="AdmissionDate" class="text-danger"></span>
                 </div>
                 <div class="checkbox offset-md-2 col-md-4 text-md-start">
-                    <label class="col-form-label"><input asp-for="IsResidential"> Residential</label>
+                    <label class="col-form-label"><input asp-for="IsResidential"> @L["Residential"]</label>
                 </div>
             </div>
 
@@ -103,7 +103,7 @@
 
             <div class="row">
                 <div class="col-md-10 offset-md-2">
-                    <h6 class="p-2 alert-heading alert-info">Personal Information</h6>
+                    <h6 class="p-2 alert-heading alert-info">@L["Personal Information"]</h6>
                 </div>
             </div>
             <div class="form-group row">
@@ -189,14 +189,14 @@
                 <label asp-for="FatherNidImage" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <input type="file" name="FatherNidFile" class="form-control-plaintext" accept=".jpg,.jpeg,.png,.pdf" />
-                    <small class="text-muted">JPG, PNG or PDF, up to 2 MB</small>
+                    <small class="text-muted">@L["JPG, PNG or PDF, up to 2 MB"]</small>
                     @if (!string.IsNullOrEmpty(Model.FatherNidImage))
                     {
                         <div class="small mt-1">
-                            <a asp-action="ParentNid" asp-route-id="@Model.Id" asp-route-parent="father" target="_blank" rel="noopener">View current</a>
+                            <a asp-action="ParentNid" asp-route-id="@Model.Id" asp-route-parent="father" target="_blank" rel="noopener">@L["View current"]</a>
                             <span class="form-check form-check-inline ms-2">
                                 <input class="form-check-input" type="checkbox" name="removeFatherNid" value="true" id="removeFatherNid" />
-                                <label class="form-check-label" for="removeFatherNid">Remove</label>
+                                <label class="form-check-label" for="removeFatherNid">@L["Remove"]</label>
                             </span>
                         </div>
                     }
@@ -206,14 +206,14 @@
                 <label asp-for="MotherNidImage" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <input type="file" name="MotherNidFile" class="form-control-plaintext" accept=".jpg,.jpeg,.png,.pdf" />
-                    <small class="text-muted">JPG, PNG or PDF, up to 2 MB</small>
+                    <small class="text-muted">@L["JPG, PNG or PDF, up to 2 MB"]</small>
                     @if (!string.IsNullOrEmpty(Model.MotherNidImage))
                     {
                         <div class="small mt-1">
-                            <a asp-action="ParentNid" asp-route-id="@Model.Id" asp-route-parent="mother" target="_blank" rel="noopener">View current</a>
+                            <a asp-action="ParentNid" asp-route-id="@Model.Id" asp-route-parent="mother" target="_blank" rel="noopener">@L["View current"]</a>
                             <span class="form-check form-check-inline ms-2">
                                 <input class="form-check-input" type="checkbox" name="removeMotherNid" value="true" id="removeMotherNid" />
-                                <label class="form-check-label" for="removeMotherNid">Remove</label>
+                                <label class="form-check-label" for="removeMotherNid">@L["Remove"]</label>
                             </span>
                         </div>
                     }
@@ -251,7 +251,7 @@
                 <label asp-for="GenderId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="GenderId" class="form-control" asp-items="Model.GenderList">
-                        <option selected disabled>Select Gender</option>
+                        <option selected disabled>@L["Select Gender"]</option>
                     </select>
                     <span asp-validation-for="GenderId" class="text-danger"></span>
                 </div>
@@ -259,7 +259,7 @@
                 <label asp-for="NationalityId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="NationalityId" class="form-control" asp-items="Model.NationalityList">
-                        <option selected disabled>Select Nationality</option>
+                        <option selected disabled>@L["Select Nationality"]</option>
                     </select>
                     <span asp-validation-for="NationalityId" class="text-danger"></span>
                 </div>
@@ -269,15 +269,15 @@
                 <label asp-for="BloodGroupId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="BloodGroupId" class="form-control" asp-items="Model.BloodGroupList">
-                        <option selected disabled>Select Blood Group</option>
-                        <option value="">N/A</option>
+                        <option selected disabled>@L["Select Blood Group"]</option>
+                        <option value="">@L["N/A"]</option>
                     </select>
                     <span asp-validation-for="BloodGroupId" class="text-danger"></span>
                 </div>
                 <label asp-for="ReligionId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="ReligionId" class="form-control" asp-items="Model.ReligionList">
-                        <option selected disabled>Select Religion</option>
+                        <option selected disabled>@L["Select Religion"]</option>
                     </select>
                     <span asp-validation-for="ReligionId" class="text-danger"></span>
                 </div>
@@ -285,7 +285,7 @@
 
             <div class="row">
                 <div class="col-md-10 offset-md-2">
-                    <h6 class="p-2 alert-info">Present Address Information</h6>
+                    <h6 class="p-2 alert-info">@L["Present Address Information"]</h6>
                 </div>
             </div>
             <div class="form-group row">
@@ -306,7 +306,7 @@
                 <label asp-for="PresentDivisionId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="PresentDivisionId" class="form-control select2" asp-items="Model.PresentDivisionList" style="width:100%;">
-                        <option disabled selected>Select Division Name</option>
+                        <option disabled selected>@L["Select Division Name"]</option>
                     </select>
                     <span asp-validation-for="PresentDivisionId" class="text-danger"></span>
                 </div>
@@ -314,7 +314,7 @@
                 <label asp-for="PresentDistrictId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="PresentDistrictId" class="form-control select2" style="width:100%;" asp-items="@ViewBag.DistrictList">
-                        <option disabled selected>Select Division First</option>
+                        <option disabled selected>@L["Select Division First"]</option>
                     </select>
                     <span asp-validation-for="PresentDistrictId" class="text-danger"></span>
                 </div>
@@ -325,7 +325,7 @@
                 <label asp-for="PresentUpazilaId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="PresentUpazilaId" class="form-control select2" style="width:100%;" asp-items="@ViewBag.UpazilaList">
-                        <option disabled selected>Select District First</option>
+                        <option disabled selected>@L["Select District First"]</option>
                     </select>
                     <span asp-validation-for="PresentUpazilaId" class="text-danger"></span>
                 </div>
@@ -333,7 +333,7 @@
 
             <div class="row">
                 <div class="col-md-10 offset-md-2">
-                    <h6 class="p-2 alert-info">Permanent Address Information <span>(<input type="checkbox" id="sameAddress" /> <label for="sameAddress">Same as Present Address</label> )</span></h6>
+                    <h6 class="p-2 alert-info">@L["Permanent Address Information"] <span>(<input type="checkbox" id="sameAddress" /> <label for="sameAddress">@L["Same as Present Address"]</label> )</span></h6>
                 </div>
             </div>
             <div class="form-group row">
@@ -353,7 +353,7 @@
                 <label asp-for="PermanentDivisionId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="PermanentDivisionId" class="form-control select2" asp-items="Model.PermanentDivisionList" style="width:100%;">
-                        <option disabled selected>Select Division Name</option>
+                        <option disabled selected>@L["Select Division Name"]</option>
                     </select>
                     <span asp-validation-for="PermanentDivisionId" class="text-danger"></span>
                 </div>
@@ -361,7 +361,7 @@
                 <label asp-for="PermanentDistrictId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="PermanentDistrictId" class="form-control select2" style="width:100%;" asp-items="@ViewBag.DistrictList">
-                        <option disabled selected>Select Division First</option>
+                        <option disabled selected>@L["Select Division First"]</option>
                     </select>
                     <span asp-validation-for="PermanentDistrictId" class="text-danger"></span>
                 </div>
@@ -370,7 +370,7 @@
                 <label asp-for="PermanentUpazilaId" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
                     <select asp-for="PermanentUpazilaId" class="form-control select2" style="width:100%;" asp-items="@ViewBag.UpazilaList">
-                        <option disabled selected>Select District First</option>
+                        <option disabled selected>@L["Select District First"]</option>
                     </select>
                     <span asp-validation-for="PermanentUpazilaId" class="text-danger"></span>
                 </div>
@@ -394,7 +394,7 @@
 
             <div class="row">
                 <div class="col-md-10 offset-md-2">
-                    <h6 class="alert alert-heading alert-info">Other's Information </h6>
+                    <h6 class="alert alert-heading alert-info">@L["Other's Information"] </h6>
                 </div>
             </div>
             <div class="form-group row">
@@ -406,13 +406,13 @@
             <div class="form-group form-check row">
                 <label class="form-check-label control-label col-form-label col-md-4 offset-2">
                     <span class="alert alert-info">@Model.Name is @studentStatus</span>
-                    <i class="btn btn-info" data-bs-toggle="modal" data-bs-target="#exampleModalCenter">Change</i>
+                    <i class="btn btn-info" data-bs-toggle="modal" data-bs-target="#exampleModalCenter">@L["Change"]</i>
                 </label>
             </div>
             <div class="form-group text-right">
                 @*<partial name="_Update_Back" model="@Model.Id" />*@
-                <button class="btn btn-sm btn-warning rounded-1 mr-2" type="submit" value="Update" data-toggle="tooltip" data-placement="bottom" title="Update"><i class="fa fa-edit"></i> Update</button>
-                <a href="@backToListUrl" class="btn btn-info btn-sm rounded-1" data-toggle="tooltip" data-placement="right" title="List"><i class="fa fa-list"></i> Back to List</a>
+                <button class="btn btn-sm btn-warning rounded-1 mr-2" type="submit" value="Update" data-toggle="tooltip" data-placement="bottom" title="@L["Update"]"><i class="fa fa-edit"></i> @L["Update"]</button>
+                <a href="@backToListUrl" class="btn btn-info btn-sm rounded-1" data-toggle="tooltip" data-placement="right" title="@L["List"]"><i class="fa fa-list"></i> @L["Back to List"]</a>
             </div>
         </form>
     </div>
@@ -425,8 +425,8 @@
         <form id="statusForm" asp-action="ChangeStatus" asp-controller="Students" method="post">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">Student Active/Inactive</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <h5 class="modal-title" id="exampleModalLongTitle">@L["Student Active/Inactive"]</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="@L["Close"]">
                         <span aria-hidden="true"> X </span>
                     </button>
                 </div>
@@ -434,34 +434,34 @@
                     <input type="hidden" name="studentId" value="@Model.Id" />
                     <input type="hidden" name="returnUrl" value="@returnUrl" />
                     <div class="form-group row">
-                        <label class="col-md-3 col-form-label">Date</label>
+                        <label class="col-md-3 col-form-label">@L["Date"]</label>
                         <div class="col-md-9">
                             <input class="date form-control" type="date" name="operationDate" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
                         </div>
                     </div>
                     <div class="form-group row">
                         <label class="col-md-3 col-form-label" for="studentStatus1">
-                            Status
+                            @L["Status"]
                         </label>
                         <div class="col-md-9">
                             <select class="form-control" name="studentStatus">
                                 @if (Model.Status)
                                 {
-                                    <option value="True" selected>Active</option>
-                                    <option value="False">Inactive</option>
+                                    <option value="True" selected>@L["Active"]</option>
+                                    <option value="False">@L["Inactive"]</option>
                                 }
                                 else
                                 {
-                                    <option value="True">Active</option>
-                                    <option value="False" selected>Inactive</option>
+                                    <option value="True">@L["Active"]</option>
+                                    <option value="False" selected>@L["Inactive"]</option>
                                 }
                             </select>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" onclick="submitStatusForm()">Save changes</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Close"]</button>
+                    <button type="button" class="btn btn-primary" onclick="submitStatusForm()">@L["Save changes"]</button>
                 </div>
             </div>
         </form>

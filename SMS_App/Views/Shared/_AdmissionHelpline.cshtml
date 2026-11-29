@@ -11,7 +11,7 @@
         }
         @if (!string.IsNullOrEmpty(Model.WhatsAppNumber))
         {
-            <a class="ms-2 text-decoration-none text-success" href="@AdmissionDisplay.WhatsAppLink(Model.WhatsAppNumber)" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a class="ms-2 text-decoration-none text-success" href="@AdmissionDisplay.WhatsAppLink(Model.WhatsAppNumber)" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> @L["WhatsApp"]</a>
         }
         @if (!string.IsNullOrEmpty(Model.SupportHours))
         {

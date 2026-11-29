@@ -9,7 +9,7 @@
     <div class="col-md-8 offset-md-2">
         <form asp-action="CreateSlider" method="post" enctype="multipart/form-data">
             <fieldset class="border border-info p-3">
-                <legend class="float-none w-auto text-primary px-2" style="font-size: 1.1rem;">Slider</legend>
+                <legend class="float-none w-auto text-primary px-2" style="font-size: 1.1rem;">@L["Slider"]</legend>
                 <div class="form-group row">
                     <label asp-for="Title" class="col-sm-3 col-form-label"></label>
                     <div class="col-sm-9">
@@ -24,16 +24,16 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-sm-3 col-form-label">Image</label>
+                    <label class="col-sm-3 col-form-label">@L["Image"]</label>
                     <div class="col-sm-9">
                         <input name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp" class="form-control" />
-                        <small class="form-text text-muted">PNG, JPG, GIF or WebP up to 5 MB. Leave empty for a text-only slide.</small>
+                        <small class="form-text text-muted">@L["PNG, JPG, GIF or WebP up to 5 MB. Leave empty for a text-only slide."]</small>
                     </div>
                 </div>
                 <div class="form-group row">
                     <label asp-for="TargetUrl" class="col-sm-3 col-form-label"></label>
                     <div class="col-sm-9">
-                        <input asp-for="TargetUrl" class="form-control" maxlength="500" placeholder="results, payments, attendance or notices" />
+                        <input asp-for="TargetUrl" class="form-control" maxlength="500" placeholder="@L["results, payments, attendance or notices"]" />
                     </div>
                 </div>
                 <div class="form-group row">

@@ -16,26 +16,26 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="form-group row pb-2">
-                        <label asp-for="AcademicClassId" class="col-2 col-md-4 text-md-end col-form-label bg-lightgray">Class</label>
+                        <label asp-for="AcademicClassId" class="col-2 col-md-4 text-md-end col-form-label bg-lightgray">@L["Class"]</label>
                         <div class="col-md-8 col-10">
                             <select asp-for="AcademicClassId" class="form-control" asp-items="ViewBag.AcademicClassId">
-                                <option disabled selected>Select Class</option>
+                                <option disabled selected>@L["Select Class"]</option>
                             </select>
                         </div>
                     </div>
                     <div class="form-group row pb-2">
-                        <label asp-for="AcademicSubjectId" class="col-2 col-md-4 text-md-end col-form-label bg-lightgray">Subject</label>
+                        <label asp-for="AcademicSubjectId" class="col-2 col-md-4 text-md-end col-form-label bg-lightgray">@L["Subject"]</label>
                         <div class="col-md-8 col-10">
                             <select asp-for="AcademicSubjectId" class="form-control" asp-items="ViewBag.AcademicSubjectId">
-                                <option disabled selected>Select Class First</option>
+                                <option disabled selected>@L["Select Class First"]</option>
                             </select>
                         </div>
                     </div>
                     <div class="form-group row pb-2">
-                        <label asp-for="ChapterId" class="col-2 col-md-4 text-md-end col-form-label bg-lightgray">Chapter</label>
+                        <label asp-for="ChapterId" class="col-2 col-md-4 text-md-end col-form-label bg-lightgray">@L["Chapter"]</label>
                         <div class="col-md-8 col-10">
                             <select asp-for="ChapterId" class="form-control" asp-items="ViewBag.ChapterId" required>
-                                <option disabled selected>Select Subject First</option>
+                                <option disabled selected>@L["Select Subject First"]</option>
                             </select>
                         </div>
                     </div>
@@ -43,7 +43,7 @@
                 <div class="col-md-6">
                     <div class="form-group row">
                         <div class="col-md-12">
-                            <textarea asp-for="Uddipok" class="form-control" rows="5" placeholder="Write your uddipok here"></textarea>
+                            <textarea asp-for="Uddipok" class="form-control" rows="5" placeholder="@L["Write your uddipok here"]"></textarea>
                         </div>
                     </div>
                     <div class="form-group row pt-2">
@@ -62,10 +62,10 @@
                                 <img id="blah" src=@imgSrc alt="Image" style="width:100%;" />
                             </div>
                             <select asp-for="ImagePosition" class="form-control form-control-sm">
-                                <option value="" disabled selected>Select Image Position</option>
-                                <option value="Top">Top</option>
-                                <option value="Bottom">Bottom</option>
-                                <option value="Center">Center</option>
+                                <option value="" disabled selected>@L["Select Image Position"]</option>
+                                <option value="Top">@L["Top"]</option>
+                                <option value="Bottom">@L["Bottom"]</option>
+                                <option value="Center">@L["Center"]</option>
                             </select>
                             <span asp-validation-for="ImagePosition" class="text-danger"></span>
                         </div>
@@ -92,10 +92,10 @@
             <div class="modal-footer">
                 <div class="col-md-12">
                     <div class="col-md-6 text-md-start">
-                        <a asp-action="AllQuestion" asp-controller="QuestionBanks" class="btn btn-info btn-sm"><i class="fa fa-backward"></i> Back to List</a>
+                        <a asp-action="AllQuestion" asp-controller="QuestionBanks" class="btn btn-info btn-sm"><i class="fa fa-backward"></i> @L["Back to List"]</a>
                     </div>
                     <div class="col-md-6 text-md-end">
-                        <input type="submit" value="Update" class="btn btn-primary btn-sm" />
+                        <input type="submit" value="@L["Update"]" class="btn btn-primary btn-sm" />
                     </div>
                 </div>
             </div>

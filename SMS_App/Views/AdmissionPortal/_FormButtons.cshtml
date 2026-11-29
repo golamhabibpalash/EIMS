@@ -3,11 +3,11 @@
     <div>
         @if (Model.Step > 1)
         {
-            <button type="submit" name="command" value="back" class="btn btn-outline-secondary" formnovalidate><i class="fa fa-arrow-left"></i> Back</button>
+            <button type="submit" name="command" value="back" class="btn btn-outline-secondary" formnovalidate><i class="fa fa-arrow-left"></i> @L["Back"]</button>
         }
     </div>
     <div class="d-flex gap-2">
-        <button type="submit" name="command" value="draft" class="btn btn-outline-primary" formnovalidate><i class="fa fa-save"></i> Save draft</button>
+        <button type="submit" name="command" value="draft" class="btn btn-outline-primary" formnovalidate><i class="fa fa-save"></i> @L["Save draft"]</button>
         <button type="submit" name="command" value="next" class="btn btn-primary">Save &amp; continue <i class="fa fa-arrow-right"></i></button>
     </div>
 </div>

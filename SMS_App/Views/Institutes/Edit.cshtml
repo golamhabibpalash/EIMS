@@ -46,14 +46,14 @@
 
             <div class="card shadow-sm border-0">
                 <div class="card-header d-flex align-items-center justify-content-between">
-                    <span class="h5 mb-0"><i class="fa fa-university me-2"></i>Edit institute information</span>
-                    <a asp-action="Index" class="btn btn-sm btn-light">Back</a>
+                    <span class="h5 mb-0"><i class="fa fa-university me-2"></i>@L["Edit institute information"]</span>
+                    <a asp-action="Index" class="btn btn-sm btn-light">@L["Back"]</a>
                 </div>
 
                 <div class="card-body">
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
 
-                    <div class="section-title">General</div>
+                    <div class="section-title">@L["General"]</div>
                     <div class="row g-3 mb-4">
                         <div class="col-md-8">
                             <label asp-for="Name" class="form-label"></label>
@@ -82,7 +82,7 @@
                         </div>
                     </div>
 
-                    <div class="section-title">Contact</div>
+                    <div class="section-title">@L["Contact"]</div>
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label asp-for="Phone1" class="form-label"></label>
@@ -106,7 +106,7 @@
                         </div>
                     </div>
 
-                    <div class="section-title">School time</div>
+                    <div class="section-title">@L["School time"]</div>
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label asp-for="StartingTime" class="form-label"></label>
@@ -125,7 +125,7 @@
                         </div>
                     </div>
 
-                    <div class="section-title">Images</div>
+                    <div class="section-title">@L["Images"]</div>
                     <div class="row g-3">
                         @foreach (var image in images)
                         {
@@ -150,8 +150,8 @@
                 </div>
 
                 <div class="card-footer bg-white d-flex justify-content-end gap-2">
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>Save changes</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">@L["Cancel"]</a>
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>@L["Save changes"]</button>
                 </div>
             </div>
         </form>

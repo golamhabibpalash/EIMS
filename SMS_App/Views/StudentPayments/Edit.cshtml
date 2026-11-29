@@ -25,30 +25,30 @@
                 <div class="col-md-10 offset-1">
                     <table class="table text-light">
                         <tr>
-                            <td width="140px">Student Name</td>
+                            <td width="140px">@L["Student Name"]</td>
                             <td>:</td>
                             <td>@Model.Student.Name</td>
                         </tr>
                         <tr>
-                            <td>Academic Class</td>
+                            <td>@L["Academic Class"]</td>
                             <td>:</td>
                             <td>@Model.Student.AcademicClass.Name</td>
                         </tr>
                         @if (Model.Student.AcademicSection != null)
                         {
                             <tr>
-                                <td>Academic Section</td>
+                                <td>@L["Academic Section"]</td>
                                 <td>:</td>
                                 <td>@Model.Student.AcademicSection.Name</td>
                             </tr>
                         }
                         <tr>
-                            <td>Class Roll</td>
+                            <td>@L["Class Roll"]</td>
                             <td>:</td>
                             <td>@Model.Student.ClassRoll</td>
                         </tr>
                         <tr>
-                            <td>Academic Session</td>
+                            <td>@L["Academic Session"]</td>
                             <td>:</td>
                             <td>@Model.Student.AcademicSession.Name</td>
                         </tr>
@@ -65,14 +65,14 @@
                 <div class="row">
                     <div class="col-md-12 text-light">
                         <div class="form-group row pt-2">
-                            <label class="col-form-label col-md-3 text-right">Receipt No</label>
+                            <label class="col-form-label col-md-3 text-right">@L["Receipt No"]</label>
                             <div class="col-md-8">
                                 <input asp-for="ReceiptNo" readonly class="form-control form-control-sm" />
                             </div>
                             <span asp-validation-for="ReceiptNo" class="text-danger col-form-label"></span>
                         </div>
                         <div class="form-group row pt-2">
-                            <label class="col-md-3 col-form-label text-right">Date </label>
+                            <label class="col-md-3 col-form-label text-right">@L["Date"] </label>
                             <div class="col-md-8">
                                 <input type="date" asp-for="PaidDate" class="form-control form-control-sm" min="2020-01-31" max="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
                             </div>
@@ -83,25 +83,25 @@
 
                         <div class="form-group row">
                             <input type="hidden" asp-for="StudentPaymentDetails[0].Id" />
-                            <label class="col-md-3 col-form-label text-right">Payment For </label>
+                            <label class="col-md-3 col-form-label text-right">@L["Payment For"] </label>
                             <div class="col-md-8">
                                 <select class="form-control" asp-items="ViewBag.FeeList" asp-for="StudentPaymentDetails[0].StudentFeeHeadId">
-                                    <option selected disabled>Select Payment</option>
+                                    <option selected disabled>@L["Select Payment"]</option>
                                 </select>
                             </div>
                             <span asp-validation-for="StudentPaymentDetails[0].StudentFeeHeadId" class="text-danger col-form-label"></span>
                         </div>
                         <div class="form-group row">
-                            <label class="col-md-3 col-form-label text-right">Amount</label>
+                            <label class="col-md-3 col-form-label text-right">@L["Amount"]</label>
                             <div class="col-md-8">
-                                <input class="form-control text-right" asp-for="StudentPaymentDetails[0].PaidAmount" placeholder="Amount" />
+                                <input class="form-control text-right" asp-for="StudentPaymentDetails[0].PaidAmount" placeholder="@L["Amount"]" />
                                 <input type="hidden" id="academicClassId" value="@Model.Student.AcademicClassId" />
                             </div>
                             <span asp-validation-for="StudentPaymentDetails[0].PaidAmount" class="text-danger col-form-label"></span>
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-md-3 col-form-label text-right">Total</label>
+                            <label class="col-md-3 col-form-label text-right">@L["Total"]</label>
                             <div class="col-md-8">
                                 <input asp-for="TotalPayment" class="form-control form-control-sm text-right" />
                             </div>
@@ -109,7 +109,7 @@
                             <span asp-validation-for="TotalPayment" class="text-danger col-form-label"></span>
                         </div>
                         <div class="form-group row">
-                            <label class="col-md-3 col-form-label text-right">Remark</label>
+                            <label class="col-md-3 col-form-label text-right">@L["Remark"]</label>
                             <div class="col-md-8">
                                 <textarea asp-for="Remarks" class="form-control form-control-sm" rows="2"></textarea>
                             </div>
@@ -119,8 +119,8 @@
                         <div class="form-group row">
                             <div class="col-md-8 offset-md-3 text-md-center">
                                 <div class="btn-group">
-                                    <input type="submit" class="btn btn-info btn-sm " value="Update" id="submitBtn" />
-                                    <a class="btn btn-sm btn-secondary btn-outline-light" asp-action="payment" asp-controller="StudentPayments" asp-route-stRoll="@Model.Student.ClassRoll">Back to List</a>
+                                    <input type="submit" class="btn btn-info btn-sm " value="@L["Update"]" id="submitBtn" />
+                                    <a class="btn btn-sm btn-secondary btn-outline-light" asp-action="payment" asp-controller="StudentPayments" asp-route-stRoll="@Model.Student.ClassRoll">@L["Back to List"]</a>
                                 </div>
                             </div>
                             <div class="col-md-8 offset-md-3 text-md-center">

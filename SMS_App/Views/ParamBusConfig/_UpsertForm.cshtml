@@ -3,46 +3,46 @@
     <form id="upsertForm" asp-action="upsert" method="post">
         <input type="hidden" name="Id" value="0" id="Id"/>
         <div class="form-group row">
-            <label asp-for="ParamSL" class="col-sm-2 col-form-label">Config SL</label>
+            <label asp-for="ParamSL" class="col-sm-2 col-form-label">@L["Config SL"]</label>
             <div class="col-sm-10">
                 <input min="1" asp-for="ParamSL" class="form-control">
                 <span class="text-danger" asp-validation-for="ParamSL"></span>
             </div>
         </div>
         <div class="form-group row">
-            <label asp-for="ConfigName" class="col-sm-2 col-form-label">Name</label>
+            <label asp-for="ConfigName" class="col-sm-2 col-form-label">@L["Name"]</label>
             <div class="col-sm-10">
-                <input asp-for="ConfigName" class="form-control" placeholder="Input Config Name" required>
+                <input asp-for="ConfigName" class="form-control" placeholder="@L["Input Config Name"]" required>
                 <span class="text-danger" asp-validation-for="ConfigName"></span>
             </div>
         </div>
         <div class="form-group row">
-            <label asp-for="ParamValue" class="col-sm-2 col-form-label">Value</label>
+            <label asp-for="ParamValue" class="col-sm-2 col-form-label">@L["Value"]</label>
             <div class="col-sm-10">
-                <input asp-for="ParamValue" class="form-control" placeholder="Input Config Value" required>
+                <input asp-for="ParamValue" class="form-control" placeholder="@L["Input Config Value"]" required>
                 <span class="text-danger" asp-validation-for="ParamValue"></span>
             </div>
         </div>
         <div class="form-group row">
-            <label asp-for="Remarks" class="col-sm-2 col-form-label">Remarks</label>
+            <label asp-for="Remarks" class="col-sm-2 col-form-label">@L["Remarks"]</label>
             <div class="col-sm-10">
-                <input asp-for="Remarks" class="form-control" placeholder="Remarks / Descriptions">
+                <input asp-for="Remarks" class="form-control" placeholder="@L["Remarks / Descriptions"]">
             </div>
         </div>
         <div class="form-group row">
-            <div class="col-sm-2">Checkbox</div>
+            <div class="col-sm-2">@L["Checkbox"]</div>
             <div class="col-sm-10">
                 <div class="form-check">
                     <input asp-for="IsActive" class="form-check-input" >
                     <label class="form-check-label" asp-for="IsActive">
-                        Is Active
+                        @L["Is Active"]
                     </label>
                 </div>
             </div>
         </div>
         <div class="form-group row">
             <div class="offset-sm-2 col-sm-10">
-                <button id="submitBtn" type="submit" class="btn btn-primary">Create</button>
+                <button id="submitBtn" type="submit" class="btn btn-primary">@L["Create"]</button>
             </div>
         </div>
     </form>

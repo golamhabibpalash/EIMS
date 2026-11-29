@@ -386,9 +386,9 @@
             <div class="d-flex justify-content-between align-items-start">
                 <div>
                     <h1 class="header-title">
-                        <i class="fas fa-chart-line me-3"></i>Dashboard
+                        <i class="fas fa-chart-line me-3"></i>@L["Dashboard"]
                     </h1>
-                    <p class="header-subtitle">Your institute overview at a glance</p>
+                    <p class="header-subtitle">@L["Your institute overview at a glance"]</p>
                 </div>
                 <div class="text-end">
                     <div class="session-pill mb-2">
@@ -409,7 +409,7 @@
                 <div class="card-body" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <p class="stat-label text-success">Total Students</p>
+                            <p class="stat-label text-success">@L["Total Students"]</p>
                             <h2 class="stat-number" style="color: #007c03;" data-target="@Model.TotalStudents">0</h2>
                         </div>
                         <div class="stat-icon-wrap" style="background: linear-gradient(135deg, #007c03, #015902); color: white;">
@@ -418,7 +418,7 @@
                     </div>
                     <div class="detail-row">
                         <div class="detail-item">
-                            <label>Present Today</label>
+                            <label>@L["Present Today"]</label>
                             <strong>
                                 <span class="presence-pill presence-present">
                                     <i class="fa fa-check"></i> @Model.TodayPresentStudents
@@ -426,7 +426,7 @@
                             </strong>
                         </div>
                         <div class="detail-item">
-                            <label>Absent</label>
+                            <label>@L["Absent"]</label>
                             <strong>
                                 <span class="presence-pill presence-absent">
                                     <i class="fa fa-times"></i> @Model.TodayAbsentStudents
@@ -436,7 +436,7 @@
                     </div>
                 </div>
                 <a asp-controller="Students" asp-action="Index" class="stat-footer-link text-decoration-none">
-                    <span><i class="fa fa-arrow-right me-2"></i>View All Students</span>
+                    <span><i class="fa fa-arrow-right me-2"></i>@L["View All Students"]</span>
                     <i class="fa fa-chevron-right"></i>
                 </a>
             </div>
@@ -447,7 +447,7 @@
                 <div class="card-body" style="background: linear-gradient(135deg, #fce4ec, #f8bbd9);">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <p class="stat-label" style="color: #d6336c;">Total Employees</p>
+                            <p class="stat-label" style="color: #d6336c;">@L["Total Employees"]</p>
                             <h2 class="stat-number" style="color: #d6336c;" data-target="@Model.TotalEmployees">0</h2>
                         </div>
                         <div class="stat-icon-wrap" style="background: linear-gradient(135deg, #d6336c, #a82658); color: white;">
@@ -456,7 +456,7 @@
                     </div>
                     <div class="detail-row">
                         <div class="detail-item">
-                            <label>Present Today</label>
+                            <label>@L["Present Today"]</label>
                             <strong>
                                 <span class="presence-pill presence-present">
                                     <i class="fa fa-check"></i> @Model.TodayPresentEmployees
@@ -464,7 +464,7 @@
                             </strong>
                         </div>
                         <div class="detail-item">
-                            <label>Absent</label>
+                            <label>@L["Absent"]</label>
                             <strong>
                                 <span class="presence-pill presence-absent">
                                     <i class="fa fa-times"></i> @Model.TodayAbsentEmployees
@@ -474,7 +474,7 @@
                     </div>
                 </div>
                 <a asp-controller="Employees" asp-action="Index" class="stat-footer-link text-decoration-none">
-                    <span><i class="fa fa-arrow-right me-2"></i>View All Employees</span>
+                    <span><i class="fa fa-arrow-right me-2"></i>@L["View All Employees"]</span>
                     <i class="fa fa-chevron-right"></i>
                 </a>
             </div>
@@ -487,7 +487,7 @@
                 <div class="card-body" style="background: linear-gradient(135deg, #e7f1ff, #bbd4f8);">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <p class="stat-label text-primary">Today's Collection</p>
+                            <p class="stat-label text-primary">@L["Today's Collection"]</p>
                             <h2 class="stat-number text-primary" data-prefix="৳ " data-target="@Model.TodayCollection">0</h2>
                         </div>
                         <div class="stat-icon-wrap" style="background: linear-gradient(135deg, #0d6efd, #0a58ca); color: white;">
@@ -496,13 +496,13 @@
                     </div>
                     <div class="detail-row">
                         <div class="detail-item">
-                            <label>Monthly Total</label>
+                            <label>@L["Monthly Total"]</label>
                             <strong class="total-amount">৳ @Model.MonthlyCollection.ToString("N0")</strong>
                         </div>
                     </div>
                 </div>
                 <a asp-controller="StudentPayments" asp-action="Index" class="stat-footer-link text-decoration-none">
-                    <span><i class="fa fa-arrow-right me-2"></i>View All Payments</span>
+                    <span><i class="fa fa-arrow-right me-2"></i>@L["View All Payments"]</span>
                     <i class="fa fa-chevron-right"></i>
                 </a>
             </div>
@@ -514,7 +514,7 @@
                 <div class="card-body" style="background: linear-gradient(135deg, #fff3e0, #ffe0b2);">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <p class="stat-label" style="color: #fd7e14;">Classes</p>
+                            <p class="stat-label" style="color: #fd7e14;">@L["Classes"]</p>
                             <h2 class="stat-number" style="color: #fd7e14;" data-target="@Model.TotalClasses">0</h2>
                         </div>
                         <div class="stat-icon-wrap" style="background: linear-gradient(135deg, #fd7e14, #d63384); color: white;">
@@ -523,13 +523,13 @@
                     </div>
                     <div class="detail-row">
                         <div class="detail-item">
-                            <label>Total Sections</label>
+                            <label>@L["Total Sections"]</label>
                             <strong>@Model.TotalSections</strong>
                         </div>
                     </div>
                 </div>
                 <a asp-controller="AcademicClasses" asp-action="Index" class="stat-footer-link text-decoration-none">
-                    <span><i class="fa fa-arrow-right me-2"></i>Manage Classes</span>
+                    <span><i class="fa fa-arrow-right me-2"></i>@L["Manage Classes"]</span>
                     <i class="fa fa-chevron-right"></i>
                 </a>
             </div>
@@ -544,7 +544,7 @@
                         <span class="icon-box bg-primary-subtle text-primary">
                             <i class="fa fa-chart-pie"></i>
                         </span>
-                        Class-wise Student Distribution
+                        @L["Class-wise Student Distribution"]
                     </h5>
                     <span class="badge bg-primary text-white badge-pill">@Model.TotalStudents Students</span>
                 </div>
@@ -555,10 +555,10 @@
                             <table class="table data-table">
                                 <thead>
                                     <tr>
-                                        <th>Class</th>
-                                        <th class="text-center">Students</th>
+                                        <th>@L["Class"]</th>
+                                        <th class="text-center">@L["Students"]</th>
                                         <th class="text-center">%</th>
-                                        <th>Distribution</th>
+                                        <th>@L["Distribution"]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -584,7 +584,7 @@
                     {
                         <div class="empty-state">
                             <i class="fa fa-user-graduate"></i>
-                            <p>No student data available</p>
+                            <p>@L["No student data available"]</p>
                         </div>
                     }
                 </div>
@@ -600,7 +600,7 @@
                         <span class="icon-box bg-success-subtle text-success">
                             <i class="fa fa-coins"></i>
                         </span>
-                        Today's Collection by Class
+                        @L["Today's Collection by Class"]
                     </h5>
                     <span class="badge bg-success text-white badge-pill">৳ @Model.TodayCollection.ToString("N0")</span>
                 </div>
@@ -611,9 +611,9 @@
                             <table class="table data-table">
                                 <thead>
                                     <tr>
-                                        <th>Class</th>
-                                        <th class="text-right">Amount</th>
-                                        <th>Collection</th>
+                                        <th>@L["Class"]</th>
+                                        <th class="text-right">@L["Amount"]</th>
+                                        <th>@L["Collection"]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -633,7 +633,7 @@
                                 </tbody>
                                 <tfoot>
                                     <tr class="bg-light">
-                                        <td><strong>Total</strong></td>
+                                        <td><strong>@L["Total"]</strong></td>
                                         <td class="text-right"><strong class="total-amount">৳ @Model.TodayCollection.ToString("N0")</strong></td>
                                         <td></td>
                                     </tr>
@@ -645,7 +645,7 @@
                     {
                         <div class="empty-state">
                             <i class="fa fa-money-bill-wave"></i>
-                            <p>No collection data today</p>
+                            <p>@L["No collection data today"]</p>
                         </div>
                     }
                 </div>
@@ -662,9 +662,9 @@
                         <span class="icon-box bg-info-subtle text-info">
                             <i class="fa fa-user-plus"></i>
                         </span>
-                        Recently Added Students
+                        @L["Recently Added Students"]
                     </h5>
-                    <span class="badge bg-info text-white badge-pill">New Admissions</span>
+                    <span class="badge bg-info text-white badge-pill">@L["New Admissions"]</span>
                 </div>
                 <div class="card-body p-0">
                     @if (Model.RecentStudents.Any())
@@ -673,11 +673,11 @@
                             <table class="table data-table mb-0">
                                 <thead>
                                     <tr>
-                                        <th>Roll</th>
-                                        <th>Name</th>
-                                        <th>Class</th>
-                                        <th>Section</th>
-                                        <th>Type</th>
+                                        <th>@L["Roll"]</th>
+                                        <th>@L["Name"]</th>
+                                        <th>@L["Class"]</th>
+                                        <th>@L["Section"]</th>
+                                        <th>@L["Type"]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -717,11 +717,11 @@
                                             <td>
                                                 @if (student.IsResidential)
                                                 {
-                                                    <span class="badge bg-success badge-pill"><i class="fa fa-home me-1"></i>Residential</span>
+                                                    <span class="badge bg-success badge-pill"><i class="fa fa-home me-1"></i>@L["Residential"]</span>
                                                 }
                                                 else
                                                 {
-                                                    <span class="badge bg-info badge-pill"><i class="fa fa-sun me-1"></i>Day</span>
+                                                    <span class="badge bg-info badge-pill"><i class="fa fa-sun me-1"></i>@L["Day"]</span>
                                                 }
                                             </td>
                                         </tr>
@@ -734,7 +734,7 @@
                     {
                         <div class="empty-state">
                             <i class="fa fa-user-slash"></i>
-                            <p>No recent students</p>
+                            <p>@L["No recent students"]</p>
                         </div>
                     }
                 </div>
@@ -748,7 +748,7 @@
                         <span class="icon-box bg-danger-subtle text-danger">
                             <i class="fa fa-user-times"></i>
                         </span>
-                        Today's Absent Students
+                        @L["Today's Absent Students"]
                     </h5>
                     @if (Model.TodayAbsentStudents > 0)
                     {
@@ -762,11 +762,11 @@
                             <table class="table data-table mb-0">
                                 <thead>
                                     <tr>
-                                        <th>Roll</th>
-                                        <th>Name</th>
-                                        <th>Class</th>
-                                        <th>Section</th>
-                                        <th class="text-center">Action</th>
+                                        <th>@L["Roll"]</th>
+                                        <th>@L["Name"]</th>
+                                        <th>@L["Class"]</th>
+                                        <th>@L["Section"]</th>
+                                        <th class="text-center">@L["Action"]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -816,7 +816,7 @@
                     {
                         <div class="all-present-state">
                             <i class="fa fa-check-circle"></i>
-                            <p>All students are present today!</p>
+                            <p>@L["All students are present today!"]</p>
                         </div>
                     }
                 </div>

@@ -12,7 +12,7 @@
         <div class="p-1" id="claimStoreCreateUpdateForm">
             <fieldset class="border p-3 shadow">
                 <legend class="float-none w-auto text-primary px-2" style="font-size: 1.1rem; position: relative;"
-                    style="width: inherit" id="create_update_title_id">Create new Claims</legend>
+                    style="width: inherit" id="create_update_title_id">@L["Create new Claims"]</legend>
                 <form asp-action="Create" method="post" id="createUpdateForm">
                     <input type="hidden" asp-for="ClaimStores.Id" value="" />
                     <div class="form-group row">
@@ -20,7 +20,7 @@
                             class="col-sm-3 col-form-label text-right text-sm-left"></label>
                         <div class="col-sm-9">
                             <select asp-items="Model.ModuleSelectList" id="ModuleSelectList" class="form-control">
-                                <option selected disabled>Select Module</option>
+                                <option selected disabled>@L["Select Module"]</option>
                             </select>
                         </div>
                     </div>
@@ -30,7 +30,7 @@
                         <div class="col-sm-9">
                             <select asp-for="ClaimStores.SubModuleId" name="ClaimStores.SubModuleId"
                                 class="form-control">
-                                <option selected disabled>Select Sub Module</option>
+                                <option selected disabled>@L["Select Sub Module"]</option>
                             </select>
                         </div>
                     </div>
@@ -39,7 +39,7 @@
                             class="col-sm-3 col-form-label text-right text-sm-left"></label>
                         <div class="col-sm-9">
                             <input asp-for="ClaimStores.ClaimValue" class="form-control"
-                                placeholder="Policy Name as it is">
+                                placeholder="@L["Policy Name as it is"]">
                             <span asp-validation-for="ClaimStores.ClaimValue"></span>
                         </div>
                     </div>
@@ -48,14 +48,14 @@
                             class="col-sm-3 col-form-label text-right text-sm-left"></label>
                         <div class="col-sm-9">
                             <input asp-for="ClaimStores.ClaimType" class="form-control"
-                                placeholder="Claim Name (User will view)">
+                                placeholder="@L["Claim Name (User will view)"]">
                             <span asp-validation-for="ClaimStores.ClaimType"></span>
                         </div>
                     </div>
 
                     <div class="form-group row">
                         <div class="col-sm-12 text-end">
-                            <input type="submit" class="btn btn-primary" id="submitId" value="Create" />
+                            <input type="submit" class="btn btn-primary" id="submitId" value="@L["Create"]" />
                         </div>
                     </div>
                 </form>
@@ -67,15 +67,15 @@
 
         <div class="row g-2 mb-2" id="claimFilters">
             <div class="col-sm-6">
-                <label for="filterModule" class="form-label mb-1 small">Filter by Module</label>
+                <label for="filterModule" class="form-label mb-1 small">@L["Filter by Module"]</label>
                 <select id="filterModule" class="form-control form-control-sm">
-                    <option value="">All modules</option>
+                    <option value="">@L["All modules"]</option>
                 </select>
             </div>
             <div class="col-sm-6">
-                <label for="filterSubModule" class="form-label mb-1 small">Filter by Sub Module</label>
+                <label for="filterSubModule" class="form-label mb-1 small">@L["Filter by Sub Module"]</label>
                 <select id="filterSubModule" class="form-control form-control-sm">
-                    <option value="">All sub modules</option>
+                    <option value="">@L["All sub modules"]</option>
                 </select>
             </div>
         </div>
@@ -84,12 +84,12 @@
             <thead class="table-info">
                 <tr>
                     <th class="no-sort no-search">#</th>
-                    <th>Claim Value</th>
-                    <th>Claim Type</th>
-                    <th>Sub Module</th>
-                    <th>Module</th>
-                    <th>Created By</th>
-                    <th class="no-sort no-search">Action</th>
+                    <th>@L["Claim Value"]</th>
+                    <th>@L["Claim Type"]</th>
+                    <th>@L["Sub Module"]</th>
+                    <th>@L["Module"]</th>
+                    <th>@L["Created By"]</th>
+                    <th class="no-sort no-search">@L["Action"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -117,13 +117,13 @@
                             <td class="d-flex">
                                 <button class="btn btn-warning btn-sm updateBtn" data-claimtype="@item.ClaimType"
                                     data-claimvalue="@item.ClaimValue" data-submoduleid="@item.SubModuleId"
-                                    data-moduleid="@item.SubModule.ProjectModuleId" data-claimid="@item.Id">Edit</button>
+                                    data-moduleid="@item.SubModule.ProjectModuleId" data-claimid="@item.Id">@L["Edit"]</button>
                                 <form asp-action="delete" method="post" class="deleteForm">
                                     <input type="hidden" name="ClaimStores.Id" value="@item.Id" />
                                     <input type="hidden" name="ClaimStores.SubModuleId" value="@item.SubModuleId" />
                                     <input type="hidden" name="ClaimStores.ClaimType" value="@item.ClaimType" />
                                     <input type="hidden" name="ClaimStores.ClaimValue" value="@item.ClaimValue" />
-                                    <input type="submit" value="Delete" class="btn btn-sm btn-danger" />
+                                    <input type="submit" value="@L["Delete"]" class="btn btn-sm btn-danger" />
                                 </form>
                             </td>
                         </tr>

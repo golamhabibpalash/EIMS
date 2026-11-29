@@ -25,38 +25,38 @@
                     <div class="jumbotron">
                         <div class="row">
                             <div class="col-md-12 text-center">
-                                <span class="alert text-info h4">Custom SMS</span>
+                                <span class="alert text-info h4">@L["Custom SMS"]</span>
                             <hr />
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="text-md-end col-form-label col-md-4">SMS For</label>
+                            <label class="text-md-end col-form-label col-md-4">@L["SMS For"]</label>
                             <div class="col-md-8">
                                 <select asp-for="SMSFor" class="form-control">
-                                    <option selected disabled>Select Type</option>
-                                    <option value="individual">Individual/Single</option>
-                                    <option value="multiple">Multiple/Group</option>
+                                    <option selected disabled>@L["Select Type"]</option>
+                                    <option value="individual">@L["Individual/Single"]</option>
+                                    <option value="multiple">@L["Multiple/Group"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="clearfix"></div>
                         <div class="form-group row" id="recipient_Type_Area" style="display:none">
-                            <label class="text-md-end col-form-label col-md-4">Recipient Type</label>
+                            <label class="text-md-end col-form-label col-md-4">@L["Recipient Type"]</label>
                             <div class="col-md-8">
                                 <select asp-for="SMSType" class="form-control">
-                                    <option selected disabled>Select Recipient</option>
-                                    <option value="e">Employee</option>
-                                    <option value="s">Student</option>
-                                    <option value="g">Guardian</option>
+                                    <option selected disabled>@L["Select Recipient"]</option>
+                                    <option value="e">@L["Employee"]</option>
+                                    <option value="s">@L["Student"]</option>
+                                    <option value="g">@L["Guardian"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="clearfix"></div>
                         <div class="form-group row" id="designation_Area" style="display:none">
-                            <label class="text-md-end col-form-label col-md-4">Designation</label>
+                            <label class="text-md-end col-form-label col-md-4">@L["Designation"]</label>
                             <div class="col-md-8">
                                 <select asp-for="DesignationId" class="form-control">
-                                    <option selected disabled>Select Designation</option>
+                                    <option selected disabled>@L["Select Designation"]</option>
                                     @foreach (Designation desig in designationList)
                                     {
                                         <option value="@desig.Id">@desig.DesignationName</option>
@@ -66,10 +66,10 @@
                         </div>
                         <div class="clearfix"></div>                        
                         <div class="form-group row" id="session_Area" style="display:none">
-                            <label class="text-md-end col-form-label col-md-4">Session</label>
+                            <label class="text-md-end col-form-label col-md-4">@L["Session"]</label>
                             <div class="col-md-8">
                                 <select asp-for="AcademicSessionId" class="form-control">
-                                    <option selected disabled>Select Session</option>
+                                    <option selected disabled>@L["Select Session"]</option>
                                     @foreach (AcademicSession aSession in sessionList)
                                     {
                                         <option value="@aSession.Id">@aSession.Name</option>
@@ -80,10 +80,10 @@
                         <div class="clearfix"></div>
 
                         <div class="form-group row" id="class_Area" style="display:none">
-                            <label class="text-md-end col-form-label col-md-4">Class</label>
+                            <label class="text-md-end col-form-label col-md-4">@L["Class"]</label>
                             <div class="col-md-8">
                                 <select asp-for="AcademicClassId" class="form-control">
-                                    <option selected disabled>Select Class</option>
+                                    <option selected disabled>@L["Select Class"]</option>
                                     @foreach (AcademicClass aClass in academicClassList)
                                     {
                                         <option value="@aClass.Id">@aClass.Name</option>
@@ -93,10 +93,10 @@
                         </div>
                         <div class="clearfix"></div>
                         <div class="form-group row" id="employee_Area" style="display:none">
-                            <label class="text-md-end col-form-label col-md-4">Employeee</label>
+                            <label class="text-md-end col-form-label col-md-4">@L["Employeee"]</label>
                             <div class="col-md-8">
                                 <select asp-for="EmployeeId" class="form-control">
-                                    <option selected disabled>Select Employee</option>
+                                    <option selected disabled>@L["Select Employee"]</option>
                                     @foreach (Employee emp in employeeList)
                                     {
                                         <option value="@emp.Id" data-mobile="@emp.Phone">@emp.EmployeeName (@emp.Designation.DesignationName)</option>
@@ -107,10 +107,10 @@
                         <div class="clearfix"></div>
 
                         <div class="form-group row" id="student_Area" style="display:none">
-                            <label class="text-md-end col-form-label col-md-4">Student</label>
+                            <label class="text-md-end col-form-label col-md-4">@L["Student"]</label>
                             <div class="col-md-8">
                                 <select asp-for="StudentId" class="form-control">
-                                    <option selected disabled>Select Student</option>
+                                    <option selected disabled>@L["Select Student"]</option>
                                     @foreach (Student stu in studentList)
                                     {
                                         <option value="@stu.Id" data-mobile="@stu.PhoneNo">@stu.Name -@stu.AcademicClass.Name (@stu.ClassRoll)</option>
@@ -131,13 +131,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group row">
-                                    <label class="col-md-3 text-md-end col-form-label">Phone Number</label>
+                                    <label class="col-md-3 text-md-end col-form-label">@L["Phone Number"]</label>
                                     <div class="col-md-9">
                                         <input asp-for="PhoneNo" class="form-control"  />
                                     </div>
                                 </div>
                                 <div class="form-group row">
-                                    <label class="col-md-3 text-md-end col-form-label">SMS Text</label>
+                                    <label class="col-md-3 text-md-end col-form-label">@L["SMS Text"]</label>
                                     <div class="col-md-9">
                                         <textarea asp-for="SMSText" class="form-control" rows="3"></textarea>
                                     </div>
@@ -145,10 +145,10 @@
                                         <div class="row">
 
                                             <div class="col-md-6 text-md-start">
-                                                <span class="font-italic">Total Charecter: <span id="charecterCount"></span></span>
+                                                <span class="font-italic">@L["Total Charecter:"] <span id="charecterCount"></span></span>
                                             </div>
                                             <div class="col-md-6 text-md-end">
-                                                <span class="font-italic">SMS Count: <span id="smsCount"></span></span>
+                                                <span class="font-italic">@L["SMS Count:"] <span id="smsCount"></span></span>
                                             </div>
                                         </div>
                                         <span id="alertNote" class="alert alert-warning" style="display:none">*[1(one) sms will consider 160 charecter]</span>
@@ -157,7 +157,7 @@
 
                                 <div class="form-group row">
                                     <div class="col-md-12 text-md-end">
-                                        <input id="sendSMSBtn" type="submit"  value="Send SMS" class="btn-sm btn-info" />
+                                        <input id="sendSMSBtn" type="submit"  value="@L["Send SMS"]" class="btn-sm btn-info" />
                                     </div>
                                 </div>
                             </div>

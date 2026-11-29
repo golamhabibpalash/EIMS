@@ -31,15 +31,15 @@
 
 <div class="col-md-6 offset-md-3">
     <div class="jumbotron">
-        <span class="h3 text-danger"><i class="fa fa-hand-paper-o" aria-hidden="true"></i> Access Denied! <br />You are not eligible to access this page.</span><br /><br />
+        <span class="h3 text-danger"><i class="fa fa-hand-paper-o" aria-hidden="true"></i> @L["Access Denied!"] <br />@L["You are not eligible to access this page."]</span><br /><br />
         <div class="text-md-center">
             @if (user.UserType == 's')
             {
-                <a class="btn btn-info" asp-action="@action" asp-controller="@controller" asp-route-id="@routeId">Go to Home</a>
+                <a class="btn btn-info" asp-action="@action" asp-controller="@controller" asp-route-id="@routeId">@L["Go to Home"]</a>
             }
             else if (user.UserType == 'e')
             {
-                <a class="btn btn-info" asp-action="@action" asp-controller="@controller">Go to Home</a>
+                <a class="btn btn-info" asp-action="@action" asp-controller="@controller">@L["Go to Home"]</a>
             }
         </div>
     </div>

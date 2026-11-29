@@ -69,7 +69,7 @@
                                                     <input type="hidden" name="groupId" value="@item.Select(s => s.AcademicExamGroupId).FirstOrDefault()" />
                                                     <input class="scrollPosition" type="hidden" name="scrollPosition" value="0" />
 
-                                                    <button class="btn-sm btn-round btn-group-sm btn-danger deleteResultBtn" onclick="return confirm('Are you sure you want to submit this form?')">Delete Result</button>
+                                                    <button class="btn-sm btn-round btn-group-sm btn-danger deleteResultBtn" onclick="return confirm('Are you sure you want to submit this form?')">@L["Delete Result"]</button>
                                                 </form>
                                             </div>
                                         </div>
@@ -77,13 +77,13 @@
                                 </tr>
                                 <tr class="table-info">
                                     <th>#</th>
-                                    <th>Academic Subject</th>
-                                    <th>Exam Category</th>
-                                    <th>Section</th>
-                                    <th>Class Teacher</th>
-                                    <th>Total Students</th>
-                                    <th>Total Marks</th>
-                                    <th>Lock</th>
+                                    <th>@L["Academic Subject"]</th>
+                                    <th>@L["Exam Category"]</th>
+                                    <th>@L["Section"]</th>
+                                    <th>@L["Class Teacher"]</th>
+                                    <th>@L["Total Students"]</th>
+                                    <th>@L["Total Marks"]</th>
+                                    <th>@L["Lock"]</th>
                                 </tr>
                                 @foreach (var item2 in item)
                                 {
@@ -94,7 +94,7 @@
                                         <td>
                                             @if (item2.AcademicSection == null)
                                             {
-                                                <span>All</span>
+                                                <span>@L["All"]</span>
                                             }
                                             else
                                             {
@@ -120,12 +120,12 @@
     if (Model.AcademicExams.Count<=0)
     {
         <div class="text-center">
-            <h4>There is no exam created in this group! 
-                <a class="btn btn-sm btn-info" asp-action="Create" asp-controller="AcademicExams">Add Now</a>
+            <h4>@L["There is no exam created in this group!"] 
+                <a class="btn btn-sm btn-info" asp-action="Create" asp-controller="AcademicExams">@L["Add Now"]</a>
             </h4>
         </div>
     }
-    <a asp-action="Index" class="btn btn-sm btn-info">Back to List</a>
+    <a asp-action="Index" class="btn btn-sm btn-info">@L["Back to List"]</a>
 }
 
 <div id="loadingContainer" class="loading-container" @*@(ViewBag.IsLoading ? "style='display:block;'" : "style='display:none;'")*@>

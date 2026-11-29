@@ -14,11 +14,11 @@
             @Html.AntiForgeryToken()
             <input type="hidden" name="studentId" value="@studentId" />
             <input type="hidden" name="returnUrl" value="@returnUrl" />
-            <button type="submit" class="btn btn-sm btn-outline-primary" title="Create a request for this student"><i class="fa fa-plus"></i> Apply</button>
+            <button type="submit" class="btn btn-sm btn-outline-primary" title="@L["Create a request for this student"]"><i class="fa fa-plus"></i> @L["Apply"]</button>
         </form>
         @if (canManage)
         {
-            <a asp-controller="@controllerName" asp-action="Create" asp-route-studentId="@studentId" class="btn btn-sm btn-primary" target="_blank"><i class="fa fa-edit"></i> New (full)</a>
+            <a asp-controller="@controllerName" asp-action="Create" asp-route-studentId="@studentId" class="btn btn-sm btn-primary" target="_blank"><i class="fa fa-edit"></i> @L["New (full)"]</a>
         }
     </div>
 </div>
@@ -30,7 +30,7 @@
 else
 {
     <table class="table table-sm table-bordered">
-        <thead class="table-light"><tr><th>Issue Date</th><th>Delivery Date</th><th class="text-nowrap">Actions</th></tr></thead>
+        <thead class="table-light"><tr><th>@L["Issue Date"]</th><th>@L["Delivery Date"]</th><th class="text-nowrap">@L["Actions"]</th></tr></thead>
         <tbody>
             @foreach (var c in Model)
             {
@@ -38,7 +38,7 @@ else
                     <td>@c.IssueDate.ToString("dd MMM yyyy")</td>
                     <td>@(c.DeliveryDate?.ToString("dd MMM yyyy") ?? "-")</td>
                     <td class="text-nowrap">
-                        <a asp-controller="@controllerName" asp-action="Print" asp-route-id="@c.Id" target="_blank" class="btn btn-sm btn-outline-danger" title="Print / View"><i class="fa fa-file-pdf"></i></a>
+                        <a asp-controller="@controllerName" asp-action="Print" asp-route-id="@c.Id" target="_blank" class="btn btn-sm btn-outline-danger" title="@L["Print / View"]"><i class="fa fa-file-pdf"></i></a>
                         @if (canManage)
                         {
                             <a asp-controller="@controllerName" asp-action="Details" asp-route-id="@c.Id" target="_blank" class="btn btn-sm btn-outline-info"><i class="fa fa-eye"></i></a>

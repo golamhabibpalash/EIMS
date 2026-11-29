@@ -12,22 +12,22 @@
 }
 <form method="get" class="row g-2 align-items-end mb-3">
     <div class="col-md-4">
-        <label class="form-label small mb-1">Admission session</label>
+        <label class="form-label small mb-1">@L["Admission session"]</label>
         <select name="sessionId" asp-items="Model.SessionList" class="form-select form-select-sm" onchange="this.form.submit()"></select>
     </div>
     <div class="col-md-8 text-end">
-        <a asp-action="Index" asp-route-Filter.AdmissionSessionId="@Model.AdmissionSessionId" class="btn btn-sm btn-primary">Open application queue</a>
+        <a asp-action="Index" asp-route-Filter.AdmissionSessionId="@Model.AdmissionSessionId" class="btn btn-sm btn-primary">@L["Open application queue"]</a>
         <a asp-controller="AdmissionPayments" asp-action="Index" class="btn btn-sm btn-outline-primary">Payments to verify (@pending.Count)</a>
     </div>
 </form>
 
 @if (!Model.AdmissionSessionId.HasValue)
 {
-    <div class="alert alert-info">No admission sessions yet. <a asp-controller="AdmissionSetup" asp-action="Create">Create one</a>.</div>
+    <div class="alert alert-info">@L["No admission sessions yet."] <a asp-controller="AdmissionSetup" asp-action="Create">@L["Create one"]</a>.</div>
 }
 else
 {
-    <h6>Pipeline</h6>
+    <h6>@L["Pipeline"]</h6>
     <div class="row g-2 mb-3">
         @foreach (var item in new (string Label, int Count, AdmissionApplicationStatus Status, string Css)[] {
             ("New", Model.Count(AdmissionApplicationStatus.Submitted, AdmissionApplicationStatus.Resubmitted), AdmissionApplicationStatus.Submitted, "text-primary"),
@@ -50,9 +50,9 @@ else
     <div class="row g-3">
         <div class="col-lg-7">
             <div class="card shadow-sm"><div class="card-body">
-                <h6>Seats by class</h6>
+                <h6>@L["Seats by class"]</h6>
                 <table class="table table-sm mb-0">
-                    <thead><tr><th>Class</th><th>Seats</th><th>Taken</th><th>Enrolled</th><th>Remaining</th><th>Pending</th><th>Waitlist</th></tr></thead>
+                    <thead><tr><th>@L["Class"]</th><th>@L["Seats"]</th><th>@L["Taken"]</th><th>@L["Enrolled"]</th><th>@L["Remaining"]</th><th>@L["Pending"]</th><th>@L["Waitlist"]</th></tr></thead>
                     <tbody>
                         @foreach (var p in Model.Programs)
                         {
@@ -73,7 +73,7 @@ else
         </div>
         <div class="col-lg-5">
             <div class="card shadow-sm mb-3"><div class="card-body">
-                <h6>Conversion funnel</h6>
+                <h6>@L["Conversion funnel"]</h6>
                 @foreach (var step in new (string, int)[] { ("Started", started), ("Submitted", submittedEver), ("Approved", approvedEver), ("Paid", paidApps), ("Enrolled", enrolled) })
                 {
                     var pct = started == 0 ? 0 : (int)Math.Round(100.0 * step.Item2 / started);
@@ -82,9 +82,9 @@ else
                 }
             </div></div>
             <div class="card shadow-sm"><div class="card-body small">
-                <h6>Payments</h6>
-                <div>Verified: <strong>BDT @verified.Sum(p => p.VerifiedAmount ?? p.Amount).ToString("0.00")</strong> (@verified.Count) - offline @verified.Count(p => p.Method == AdmissionPaymentMethod.Offline), cash @verified.Count(p => p.Method == AdmissionPaymentMethod.Cash)</div>
-                <div>Waiting for verification: <strong>BDT @pending.Sum(p => p.Amount).ToString("0.00")</strong> (@pending.Count)</div>
+                <h6>@L["Payments"]</h6>
+                <div>@L["Verified:"] <strong>BDT @verified.Sum(p => p.VerifiedAmount ?? p.Amount).ToString("0.00")</strong> (@verified.Count) - offline @verified.Count(p => p.Method == AdmissionPaymentMethod.Offline), cash @verified.Count(p => p.Method == AdmissionPaymentMethod.Cash)</div>
+                <div>@L["Waiting for verification:"] <strong>BDT @pending.Sum(p => p.Amount).ToString("0.00")</strong> (@pending.Count)</div>
                 <div>Rejected / needs correction: @Model.Payments.Count(p => p.Status == AdmissionPaymentStatus.Rejected || p.Status == AdmissionPaymentStatus.NeedsCorrection)</div>
             </div></div>
         </div>

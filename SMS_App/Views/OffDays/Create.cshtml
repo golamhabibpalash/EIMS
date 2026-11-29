@@ -10,11 +10,11 @@
         <form asp-action="Create" method="post">
             <fieldset class="border border-info p-3">
                 <legend  class="float-none w-auto text-primary px-2"
-                        style="font-size: 1.1rem; position: relative;" style="width:inherit">Holiday Information</legend>
+                        style="font-size: 1.1rem; position: relative;" style="width:inherit">@L["Holiday Information"]</legend>
                 <div class="form-group row">
                     <label asp-for="OffDayName" class="col-sm-3 col-form-label text-right text-sm-left"></label>
                     <div class="col-sm-9">
-                        <input asp-for="OffDayName" class="form-control" placeholder="Holiday Name">
+                        <input asp-for="OffDayName" class="form-control" placeholder="@L["Holiday Name"]">
                         <span class="text-danger" asp-validation-for="OffDayName"></span>
                     </div>
                 </div>
@@ -35,7 +35,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-sm-3 col-form-label text-right text-sm-left">Single day</label>
+                    <label class="col-sm-3 col-form-label text-right text-sm-left">@L["Single day"]</label>
                     <div class="col-sm-1">
                         <input class="" type="checkbox" id="SingleDayId">
                     </div>
@@ -43,14 +43,14 @@
                 <div class="form-group row">
                     <label asp-for="OffDayEndDate" class="col-sm-3 col-form-label text-right text-sm-left"></label>
                     <div class="col-sm-9">
-                        <input type="date" asp-for="OffDayEndDate" class="form-control" placeholder="Holiday End Date">
+                        <input type="date" asp-for="OffDayEndDate" class="form-control" placeholder="@L["Holiday End Date"]">
                         <span class="text-danger" asp-validation-for="OffDayEndDate"></span>
                     </div>
                 </div>
                 <div class="form-group row">
                     <label asp-for="Description" class="col-sm-3 col-form-label text-right text-sm-left"></label>
                     <div class="col-sm-9">
-                        <input asp-for="Description" class="form-control" placeholder="Description">
+                        <input asp-for="Description" class="form-control" placeholder="@L["Description"]">
                     </div>
                 </div>
 

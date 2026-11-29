@@ -11,27 +11,27 @@
                 <form asp-action="DailyAttendanceReport" method="post">
                     <fieldset class="border border-info p-2">
                         <legend  class="float-none w-auto text-primary px-2"
-                        style="font-size: 1.1rem; position: relative;">Daily Attendance Info</legend>
+                        style="font-size: 1.1rem; position: relative;">@L["Daily Attendance Info"]</legend>
 
                         <input type="hidden" id="attendancForId" />
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Attendance Date</label>
+                            <label class="col-sm-3 col-form-label">@L["Attendance Date"]</label>
                             <div class="col-sm-9">
                                 <input class="form-control" type="date" id="sFromDate" name="fromDate" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="AttendanceFor" class="col-sm-3 col-form-label">Attendnace For</label>
+                            <label for="AttendanceFor" class="col-sm-3 col-form-label">@L["Attendnace For"]</label>
                             <div class="col-sm-9">
                                 <select id="AttendanceFor" class="form-control" onchange="attendanceForChange()">
                                     <option disabled selected value="">-Select Attendance For-</option>
-                                    <option value="s">Student</option>
-                                    <option value="e">Employee</option>
+                                    <option value="s">@L["Student"]</option>
+                                    <option value="e">@L["Employee"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row academicClassPortion" id="academicClassPortion" style="display:none">
-                            <label for="classId" class="col-sm-3 col-form-label">Academic Class</label>
+                            <label for="classId" class="col-sm-3 col-form-label">@L["Academic Class"]</label>
                             <div class="col-sm-9">
                                 <select id="AcademicClassId" class="form-control" asp-items="ViewBag.AcademicClass">
                                     <option disabled selected value="">-Select Class-</option>
@@ -40,46 +40,46 @@
                             </div>
                         </div>
                         <div class="form-group row academicSectionPortion" id="academicSectionPortion" style="display:none">
-                            <label for="AcademicSectionId" class="col-sm-3 col-form-label">Academic Section</label>
+                            <label for="AcademicSectionId" class="col-sm-3 col-form-label">@L["Academic Section"]</label>
                             <div class="col-sm-9">
                                 <select id="AcademicSectionId" class="form-control">
-                                    <option value="">Section</option>
+                                    <option value="">@L["Section"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row attendanceCategoryPortion" id="attendanceCategoryPortion">
-                            <label for="AttendanceCategory" class="col-sm-3 col-form-label">Attendance Category</label>
+                            <label for="AttendanceCategory" class="col-sm-3 col-form-label">@L["Attendance Category"]</label>
                             <div class="col-sm-9">
                                 <select id="AttendanceCategory" class="form-control" onchange="attendanceCatergoryChanged()">
-                                    <option value="In">Check In</option>
-                                    <option value="Out">Check Out</option>
+                                    <option value="In">@L["Check In"]</option>
+                                    <option value="Out">@L["Check Out"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row" id="attendanceTypeRow" style="display:none">
-                            <label for="classId" class="col-sm-3 col-form-label">Attendancy Type</label>
+                            <label for="classId" class="col-sm-3 col-form-label">@L["Attendancy Type"]</label>
                             <div class="col-sm-9">
                                 <select id="AttendanceType" class="form-control">
                                     <option selected>Select Attendace Type</option>
-                                    <option value="attended">attended</option>
-                                    <option value="absent" >absent</option>
+                                    <option value="attended">@L["attended"]</option>
+                                    <option value="absent" >@L["absent"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row" id="smsRow" style="display:none">
-                            <label for="sms" class="col-sm-3 col-form-label">SMS Sent</label>
+                            <label for="sms" class="col-sm-3 col-form-label">@L["SMS Sent"]</label>
                             <div class="col-sm-9">
                                 <select id="sms" class="form-control">
                                     <option selected >All</option>
-                                    <option value="sms">SMS Sent</option>
-                                    <option value="no" >SMS Not Sent</option>
+                                    <option value="sms">@L["SMS Sent"]</option>
+                                    <option value="no" >@L["SMS Not Sent"]</option>
                                 </select>
                             </div>
                         </div>
                         <div class="text-end">
-                            <span id="loadReportBtn" class="btn btn-sm btn-info"><i class="fa fa-file-pdf"></i> Load Report</span>
-                            <span id="exportExcelBtn" class="btn btn-sm btn-success" title="Download as Excel (.xlsx)"><i class="fa fa-file-excel"></i> Excel</span>
-                            <span id="exportCsvBtn" class="btn btn-sm btn-secondary" title="Download as CSV"><i class="fa fa-file-csv"></i> CSV</span>
+                            <span id="loadReportBtn" class="btn btn-sm btn-info"><i class="fa fa-file-pdf"></i> @L["Load Report"]</span>
+                            <span id="exportExcelBtn" class="btn btn-sm btn-success" title="@L["Download as Excel (.xlsx)"]"><i class="fa fa-file-excel"></i> @L["Excel"]</span>
+                            <span id="exportCsvBtn" class="btn btn-sm btn-secondary" title="@L["Download as CSV"]"><i class="fa fa-file-csv"></i> @L["CSV"]</span>
                         </div>
                     </fieldset>
                 </form>
@@ -88,7 +88,7 @@
 
         <div class="row">
             <div class="col-md-12" id="InvalidForm" style="display:none">
-                <div><h2 class="text-danger"> Please Select the required field</h2></div>
+                <div><h2 class="text-danger"> @L["Please Select the required field"]</h2></div>
             </div>
         </div>
     </div>
@@ -99,7 +99,7 @@
     </div>
     <div class="col-md-8 text-center" id="loading" style="display:none">
         <div class="d-flex justify-content-center h-100 align-content-center align-items-center">
-            <h2 class="text-danger"><span class="spinner-border" role="status" aria-hidden="true"></span> Please wait while the data is loading...</h2>
+            <h2 class="text-danger"><span class="spinner-border" role="status" aria-hidden="true"></span> @L["Please wait while the data is loading..."]</h2>
         </div>
     </div>
 </div>

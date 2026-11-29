@@ -10,7 +10,7 @@
     <div class="col-6 col-md-3">
         <div class="card shadow-sm border-0">
             <div class="card-body py-2">
-                <div class="text-muted small">Pending</div>
+                <div class="text-muted small">@L["Pending"]</div>
                 <div class="h4 mb-0">@Model.PendingCount</div>
             </div>
         </div>
@@ -18,7 +18,7 @@
     <div class="col-6 col-md-3">
         <div class="card shadow-sm border-0">
             <div class="card-body py-2">
-                <div class="text-muted small">Working</div>
+                <div class="text-muted small">@L["Working"]</div>
                 <div class="h4 mb-0 text-primary">@Model.WorkingCount</div>
             </div>
         </div>
@@ -26,7 +26,7 @@
     <div class="col-6 col-md-3">
         <div class="card shadow-sm border-0">
             <div class="card-body py-2">
-                <div class="text-muted small">Solved</div>
+                <div class="text-muted small">@L["Solved"]</div>
                 <div class="h4 mb-0 text-success">@Model.SolvedCount</div>
             </div>
         </div>
@@ -34,7 +34,7 @@
     <div class="col-6 col-md-3">
         <div class="card shadow-sm border-0">
             <div class="card-body py-2">
-                <div class="text-muted small">Rejected</div>
+                <div class="text-muted small">@L["Rejected"]</div>
                 <div class="h4 mb-0 text-danger">@Model.RejectedCount</div>
             </div>
         </div>
@@ -44,18 +44,18 @@
 <form asp-action="Index" method="get" class="row g-2 align-items-end mb-3">
     <div class="col-md-3">
         <label asp-for="SearchText" class="form-label mb-1 small"></label>
-        <input asp-for="SearchText" name="searchText" class="form-control form-control-sm" placeholder="Title or description" />
+        <input asp-for="SearchText" name="searchText" class="form-control form-control-sm" placeholder="@L["Title or description"]" />
     </div>
     <div class="col-md-2">
         <label asp-for="StatusFilter" class="form-label mb-1 small"></label>
         <select asp-for="StatusFilter" name="statusFilter" asp-items="Model.StatusList" class="form-control form-control-sm">
-            <option value="">All statuses</option>
+            <option value="">@L["All statuses"]</option>
         </select>
     </div>
     <div class="col-md-2">
         <label asp-for="TypeFilter" class="form-label mb-1 small"></label>
         <select asp-for="TypeFilter" name="typeFilter" asp-items="Model.TypeList" class="form-control form-control-sm">
-            <option value="">All types</option>
+            <option value="">@L["All types"]</option>
         </select>
     </div>
     <div class="col-md-2">
@@ -65,9 +65,9 @@
         </div>
     </div>
     <div class="col-md-3 text-end">
-        <button type="submit" class="btn btn-sm btn-primary">Filter</button>
-        <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Reset</a>
-        <a asp-action="Create" class="btn btn-sm btn-info"><i class="fa fa-plus"></i> Raise Ticket</a>
+        <button type="submit" class="btn btn-sm btn-primary">@L["Filter"]</button>
+        <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@L["Reset"]</a>
+        <a asp-action="Create" class="btn btn-sm btn-info"><i class="fa fa-plus"></i> @L["Raise Ticket"]</a>
     </div>
 </form>
 
@@ -75,14 +75,14 @@
     <thead class="table-info">
         <tr>
             <th class="no-sort no-search">#</th>
-            <th>Title</th>
-            <th>Type</th>
-            <th>Status</th>
-            <th>Raised</th>
-            <th>Raised By</th>
-            <th>Assigned To</th>
-            <th class="no-sort no-search">Activity</th>
-            <th class="no-sort no-search">Action</th>
+            <th>@L["Title"]</th>
+            <th>@L["Type"]</th>
+            <th>@L["Status"]</th>
+            <th>@L["Raised"]</th>
+            <th>@L["Raised By"]</th>
+            <th>@L["Assigned To"]</th>
+            <th class="no-sort no-search">@L["Activity"]</th>
+            <th class="no-sort no-search">@L["Action"]</th>
         </tr>
     </thead>
     <tbody>
@@ -98,11 +98,11 @@
                 <td>@item.RaisedByName</td>
                 <td>@item.AssignedToName</td>
                 <td class="text-nowrap">
-                    <span class="badge bg-light text-dark" title="Comments"><i class="fa fa-comment"></i> @item.CommentCount</span>
-                    <span class="badge bg-light text-dark" title="Attachments"><i class="fa fa-paperclip"></i> @item.AttachmentCount</span>
+                    <span class="badge bg-light text-dark" title="@L["Comments"]"><i class="fa fa-comment"></i> @item.CommentCount</span>
+                    <span class="badge bg-light text-dark" title="@L["Attachments"]"><i class="fa fa-paperclip"></i> @item.AttachmentCount</span>
                 </td>
                 <td class="text-nowrap">
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Open</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-primary">@L["Open"]</a>
                 </td>
             </tr>
         }

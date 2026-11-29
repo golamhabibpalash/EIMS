@@ -23,7 +23,7 @@
     </style>
 }
 <div class="sticky-top text-right">
-    <button type="button" class="btn-sm btn-primary" data-toggle="modal" data-target="#exampleModalCenter" data-placement="top" title="Add New Question">
+    <button type="button" class="btn-sm btn-primary" data-toggle="modal" data-target="#exampleModalCenter" data-placement="top" title="@L["Add New Question"]">
         <i class="fa fa-plus"></i>
     </button>
 </div>
@@ -58,7 +58,7 @@
                                         <span>Class:@item.Chapter.AcademicSubject.AcademicClass.Name; </span>
                                         <span>Subject:@item.Chapter.AcademicSubject.SubjectName; </span>
                                         <span>Chapter:(@item.Chapter.ChapterNumber) @item.Chapter.ChapterName  </span>
-                                    </span>) <a asp-action="Edit" asp-controller="QuestionBanks" asp-route-id="@item.Id" class="text-primary" tooltips="Edit"><i class="fa fa-edit" data-toggle="tooltip" data-placement="top" title="Edit"></i></a>
+                                    </span>) <a asp-action="Edit" asp-controller="QuestionBanks" asp-route-id="@item.Id" class="text-primary" tooltips="Edit"><i class="fa fa-edit" data-toggle="tooltip" data-placement="top" title="@L["Edit"]"></i></a>
                                 </span>
                             }
 
@@ -70,7 +70,7 @@
                                         <span>Class:@item.Chapter.AcademicSubject.AcademicClass.Name; </span>
                                         <span>Subject:@item.Chapter.AcademicSubject.SubjectName; </span>
                                         <span>Chapter:(@item.Chapter.ChapterNumber) @item.Chapter.ChapterName  </span>
-                                    </span>) <a asp-action="Edit" asp-controller="QuestionBanks" asp-route-id="@item.Id" class="text-warning" tooltips="Edit"><i class="fa fa-edit" data-toggle="tooltip" data-placement="top" title="Edit"></i></a>
+                                    </span>) <a asp-action="Edit" asp-controller="QuestionBanks" asp-route-id="@item.Id" class="text-warning" tooltips="Edit"><i class="fa fa-edit" data-toggle="tooltip" data-placement="top" title="@L["Edit"]"></i></a>
                                 </span>
                                 <img src="~/Images/Question/@item.Image" alt="Image" style="width:250px;" />
                             }
@@ -83,7 +83,7 @@
                                     <span>Class:@item.Chapter.AcademicSubject.AcademicClass.Name; </span>
                                     <span>Subject:@item.Chapter.AcademicSubject.SubjectName; </span>
                                     <span>Chapter:(@item.Chapter.ChapterNumber) @item.Chapter.ChapterName  </span>
-                                </span>) <a asp-action="Edit" asp-controller="QuestionBanks" asp-route-id="@item.Id" class="text-warning" tooltips="Edit"><i class="fa fa-edit" data-toggle="tooltip" data-placement="top" title="Edit"></i></a>
+                                </span>) <a asp-action="Edit" asp-controller="QuestionBanks" asp-route-id="@item.Id" class="text-warning" tooltips="Edit"><i class="fa fa-edit" data-toggle="tooltip" data-placement="top" title="@L["Edit"]"></i></a>
                             </span>
                             <img src="~/Images/Question/@item.Image" alt="Image" style="width:250px;" />
                         }
@@ -96,7 +96,7 @@
                                 <span>Class:@item.Chapter.AcademicSubject.AcademicClass.Name; </span>
                                 <span>Subject:@item.Chapter.AcademicSubject.SubjectName; </span>
                                 <span>Chapter:(@item.Chapter.ChapterNumber) @item.Chapter.ChapterName  </span>
-                            </span>) <a asp-action="Edit" asp-controller="QuestionBanks" asp-route-id="@item.Id" class="text-primary" tooltips="Edit"><i class="fa fa-edit" data-toggle="tooltip" data-placement="top" title="Edit"></i></a>
+                            </span>) <a asp-action="Edit" asp-controller="QuestionBanks" asp-route-id="@item.Id" class="text-primary" tooltips="Edit"><i class="fa fa-edit" data-toggle="tooltip" data-placement="top" title="@L["Edit"]"></i></a>
                         </span>
                     }
                 </div>

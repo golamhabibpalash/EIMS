@@ -45,7 +45,7 @@
     <div class="col-md-12 text-end pb-2 d-flex justify-content-end gap-2">
         <partial name="_Create" />
         <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exportModal">
-            <i class="fa fa-download"></i> Export
+            <i class="fa fa-download"></i> @L["Export"]
         </button>
     </div>
 </div>
@@ -54,102 +54,102 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exportModalLabel">Select Fields to Export</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="exportModalLabel">@L["Select Fields to Export"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Close"]"></button>
             </div>
             <div class="modal-body">
-                <p class="text-muted">Select the fields you want to include in the export:</p>
+                <p class="text-muted">@L["Select the fields you want to include in the export:"]</p>
                 <div class="row">
                     <div class="col-md-4">
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="EmployeeName" id="fieldEmployeeName" checked>
-                            <label class="form-check-label" for="fieldEmployeeName">Employee Name</label>
+                            <label class="form-check-label" for="fieldEmployeeName">@L["Employee Name"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="EmployeeNameBangla" id="fieldEmployeeNameBangla">
-                            <label class="form-check-label" for="fieldEmployeeNameBangla">Name (Bangla)</label>
+                            <label class="form-check-label" for="fieldEmployeeNameBangla">@L["Name (Bangla)"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="FatherName" id="fieldFatherName">
-                            <label class="form-check-label" for="fieldFatherName">Father Name</label>
+                            <label class="form-check-label" for="fieldFatherName">@L["Father Name"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="MotherName" id="fieldMotherName">
-                            <label class="form-check-label" for="fieldMotherName">Mother Name</label>
+                            <label class="form-check-label" for="fieldMotherName">@L["Mother Name"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="Phone" id="fieldPhone" checked>
-                            <label class="form-check-label" for="fieldPhone">Phone</label>
+                            <label class="form-check-label" for="fieldPhone">@L["Phone"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="Email" id="fieldEmail" checked>
-                            <label class="form-check-label" for="fieldEmail">Email</label>
+                            <label class="form-check-label" for="fieldEmail">@L["Email"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="Designation" id="fieldDesignation" checked>
-                            <label class="form-check-label" for="fieldDesignation">Designation</label>
+                            <label class="form-check-label" for="fieldDesignation">@L["Designation"]</label>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="EmpType" id="fieldEmpType">
-                            <label class="form-check-label" for="fieldEmpType">Employee Type</label>
+                            <label class="form-check-label" for="fieldEmpType">@L["Employee Type"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="Gender" id="fieldGender">
-                            <label class="form-check-label" for="fieldGender">Gender</label>
+                            <label class="form-check-label" for="fieldGender">@L["Gender"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="BloodGroup" id="fieldBloodGroup">
-                            <label class="form-check-label" for="fieldBloodGroup">Blood Group</label>
+                            <label class="form-check-label" for="fieldBloodGroup">@L["Blood Group"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="Religion" id="fieldReligion">
-                            <label class="form-check-label" for="fieldReligion">Religion</label>
+                            <label class="form-check-label" for="fieldReligion">@L["Religion"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="DOB" id="fieldDOB">
-                            <label class="form-check-label" for="fieldDOB">Date of Birth</label>
+                            <label class="form-check-label" for="fieldDOB">@L["Date of Birth"]</label>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="NIDNo" id="fieldNIDNo">
-                            <label class="form-check-label" for="fieldNIDNo">NID No</label>
+                            <label class="form-check-label" for="fieldNIDNo">@L["NID No"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="JoiningDate" id="fieldJoiningDate" checked>
-                            <label class="form-check-label" for="fieldJoiningDate">Joining Date</label>
+                            <label class="form-check-label" for="fieldJoiningDate">@L["Joining Date"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="PresentAddress" id="fieldPresentAddress">
-                            <label class="form-check-label" for="fieldPresentAddress">Present Address</label>
+                            <label class="form-check-label" for="fieldPresentAddress">@L["Present Address"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="PermanentAddress" id="fieldPermanentAddress">
-                            <label class="form-check-label" for="fieldPermanentAddress">Permanent Address</label>
+                            <label class="form-check-label" for="fieldPermanentAddress">@L["Permanent Address"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="Nominee" id="fieldNominee">
-                            <label class="form-check-label" for="fieldNominee">Nominee</label>
+                            <label class="form-check-label" for="fieldNominee">@L["Nominee"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="NomineePhone" id="fieldNomineePhone">
-                            <label class="form-check-label" for="fieldNomineePhone">Nominee Phone</label>
+                            <label class="form-check-label" for="fieldNomineePhone">@L["Nominee Phone"]</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input export-field" type="checkbox" value="Status" id="fieldStatus" checked>
-                            <label class="form-check-label" for="fieldStatus">Status</label>
+                            <label class="form-check-label" for="fieldStatus">@L["Status"]</label>
                         </div>
                     </div>
                 </div>
                 <hr />
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Filter by Status</label>
+                    <label class="form-label fw-bold">@L["Filter by Status"]</label>
                     <select id="exportStatus" class="form-select">
-                        <option value="all" selected>All Employees</option>
-                        <option value="active">Active Only</option>
-                        <option value="inactive">Inactive Only</option>
+                        <option value="all" selected>@L["All Employees"]</option>
+                        <option value="active">@L["Active Only"]</option>
+                        <option value="inactive">@L["Inactive Only"]</option>
                     </select>
                 </div>
                 <div class="mt-3">
@@ -185,7 +185,7 @@
     <div class="row d-flex justify-content-center">
         <div class="card">
             <div class="card-header bg-dark">
-                <h6 class="mb-0 text-muted">Inactive Employees</h6>
+                <h6 class="mb-0 text-muted">@L["Inactive Employees"]</h6>
             </div>
             <div class="row">
                 @foreach (var item in Model)

@@ -33,21 +33,21 @@
 
             <form method="get" asp-action="Index" class="row g-2 gx-2 mb-3 align-items-end" role="search">
                 <div class="col-md-6 col-12 mb-2">
-                    <label for="search" class="form-label small text-muted mb-1">Search</label>
+                    <label for="search" class="form-label small text-muted mb-1">@L["Search"]</label>
                     <input type="search" id="search" name="search" value="@Model.Search" class="form-control"
-                           placeholder="User name, email, phone, name, class roll or employee ID" />
+                           placeholder="@L["User name, email, phone, name, class roll or employee ID"]" />
                 </div>
                 <div class="col-md-2 col-6 mb-2">
-                    <label for="type" class="form-label small text-muted mb-1">Type</label>
+                    <label for="type" class="form-label small text-muted mb-1">@L["Type"]</label>
                     <select id="type" name="type" class="form-control form-select">
-                        <option value="" selected="@(string.IsNullOrEmpty(Model.Type))">All</option>
-                        <option value="s" selected="@(Model.Type == "s")">Student</option>
-                        <option value="e" selected="@(Model.Type == "e")">Employee</option>
-                        <option value="o" selected="@(Model.Type == "o")">Other</option>
+                        <option value="" selected="@(string.IsNullOrEmpty(Model.Type))">@L["All"]</option>
+                        <option value="s" selected="@(Model.Type == "s")">@L["Student"]</option>
+                        <option value="e" selected="@(Model.Type == "e")">@L["Employee"]</option>
+                        <option value="o" selected="@(Model.Type == "o")">@L["Other"]</option>
                     </select>
                 </div>
                 <div class="col-md-2 col-6 mb-2">
-                    <label for="pageSize" class="form-label small text-muted mb-1">Per page</label>
+                    <label for="pageSize" class="form-label small text-muted mb-1">@L["Per page"]</label>
                     <select id="pageSize" name="pageSize" class="form-control form-select">
                         @foreach (var size in SMS_App.ViewModels.AdministrationVM.UserPasswordIndexVM.PageSizes)
                         {
@@ -56,10 +56,10 @@
                     </select>
                 </div>
                 <div class="col-md-2 col-12 mb-2 d-flex">
-                    <button type="submit" class="btn btn-primary flex-fill me-1 mr-1">Search</button>
+                    <button type="submit" class="btn btn-primary flex-fill me-1 mr-1">@L["Search"]</button>
                     @if (!string.IsNullOrEmpty(Model.Search) || !string.IsNullOrEmpty(Model.Type))
                     {
-                        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+                        <a asp-action="Index" class="btn btn-outline-secondary">@L["Clear"]</a>
                     }
                 </div>
             </form>
@@ -77,14 +77,14 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>User Name</th>
-                                <th>Name</th>
-                                <th>Type</th>
-                                <th>Class Roll</th>
-                                <th>Employee ID</th>
-                                <th>Email</th>
-                                <th>Phone</th>
-                                <th class="text-end">Action</th>
+                                <th>@L["User Name"]</th>
+                                <th>@L["Name"]</th>
+                                <th>@L["Type"]</th>
+                                <th>@L["Class Roll"]</th>
+                                <th>@L["Employee ID"]</th>
+                                <th>@L["Email"]</th>
+                                <th>@L["Phone"]</th>
+                                <th class="text-end">@L["Action"]</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -97,11 +97,11 @@
                                         @u.UserName
                                         @if (u.IsSuperAdmin)
                                         {
-                                            <span class="badge bg-dark badge-dark ms-1 ml-1">SuperAdmin</span>
+                                            <span class="badge bg-dark badge-dark ms-1 ml-1">@L["SuperAdmin"]</span>
                                         }
                                         @if (u.IsLockedOut)
                                         {
-                                            <span class="badge bg-warning badge-warning text-dark ms-1 ml-1">Locked</span>
+                                            <span class="badge bg-warning badge-warning text-dark ms-1 ml-1">@L["Locked"]</span>
                                         }
                                     </td>
                                     <td>@u.Name</td>
@@ -114,7 +114,7 @@
                                         @if (u.IsSuperAdmin)
                                         {
                                             <span class="text-muted small" title="@SMS_App.Controllers.UserPasswordsController.SuperAdminRefusal">
-                                                <i class="fa fa-lock"></i> Not allowed
+                                                <i class="fa fa-lock"></i> @L["Not allowed"]
                                             </span>
                                         }
                                         else
@@ -122,7 +122,7 @@
                                             <a class="btn btn-sm btn-warning" asp-action="Reset" asp-route-id="@u.Id"
                                                asp-route-search="@Model.Search" asp-route-type="@Model.Type"
                                                asp-route-page="@Model.Page" asp-route-pageSize="@Model.PageSize">
-                                                <i class="fa fa-key"></i> Set Password
+                                                <i class="fa fa-key"></i> @L["Set Password"]
                                             </a>
                                         }
                                     </td>
@@ -138,10 +138,10 @@
                     </div>
                     @if (Model.TotalPages > 1)
                     {
-                        <nav aria-label="User pages">
+                        <nav aria-label="@L["User pages"]">
                             <ul class="pagination pagination-sm mb-2">
                                 <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
-                                    <a class="page-link" href="@Url.Action("Index", Route(Model.Page - 1))" aria-label="Previous">&laquo;</a>
+                                    <a class="page-link" href="@Url.Action("Index", Route(Model.Page - 1))" aria-label="@L["Previous"]">&laquo;</a>
                                 </li>
                                 @{ var last = 0; }
                                 @foreach (var p in pages)
@@ -156,7 +156,7 @@
                                     last = p;
                                 }
                                 <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")">
-                                    <a class="page-link" href="@Url.Action("Index", Route(Model.Page + 1))" aria-label="Next">&raquo;</a>
+                                    <a class="page-link" href="@Url.Action("Index", Route(Model.Page + 1))" aria-label="@L["Next"]">&raquo;</a>
                                 </li>
                             </ul>
                         </nav>

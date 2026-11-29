@@ -22,7 +22,7 @@
 {
     <div class="card mb-3">
         <div class="card-header bg-success text-white">
-            <strong>Import complete</strong>
+            <strong>@L["Import complete"]</strong>
         </div>
         <div class="card-body">
             <p class="mb-2">
@@ -34,7 +34,7 @@
             @if (commit.Credentials.Any())
             {
                 <a asp-action="DownloadImportCredentials" asp-controller="Students" class="btn btn-primary btn-sm mb-3">
-                    <span class="fa fa-download"></span> Download logins (CSV)
+                    <span class="fa fa-download"></span> @L["Download logins (CSV)"]
                 </a>
                 <div class="alert alert-warning py-2">
                     These passwords are shown once. Download them now &mdash; they cannot be recovered later.
@@ -44,11 +44,11 @@
                     <table class="table table-sm table-striped table-bordered">
                         <thead class="table-light">
                             <tr>
-                                <th>Name</th>
-                                <th>Roll</th>
-                                <th>User Name</th>
-                                <th>Password</th>
-                                <th>Phone</th>
+                                <th>@L["Name"]</th>
+                                <th>@L["Roll"]</th>
+                                <th>@L["User Name"]</th>
+                                <th>@L["Password"]</th>
+                                <th>@L["Phone"]</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -69,7 +69,7 @@
 
             @if (commit.Failures.Any())
             {
-                <h6 class="mt-3 text-danger">Logins that could not be created</h6>
+                <h6 class="mt-3 text-danger">@L["Logins that could not be created"]</h6>
                 <ul class="mb-0">
                     @foreach (var f in commit.Failures)
                     {
@@ -80,22 +80,22 @@
         </div>
     </div>
 
-    <a asp-action="Index" asp-controller="Students" class="btn btn-secondary btn-sm">Back to student list</a>
-    <a asp-action="BulkUpload" asp-controller="Students" class="btn btn-outline-primary btn-sm">Import another file</a>
+    <a asp-action="Index" asp-controller="Students" class="btn btn-secondary btn-sm">@L["Back to student list"]</a>
+    <a asp-action="BulkUpload" asp-controller="Students" class="btn btn-outline-primary btn-sm">@L["Import another file"]</a>
 }
 else
 {
     @* ---------------- Step 1: upload ---------------- *@
     <div class="card mb-3">
         <div class="card-header">
-            <strong>Upload a roster file</strong>
+            <strong>@L["Upload a roster file"]</strong>
         </div>
         <div class="card-body">
             <form asp-action="BulkUpload" asp-controller="Students" method="post" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
                 <div class="row align-items-end">
                     <div class="col-md-6">
-                        <label class="form-label">Roster file (.csv or .xlsx)</label>
+                        <label class="form-label">@L["Roster file (.csv or .xlsx)"]</label>
                         <input type="file" name="uploadFile" class="form-control" accept=".csv,.xlsx" required />
                     </div>
                     <div class="col-md-6 mt-2 mt-md-0">
@@ -103,28 +103,28 @@ else
                             <span class="fa fa-upload"></span> Upload &amp; preview
                         </button>
                         <a asp-action="DownloadTemplate" asp-controller="Students" class="btn btn-outline-secondary">
-                            <span class="fa fa-download"></span> Download template
+                            <span class="fa fa-download"></span> @L["Download template"]
                         </a>
                     </div>
                 </div>
             </form>
 
             <hr />
-            <p class="mb-1"><strong>How it works</strong></p>
+            <p class="mb-1"><strong>@L["How it works"]</strong></p>
             <ol class="mb-2">
-                <li>Download the template and fill in one row per student.</li>
+                <li>@L["Download the template and fill in one row per student."]</li>
                 <li>Upload it here &mdash; nothing is saved until you confirm the preview.</li>
-                <li>Fix any rows flagged in red, then confirm to import.</li>
+                <li>@L["Fix any rows flagged in red, then confirm to import."]</li>
             </ol>
             <p class="mb-1">
-                Write <strong>names, not ID numbers</strong>, for Class, Section, Session, Religion,
+                @L["Write"] <strong>@L["names, not ID numbers"]</strong>, for Class, Section, Session, Religion,
                 Gender, Nationality, Blood Group, Division, District and Upazila &mdash;
                 for example <code>Six</code>, <code>Islam</code>, <code>Male</code>, <code>Dhaka</code>.
             </p>
-            <p class="mb-1">Dates are best written as <code>yyyy-MM-dd</code>, e.g. <code>2012-03-14</code>.</p>
+            <p class="mb-1">@L["Dates are best written as"] <code>yyyy-MM-dd</code>, e.g. <code>2012-03-14</code>.</p>
             <p class="mb-0">
-                Each imported student gets a login automatically.
-                <strong>No SMS is sent</strong> &mdash; download the password list at the end instead.
+                @L["Each imported student gets a login automatically."]
+                <strong>@L["No SMS is sent"]</strong> &mdash; download the password list at the end instead.
             </p>
 
             @if (Model.TemplateColumns != null && Model.TemplateColumns.Any())
@@ -148,7 +148,7 @@ else
         if (result.HasFileIssues)
         {
             <div class="alert alert-danger">
-                <strong>The file could not be processed:</strong>
+                <strong>@L["The file could not be processed:"]</strong>
                 <ul class="mb-0 mt-2">
                     @foreach (var issue in result.FileIssues)
                     {
@@ -176,7 +176,7 @@ else
                     @if (result.UnknownColumns.Any())
                     {
                         <div class="alert alert-warning py-2">
-                            These columns were not recognised and will be ignored:
+                            @L["These columns were not recognised and will be ignored:"]
                             <strong>@string.Join(", ", result.UnknownColumns)</strong>
                         </div>
                     }
@@ -185,7 +185,7 @@ else
                     {
                         <div class="alert alert-danger py-2">
                             <strong>@result.InvalidRows row(s) will be skipped.</strong>
-                            Correct them in your file and upload again if you need them imported.
+                            @L["Correct them in your file and upload again if you need them imported."]
                         </div>
                     }
 
@@ -193,15 +193,15 @@ else
                         <table class="table table-sm table-bordered table-hover align-middle">
                             <thead class="table-light">
                                 <tr>
-                                    <th style="width:60px;">Row</th>
-                                    <th style="width:70px;">Status</th>
-                                    <th>Name</th>
-                                    <th>Class</th>
-                                    <th>Section</th>
-                                    <th>Roll</th>
-                                    <th>Student ID</th>
-                                    <th>Phone</th>
-                                    <th>Problems</th>
+                                    <th style="width:60px;">@L["Row"]</th>
+                                    <th style="width:70px;">@L["Status"]</th>
+                                    <th>@L["Name"]</th>
+                                    <th>@L["Class"]</th>
+                                    <th>@L["Section"]</th>
+                                    <th>@L["Roll"]</th>
+                                    <th>@L["Student ID"]</th>
+                                    <th>@L["Phone"]</th>
+                                    <th>@L["Problems"]</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -212,11 +212,11 @@ else
                                         <td>
                                             @if (row.IsValid)
                                             {
-                                                <span class="badge bg-success">OK</span>
+                                                <span class="badge bg-success">@L["OK"]</span>
                                             }
                                             else
                                             {
-                                                <span class="badge bg-danger">Error</span>
+                                                <span class="badge bg-danger">@L["Error"]</span>
                                             }
                                         </td>
                                         <td>@row.Name</td>
@@ -265,7 +265,7 @@ else
                                     onclick="return confirm('Import @result.ValidRows student(s)? This also creates a login for each of them.');">
                                 <span class="fa fa-check"></span> Confirm &amp; import @result.ValidRows student(s)
                             </button>
-                            <a asp-action="BulkUpload" asp-controller="Students" class="btn btn-outline-secondary">Cancel</a>
+                            <a asp-action="BulkUpload" asp-controller="Students" class="btn btn-outline-secondary">@L["Cancel"]</a>
                         </form>
                     </div>
                 }

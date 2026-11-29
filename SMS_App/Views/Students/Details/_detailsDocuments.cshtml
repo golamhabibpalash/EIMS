@@ -5,9 +5,9 @@
     
     <div class="card shadow-sm" style="">
         <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Documents</h5>
+            <h5 class="mb-0">@L["Documents"]</h5>
             <button class="btn btn-sm btn-light">
-                <i class="bi bi-upload me-2"></i>Upload New
+                <i class="bi bi-upload me-2"></i>@L["Upload New"]
             </button>
         </div>
         <div class="card-body">
@@ -20,9 +20,9 @@
                                     <i class="bi bi-file-earmark-pdf text-danger" style="font-size: 2rem;"></i>
                                 </div>
                                 <div class="flex-grow-1 ms-3">
-                                    <h6 class="mb-1">Admission Letter</h6>
-                                    <p class="text-muted small mb-2">Uploaded: Sep 1, 2022</p>
-                                    <p class="text-muted small mb-0">Size: 245 KB</p>
+                                    <h6 class="mb-1">@L["Admission Letter"]</h6>
+                                    <p class="text-muted small mb-2">@L["Uploaded: Sep 1, 2022"]</p>
+                                    <p class="text-muted small mb-0">@L["Size: 245 KB"]</p>
                                 </div>
                                 <div class="flex-shrink-0">
                                     <button class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-eye"></i></button>
@@ -45,8 +45,8 @@
                                         </div>
                                         <div class="flex-grow-1 ms-3">
                                             <h6 class="mb-1">@doc.DocumentName</h6>
-                                            <p class="text-muted small mb-2">Uploaded: Sep 15, 2022</p>
-                                            <p class="text-muted small mb-0">Size: 180 KB</p>
+                                            <p class="text-muted small mb-2">@L["Uploaded: Sep 15, 2022"]</p>
+                                            <p class="text-muted small mb-0">@L["Size: 180 KB"]</p>
                                         </div>
                                         <div class="flex-shrink-0">
                                             <button class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-eye"></i></button>
@@ -61,7 +61,7 @@
                 }
                 else
                 {
-                    <span class="alert alert-warning text-center">Document Not Found</span>
+                    <span class="alert alert-warning text-center">@L["Document Not Found"]</span>
                 }
             </div>
         </div>
