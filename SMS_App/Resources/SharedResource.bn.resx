@@ -1969,4 +1969,43 @@
   <data name="to" xml:space="preserve"><value>পর্যন্ত</value></data>
   <data name="update" xml:space="preserve"><value>হালনাগাদ করুন</value></data>
   <data name="write here if any comment" xml:space="preserve"><value>কোনো মন্তব্য থাকলে এখানে লিখুন</value></data>
+  <data name="Class Attendance" xml:space="preserve"><value>শ্রেণিভিত্তিক হাজিরা</value></data>
+  <data name="Machine" xml:space="preserve"><value>মেশিন</value></data>
+  <data name="Manual" xml:space="preserve"><value>হাতে</value></data>
+  <data name="Not marked" xml:space="preserve"><value>চিহ্নিত নয়</value></data>
+  <data name="Unsaved" xml:space="preserve"><value>সংরক্ষিত হয়নি</value></data>
+  <data name="ID" xml:space="preserve"><value>আইডি</value></data>
+  <data name="Punched on the attendance machine - cannot be changed here." xml:space="preserve"><value>হাজিরা মেশিনে পাঞ্চ করা - এখানে পরিবর্তন করা যাবে না।</value></data>
+  <data name="No active students in this class or section." xml:space="preserve"><value>এই শ্রেণি বা শাখায় কোনো সক্রিয় শিক্ষার্থী নেই।</value></data>
+  <data name="No student matches your search." xml:space="preserve"><value>আপনার খোঁজার সাথে কোনো শিক্ষার্থী মেলেনি।</value></data>
+  <data name="Select a class to load its students." xml:space="preserve"><value>শিক্ষার্থীদের দেখতে একটি শ্রেণি নির্বাচন করুন।</value></data>
+  <data name="The students could not be loaded. Please try again." xml:space="preserve"><value>শিক্ষার্থীদের তথ্য আনা যায়নি। আবার চেষ্টা করুন।</value></data>
+  <data name="The attendance could not be saved. Please try again." xml:space="preserve"><value>হাজিরা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</value></data>
+  <data name="There are no changes to save." xml:space="preserve"><value>সংরক্ষণের মতো কোনো পরিবর্তন নেই।</value></data>
+  <data name="You have unsaved attendance changes. Leave without saving?" xml:space="preserve"><value>হাজিরার কিছু পরিবর্তন সংরক্ষণ করা হয়নি। সংরক্ষণ না করেই চলে যাবেন?</value></data>
+  <data name="You have unsaved attendance changes. Discard them and load another class?" xml:space="preserve"><value>হাজিরার কিছু পরিবর্তন সংরক্ষণ করা হয়নি। সেগুলো বাদ দিয়ে অন্য শ্রেণি দেখবেন?</value></data>
+  <data name="The attendance time cannot be later than now." xml:space="preserve"><value>হাজিরার সময় এখনকার সময়ের পরে হতে পারবে না।</value></data>
+  <data name="Enter a valid time." xml:space="preserve"><value>সঠিক সময় দিন।</value></data>
+  <data name="Mark present" xml:space="preserve"><value>উপস্থিত চিহ্নিত করুন</value></data>
+  <data name="Mark absent" xml:space="preserve"><value>অনুপস্থিত চিহ্নিত করুন</value></data>
+  <data name="Change time" xml:space="preserve"><value>সময় পরিবর্তন</value></data>
+  <data name="unsaved change(s)" xml:space="preserve"><value>টি পরিবর্তন সংরক্ষিত হয়নি</value></data>
+  <data name="Attendance can only be recorded for today." xml:space="preserve"><value>শুধু আজকের হাজিরা দেওয়া যাবে।</value></data>
+  <data name="Name, roll or ID" xml:space="preserve"><value>নাম, রোল বা আইডি</value></data>
+  <data name="Students punched on the attendance machine are shown as present and cannot be changed here. Mark the others present or absent, then save." xml:space="preserve"><value>হাজিরা মেশিনে পাঞ্চ করা শিক্ষার্থীরা উপস্থিত দেখাবে এবং এখানে পরিবর্তন করা যাবে না। বাকিদের উপস্থিত বা অনুপস্থিত চিহ্নিত করে সংরক্ষণ করুন।</value></data>
+  <data name="Machine punched" xml:space="preserve"><value>মেশিনে পাঞ্চ</value></data>
+  <data name="Marked by staff" xml:space="preserve"><value>কর্মী চিহ্নিত</value></data>
+  <data name="Review before saving" xml:space="preserve"><value>সংরক্ষণের আগে দেখে নিন</value></data>
+  <data name="Confirm and save" xml:space="preserve"><value>নিশ্চিত করে সংরক্ষণ করুন</value></data>
+  <data name="Mark all present" xml:space="preserve"><value>সবাইকে উপস্থিত করুন</value></data>
+  <data name="Mark all absent" xml:space="preserve"><value>সবাইকে অনুপস্থিত করুন</value></data>
+  <data name="Discard" xml:space="preserve"><value>বাদ দিন</value></data>
+  <data name="Review and save" xml:space="preserve"><value>দেখে সংরক্ষণ করুন</value></data>
+  <data name="Select a class first." xml:space="preserve"><value>আগে একটি শ্রেণি নির্বাচন করুন।</value></data>
+  <data name="Attendance can only be recorded for today. Reload the page and try again." xml:space="preserve"><value>শুধু আজকের হাজিরা দেওয়া যাবে। পাতাটি আবার লোড করে চেষ্টা করুন।</value></data>
+  <data name="A student appears more than once in the submission." xml:space="preserve"><value>একই শিক্ষার্থী একাধিকবার পাঠানো হয়েছে।</value></data>
+  <data name="Some students are not in the selected class or section. Reload the page and try again." xml:space="preserve"><value>কয়েকজন শিক্ষার্থী নির্বাচিত শ্রেণি বা শাখায় নেই। পাতাটি আবার লোড করে চেষ্টা করুন।</value></data>
+  <data name="This student has no roll, ID or machine PIN, so attendance cannot be recorded." xml:space="preserve"><value>এই শিক্ষার্থীর রোল, আইডি বা মেশিন পিন নেই, তাই হাজিরা দেওয়া যাবে না।</value></data>
+  <data name="Attendance saved: {0} marked present, {1} time changed, {2} marked absent." xml:space="preserve"><value>হাজিরা সংরক্ষিত: {0} জন উপস্থিত, {1} জনের সময় পরিবর্তন, {2} জন অনুপস্থিত।</value></data>
+  <data name="{0} student(s) were already punched on the machine and were left unchanged." xml:space="preserve"><value>{0} জন শিক্ষার্থী আগেই মেশিনে পাঞ্চ করেছে, তাদের হাজিরা অপরিবর্তিত রাখা হয়েছে।</value></data>
 </root>

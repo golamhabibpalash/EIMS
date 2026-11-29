@@ -3,6 +3,7 @@ using SMS.Entities;
 using SMS.Entities.AdditionalModels;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Threading.Tasks;
 
 namespace SMS.DAL.Contracts
@@ -20,6 +21,23 @@ namespace SMS.DAL.Contracts
         Task<List<Tran_MachineRawPunch>> GetAttendanceByDateRangeAsync(string StartDate, string EndDate);
         Task<List<Employee>> GetTodaysAbsentEmployeeAsync(string date);
         Task<List<Tran_MachineRawPunch>> GetAttendanceByMonthSingleStudent(int studentId, string monthYear);
+
+        // ---- Class / section attendance screen ----
+
+        /// <summary>Active students of a class, optionally one section, ordered by roll.</summary>
+        Task<List<ClassAttendanceStudent>> GetClassAttendanceStudentsAsync(int classId, int? sectionId);
+
+        /// <summary>Every punch (students and staff) recorded on <paramref name="day"/>, lightweight.</summary>
+        Task<List<AttendancePunchInfo>> GetPunchInfoForDayAsync(DateTime day);
+
+        /// <summary>Runs <paramref name="work"/> in one transaction (retry-safe); commits only when <paramref name="commit"/> says so.</summary>
+        Task<T> ExecuteInTransactionAsync<T>(Func<Task<T>> work, Func<T, bool> commit, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+
+        /// <summary>
+        /// Inserts, re-times and deletes punches in one SaveChanges. Errors are thrown, not
+        /// swallowed, so the surrounding transaction rolls back.
+        /// </summary>
+        Task ApplyPunchChangesAsync(IReadOnlyCollection<Tran_MachineRawPunch> adds, IReadOnlyDictionary<int, DateTime> retimes, IReadOnlyCollection<int> removeIds);
 
     }
 }

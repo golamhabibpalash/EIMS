@@ -7,6 +7,7 @@ using SMS.Entities.AdditionalModels;
 using SMS.Entities.Utilities;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
@@ -318,6 +319,102 @@ namespace SMS.DAL.Repositories
                 .ToListAsync();
 
             return todaysPunches.FirstOrDefault(m => AttendancePinMatcher.Matches(m.CardNo, attendanceId.ToString()));
+        }
+
+        // ---- Class / section attendance screen ----
+
+        public async Task<List<ClassAttendanceStudent>> GetClassAttendanceStudentsAsync(int classId, int? sectionId)
+        {
+            var query = _context.Student.Where(s => s.Status && s.AcademicClassId == classId);
+            if (sectionId.HasValue)
+                query = query.Where(s => s.AcademicSectionId == sectionId.Value);
+
+            return await query
+                .OrderBy(s => s.AcademicSection.Name)
+                .ThenBy(s => s.ClassRoll)
+                .Select(s => new ClassAttendanceStudent
+                {
+                    StudentId = s.Id,
+                    Name = s.Name,
+                    NameBangla = s.NameBangla,
+                    ClassRoll = s.ClassRoll,
+                    UniqueId = s.UniqueId,
+                    MachineUserId = s.MachineUserId,
+                    Photo = s.Photo,
+                    ClassName = s.AcademicClass.Name,
+                    SectionId = s.AcademicSectionId,
+                    SectionName = s.AcademicSection.Name
+                })
+                .ToListAsync();
+        }
+
+        public async Task<List<AttendancePunchInfo>> GetPunchInfoForDayAsync(DateTime day)
+        {
+            // A plain range keeps the PunchDatetime index usable (".Date ==" does not).
+            var start = day.Date;
+            var end = start.AddDays(1);
+            return await _context.Tran_MachineRawPunch
+                .Where(t => t.PunchDatetime >= start && t.PunchDatetime < end)
+                .Select(t => new AttendancePunchInfo
+                {
+                    Id = t.Tran_MachineRawPunchId,
+                    CardNo = t.CardNo,
+                    PunchDatetime = t.PunchDatetime,
+                    IsManual = t.ISManual == 'Y' || t.ISManual == 'y'
+                })
+                .ToListAsync();
+        }
+
+        public async Task<T> ExecuteInTransactionAsync<T>(Func<Task<T>> work, Func<T, bool> commit, IsolationLevel isolationLevel = IsolationLevel.Serializable)
+        {
+            // EnableRetryOnFailure is on, so a bare BeginTransaction throws; run inside the
+            // execution strategy, which also retries a serialization conflict between two savers.
+            var strategy = _context.Database.CreateExecutionStrategy();
+            return await strategy.ExecuteAsync(async () =>
+            {
+                _context.ChangeTracker.Clear();
+                await using var transaction = await _context.Database.BeginTransactionAsync(isolationLevel);
+                var result = await work();
+                if (commit(result))
+                {
+                    await transaction.CommitAsync();
+                }
+                else
+                {
+                    await transaction.RollbackAsync();
+                    _context.ChangeTracker.Clear();
+                }
+                return result;
+            });
+        }
+
+        public async Task ApplyPunchChangesAsync(IReadOnlyCollection<Tran_MachineRawPunch> adds, IReadOnlyDictionary<int, DateTime> retimes, IReadOnlyCollection<int> removeIds)
+        {
+            var touchedIds = retimes.Keys.Concat(removeIds).Distinct().ToList();
+            if (touchedIds.Count > 0)
+            {
+                var existing = await _context.Tran_MachineRawPunch
+                    .AsTracking()
+                    .Where(t => touchedIds.Contains(t.Tran_MachineRawPunchId))
+                    .ToListAsync();
+                foreach (var punch in existing)
+                {
+                    if (removeIds.Contains(punch.Tran_MachineRawPunchId))
+                    {
+                        _context.Tran_MachineRawPunch.Remove(punch);
+                    }
+                    else if (retimes.TryGetValue(punch.Tran_MachineRawPunchId, out var at))
+                    {
+                        punch.PunchDatetime = at;
+                        punch.P_Day = at.DayOfWeek.ToString()[0];
+                    }
+                }
+            }
+            if (adds.Count > 0)
+            {
+                _context.Tran_MachineRawPunch.AddRange(adds);
+            }
+            await _context.SaveChangesAsync();
         }
 
     }

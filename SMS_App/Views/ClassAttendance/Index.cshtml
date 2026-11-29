@@ -1,0 +1,495 @@
+@model SMS_App.ViewModels.ClassAttendance.ClassAttendanceIndexVM
+@using Microsoft.AspNetCore.Antiforgery
+@inject IAntiforgery Antiforgery
+@{
+    ViewData["Title"] = "Class Attendance";
+    GlobalUI.PageTitle = "Class Attendance";
+    var token = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+
+    // Every text the script shows, already in the user's language.
+    var text = new Dictionary<string, string>
+    {
+        ["present"] = L["Present"], ["absent"] = L["Absent"], ["machine"] = L["Machine"], ["manual"] = L["Manual"],
+        ["notMarked"] = L["Not marked"], ["unsaved"] = L["Unsaved"], ["roll"] = L["Roll"], ["id"] = L["ID"],
+        ["time"] = L["Time"], ["machineLocked"] = L["Punched on the attendance machine - cannot be changed here."],
+        ["noStudents"] = L["No active students in this class or section."], ["noMatch"] = L["No student matches your search."],
+        ["selectClass"] = L["Select a class to load its students."], ["allSections"] = L["All sections"],
+        ["loadFailed"] = L["The students could not be loaded. Please try again."],
+        ["saveFailed"] = L["The attendance could not be saved. Please try again."],
+        ["nothingToSave"] = L["There are no changes to save."],
+        ["leave"] = L["You have unsaved attendance changes. Leave without saving?"],
+        ["switchClass"] = L["You have unsaved attendance changes. Discard them and load another class?"],
+        ["futureTime"] = L["The attendance time cannot be later than now."],
+        ["invalidTime"] = L["Enter a valid time."],
+        ["reviewPresent"] = L["Mark present"], ["reviewAbsent"] = L["Mark absent"], ["reviewRetime"] = L["Change time"],
+        ["changes"] = L["unsaved change(s)"],
+    };
+}
+
+<style>
+    .cls-att { padding-bottom: 88px; }
+    .cls-att .panel { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(15, 23, 42, .08); padding: 16px; margin-bottom: 14px; }
+    .cls-att .panel-title { font-size: 1.05rem !important; font-weight: 600; margin: 0; }
+    .cls-att .today-badge { display: inline-flex; align-items: center; gap: 6px; background: #eef2ff; color: #3730a3; border-radius: 999px; padding: 4px 12px; font-size: .85rem; font-weight: 600; }
+    .cls-att .filters label { font-size: .8rem; color: #64748b; margin-bottom: 4px; display: block; }
+    .cls-att .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .cls-att .stat { border-radius: 10px; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .cls-att .stat .n { font-size: 1.4rem; font-weight: 700; line-height: 1.1; }
+    .cls-att .stat .k { font-size: .78rem; color: #64748b; }
+    .cls-att .stat.present { background: #ecfdf5; border-color: #a7f3d0; } .cls-att .stat.present .n { color: #047857; }
+    .cls-att .stat.absent { background: #fef2f2; border-color: #fecaca; } .cls-att .stat.absent .n { color: #b91c1c; }
+    .cls-att .stat.machine { background: #eff6ff; border-color: #bfdbfe; } .cls-att .stat.machine .n { color: #1d4ed8; }
+    .cls-att .stat.manual { background: #fffbeb; border-color: #fde68a; } .cls-att .stat.manual .n { color: #b45309; }
+    .cls-att .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .cls-att .list { list-style: none; margin: 0; padding: 0; }
+    .cls-att .row-item { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 8px; border-bottom: 1px solid #eef2f7; border-left: 4px solid transparent; }
+    .cls-att .row-item.is-present { border-left-color: #10b981; }
+    .cls-att .row-item.is-absent { border-left-color: #ef4444; }
+    .cls-att .row-item.is-machine { background: #f8fbff; }
+    .cls-att .row-item.is-changed { background: #fffbeb; }
+    .cls-att .row-item.has-error { background: #fef2f2; }
+    .cls-att .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #475569; overflow: hidden; }
+    .cls-att .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .cls-att .who .name { font-weight: 600; color: #0f172a; }
+    .cls-att .who .meta { font-size: .8rem; color: #64748b; }
+    .cls-att .chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 9px; font-size: .74rem; font-weight: 600; margin-right: 4px; }
+    .cls-att .chip.machine { background: #dbeafe; color: #1e40af; }
+    .cls-att .chip.manual { background: #fef3c7; color: #92400e; }
+    .cls-att .chip.unsaved { background: #fde68a; color: #78350f; }
+    .cls-att .controls { display: flex; align-items: center; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+    .cls-att .seg { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+    .cls-att .seg button { border: 0; background: #fff; padding: 7px 14px; font-size: .85rem; font-weight: 600; color: #475569; min-width: 84px; }
+    .cls-att .seg button + button { border-left: 1px solid #cbd5e1; }
+    .cls-att .seg button.on-present { background: #10b981; color: #fff; }
+    .cls-att .seg button.on-absent { background: #ef4444; color: #fff; }
+    .cls-att .seg button:focus-visible { outline: 2px solid #6366f1; outline-offset: -2px; }
+    .cls-att .time-input { width: 118px; }
+    .cls-att .locked { display: flex; align-items: center; gap: 8px; color: #047857; font-weight: 600; font-size: .9rem; }
+    .cls-att .locked .t { color: #0f172a; }
+    .cls-att .empty { text-align: center; color: #64748b; padding: 32px 8px; }
+    .cls-att .loading { display: none; text-align: center; padding: 32px 8px; color: #475569; }
+    .cls-att.is-loading .loading { display: block; }
+    .cls-att.is-loading .list, .cls-att.is-loading .empty { display: none; }
+    .cls-att .savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; background: #0f172a; color: #fff; padding: 10px 16px; display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: 0 -4px 14px rgba(0, 0, 0, .15); }
+    .cls-att .savebar.show { display: flex; }
+    .cls-att .review { display: none; border: 2px solid #6366f1; }
+    .cls-att .review.show { display: block; }
+    .cls-att .review ul { margin: 8px 0 12px; padding-left: 18px; }
+    @@media (max-width: 767.98px) {
+        .cls-att .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .cls-att .row-item { grid-template-columns: 40px minmax(0, 1fr); }
+        .cls-att .row-item .controls { grid-column: 1 / -1; justify-content: flex-start; }
+        .cls-att .seg button { min-width: 0; flex: 1; }
+        .cls-att .seg { flex: 1; }
+    }
+</style>
+
+<div class="cls-att" id="classAttendance"
+     data-today="@Model.Today" data-now="@Model.Now" data-token="@token"
+     data-class-id="@Model.ClassId" data-section-id="@Model.SectionId"
+     data-students-url="@Url.Action("Students")" data-save-url="@Url.Action("Save")">
+
+    <div class="panel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3" style="gap:8px">
+            <h2 class="panel-title"><i class="fa fa-users" aria-hidden="true"></i> @L["Class Attendance"]</h2>
+            <span class="today-badge" title="@L["Attendance can only be recorded for today."]">
+                <i class="fa fa-calendar" aria-hidden="true"></i> @Model.TodayDisplay
+            </span>
+        </div>
+        <div class="row filters">
+            <div class="col-md-4 col-12 mb-2">
+                <label for="caClass">@L["Class"]</label>
+                <select id="caClass" class="form-control form-select">
+                    <option value="">@L["Select Class"]</option>
+                    @foreach (var c in Model.Classes)
+                    {
+                        <option value="@c.Value" selected="@c.Selected">@c.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4 col-12 mb-2">
+                <label for="caSection">@L["Section"]</label>
+                <select id="caSection" class="form-control form-select" disabled>
+                    <option value="">@L["All sections"]</option>
+                </select>
+            </div>
+            <div class="col-md-4 col-12 mb-2">
+                <label for="caSearch">@L["Search"]</label>
+                <input id="caSearch" type="search" class="form-control" placeholder="@L["Name, roll or ID"]" autocomplete="off" disabled />
+            </div>
+        </div>
+        <p class="small text-muted mb-0">
+            <i class="fa fa-info-circle" aria-hidden="true"></i>
+            @L["Students punched on the attendance machine are shown as present and cannot be changed here. Mark the others present or absent, then save."]
+        </p>
+    </div>
+
+    <div id="caMessage" role="status" aria-live="polite"></div>
+
+    <div class="panel" id="caStatsPanel" hidden>
+        <div class="stats">
+            <div class="stat"><div class="n" id="stTotal">0</div><div class="k">@L["Total Students"]</div></div>
+            <div class="stat present"><div class="n" id="stPresent">0</div><div class="k">@L["Present"]</div></div>
+            <div class="stat absent"><div class="n" id="stAbsent">0</div><div class="k">@L["Absent"]</div></div>
+            <div class="stat machine"><div class="n" id="stMachine">0</div><div class="k">@L["Machine punched"]</div></div>
+            <div class="stat manual"><div class="n" id="stManual">0</div><div class="k">@L["Marked by staff"]</div></div>
+        </div>
+    </div>
+
+    <div class="panel review" id="caReview" role="dialog" aria-labelledby="caReviewTitle">
+        <h3 class="panel-title" id="caReviewTitle">@L["Review before saving"]</h3>
+        <ul id="caReviewList"></ul>
+        <div class="d-flex flex-wrap" style="gap:8px">
+            <button type="button" class="btn btn-primary" id="caConfirm"><i class="fa fa-check" aria-hidden="true"></i> @L["Confirm and save"]</button>
+            <button type="button" class="btn btn-outline-secondary" id="caCancelReview">@L["Back"]</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="toolbar" id="caToolbar" hidden>
+            <div class="small text-muted" id="caShowing"></div>
+            <div class="d-flex flex-wrap" style="gap:8px">
+                <button type="button" class="btn btn-sm btn-outline-success" id="caAllPresent"><i class="fa fa-check-circle" aria-hidden="true"></i> @L["Mark all present"]</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" id="caAllAbsent"><i class="fa fa-times-circle" aria-hidden="true"></i> @L["Mark all absent"]</button>
+            </div>
+        </div>
+        <div class="loading" aria-live="polite"><i class="fa fa-spinner fa-spin" aria-hidden="true"></i> @L["Loading..."]</div>
+        <div class="empty" id="caEmpty">@L["Select a class to load its students."]</div>
+        <ul class="list" id="caList"></ul>
+    </div>
+
+    <div class="savebar" id="caSaveBar">
+        <span><strong id="caChangeCount">0</strong> <span id="caChangeLabel"></span></span>
+        <span class="d-flex" style="gap:8px">
+            <button type="button" class="btn btn-sm btn-outline-light" id="caDiscard">@L["Discard"]</button>
+            <button type="button" class="btn btn-sm btn-success" id="caSave"><i class="fa fa-save" aria-hidden="true"></i> @L["Review and save"]</button>
+        </span>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            'use strict';
+            var T = @Json.Serialize(text);
+            var root = document.getElementById('classAttendance');
+            var els = {
+                cls: document.getElementById('caClass'), section: document.getElementById('caSection'),
+                search: document.getElementById('caSearch'), list: document.getElementById('caList'),
+                empty: document.getElementById('caEmpty'), msg: document.getElementById('caMessage'),
+                stats: document.getElementById('caStatsPanel'), toolbar: document.getElementById('caToolbar'),
+                showing: document.getElementById('caShowing'), saveBar: document.getElementById('caSaveBar'),
+                changeCount: document.getElementById('caChangeCount'), changeLabel: document.getElementById('caChangeLabel'),
+                review: document.getElementById('caReview'), reviewList: document.getElementById('caReviewList')
+            };
+            var state = { today: root.dataset.today, students: [], clockOffset: 0, busy: false, errorId: null };
+
+            // Server clock (institute time) minus the browser's, so "now" defaults match the server.
+            function syncClock(serverHHmm) {
+                var p = serverHHmm.split(':'), d = new Date();
+                var server = (+p[0]) * 60 + (+p[1]), local = d.getHours() * 60 + d.getMinutes();
+                state.clockOffset = server - local;
+            }
+            function nowHHmm() {
+                var d = new Date(), m = (d.getHours() * 60 + d.getMinutes() + state.clockOffset + 1440) % 1440;
+                return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+            }
+            function minutes(t) { var p = (t || '').split(':'); return p.length < 2 ? NaN : (+p[0]) * 60 + (+p[1]); }
+
+            function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+            function show(kind, text) {
+                els.msg.innerHTML = '';
+                if (!text) return;
+                var a = el('div', 'alert alert-' + kind + ' alert-dismissible', text);
+                els.msg.appendChild(a);
+                a.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            function isChanged(s) {
+                if (s.source === 'machine') return false;
+                var wasPresent = s.source === 'manual';
+                if (s.present !== wasPresent) return true;
+                return s.present && wasPresent && s.time !== s.savedTime;
+            }
+            function changes() { return state.students.filter(isChanged); }
+
+            function setLoading(on) { root.classList.toggle('is-loading', on); }
+
+            function matches(s, q) {
+                if (!q) return true;
+                q = q.toLowerCase();
+                return [s.name, s.nameBangla, String(s.roll), s.uniqueId].some(function (v) { return v && String(v).toLowerCase().indexOf(q) >= 0; });
+            }
+            function visible() { var q = els.search.value.trim(); return state.students.filter(function (s) { return matches(s, q); }); }
+
+            function render() {
+                var rows = visible();
+                els.list.innerHTML = '';
+                els.empty.style.display = 'none';
+                if (!state.students.length) {
+                    els.empty.textContent = els.cls.value ? T.noStudents : T.selectClass;
+                    els.empty.style.display = 'block';
+                } else if (!rows.length) {
+                    els.empty.textContent = T.noMatch;
+                    els.empty.style.display = 'block';
+                }
+                var frag = document.createDocumentFragment();
+                rows.forEach(function (s) { frag.appendChild(renderRow(s)); });
+                els.list.appendChild(frag);
+                els.showing.textContent = rows.length + ' / ' + state.students.length;
+                updateSummary();
+            }
+
+            function renderRow(s) {
+                var li = el('li', 'row-item');
+                li.dataset.id = s.id;
+                li.classList.add(s.present ? 'is-present' : 'is-absent');
+                if (s.source === 'machine') li.classList.add('is-machine');
+                if (isChanged(s)) li.classList.add('is-changed');
+                if (state.errorId === s.id) li.classList.add('has-error');
+
+                var av = el('div', 'avatar');
+                if (s.photo) {
+                    var img = el('img'); img.alt = ''; img.loading = 'lazy'; img.src = s.photo;
+                    img.onerror = function () { av.textContent = (s.name || '?').charAt(0).toUpperCase(); };
+                    av.appendChild(img);
+                } else { av.textContent = (s.name || '?').charAt(0).toUpperCase(); }
+                li.appendChild(av);
+
+                var who = el('div', 'who');
+                who.appendChild(el('div', 'name', s.name + (s.nameBangla ? ' (' + s.nameBangla + ')' : '')));
+                var meta = T.roll + ': ' + s.roll + (s.uniqueId ? ' · ' + T.id + ': ' + s.uniqueId : '') +
+                    ' · ' + (s.className || '') + (s.sectionName ? ' - ' + s.sectionName : '');
+                who.appendChild(el('div', 'meta', meta));
+                var chips = el('div');
+                if (s.source === 'machine') chips.appendChild(el('span', 'chip machine', '\u{1F512} ' + T.machine));
+                else if (s.source === 'manual') chips.appendChild(el('span', 'chip manual', T.manual));
+                if (isChanged(s)) chips.appendChild(el('span', 'chip unsaved', T.unsaved));
+                if (chips.childNodes.length) who.appendChild(chips);
+                li.appendChild(who);
+
+                var ctl = el('div', 'controls');
+                if (s.source === 'machine') {
+                    var lock = el('div', 'locked');
+                    lock.title = T.machineLocked;
+                    lock.appendChild(el('span', null, '✔ ' + T.present));
+                    lock.appendChild(el('span', 't', s.timeDisplay || ''));
+                    ctl.appendChild(lock);
+                } else {
+                    var seg = el('div', 'seg'); seg.setAttribute('role', 'group');
+                    var bp = el('button', s.present ? 'on-present' : '', T.present); bp.type = 'button';
+                    bp.setAttribute('aria-pressed', s.present);
+                    bp.addEventListener('click', function () { setPresent(s, true); });
+                    var ba = el('button', !s.present ? 'on-absent' : '', T.absent); ba.type = 'button';
+                    ba.setAttribute('aria-pressed', !s.present);
+                    ba.addEventListener('click', function () { setPresent(s, false); });
+                    seg.appendChild(bp); seg.appendChild(ba);
+                    ctl.appendChild(seg);
+                    if (s.present) {
+                        var ti = el('input', 'form-control form-control-sm time-input');
+                        ti.type = 'time'; ti.step = 60; ti.value = s.time || nowHHmm(); ti.max = nowHHmm();
+                        ti.setAttribute('aria-label', T.time + ' - ' + s.name);
+                        ti.addEventListener('change', function () { s.time = ti.value; state.errorId = null; refreshRow(s); });
+                        ctl.appendChild(ti);
+                    }
+                }
+                li.appendChild(ctl);
+                return li;
+            }
+
+            function refreshRow(s) {
+                var old = els.list.querySelector('li[data-id="' + s.id + '"]');
+                if (old) old.replaceWith(renderRow(s));
+                updateSummary();
+            }
+
+            function setPresent(s, present) {
+                if (s.source === 'machine') return;
+                s.present = present;
+                if (present && !s.time) s.time = nowHHmm();
+                state.errorId = null;
+                refreshRow(s);
+            }
+
+            function updateSummary() {
+                var all = state.students, present = all.filter(function (s) { return s.present; }).length;
+                document.getElementById('stTotal').textContent = all.length;
+                document.getElementById('stPresent').textContent = present;
+                document.getElementById('stAbsent').textContent = all.length - present;
+                document.getElementById('stMachine').textContent = all.filter(function (s) { return s.source === 'machine'; }).length;
+                document.getElementById('stManual').textContent = all.filter(function (s) { return s.source !== 'machine' && s.present; }).length;
+                var n = changes().length;
+                els.changeCount.textContent = n;
+                els.changeLabel.textContent = T.changes;
+                els.saveBar.classList.toggle('show', n > 0);
+                if (!n) els.review.classList.remove('show');
+            }
+
+            function load(data) {
+                state.today = data.date;
+                syncClock(data.now);
+                state.students = data.students.map(function (s) {
+                    s.present = s.source !== 'none';
+                    s.savedTime = s.time;
+                    return s;
+                });
+                els.stats.hidden = false;
+                els.toolbar.hidden = !state.students.length;
+                els.search.disabled = !state.students.length;
+                render();
+            }
+
+            function query() {
+                var p = new URLSearchParams();
+                if (els.cls.value) p.set('classId', els.cls.value);
+                if (els.section.value) p.set('sectionId', els.section.value);
+                return p;
+            }
+
+            function fetchStudents() {
+                var p = query();
+                history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+                state.students = []; state.errorId = null;
+                els.review.classList.remove('show');
+                if (!els.cls.value) { els.stats.hidden = true; els.toolbar.hidden = true; els.search.disabled = true; render(); return; }
+                setLoading(true);
+                fetch(root.dataset.studentsUrl + '?' + p, { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+                    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                    .then(load)
+                    .catch(function () { show('danger', T.loadFailed); render(); })
+                    .finally(function () { setLoading(false); });
+            }
+
+            function loadSections(classId, selected) {
+                els.section.innerHTML = '';
+                els.section.appendChild(new Option(T.allSections, ''));
+                els.section.disabled = !classId;
+                if (!classId) return Promise.resolve();
+                return fetch('/api/academicsections/getbyclasswithsessionId?classId=' + encodeURIComponent(classId) + '&sessionId=0', { credentials: 'same-origin' })
+                    .then(function (r) { return r.ok ? r.json() : []; })
+                    .then(function (list) {
+                        (list || []).forEach(function (sec) {
+                            var o = new Option(sec.name, sec.id);
+                            if (String(sec.id) === String(selected)) o.selected = true;
+                            els.section.appendChild(o);
+                        });
+                    })
+                    .catch(function () { /* sections are optional: "All sections" still works */ });
+            }
+
+            function confirmDiscard() { return !changes().length || window.confirm(T.switchClass); }
+
+            var lastClass = els.cls.value, lastSection = '';
+            els.cls.addEventListener('change', function () {
+                if (!confirmDiscard()) { els.cls.value = lastClass; return; }
+                lastClass = els.cls.value; lastSection = '';
+                show(null, '');
+                loadSections(els.cls.value, null).then(fetchStudents);
+            });
+            els.section.addEventListener('change', function () {
+                if (!confirmDiscard()) { els.section.value = lastSection; return; }
+                lastSection = els.section.value;
+                show(null, '');
+                fetchStudents();
+            });
+            els.search.addEventListener('input', render);
+
+            function bulk(present) {
+                visible().forEach(function (s) {
+                    if (s.source === 'machine' || s.present === present) return;
+                    s.present = present;
+                    if (present && !s.time) s.time = nowHHmm();
+                });
+                state.errorId = null;
+                render();
+            }
+            document.getElementById('caAllPresent').addEventListener('click', function () { bulk(true); });
+            document.getElementById('caAllAbsent').addEventListener('click', function () { bulk(false); });
+
+            document.getElementById('caDiscard').addEventListener('click', function () {
+                state.students.forEach(function (s) { s.present = s.source !== 'none'; s.time = s.savedTime; });
+                state.errorId = null;
+                render();
+            });
+
+            function validate(list) {
+                var now = minutes(nowHHmm());
+                for (var i = 0; i < list.length; i++) {
+                    var s = list[i];
+                    if (!s.present) continue;
+                    var m = minutes(s.time);
+                    if (isNaN(m)) return { s: s, msg: T.invalidTime };
+                    if (m > now + 2) return { s: s, msg: T.futureTime };
+                }
+                return null;
+            }
+
+            function flagError(id, msg) {
+                state.errorId = id;
+                show('danger', msg);
+                if (els.search.value) els.search.value = '';
+                render();
+                var li = els.list.querySelector('li[data-id="' + id + '"]');
+                if (li) li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            document.getElementById('caSave').addEventListener('click', function () {
+                var list = changes();
+                if (!list.length) { show('info', T.nothingToSave); return; }
+                var bad = validate(list);
+                if (bad) { flagError(bad.s.id, bad.msg); return; }
+                var p = list.filter(function (s) { return s.present && s.source === 'none'; }).length;
+                var a = list.filter(function (s) { return !s.present; }).length;
+                var t = list.length - p - a;
+                els.reviewList.innerHTML = '';
+                [[T.reviewPresent, p], [T.reviewAbsent, a], [T.reviewRetime, t]].forEach(function (x) {
+                    if (x[1]) els.reviewList.appendChild(el('li', null, x[0] + ': ' + x[1]));
+                });
+                els.review.classList.add('show');
+                els.review.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                document.getElementById('caConfirm').focus();
+            });
+            document.getElementById('caCancelReview').addEventListener('click', function () { els.review.classList.remove('show'); });
+
+            document.getElementById('caConfirm').addEventListener('click', function () {
+                if (state.busy) return;
+                var btn = this, list = changes();
+                state.busy = true; btn.disabled = true;
+                fetch(root.dataset.saveUrl, {
+                    method: 'POST', credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'RequestVerificationToken': root.dataset.token },
+                    body: JSON.stringify({
+                        classId: +els.cls.value, sectionId: els.section.value ? +els.section.value : null, date: state.today,
+                        changes: list.map(function (s) { return { studentId: s.id, present: s.present, time: s.present ? s.time : null }; })
+                    })
+                })
+                    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, body: b }; }); })
+                    .then(function (res) {
+                        if (res.ok && res.body.succeeded) {
+                            els.review.classList.remove('show');
+                            load(res.body.attendance);
+                            show('success', res.body.message);
+                        } else if (res.body && res.body.studentId) {
+                            els.review.classList.remove('show');
+                            flagError(res.body.studentId, res.body.message || T.saveFailed);
+                        } else {
+                            show('danger', (res.body && res.body.message) || T.saveFailed);
+                        }
+                    })
+                    .catch(function () { show('danger', T.saveFailed); })
+                    .finally(function () { state.busy = false; btn.disabled = false; });
+            });
+
+            window.addEventListener('beforeunload', function (e) {
+                if (changes().length) { e.preventDefault(); e.returnValue = T.leave; return T.leave; }
+            });
+
+            // Restore the class / section from the address (e.g. after a reload).
+            syncClock(root.dataset.now);
+            if (els.cls.value) {
+                lastSection = root.dataset.sectionId || '';
+                loadSections(els.cls.value, root.dataset.sectionId).then(function () { lastSection = els.section.value; fetchStudents(); });
+            }
+        })();
+    </script>
+}
