@@ -25,6 +25,17 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-11-29
+
+### Added
+
+- The app can now be used in Bangla (বাংলা). Press the "বাংলা" button at the top of any page,
+  or on the login page, to switch; press "English" to switch back. The choice is remembered on
+  that computer or phone.
+  Menus, page titles, buttons, form labels, table headings, search and paging, and error
+  messages all appear in Bangla. Names, dates, amounts and other saved information are not
+  changed, and everyone keeps seeing English until they choose Bangla.
+
 ## [2.9.2] - 2026-11-29
 
 ### Added

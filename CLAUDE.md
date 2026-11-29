@@ -108,6 +108,15 @@ SMS.Frameworks   → Shared utilities, tag helpers, encryption
 - Onboarding is the `platform` CLI (`dotnet SMS_App.dll platform help`); the registry schema is `Resources/sql/Platform_{SqlServer,PostgreSQL}.sql`. On the VPS the platform runs as its own systemd service (`schoolbd-platform`, port 5100, secrets in `/etc/schoolbd/platform.env`), installed by `Resources/deployment/multitenant/install-platform.sh` from the publish dir `eims-deploy.sh` leaves behind; `new-school.sh <code> "<name>" <admin-email>` provisions a school (PG role + DB, registry row, `<code>.schoolbd.net`). `deploy.yml` **does** update this service as part of the `SchoolBD` (Linux VPS) deploy: after `eims-deploy.sh`, the `deploy-linux` job runs `install-platform.sh` over the same SSH against the publish it left behind, then checks the platform's `/build-info`. `/health` and `/build-info` are answered before tenancy/auth in `Program.cs`.
 - Not supported yet in multi-tenant mode: Hangfire (forced off), ZKTeco devices addressed by IP, central identity.
 
+### English / Bangla (localization)
+Each user picks the screen language (English default, বাংলা) with the switcher in every layout and on the login page; `LanguageController.Set` stores it in the `.SchoolBD.Language` cookie. Setup is `SMS_App/Localization/` (`AddAppLocalization` / `UseAppLocalization` in `Program.cs`).
+- **Only the UI culture changes.** The formatting culture stays the server's own (`AppLanguages.BuildOptions`), so dates, numbers and model binding behave exactly as before; don't add other cultures to `SupportedCultures`.
+- Views have `IStringLocalizer<SharedResource> L` (from `Views/_ViewImports.cshtml`). Write new screen text as `@L["English text"]`, and `@L.T(value)` for a value that may be empty (menu labels, page titles). Keys are the English text; add the Bangla to `SMS_App/Resources/SharedResource.bn.resx`. A missing entry just shows the English.
+- `[Display(Name)]`, `ErrorMessage`, default validation messages, model-binding messages and bare property names (for fields with no `[Display]`) are translated through the same table.
+- Never translate text that is posted or saved: `<option>` without a `value`, named submit buttons (`GradingTable/Delete` checks `dVal == "Delete"`), and the option text the exam pages read with `.text()` to build exam names. Those stay English on purpose.
+- `BanglaLocalizationTests` fails if a `SiteMap.Config` menu label has no Bangla entry, or a translation adds a `{n}` placeholder the English lacks.
+- Not translated yet: messages set in controllers (`TempData`), text built in JavaScript, QuestPDF reports, the Identity default UI pages, and the mobile API.
+
 ### Real-Time Notifications (SignalR)
 In-app notifications are split deliberately across layers because Identity and the hub are presentation concerns:
 - `UserNotificationManager` (BLL) **only persists** `UserNotification` rows — it does not resolve recipients or push.
