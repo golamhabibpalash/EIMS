@@ -18,6 +18,7 @@
 		<Compile Remove="FakesAssemblies\**" />
 		<Compile Remove="ViewModels\Students\NewFolder\**" />
 		<Compile Remove="Views\Reports\RPT\**" />
+		<Compile Remove="Views\Students\NewFolder\**" />
 		<Compile Remove="wwwroot\FA\**" />
 		<Compile Remove="wwwroot\Reports\NewFolder\**" />
 		<Compile Remove="wwwroot\Reports\ReportData\**" />
@@ -25,6 +26,7 @@
 		<Content Remove="FakesAssemblies\**" />
 		<Content Remove="ViewModels\Students\NewFolder\**" />
 		<Content Remove="Views\Reports\RPT\**" />
+		<Content Remove="Views\Students\NewFolder\**" />
 		<Content Remove="wwwroot\FA\**" />
 		<Content Remove="wwwroot\Reports\NewFolder\**" />
 		<Content Remove="wwwroot\Reports\ReportData\**" />
@@ -32,6 +34,7 @@
 		<EmbeddedResource Remove="FakesAssemblies\**" />
 		<EmbeddedResource Remove="ViewModels\Students\NewFolder\**" />
 		<EmbeddedResource Remove="Views\Reports\RPT\**" />
+		<EmbeddedResource Remove="Views\Students\NewFolder\**" />
 		<EmbeddedResource Remove="wwwroot\FA\**" />
 		<EmbeddedResource Remove="wwwroot\Reports\NewFolder\**" />
 		<EmbeddedResource Remove="wwwroot\Reports\ReportData\**" />
@@ -39,10 +42,19 @@
 		<None Remove="FakesAssemblies\**" />
 		<None Remove="ViewModels\Students\NewFolder\**" />
 		<None Remove="Views\Reports\RPT\**" />
+		<None Remove="Views\Students\NewFolder\**" />
 		<None Remove="wwwroot\FA\**" />
 		<None Remove="wwwroot\Reports\NewFolder\**" />
 		<None Remove="wwwroot\Reports\ReportData\**" />
 		<None Remove="wwwroot\Reports\Versioning\**" />
+		<Content Remove="wwwroot\lib\Theme\src\html\.tsconfig.json" />
+		<Content Remove="wwwroot\lib\Theme\src\html\.prettierrc.js" />
+		<Content Remove="wwwroot\lib\Theme\src\html\.eslintrc.json" />
+		<None Remove="wwwroot\lib\MultiSelect\js\bootstrap-3.3.2.min.js" />
+		<None Remove="wwwroot\lib\MultiSelect\js\jquery-2.1.3.min.js" />
+		<None Remove="wwwroot\lib\MultiSelect\js\prettify.min.js" />
+		<None Remove="wwwroot\lib\MultiSelect\js\require-2.3.5.min.js" />
+		<Content Remove="wwwroot\lib\Select2\css\" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -119,19 +131,13 @@
 		<Folder Include="wwwroot\Images\Student\Photo\" />
 		<Folder Include="wwwroot\js\CoreUI\" />
 		<Folder Include="wwwroot\js\Upazila\" />
-		<Folder Include="wwwroot\lib\jquery\j1.10.2\" />
-		<Folder Include="wwwroot\lib\jquery\jquery3.7\" />
-		<Folder Include="wwwroot\lib\jspdf\" />
+		<Folder Include="wwwroot\lib\Select2\css\" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<None Include="Views\AcademicExamType\Delete.cshtml" />
 		<!-- <None Include="Views\Shared\_layout.cshtml" /> -->
 		<!-- <None Include="Views\Shared\_LayoutAdminLte.cshtml" /> -->
-		<None Include="wwwroot\lib\MultiSelect\js\bootstrap-3.3.2.min.js" />
-		<None Include="wwwroot\lib\MultiSelect\js\jquery-2.1.3.min.js" />
-		<None Include="wwwroot\lib\MultiSelect\js\prettify.min.js" />
-		<None Include="wwwroot\lib\MultiSelect\js\require-2.3.5.min.js" />
 	</ItemGroup>
 
 	<ItemGroup>

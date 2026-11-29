@@ -112,14 +112,14 @@
             <div class="form-group row mb-0">
                 <div class="col-md-2 mb-2">
                     <select class="form-control" name="attendanceFor" id="userTypeId">
-                        <option selected disabled>User Type</option>
+                        <option disabled selected value="">User Type</option>
                         <option value="employees">Employee</option>
                         <option value="students">Student</option>
                     </select>
                 </div>
                 <div class="col-md-2 sessionArea" style="display:none">
                     <select class="form-control mb-2" name="aSessionId" id="aSessionId">
-                        <option selected disabled>Select Session</option>
+                        <option disabled selected value="">Select Session</option>
                         @foreach (AcademicSession session in academicSessionList)
                         {
                             <option value="@session.Id">@session.Name</option>
@@ -127,7 +127,7 @@
                     </select>
                 </div>
                 <div class="col-md-2 classArea" style="display:none">
-                    <select class="form-control mb-2" name="aClassId" id="aClassId">
+                    <select class="form-control mb-2" name="aClassId" id="aClassId" onchange="classChanged()">
                         <option selected disabled>Select Class</option>
                         <option value="">All Class</option>
                         @foreach (AcademicClass academicClass in academicClassList)
@@ -137,9 +137,13 @@
                         }
                     </select>
                 </div>
-
-
-
+                <div class="col-md-2 sectionArea" style="display:none">
+                    <select class="form-control mb-2" name="aSectionId" id="aSectionId">
+                        <option selected disabled>Select Section</option>
+                        <option value="">All Section</option>
+                        
+                    </select>
+                </div>
 
                 <div class="col-md-2 dateArea mb-2">
                     <input type="date" class="form-control" placeholder="dd-mmm-yyyy" name="dateTime" value="@datetime" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
@@ -153,7 +157,7 @@
                         }
                         else
                         {
-                            <option selected disabled>Attendance Type</option>
+                            <option selected disabled value="">Attendance Type</option>
                         }
                         <option class="btn-sm" value="all">All</option>
                         <option class="btn-sm" value="attended">Attended</option>
@@ -162,8 +166,8 @@
                 </div>
 
                 <div class="col-md-2" id="submitArea">
-                    <input class="btn-info btn-sm" value="Search" type="submit" />
-                    <button class="btn-outline-warning btn-sm" onclick="window.print()"><i class="fa fa-print"></i></button>
+                    <input class="btn btn-info" value="Search" type="submit" />
+                    <button class="btn btn-outline-info" onclick="window.print()"><i class="fa fa-print"></i></button>
                 </div>
             </div>
         </form>
@@ -298,7 +302,7 @@ else
 }
 
 @section Scripts{
-    <script src="~/js/DataTable/dataTable.js"></script>
+    @* <script src="~/js/DataTable/dataTable.js"></script> *@
     <script>
         $(document).ready(function () {
             let aSessionId = "@ViewBag.aSessionId";
@@ -320,9 +324,7 @@ else
             if (attendanceType != null) {
                 $('#attendanceType').val(attendanceType).change();
             }
-
-
-
+            
             $('#userTypeId').change(function () {
                 let uType = $('#userTypeId option:selected').val();
 
@@ -330,13 +332,50 @@ else
                     $('.designationArea').css("display", "none");
                     $('.sessionArea').css("display", "block");
                     $('.classArea').css("display", "block");
+                    $('.sectionArea').css("display", "block");
                 }
                 else {
                     $('.designationArea').css("display", "block");
                     $('.sessionArea').css("display", "none");
                     $('.classArea').css("display", "none");
+                    $('.sectionArea').css("display", "block");
                 }
             });
+            
+            $('#aClassId').change(function () {
+                let id = $('#aClassId option:selected').val();
+                let sessionId = $('#aSessionId option:selected').val();
+
+                $.ajax({
+                    url: "/api/academicsections/getbyclasswithsessionId?classId=" + id + "&sessionId=" + sessionId,
+                    dataType: "JSON",
+                    type: "POST",
+                    cache: false,
+                    success: function (data) {
+                        $('#aSectionId').empty();
+
+                        if (data != null || data != '') {
+                            var o = '<option disabled selected>Select Section Name</option>';
+                            var o2 = '<option value="">No Section</option>';
+                            $('#aSectionId').append(o);
+                            $('#aSectionId').append(o2);
+                            $.each(data, function (i, obj) {
+                                console.log(obj.name);
+                                var op = '<option value="' + obj.id + '">' + obj.name + '</option>';
+                                $('#aSectionId').append(op);
+                            });
+                        }
+                        else {
+                            var o = '<option disabled selected>Section Not Found</option>';
+                            $('#aSectionId').append(o);
+                        }
+                    },
+                    error: function (err) {
+                        console.log(err);
+                    }
+                });
+            });
+
         });
     </script>
 }

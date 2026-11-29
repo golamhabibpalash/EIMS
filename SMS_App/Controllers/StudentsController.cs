@@ -1,4 +1,11 @@
-﻿using AutoMapper;
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -7,24 +14,17 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+using SMS.BLL.Contracts;
+using SMS.Entities;
+using SMS.Entities.AdditionalModels;
+using SMS.Entities.AdditionalModels.StudentVM;
+using SMS.Entities.Enums;
+using SMS_App.Utilities.LoggerService;
 using SMS_App.Utilities.MACIPServices;
 using SMS_App.Utilities.Pagination;
 using SMS_App.Utilities.ShortMessageService;
 using SMS_App.ViewModels;
 using SMS_App.ViewModels.Students;
-using SMS.BLL.Contracts;
-using SMS.Entities;
-using SMS.Entities.AdditionalModels;
-using SMS.Entities.Enums;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using SMS_App.Utilities.LoggerService;
-using SMS.Entities.AdditionalModels.StudentVM;
 
 namespace SMS_App.Controllers;
 
@@ -57,10 +57,12 @@ public class StudentsController : Controller
     private readonly IStudentFeeAllocationManager _studentFeeAllocationManager;
     private readonly IAppliedStudentManager _appliedStudentManager;
     private readonly IAppLogger _appLogger;
+    private readonly IAcademicExamManager _academicExamManager;
+    private readonly IAttachDocManager _attachDocManager;
     #endregion
 
     #region Constructor
-    public StudentsController(IStudentManager studentManager, IAcademicClassManager academicClassManager, IWebHostEnvironment host, IMapper mapper, IAcademicSessionManager academicSessionManager, IStudentPaymentManager studentPaymentManager, IDistrictManager districtManager, IUpazilaManager upazilaManager, IAcademicSectionManager academicSectionManager, IBloodGroupManager bloodGroupManager, IDivisionManager divisionManager, INationalityManager nationalityManager, IGenderManager genderManager, IReligionManager religionManager, IStudentFeeHeadManager studentFeeHeadManager, IClassFeeListManager classFeeListManager, UserManager<ApplicationUser> userManager, IPhoneSMSManager phoneSMSManager, IAttendanceMachineManager attendanceMachineManager, IInstituteManager instituteManager, IStudentActivateHistManager studentActivateHistManager, IOffDayManager offDayManager, IStudentFeeAllocationManager studentFeeAllocationManager, IAppliedStudentManager appliedStudentManager, IAppLogger appLogger)
+    public StudentsController(IStudentManager studentManager, IAcademicClassManager academicClassManager, IWebHostEnvironment host, IMapper mapper, IAcademicSessionManager academicSessionManager, IStudentPaymentManager studentPaymentManager, IDistrictManager districtManager, IUpazilaManager upazilaManager, IAcademicSectionManager academicSectionManager, IBloodGroupManager bloodGroupManager, IDivisionManager divisionManager, INationalityManager nationalityManager, IGenderManager genderManager, IReligionManager religionManager, IStudentFeeHeadManager studentFeeHeadManager, IClassFeeListManager classFeeListManager, UserManager<ApplicationUser> userManager, IPhoneSMSManager phoneSMSManager, IAttendanceMachineManager attendanceMachineManager, IInstituteManager instituteManager, IStudentActivateHistManager studentActivateHistManager, IOffDayManager offDayManager, IStudentFeeAllocationManager studentFeeAllocationManager, IAppliedStudentManager appliedStudentManager, IAppLogger appLogger, IAcademicExamManager academicExamManager = null, IAttachDocManager attachDocManager = null)
     {
         _academicClassManager = academicClassManager;
         _host = host;
@@ -87,6 +89,8 @@ public class StudentsController : Controller
         _studentFeeAllocationManager = studentFeeAllocationManager;
         _appliedStudentManager = appliedStudentManager;
         _appLogger = appLogger;
+        _academicExamManager = academicExamManager;
+        _attachDocManager = attachDocManager;
     }
     #endregion Constructor
 
@@ -287,14 +291,22 @@ public class StudentsController : Controller
         {
             return NotFound();
         }
-        #region Payment==========================================================================================
+        StudentDetailsVM sd = new();
+
+        //personal details
+        sd.PersonalDetails = GetPersonalData(student);
+
+        //documents details
+        sd.Documents = await _attachDocManager.GetAllDocumentsByStudentId(student.Id);
+
+        #region Payment==========================================================================
         var stuPayments = await _studentPaymentManager.GetAllByStudentIdAsync((int)id);
 
         List<StudentPaymentScheduleVM> paymentSchedule = await _studentPaymentManager.GetStudentPaymentSchedule(student.Id);
 
-        paymentSchedule = paymentSchedule.Where(s => s.IsResidential == student.IsResidential && s.Amount>0).ToList();
+        paymentSchedule = paymentSchedule.Where(s => s.IsResidential == student.IsResidential && s.Amount > 0).ToList();
         List<StudentPaymentSchedulePaidVM> studentPaymentSchedulePaidVMs = await _studentPaymentManager.GetStudentPaymentSchedulePaid(student.Id);
-        StudentDetailsVM sd = new();
+
         sd.StudentPayments = stuPayments;
         sd.Student = student;
 
@@ -304,6 +316,7 @@ public class StudentsController : Controller
         sd.TotalDue = await _studentPaymentManager.GetStudentCurrentDue(student.Id); /* await GetTotalDue(student.Id);*/
         sd.CurrentDue = await _studentPaymentManager.GetStudentCurrentDue(student.Id);
         #endregion Payment============================================================================
+
         #region Attendance =============================================================================
         try
         {
@@ -469,11 +482,11 @@ public class StudentsController : Controller
                     if (DOBFile != null && DOBFile.Length > 0)
                     {
                         //Allowed extensions
-                        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png",".pdf" };
+                        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".pdf" };
 
                         //Get extension in lowercase
                         string fileExt = Path.GetExtension(DOBFile.FileName).ToLowerInvariant();
-                        
+
                         // Validate extension
                         if (!allowedExtensions.Contains(fileExt))
                         {
@@ -489,7 +502,7 @@ public class StudentsController : Controller
 
                         string root = _host.WebRootPath;
                         string folder = "Images/Student/";
-                        
+
                         // Ensure folder exists
                         string fullFolderPath = Path.Combine(root, folder);
                         if (!Directory.Exists(fullFolderPath))
@@ -576,7 +589,7 @@ public class StudentsController : Controller
             }
             catch (Exception e)
             {
-                await _appLogger.ErrorAsync(e.Message,e.StackTrace);
+                await _appLogger.ErrorAsync(e.Message, e.StackTrace);
                 throw;
             }
         }
@@ -811,37 +824,24 @@ public class StudentsController : Controller
         {
             return NotFound();
         }
-        var todaysAttendance = await _attendanceMachineManager.GetTodaysAttendanceByUserIdAsync(Convert.ToInt32(student.UniqueId));
-        if (todaysAttendance == null)
-        {
-            ViewBag.absent = "You are absent today";
-        }
-        else
-        {
-            var instituteInfo = await _instituteManager.GetFirstOrDefaultAsync();
 
-            DateTime schoolLateTime = Convert.ToDateTime(instituteInfo.LateTime);
-            if (todaysAttendance.PunchDatetime.Hour > schoolLateTime.Hour)
-            {
-                ViewBag.lateAttendance = "You are late today ( " + todaysAttendance.PunchDatetime.ToString("hh:mm tt") + ")";
-            }
-            else
-            {
-                ViewBag.attendance = "You are attended (" + todaysAttendance.PunchDatetime.ToString("hh:mm tt") + ") today";
-            }
-        }
         StudentProfileVM studentProfileVM = new StudentProfileVM();
         studentProfileVM.Student = student;
 
         //Attendance
         var attendance = await _studentManager.GetProfileAttendanceAsync(student.Id);
         studentProfileVM.Attendances = attendance;
-        //Results
 
+        //Results
+        var result = await _academicExamManager.GetSingleStudentResultDetailForProfile(student.Id);
+        studentProfileVM.Results = result;
         //Payment
+        var payment = await _studentPaymentManager.GetProfilePaymentAsync(student.Id);
+        studentProfileVM.Payments = payment;
 
         //Documents
-
+        var documents = await _studentManager.GetStudentProfileDocuments(student.Id);
+        studentProfileVM.Documents = documents;
         return View(studentProfileVM);
     }
     #endregion
@@ -1199,6 +1199,27 @@ public class StudentsController : Controller
         DateTime today = DateTime.Today;
         return File(Encoding.UTF8.GetBytes(builder.ToString()), "text/csv", today.ToString("yyMMdd") + "Student List_.csv");
     }
+
+    private PersonalDetails GetPersonalData(Student student)
+    {
+        var personalDetails = new PersonalDetails()
+        {
+            StudentName = student.Name,
+            Gender = student.Gender.Name,
+            DateOfBirth = student.DOB,
+            Nationality = student.Nationality.Name,
+            Religion = student.Religion.Name,
+            BloodGroup = student.BloodGroup.Name,
+            Phone = student.PhoneNo,
+            Email = student.Email,
+            FatherName = student.FatherName,
+            MotherName = student.MotherName,
+            GuardianPhone = student.GuardianPhone,
+            PresentAddress = $"{student.PresentAddressArea}, {student.PresentUpazila.Name}, {student.PresentDistrict.Name}, {student.PresentDivision.Name}",
+            PermanentAddress = $"{student.PermanentAddressArea}, {student.PermanentUpazila.Name}, {student.PermanentDistrict.Name}, {student.PermanentDivision.Name}"
+        };
+        return personalDetails;
+    }
     #endregion Other's
 
     #region Application
@@ -1376,7 +1397,7 @@ public class StudentsController : Controller
         bool isExist = false;
         var newRoll = await CreateRoll(sessionId, classId, roll);
         var existingStudent = await _studentManager.GetStudentByClassRollAsync(newRoll);
-        if (existingStudent!=null)
+        if (existingStudent != null)
         {
             isExist = true;
         }

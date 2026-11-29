@@ -19,11 +19,6 @@
     ViewData["Title"] = "Student Details";
     GlobalUI.PageTitle = stuName + " Detail Informations";
 
-    //age calculation
-    int now = int.Parse(DateTime.Now.ToString("yyyyMMdd"));
-    int dob = int.Parse(Model.Student.DOB.ToString("yyyyMMdd"));
-    int age = (now - dob) / 10000;
-    string phonePrefix = "+880";
     int paySL = 0;
     double totalPaid = 0;
     //double currentDue = 0;
@@ -168,111 +163,7 @@
             <div class="card-body">
                 <div class="tab-content">
                     <div id="personal" class="tab-pane active text-left" role="tabpanel">
-                        <table class="table border-0 table-borderless table-responsive" style="height:100%;">
-                            <thead>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-end">Student Name</td>
-                                    <td>:</td>
-                                    <td class="text-start">@Model.Student.Name</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-end">Gender</td>
-                                    <td>:</td>
-                                    <td class="text-start">@Model.Student.Gender.Name</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-end">Date of Birth</td>
-                                    <td>:</td>
-                                    <td class="text-start">@Model.Student.DOB.ToString("dd MMM yyyy") (@age years)</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-end">Nationality</td>
-                                    <td>:</td>
-                                    <td class="text-start">@Model.Student.Nationality.Name</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-end">Religion</td>
-                                    <td>:</td>
-                                    <td class="text-start">@Model.Student.Religion.Name</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-end">Blood Group</td>
-                                    <td>:</td>
-                                    @if (Model.Student.BloodGroupId != null)
-                                    {
-                                        <td class="text-start">@Model.Student.BloodGroup.Name</td>
-                                    }
-                                    else
-                                    {
-                                        <td>Not Provided</td>
-                                    }
-                                </tr>
-                                <tr class="bg-navy-blue">
-                                    <td class="p-1" colspan="3">
-                                        <span class="font-weight-bold p-2">Contact Information</span>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="text-end">Phone</td>
-                                    <td>:</td>
-                                    <td class="text-start">@phonePrefix@Model.Student.PhoneNo</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-end">Email</td>
-                                    <td>:</td>
-                                    <td class="text-start">@Model.Student.Email</td>
-                                </tr>
-                                <tr class="bg-blue">
-                                    <td colspan="3" class="p-1">
-                                        <span class="font-weight-bold p-2">Guardians Information</span>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="text-end">Father's Name</td>
-                                    <td>:</td>
-                                    <td class="text-start">@Model.Student.FatherName</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-end">Mother's Name</td>
-                                    <td>:</td>
-                                    <td class="text-start">@Model.Student.MotherName</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-end">Guardian's Phone</td>
-                                    <td>:</td>
-                                    <td class="text-start">@phonePrefix@Model.Student.GuardianPhone</td>
-                                </tr>
-                                <tr class="bg-blue">
-                                    <td colspan="3" class="p-1">
-                                        <span class="font-weight-bold p-2">Address Information</span>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="text-end">Present Address</td>
-                                    <td>:</td>
-                                    <td class="text-start">Vill/Area - @Model.Student.PresentAddressArea, Post Office - @Model.Student.PresentAddressPO, Polic Station - @Model.Student.PresentUpazila.Name, @Model.Student.PresentDistrict.Name</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-end">Permanent Address</td>
-                                    <td>:</td>
-                                    <td class="text-start">Vill/Area - @Model.Student.PermanentAddressArea, Post Office - @Model.Student.PermanentAddressPO, Polic Station - @Model.Student.PermanentUpazila.Name, @Model.Student.PermanentDistrict.Name</td>
-                                </tr>
-                                @if (!string.IsNullOrEmpty(Model.Student.AddressInfo))
-                                {
-                                    <tr>
-                                        <td class="text-end">Address Information:</td>
-                                        <td>:</td>
-                                        <td class="text-start">@Model.Student.AddressInfo</td>
-                                    </tr>
-                                }
-                            </tbody>
-                            <tfoot></tfoot>
-                        </table>
+                        <partial name="Details/_detailsPersonal" model="@Model.PersonalDetails" />
                     </div>
                     
                     <div id="academic" class="tab-pane" role="tabpanel">
@@ -605,12 +496,8 @@
                     </div>
                    
                     <div id="documents" class="tab-pane">
-                        <div class="text-center">
-                            <h4 class="text-danger">This page is under construction</h4>
-                        </div>
-                        All Documents will go here
+                        <partial name="Details/_detailsdocuments" model="@Model.Documents" />
                     </div>
-                  
                     <div id="activities" class="tab-pane">
                         <div class="text-center">
                             <div class="col-md-6">

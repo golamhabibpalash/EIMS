@@ -722,6 +722,9 @@ namespace SMS.DB.Migrations
                     b.Property<double>("PayableAmount")
                         .HasColumnType("float");
 
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
                     b.Property<int>("StudentId")
                         .HasColumnType("int");
 
@@ -1101,6 +1104,9 @@ namespace SMS.DB.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("AttachDocTypeId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -1130,11 +1136,47 @@ namespace SMS.DB.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AttachDocTypeId");
+
                     b.HasIndex("EmployeeId");
 
                     b.HasIndex("StudentId");
 
                     b.ToTable("AttachDocs");
+                });
+
+            modelBuilder.Entity("SMS.Entities.AttachDocType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DocTypeFor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DocTypeName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("EditedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EditedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MACAddress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AttachDocType");
                 });
 
             modelBuilder.Entity("SMS.Entities.Attendance", b =>
@@ -4129,6 +4171,12 @@ namespace SMS.DB.Migrations
 
             modelBuilder.Entity("SMS.Entities.AttachDoc", b =>
                 {
+                    b.HasOne("SMS.Entities.AttachDocType", "AttachDocType")
+                        .WithMany()
+                        .HasForeignKey("AttachDocTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("SMS.Entities.Employee", "Employee")
                         .WithMany("Documents")
                         .HasForeignKey("EmployeeId");
@@ -4136,6 +4184,8 @@ namespace SMS.DB.Migrations
                     b.HasOne("SMS.Entities.Student", "Student")
                         .WithMany("Documents")
                         .HasForeignKey("StudentId");
+
+                    b.Navigation("AttachDocType");
 
                     b.Navigation("Employee");
 

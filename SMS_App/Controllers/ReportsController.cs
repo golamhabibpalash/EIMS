@@ -475,15 +475,31 @@ public class ReportsController : Controller
         }
 
         // Cross-platform image path
+
+        string defaultInstituteLogo = "smslogo.png";
+        string logoFileName = string.IsNullOrWhiteSpace(institute.Logo)
+            ? defaultInstituteLogo
+            : institute.Logo;
+
         imagePath = Path.Combine(
             _host.WebRootPath,
             "Images",
             "Institute",
-            institute.Logo
+            logoFileName
         );
 
         // Read image file without System.Drawing
-        byte[] imageBytes = await System.IO.File.ReadAllBytesAsync(imagePath);
+        byte[] imageBytes;
+        if (!string.IsNullOrEmpty(imagePath) && System.IO.File.Exists(imagePath))
+        {
+            imageBytes = await System.IO.File.ReadAllBytesAsync(imagePath);
+        }
+        else
+        {
+            // Load default image
+            string defaultImagePath = Path.Combine(_host.WebRootPath, "Images", "Institute", defaultInstituteLogo);
+            imageBytes = await System.IO.File.ReadAllBytesAsync(defaultImagePath);
+        }
         // Convert to base64 for RDLC
         imageParam = "data:image/png;base64," + Convert.ToBase64String(imageBytes);
 
@@ -1346,7 +1362,7 @@ public class ReportsController : Controller
         report.Refresh();
         try
         {
-            report.DataSources.Add(new ReportDataSource("dsStudentPayment", sPayment));
+            report.DataSources.Add(new ReportDataSource("dsStudentPayment", sPayment.OrderBy(s=> s.ClassRoll)));
             var parameters = new[] {
                 new ReportParameter("InstituteName", institute.Name),
                 new ReportParameter("Location", institute.Address),
@@ -1443,7 +1459,7 @@ public class ReportsController : Controller
 
     #region Admit Card Reports
     [Authorize(Policy = "AdmitCardReportsPolicy")]
-    public async Task<IActionResult> AdmitCardExport(string reportType, string fileName, int monthId, string academicClassId, string academicSectionId)
+    public async Task<IActionResult> AdmitCardExport(string reportType, string fileName, int monthId, string academicClassId, string academicSectionId, int examTypeId)
     {
         // Step 1: Fetch Institute Info
         var institute = await _instituteManager.GetByIdAsync(1);
@@ -1504,7 +1520,7 @@ public class ReportsController : Controller
         int.TryParse(academicSectionId, out int aSectionId);
 
         // Step 7: Fetch Admit Card Data
-        var admitCardList = await _reportManager.GetAdmitCard(monthId, aClassId, aSectionId);
+        var admitCardList = await _reportManager.GetAdmitCard(monthId, aClassId, aSectionId,examTypeId);
         admitCardList = admitCardList.Where(s => s.StudentStauts == true).ToList();
 
         if (!admitCardList.Any())

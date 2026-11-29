@@ -1,7 +1,9 @@
 ﻿@model SMS.Entities.AdditionalModels.StudentVM.ProfileAttendance
 
 <div class="tab-pane fade show active" id="attendance" role="tabpanel" aria-labelledby="attendance-tab">
+    <div class="alert alert-info">@Model.TodaysAttendance</div>
     <div class="card shadow-sm mb-4">
+        <br />
         <div class="card-header bg-primary text-white">
             <h5 class="mb-0">Attendance Overview (@Model.CurrentSession.Name)</h5>
         </div>
@@ -64,7 +66,9 @@
                                             <div class="progress-bar bg-danger" role="progressbar" style="width: @att.Percentage%">@att.Percentage %</div>
                                     </div>
                                 </td>
-                                <td><span class="badge bg-danger">Average</span></td>
+                                <td>
+                                    <span class="badge" style="color:@att.StatusColor ">@att.Status</span>
+                                </td>
                             </tr> 
                             }
                         }
