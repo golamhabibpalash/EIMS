@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="@AppLanguages.Current">
 
 <head>
     <!-- Required meta tags -->
@@ -13,7 +13,7 @@
     <!-- Bootstrap CSS -->
 
     <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <title>@ViewBag.Title</title>
+    <title>@L.T(ViewBag.Title as string)</title>
     <style>
         body {
             background-image: url('/images/institute/bg_animated_last.gif');
@@ -112,7 +112,9 @@
     <div id="loginPortion" class="d-flex align-items-center justify-content-center">
 
         <div id="loginInputDiv">
-
+            <div class="text-end text-right mb-2">
+                <partial name="_LanguageSwitcher" view-data='@(new ViewDataDictionary(ViewData) { { "LanguageSwitcherClass", "btn btn-sm btn-outline-light" } })' />
+            </div>
             @RenderBody()
         </div>
     </div>

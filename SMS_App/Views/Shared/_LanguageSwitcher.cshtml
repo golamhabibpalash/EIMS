@@ -1,0 +1,15 @@
+@* One button that switches the screen to the other language (English ⇄ বাংলা).
+   ViewData["LanguageSwitcherClass"] styles the button for the layout it sits in. *@
+@{
+    var current = AppLanguages.Current;
+    var other = AppLanguages.All.First(l => l.Code != current);
+    var returnUrl = $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+    var buttonClass = ViewData["LanguageSwitcherClass"] as string ?? "btn btn-sm btn-outline-secondary";
+}
+<form asp-area="" asp-controller="Language" asp-action="Set" method="post" class="language-switcher d-inline-block m-0">
+    <input type="hidden" name="culture" value="@other.Code" />
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    <button type="submit" class="@buttonClass" lang="@other.Code" title="@L["Change language"]">
+        <i class="fa fa-language" aria-hidden="true"></i> @other.NativeName
+    </button>
+</form>

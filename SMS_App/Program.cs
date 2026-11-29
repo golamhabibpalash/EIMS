@@ -1,4 +1,5 @@
-﻿using GHPEncryptDecript;
+﻿using SMS_App.Localization;
+using GHPEncryptDecript;
 using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -329,7 +330,8 @@ builder.Services.AddAuthorization(o =>
 });
 
 // MVC / Views / Automapper
-builder.Services.AddControllersWithViews();
+// English / Bangla screen text (only the UI language changes; see AppLanguages).
+builder.Services.AddAppLocalization(builder.Services.AddControllersWithViews());
 builder.Services.AddRazorPages();
 builder.Services.AddSignalR(); // real-time in-app notifications (NotificationHub)
 	builder.Services.AddAutoMapper(cfg => {
@@ -462,6 +464,7 @@ app.UseStaticFiles();
 
 // ORDER IS IMPORTANT
 app.UseSession();      // Session BEFORE routing
+app.UseAppLocalization(); // screen language from the user's choice; formatting culture unchanged
 app.UseRouting();
 app.UseRateLimiter();
 

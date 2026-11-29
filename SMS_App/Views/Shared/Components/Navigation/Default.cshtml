@@ -69,7 +69,7 @@
     <li class="nav-item shadow @(isModuleActive ? "open active" : "")">
         <a href="#" class="nav-link nav-toggle">
             <i class="@module.Icon"></i>
-            <span class="title">@module.DisplayName</span>
+            <span class="title">@L.T(module.DisplayName)</span>
             <span class="arrow"></span>
         </a>
         <ul class="sub-menu">
@@ -84,7 +84,7 @@
                 <li class="nav-item @(isSubActive ? "open active" : "")">
                     <a href="#" class="nav-link nav-toggle">
                         <i class="@sub.Icon"></i>
-                        <span class="title">@sub.DisplayName</span>
+                        <span class="title">@L.T(sub.DisplayName)</span>
                         <span class="arrow"></span>
                     </a>
                     <ul class="sub-menu">
@@ -94,7 +94,7 @@
                             && string.Equals(item.Action, currentAction, StringComparison.OrdinalIgnoreCase);
 
                             <li class="nav-item @(isActive ? "open activeLi" : "")">
-                                <a class="nav-link" asp-action="@item.Action" asp-controller="@item.Controller">@item.DisplayName</a>
+                                <a class="nav-link" asp-action="@item.Action" asp-controller="@item.Controller">@L.T(item.DisplayName)</a>
                             </li>
                         }
                     </ul>

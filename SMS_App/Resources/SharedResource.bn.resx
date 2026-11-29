@@ -1,0 +1,1972 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bangla screen text. name = the English text exactly as written in the view, [Display(Name)],
+     ErrorMessage or SiteMap.Config displayName; value = the Bangla. A text with no entry here is
+     shown in English. Keep {0}-style placeholders; a translation may drop one but never add one. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="'{0}' and '{1}' do not match." xml:space="preserve"><value>'{0}' এবং '{1}' মিলছে না।</value></data>
+  <data name="3rd Party" xml:space="preserve"><value>তৃতীয় পক্ষ</value></data>
+  <data name="A non-empty request body is required." xml:space="preserve"><value>অনুরোধে তথ্য থাকা আবশ্যক।</value></data>
+  <data name="A payment is marked paid only after the school verifies it." xml:space="preserve"><value>প্রতিষ্ঠান যাচাই করার পরেই পেমেন্টটি পরিশোধিত হিসেবে গণ্য হবে।</value></data>
+  <data name="A screenshot of the payment SMS or a photo of the bank slip. Uploading proof does not by itself mark the fee as paid." xml:space="preserve"><value>পেমেন্ট এসএমএস-এর স্ক্রিনশট অথবা ব্যাংক স্লিপের ছবি। প্রমাণ আপলোড করলেই ফি পরিশোধিত হিসেবে গণ্য হয় না।</value></data>
+  <data name="A simple guide for first-time applicants. It takes about 10 minutes if your documents are ready." xml:space="preserve"><value>নতুন আবেদনকারীদের জন্য সহজ নির্দেশিকা। কাগজপত্র প্রস্তুত থাকলে প্রায় ১০ মিনিট লাগে।</value></data>
+  <data name="A trend line appears once results from more than one academic session are published." xml:space="preserve"><value>একাধিক শিক্ষাবর্ষের ফলাফল প্রকাশিত হলে প্রবণতা রেখা দেখা যাবে।</value></data>
+  <data name="A value for the '{0}' parameter or property was not provided." xml:space="preserve"><value>'{0}'-এর মান দেওয়া হয়নি।</value></data>
+  <data name="A value is required." xml:space="preserve"><value>একটি মান দেওয়া আবশ্যক।</value></data>
+  <data name="Absent" xml:space="preserve"><value>অনুপস্থিত</value></data>
+  <data name="Absent Employee Notification" xml:space="preserve"><value>অনুপস্থিত কর্মীর বিজ্ঞপ্তি</value></data>
+  <data name="Absent Notification" xml:space="preserve"><value>অনুপস্থিতির বিজ্ঞপ্তি</value></data>
+  <data name="Absent Student Notification" xml:space="preserve"><value>অনুপস্থিত শিক্ষার্থীর বিজ্ঞপ্তি</value></data>
+  <data name="Academic" xml:space="preserve"><value>একাডেমিক</value></data>
+  <data name="Academic Class" xml:space="preserve"><value>শ্রেণি</value></data>
+  <data name="Academic Classes" xml:space="preserve"><value>শ্রেণিসমূহ</value></data>
+  <data name="Academic Exams" xml:space="preserve"><value>পরীক্ষাসমূহ</value></data>
+  <data name="Academic Information" xml:space="preserve"><value>একাডেমিক তথ্য</value></data>
+  <data name="Academic Result" xml:space="preserve"><value>ফলাফল</value></data>
+  <data name="Academic Results" xml:space="preserve"><value>ফলাফলসমূহ</value></data>
+  <data name="Academic Section" xml:space="preserve"><value>শাখা</value></data>
+  <data name="Academic Section :" xml:space="preserve"><value>শাখা :</value></data>
+  <data name="Academic Sections" xml:space="preserve"><value>শাখাসমূহ</value></data>
+  <data name="Academic Session" xml:space="preserve"><value>শিক্ষাবর্ষ</value></data>
+  <data name="Academic Session*" xml:space="preserve"><value>শিক্ষাবর্ষ*</value></data>
+  <data name="Academic Subject" xml:space="preserve"><value>বিষয়</value></data>
+  <data name="Academic Subject (" xml:space="preserve"><value>বিষয় (</value></data>
+  <data name="Academic Subject Type" xml:space="preserve"><value>বিষয়ের ধরন</value></data>
+  <data name="Academic session" xml:space="preserve"><value>শিক্ষাবর্ষ</value></data>
+  <data name="Academic session progress" xml:space="preserve"><value>শিক্ষাবর্ষের অগ্রগতি</value></data>
+  <data name="AcademicClass" xml:space="preserve"><value>শ্রেণি</value></data>
+  <data name="AcademicSection" xml:space="preserve"><value>শাখা</value></data>
+  <data name="AcademicSession" xml:space="preserve"><value>শিক্ষাবর্ষ</value></data>
+  <data name="AcademicSubject" xml:space="preserve"><value>বিষয়</value></data>
+  <data name="AcademicSubjectType" xml:space="preserve"><value>বিষয়ের ধরন</value></data>
+  <data name="Academics" xml:space="preserve"><value>একাডেমিক</value></data>
+  <data name="Acation" xml:space="preserve"><value>অ্যাকশন</value></data>
+  <data name="Accept and waitlist" xml:space="preserve"><value>গ্রহণ করে অপেক্ষমাণ তালিকায় রাখুন</value></data>
+  <data name="Accept without guaranteeing a seat" xml:space="preserve"><value>আসন নিশ্চিত না করে গ্রহণ করুন</value></data>
+  <data name="Accepting applications" xml:space="preserve"><value>আবেদন গ্রহণ চলছে</value></data>
+  <data name="Access Denied!" xml:space="preserve"><value>প্রবেশাধিকার নেই!</value></data>
+  <data name="Accessibility" xml:space="preserve"><value>সহজ ব্যবহার</value></data>
+  <data name="Account Expiry" xml:space="preserve"><value>অ্যাকাউন্টের মেয়াদ</value></data>
+  <data name="Account Settings" xml:space="preserve"><value>অ্যাকাউন্ট সেটিংস</value></data>
+  <data name="Account:" xml:space="preserve"><value>অ্যাকাউন্ট:</value></data>
+  <data name="Accounts" xml:space="preserve"><value>হিসাব</value></data>
+  <data name="Action" xml:space="preserve"><value>অ্যাকশন</value></data>
+  <data name="Actions" xml:space="preserve"><value>অ্যাকশন</value></data>
+  <data name="Active" xml:space="preserve"><value>সক্রিয়</value></data>
+  <data name="Active Only" xml:space="preserve"><value>শুধু সক্রিয়</value></data>
+  <data name="Active/InActive" xml:space="preserve"><value>সক্রিয়/নিষ্ক্রিয়</value></data>
+  <data name="Active/Inactive" xml:space="preserve"><value>সক্রিয়/নিষ্ক্রিয়</value></data>
+  <data name="Activities" xml:space="preserve"><value>কার্যক্রম</value></data>
+  <data name="Activity" xml:space="preserve"><value>কার্যক্রম</value></data>
+  <data name="Activity Date" xml:space="preserve"><value>কার্যক্রমের তারিখ</value></data>
+  <data name="Activity Logs" xml:space="preserve"><value>কার্যক্রমের লগ</value></data>
+  <data name="Activity Status" xml:space="preserve"><value>কার্যক্রমের অবস্থা</value></data>
+  <data name="Add" xml:space="preserve"><value>যোগ করুন</value></data>
+  <data name="Add All Students" xml:space="preserve"><value>সব শিক্ষার্থী যোগ করুন</value></data>
+  <data name="Add Attendance" xml:space="preserve"><value>হাজিরা যোগ করুন</value></data>
+  <data name="Add Attendances" xml:space="preserve"><value>হাজিরা যোগ করুন</value></data>
+  <data name="Add Employee" xml:space="preserve"><value>কর্মী যোগ করুন</value></data>
+  <data name="Add Exam" xml:space="preserve"><value>পরীক্ষা যোগ করুন</value></data>
+  <data name="Add Holiday" xml:space="preserve"><value>ছুটি যোগ করুন</value></data>
+  <data name="Add Link" xml:space="preserve"><value>লিংক যোগ করুন</value></data>
+  <data name="Add Manual Attendance" xml:space="preserve"><value>হাতে হাজিরা যোগ করুন</value></data>
+  <data name="Add New" xml:space="preserve"><value>নতুন যোগ করুন</value></data>
+  <data name="Add New Academic Session" xml:space="preserve"><value>নতুন শিক্ষাবর্ষ যোগ করুন</value></data>
+  <data name="Add New Allocation" xml:space="preserve"><value>নতুন বরাদ্দ যোগ করুন</value></data>
+  <data name="Add New Designation" xml:space="preserve"><value>নতুন পদবি যোগ করুন</value></data>
+  <data name="Add New Employee" xml:space="preserve"><value>নতুন কর্মী যোগ করুন</value></data>
+  <data name="Add New Exam" xml:space="preserve"><value>নতুন পরীক্ষা যোগ করুন</value></data>
+  <data name="Add New Machine" xml:space="preserve"><value>নতুন মেশিন যোগ করুন</value></data>
+  <data name="Add New Question" xml:space="preserve"><value>নতুন প্রশ্ন যোগ করুন</value></data>
+  <data name="Add New Religion" xml:space="preserve"><value>নতুন ধর্ম যোগ করুন</value></data>
+  <data name="Add New Student" xml:space="preserve"><value>নতুন শিক্ষার্থী যোগ করুন</value></data>
+  <data name="Add New Type of Designation" xml:space="preserve"><value>নতুন পদবির ধরন যোগ করুন</value></data>
+  <data name="Add Notice" xml:space="preserve"><value>নোটিশ যোগ করুন</value></data>
+  <data name="Add Now" xml:space="preserve"><value>এখনই যোগ করুন</value></data>
+  <data name="Add Slider" xml:space="preserve"><value>স্লাইডার যোগ করুন</value></data>
+  <data name="Add Student" xml:space="preserve"><value>শিক্ষার্থী যোগ করুন</value></data>
+  <data name="Add Student in the" xml:space="preserve"><value>শিক্ষার্থী যোগ করুন</value></data>
+  <data name="Add Subject Allocation with class" xml:space="preserve"><value>শ্রেণির সাথে বিষয় বরাদ্দ করুন</value></data>
+  <data name="Add User" xml:space="preserve"><value>ব্যবহারকারী যোগ করুন</value></data>
+  <data name="Add a comment" xml:space="preserve"><value>মন্তব্য যোগ করুন</value></data>
+  <data name="Add any additional notes here..." xml:space="preserve"><value>অতিরিক্ত কোনো নোট থাকলে এখানে লিখুন...</value></data>
+  <data name="Add at least one class before publishing." xml:space="preserve"><value>প্রকাশের আগে অন্তত একটি শ্রেণি যোগ করুন।</value></data>
+  <data name="Add class" xml:space="preserve"><value>শ্রেণি যোগ করুন</value></data>
+  <data name="Add document" xml:space="preserve"><value>কাগজপত্র যোগ করুন</value></data>
+  <data name="Add files" xml:space="preserve"><value>ফাইল যোগ করুন</value></data>
+  <data name="Add new Fee List of Class" xml:space="preserve"><value>শ্রেণির নতুন ফি তালিকা যোগ করুন</value></data>
+  <data name="Add note / message" xml:space="preserve"><value>নোট / বার্তা যোগ করুন</value></data>
+  <data name="Add or Remove User" xml:space="preserve"><value>ব্যবহারকারী যোগ বা বাদ দিন</value></data>
+  <data name="Add or Remove Users in Role" xml:space="preserve"><value>রোলে ব্যবহারকারী যোগ বা বাদ দিন</value></data>
+  <data name="Add user" xml:space="preserve"><value>ব্যবহারকারী যোগ করুন</value></data>
+  <data name="Additional user manual notes" xml:space="preserve"><value>ব্যবহার নির্দেশিকার অতিরিক্ত নোট</value></data>
+  <data name="Addmission Date*" xml:space="preserve"><value>ভর্তির তারিখ*</value></data>
+  <data name="Address" xml:space="preserve"><value>ঠিকানা</value></data>
+  <data name="Address Info" xml:space="preserve"><value>ঠিকানার তথ্য</value></data>
+  <data name="Address Information" xml:space="preserve"><value>ঠিকানার তথ্য</value></data>
+  <data name="Address Type" xml:space="preserve"><value>ঠিকানার ধরন</value></data>
+  <data name="Admin" xml:space="preserve"><value>অ্যাডমিন</value></data>
+  <data name="Administration" xml:space="preserve"><value>প্রশাসন</value></data>
+  <data name="Admission" xml:space="preserve"><value>ভর্তি</value></data>
+  <data name="Admission - Class Offering" xml:space="preserve"><value>ভর্তি - শ্রেণিভিত্তিক আসন</value></data>
+  <data name="Admission - Required Document" xml:space="preserve"><value>ভর্তি - প্রয়োজনীয় কাগজপত্র</value></data>
+  <data name="Admission Application" xml:space="preserve"><value>ভর্তির আবেদন</value></data>
+  <data name="Admission Applications" xml:space="preserve"><value>ভর্তির আবেদনসমূহ</value></data>
+  <data name="Admission Dashboard" xml:space="preserve"><value>ভর্তি ড্যাশবোর্ড</value></data>
+  <data name="Admission Date" xml:space="preserve"><value>ভর্তির তারিখ</value></data>
+  <data name="Admission Date :" xml:space="preserve"><value>ভর্তির তারিখ :</value></data>
+  <data name="Admission Letter" xml:space="preserve"><value>ভর্তির পত্র</value></data>
+  <data name="Admission Payment" xml:space="preserve"><value>ভর্তির পেমেন্ট</value></data>
+  <data name="Admission Payment Verification" xml:space="preserve"><value>ভর্তির পেমেন্ট যাচাই</value></data>
+  <data name="Admission Portal Settings" xml:space="preserve"><value>ভর্তি পোর্টালের সেটিংস</value></data>
+  <data name="Admission Receipt" xml:space="preserve"><value>ভর্তির রসিদ</value></data>
+  <data name="Admission Session" xml:space="preserve"><value>ভর্তির সেশন</value></data>
+  <data name="Admission Sessions" xml:space="preserve"><value>ভর্তির সেশনসমূহ</value></data>
+  <data name="Admission confirmed." xml:space="preserve"><value>ভর্তি নিশ্চিত হয়েছে।</value></data>
+  <data name="Admission date" xml:space="preserve"><value>ভর্তির তারিখ</value></data>
+  <data name="Admission eligibility" xml:space="preserve"><value>ভর্তির যোগ্যতা</value></data>
+  <data name="Admission fee" xml:space="preserve"><value>ভর্তি ফি</value></data>
+  <data name="Admission fee (BDT)" xml:space="preserve"><value>ভর্তি ফি (টাকা)</value></data>
+  <data name="Admission fee is payable" xml:space="preserve"><value>ভর্তি ফি প্রদেয়</value></data>
+  <data name="Admission notices" xml:space="preserve"><value>ভর্তির নোটিশ</value></data>
+  <data name="Admission policy / guidelines" xml:space="preserve"><value>ভর্তির নীতিমালা / নির্দেশিকা</value></data>
+  <data name="Admission session" xml:space="preserve"><value>ভর্তির সেশন</value></data>
+  <data name="Admit Card" xml:space="preserve"><value>প্রবেশপত্র</value></data>
+  <data name="Admit Cards" xml:space="preserve"><value>প্রবেশপত্রসমূহ</value></data>
+  <data name="AdmitCard" xml:space="preserve"><value>প্রবেশপত্র</value></data>
+  <data name="Admitted / enrolled" xml:space="preserve"><value>ভর্তি সম্পন্ন</value></data>
+  <data name="After" xml:space="preserve"><value>পরে</value></data>
+  <data name="After approval" xml:space="preserve"><value>অনুমোদনের পরে</value></data>
+  <data name="After paying by bKash, Nagad, Rocket or bank deposit, enter the details below. The payment shows as paid once the school's accounts office verifies it." xml:space="preserve"><value>বিকাশ, নগদ, রকেট বা ব্যাংকে জমা দেওয়ার পর নিচে তথ্য দিন। প্রতিষ্ঠানের হিসাব শাখা যাচাই করলে পেমেন্টটি পরিশোধিত দেখাবে।</value></data>
+  <data name="Age" xml:space="preserve"><value>বয়স</value></data>
+  <data name="Age and GPA limits that should be checked automatically are set per class." xml:space="preserve"><value>স্বয়ংক্রিয়ভাবে যাচাইয়ের জন্য বয়স ও জিপিএ সীমা প্রতিটি শ্রেণির জন্য আলাদাভাবে নির্ধারিত।</value></data>
+  <data name="Age calculated on" xml:space="preserve"><value>বয়স গণনার তারিখ</value></data>
+  <data name="All" xml:space="preserve"><value>সব</value></data>
+  <data name="All )" xml:space="preserve"><value>সব )</value></data>
+  <data name="All Class" xml:space="preserve"><value>সব শ্রেণি</value></data>
+  <data name="All Districts" xml:space="preserve"><value>সব জেলা</value></data>
+  <data name="All Employees" xml:space="preserve"><value>সব কর্মী</value></data>
+  <data name="All Examinations" xml:space="preserve"><value>সব পরীক্ষা</value></data>
+  <data name="All Questions" xml:space="preserve"><value>সব প্রশ্ন</value></data>
+  <data name="All Religion" xml:space="preserve"><value>সব ধর্ম</value></data>
+  <data name="All Section" xml:space="preserve"><value>সব শাখা</value></data>
+  <data name="All Staff" xml:space="preserve"><value>সব কর্মী</value></data>
+  <data name="All Student )" xml:space="preserve"><value>সব শিক্ষার্থী )</value></data>
+  <data name="All Tickets" xml:space="preserve"><value>সব টিকেট</value></data>
+  <data name="All User List" xml:space="preserve"><value>সব ব্যবহারকারীর তালিকা</value></data>
+  <data name="All classes" xml:space="preserve"><value>সব শ্রেণি</value></data>
+  <data name="All messages" xml:space="preserve"><value>সব বার্তা</value></data>
+  <data name="All modules" xml:space="preserve"><value>সব মডিউল</value></data>
+  <data name="All notifications" xml:space="preserve"><value>সব বিজ্ঞপ্তি</value></data>
+  <data name="All of the users list of this Role" xml:space="preserve"><value>এই রোলের সব ব্যবহারকারীর তালিকা</value></data>
+  <data name="All sections" xml:space="preserve"><value>সব শাখা</value></data>
+  <data name="All sessions" xml:space="preserve"><value>সব সেশন</value></data>
+  <data name="All statuses" xml:space="preserve"><value>সব অবস্থা</value></data>
+  <data name="All students" xml:space="preserve"><value>সব শিক্ষার্থী</value></data>
+  <data name="All students are present today!" xml:space="preserve"><value>আজ সব শিক্ষার্থী উপস্থিত!</value></data>
+  <data name="All sub modules" xml:space="preserve"><value>সব সাব-মডিউল</value></data>
+  <data name="All types" xml:space="preserve"><value>সব ধরন</value></data>
+  <data name="Allocate Amount" xml:space="preserve"><value>বরাদ্দের পরিমাণ</value></data>
+  <data name="Allow offline payment" xml:space="preserve"><value>অফলাইন পেমেন্টের অনুমতি দিন</value></data>
+  <data name="Allow online payment" xml:space="preserve"><value>অনলাইন পেমেন্টের অনুমতি দিন</value></data>
+  <data name="Allow partial payment" xml:space="preserve"><value>আংশিক পেমেন্টের অনুমতি দিন</value></data>
+  <data name="Allow partial payment (instalments)" xml:space="preserve"><value>আংশিক পেমেন্টের অনুমতি দিন (কিস্তি)</value></data>
+  <data name="Allowed file types" xml:space="preserve"><value>অনুমোদিত ফাইলের ধরন</value></data>
+  <data name="Already applied? Track your application" xml:space="preserve"><value>আগেই আবেদন করেছেন? আবেদনের অবস্থা দেখুন</value></data>
+  <data name="Already registerd!" xml:space="preserve"><value>আগেই নিবন্ধিত!</value></data>
+  <data name="Always" xml:space="preserve"><value>সবসময়</value></data>
+  <data name="Amount" xml:space="preserve"><value>পরিমাণ</value></data>
+  <data name="Amount (BDT) / টাকার পরিমাণ" xml:space="preserve"><value>টাকার পরিমাণ</value></data>
+  <data name="Amount due" xml:space="preserve"><value>বকেয়া পরিমাণ</value></data>
+  <data name="Amount received" xml:space="preserve"><value>প্রাপ্ত পরিমাণ</value></data>
+  <data name="Amount reported:" xml:space="preserve"><value>জানানো পরিমাণ:</value></data>
+  <data name="An admission session holds the public notice, eligibility, guidelines, dates, fees, classes and documents for one admission round." xml:space="preserve"><value>একটি ভর্তি সেশনে এক দফা ভর্তির নোটিশ, যোগ্যতা, নির্দেশিকা, তারিখ, ফি, শ্রেণি ও কাগজপত্রের তথ্য থাকে।</value></data>
+  <data name="An error occurred while processing your request." xml:space="preserve"><value>আপনার অনুরোধটি প্রক্রিয়া করার সময় একটি ত্রুটি হয়েছে।</value></data>
+  <data name="Any of .jpg, .jpeg, .png, .pdf" xml:space="preserve"><value>.jpg, .jpeg, .png, .pdf যেকোনোটি</value></data>
+  <data name="Anything specific to your school that first-time applicants should know." xml:space="preserve"><value>নতুন আবেদনকারীদের জানা দরকার এমন যেকোনো বিশেষ তথ্য।</value></data>
+  <data name="App no, name, mobile, birth reg." xml:space="preserve"><value>আবেদন নং, নাম, মোবাইল, জন্ম নিবন্ধন</value></data>
+  <data name="Applicant" xml:space="preserve"><value>আবেদনকারী</value></data>
+  <data name="Application" xml:space="preserve"><value>আবেদন</value></data>
+  <data name="Application Setup" xml:space="preserve"><value>আবেদনের সেটআপ</value></data>
+  <data name="Application User List" xml:space="preserve"><value>অ্যাপ্লিকেশন ব্যবহারকারীর তালিকা</value></data>
+  <data name="Application deadline" xml:space="preserve"><value>আবেদনের শেষ তারিখ</value></data>
+  <data name="Application no." xml:space="preserve"><value>আবেদন নং</value></data>
+  <data name="Application number / আবেদন নম্বর" xml:space="preserve"><value>আবেদন নম্বর</value></data>
+  <data name="Application number prefix" xml:space="preserve"><value>আবেদন নম্বরের উপসর্গ</value></data>
+  <data name="Application outstanding:" xml:space="preserve"><value>আবেদনের বকেয়া:</value></data>
+  <data name="Application progress" xml:space="preserve"><value>আবেদনের অগ্রগতি</value></data>
+  <data name="Application start date" xml:space="preserve"><value>আবেদন শুরুর তারিখ</value></data>
+  <data name="Application window" xml:space="preserve"><value>আবেদনের সময়সীমা</value></data>
+  <data name="Application:" xml:space="preserve"><value>আবেদন:</value></data>
+  <data name="Applications" xml:space="preserve"><value>আবেদনসমূহ</value></data>
+  <data name="Applications are closed" xml:space="preserve"><value>আবেদন গ্রহণ বন্ধ</value></data>
+  <data name="Applications close on" xml:space="preserve"><value>আবেদনের শেষ তারিখ</value></data>
+  <data name="Applications open soon" xml:space="preserve"><value>শীঘ্রই আবেদন শুরু হবে</value></data>
+  <data name="Applications open:" xml:space="preserve"><value>আবেদন শুরু:</value></data>
+  <data name="Apply" xml:space="preserve"><value>আবেদন করুন</value></data>
+  <data name="Apply Filter" xml:space="preserve"><value>ফিল্টার প্রয়োগ করুন</value></data>
+  <data name="Approvals never exceed the seats, whichever option you choose." xml:space="preserve"><value>যে বিকল্পই বেছে নিন, অনুমোদন কখনো আসনসংখ্যা ছাড়াবে না।</value></data>
+  <data name="Approve exception" xml:space="preserve"><value>ব্যতিক্রম অনুমোদন করুন</value></data>
+  <data name="Approved / offer issued" xml:space="preserve"><value>অনুমোদিত / প্রস্তাব দেওয়া হয়েছে</value></data>
+  <data name="Approved applicants must pay within (days)" xml:space="preserve"><value>অনুমোদিত আবেদনকারীকে যত দিনের মধ্যে পরিশোধ করতে হবে</value></data>
+  <data name="Archive" xml:space="preserve"><value>আর্কাইভ</value></data>
+  <data name="Are you sure you want to delete this machine?" xml:space="preserve"><value>আপনি কি নিশ্চিত যে এই মেশিনটি মুছে ফেলতে চান?</value></data>
+  <data name="Are you sure you want to delete this?" xml:space="preserve"><value>আপনি কি নিশ্চিত যে এটি মুছে ফেলতে চান?</value></data>
+  <data name="Area / Village / Road" xml:space="preserve"><value>এলাকা / গ্রাম / রাস্তা</value></data>
+  <data name="As on the birth registration" xml:space="preserve"><value>জন্ম নিবন্ধন অনুযায়ী</value></data>
+  <data name="Assign Role" xml:space="preserve"><value>রোল নির্ধারণ করুন</value></data>
+  <data name="Assign later" xml:space="preserve"><value>পরে নির্ধারণ করুন</value></data>
+  <data name="Assigned To" xml:space="preserve"><value>দায়িত্বপ্রাপ্ত</value></data>
+  <data name="Assignments" xml:space="preserve"><value>অ্যাসাইনমেন্ট</value></data>
+  <data name="At least 5 characters." xml:space="preserve"><value>অন্তত ৫ অক্ষর।</value></data>
+  <data name="At least 6 characters." xml:space="preserve"><value>অন্তত ৬ অক্ষর।</value></data>
+  <data name="AttachDoc" xml:space="preserve"><value>সংযুক্ত কাগজপত্র</value></data>
+  <data name="Attachments" xml:space="preserve"><value>সংযুক্তি</value></data>
+  <data name="Attendance" xml:space="preserve"><value>হাজিরা</value></data>
+  <data name="Attendance %" xml:space="preserve"><value>হাজিরা %</value></data>
+  <data name="Attendance Category" xml:space="preserve"><value>হাজিরার ধরন</value></data>
+  <data name="Attendance Date" xml:space="preserve"><value>হাজিরার তারিখ</value></data>
+  <data name="Attendance Enable" xml:space="preserve"><value>হাজিরা চালু</value></data>
+  <data name="Attendance Notify" xml:space="preserve"><value>হাজিরার বিজ্ঞপ্তি</value></data>
+  <data name="Attendance Percentage" xml:space="preserve"><value>হাজিরার শতকরা হার</value></data>
+  <data name="Attendance SMS Service" xml:space="preserve"><value>হাজিরা এসএমএস সেবা</value></data>
+  <data name="Attendance SMS dry-run" xml:space="preserve"><value>হাজিরা এসএমএস পরীক্ষামূলক চালনা</value></data>
+  <data name="Attendance Type" xml:space="preserve"><value>হাজিরার ধরন</value></data>
+  <data name="Attendance(%)" xml:space="preserve"><value>হাজিরা(%)</value></data>
+  <data name="Attendances" xml:space="preserve"><value>হাজিরা</value></data>
+  <data name="Attendancy Type" xml:space="preserve"><value>হাজিরার ধরন</value></data>
+  <data name="Attended" xml:space="preserve"><value>উপস্থিত</value></data>
+  <data name="Attendnace For" xml:space="preserve"><value>হাজিরা যার জন্য</value></data>
+  <data name="Audit Logs" xml:space="preserve"><value>অডিট লগ</value></data>
+  <data name="Authorised Signature" xml:space="preserve"><value>অনুমোদিত স্বাক্ষর</value></data>
+  <data name="Auto Generated" xml:space="preserve"><value>স্বয়ংক্রিয়ভাবে তৈরি</value></data>
+  <data name="Auto-derived from the email on save." xml:space="preserve"><value>সংরক্ষণের সময় ইমেইল থেকে স্বয়ংক্রিয়ভাবে নেওয়া হয়।</value></data>
+  <data name="Back" xml:space="preserve"><value>ফিরে যান</value></data>
+  <data name="Back To List" xml:space="preserve"><value>তালিকায় ফিরে যান</value></data>
+  <data name="Back to Exam List" xml:space="preserve"><value>পরীক্ষার তালিকায় ফিরে যান</value></data>
+  <data name="Back to List" xml:space="preserve"><value>তালিকায় ফিরে যান</value></data>
+  <data name="Back to Login" xml:space="preserve"><value>লগইনে ফিরে যান</value></data>
+  <data name="Back to application" xml:space="preserve"><value>আবেদনে ফিরে যান</value></data>
+  <data name="Back to list" xml:space="preserve"><value>তালিকায় ফিরে যান</value></data>
+  <data name="Back to payments" xml:space="preserve"><value>পেমেন্টে ফিরে যান</value></data>
+  <data name="Back to student list" xml:space="preserve"><value>শিক্ষার্থীর তালিকায় ফিরে যান</value></data>
+  <data name="Balance" xml:space="preserve"><value>ব্যালান্স</value></data>
+  <data name="Balance/Due" xml:space="preserve"><value>ব্যালান্স/বকেয়া</value></data>
+  <data name="Bangla 1st paper" xml:space="preserve"><value>বাংলা ১ম পত্র</value></data>
+  <data name="Banner" xml:space="preserve"><value>ব্যানার</value></data>
+  <data name="Based on your answers, these published criteria are not met. You can still submit; the school will review your case and decide." xml:space="preserve"><value>আপনার উত্তর অনুযায়ী প্রকাশিত এই শর্তগুলো পূরণ হয়নি। তবুও আবেদন জমা দিতে পারবেন; প্রতিষ্ঠান বিবেচনা করে সিদ্ধান্ত নেবে।</value></data>
+  <data name="Basic Information" xml:space="preserve"><value>মৌলিক তথ্য</value></data>
+  <data name="Before" xml:space="preserve"><value>আগে</value></data>
+  <data name="Birth Certificate" xml:space="preserve"><value>জন্ম সনদ</value></data>
+  <data name="Birth Certificate Image" xml:space="preserve"><value>জন্ম সনদের ছবি</value></data>
+  <data name="Birth Certificate No" xml:space="preserve"><value>জন্ম সনদ নং</value></data>
+  <data name="Birth reg.:" xml:space="preserve"><value>জন্ম নিবন্ধন:</value></data>
+  <data name="Birth registration number" xml:space="preserve"><value>জন্ম নিবন্ধন নম্বর</value></data>
+  <data name="Blood" xml:space="preserve"><value>রক্ত</value></data>
+  <data name="Blood Group" xml:space="preserve"><value>রক্তের গ্রুপ</value></data>
+  <data name="Blood Group Create" xml:space="preserve"><value>রক্তের গ্রুপ যোগ করুন</value></data>
+  <data name="Blood Group Edit" xml:space="preserve"><value>রক্তের গ্রুপ সম্পাদনা</value></data>
+  <data name="Blood group" xml:space="preserve"><value>রক্তের গ্রুপ</value></data>
+  <data name="Blood:" xml:space="preserve"><value>রক্ত:</value></data>
+  <data name="BloodGroup" xml:space="preserve"><value>রক্তের গ্রুপ</value></data>
+  <data name="Books" xml:space="preserve"><value>বই</value></data>
+  <data name="Bottom" xml:space="preserve"><value>নিচে</value></data>
+  <data name="Boxed" xml:space="preserve"><value>বক্সড</value></data>
+  <data name="Branch Name" xml:space="preserve"><value>শাখার নাম</value></data>
+  <data name="BranchName" xml:space="preserve"><value>শাখার নাম</value></data>
+  <data name="Branches" xml:space="preserve"><value>শাখাসমূহ</value></data>
+  <data name="Brand" xml:space="preserve"><value>ব্র্যান্ড</value></data>
+  <data name="Branding" xml:space="preserve"><value>ব্র্যান্ডিং</value></data>
+  <data name="Breakdowns" xml:space="preserve"><value>বিস্তারিত হিসাব</value></data>
+  <data name="Build" xml:space="preserve"><value>বিল্ড</value></data>
+  <data name="Built (UTC)" xml:space="preserve"><value>বিল্ডের সময় (UTC)</value></data>
+  <data name="Bulk Upload" xml:space="preserve"><value>একসাথে আপলোড</value></data>
+  <data name="By:" xml:space="preserve"><value>দ্বারা:</value></data>
+  <data name="CGPA" xml:space="preserve"><value>সিজিপিএ</value></data>
+  <data name="Calendar" xml:space="preserve"><value>ক্যালেন্ডার</value></data>
+  <data name="Cancel" xml:space="preserve"><value>বাতিল</value></data>
+  <data name="Card" xml:space="preserve"><value>কার্ড</value></data>
+  <data name="Card No" xml:space="preserve"><value>কার্ড নং</value></data>
+  <data name="Cash at school" xml:space="preserve"><value>প্রতিষ্ঠানে নগদ</value></data>
+  <data name="Cash memo / reference (optional)" xml:space="preserve"><value>ক্যাশ মেমো / রেফারেন্স (ঐচ্ছিক)</value></data>
+  <data name="Categories" xml:space="preserve"><value>ক্যাটাগরি</value></data>
+  <data name="Category" xml:space="preserve"><value>ক্যাটাগরি</value></data>
+  <data name="Center" xml:space="preserve"><value>মাঝখানে</value></data>
+  <data name="Certificates &amp; Testimonials" xml:space="preserve"><value>সনদপত্র ও প্রশংসাপত্র</value></data>
+  <data name="Ch. Number" xml:space="preserve"><value>অধ্যায় নং</value></data>
+  <data name="Change" xml:space="preserve"><value>পরিবর্তন</value></data>
+  <data name="Change Password" xml:space="preserve"><value>পাসওয়ার্ড পরিবর্তন</value></data>
+  <data name="Change it when you change the wording - each application records the version the guardian accepted." xml:space="preserve"><value>লেখা পরিবর্তন করলে এটিও পরিবর্তন করুন - প্রতিটি আবেদনে অভিভাবকের গৃহীত সংস্করণ সংরক্ষিত থাকে।</value></data>
+  <data name="Change language" xml:space="preserve"><value>ভাষা পরিবর্তন</value></data>
+  <data name="Change password" xml:space="preserve"><value>পাসওয়ার্ড পরিবর্তন</value></data>
+  <data name="Changed in the last resubmission" xml:space="preserve"><value>সর্বশেষ পুনঃজমায় পরিবর্তিত</value></data>
+  <data name="Chapter" xml:space="preserve"><value>অধ্যায়</value></data>
+  <data name="Chapter Name" xml:space="preserve"><value>অধ্যায়ের নাম</value></data>
+  <data name="Chapter Number" xml:space="preserve"><value>অধ্যায় নম্বর</value></data>
+  <data name="Chapters" xml:space="preserve"><value>অধ্যায়সমূহ</value></data>
+  <data name="Chart" xml:space="preserve"><value>চার্ট</value></data>
+  <data name="Chat" xml:space="preserve"><value>চ্যাট</value></data>
+  <data name="Chat Notifications" xml:space="preserve"><value>চ্যাট বিজ্ঞপ্তি</value></data>
+  <data name="Chat Type" xml:space="preserve"><value>চ্যাটের ধরন</value></data>
+  <data name="Chat with the school on WhatsApp" xml:space="preserve"><value>হোয়াটসঅ্যাপে প্রতিষ্ঠানের সাথে কথা বলুন</value></data>
+  <data name="Check All" xml:space="preserve"><value>সব নির্বাচন</value></data>
+  <data name="Check In" xml:space="preserve"><value>প্রবেশ</value></data>
+  <data name="Check Out" xml:space="preserve"><value>প্রস্থান</value></data>
+  <data name="Check status" xml:space="preserve"><value>অবস্থা দেখুন</value></data>
+  <data name="Check the bank statement / merchant account before verifying. Enter the amount actually received." xml:space="preserve"><value>যাচাইয়ের আগে ব্যাংক স্টেটমেন্ট / মার্চেন্ট অ্যাকাউন্ট দেখে নিন। প্রকৃত প্রাপ্ত পরিমাণ লিখুন।</value></data>
+  <data name="Check-in" xml:space="preserve"><value>প্রবেশ</value></data>
+  <data name="Check-out" xml:space="preserve"><value>প্রস্থান</value></data>
+  <data name="CheckIn SMS Switch" xml:space="preserve"><value>প্রবেশ এসএমএস চালু/বন্ধ</value></data>
+  <data name="Checkbox" xml:space="preserve"><value>চেকবক্স</value></data>
+  <data name="Checkin SMS" xml:space="preserve"><value>প্রবেশের এসএমএস</value></data>
+  <data name="Checkout SMS" xml:space="preserve"><value>প্রস্থানের এসএমএস</value></data>
+  <data name="Choose a" xml:space="preserve"><value>বেছে নিন</value></data>
+  <data name="Choose a new password." xml:space="preserve"><value>একটি নতুন পাসওয়ার্ড দিন।</value></data>
+  <data name="Choose a password." xml:space="preserve"><value>একটি পাসওয়ার্ড দিন।</value></data>
+  <data name="Choose columns and format, then download the filtered list" xml:space="preserve"><value>কলাম ও ফরম্যাট বেছে নিয়ে ফিল্টার করা তালিকা ডাউনলোড করুন</value></data>
+  <data name="Choose filters and select" xml:space="preserve"><value>ফিল্টার বেছে নিয়ে নির্বাচন করুন</value></data>
+  <data name="Choose how you paid." xml:space="preserve"><value>কীভাবে পরিশোধ করেছেন তা বেছে নিন।</value></data>
+  <data name="Claim List" xml:space="preserve"><value>পারমিশনের তালিকা</value></data>
+  <data name="Claim Name (User will view)" xml:space="preserve"><value>পারমিশনের নাম (ব্যবহারকারী দেখবেন)</value></data>
+  <data name="Claim Stores" xml:space="preserve"><value>পারমিশনসমূহ</value></data>
+  <data name="Claim Type" xml:space="preserve"><value>পারমিশনের ধরন</value></data>
+  <data name="Claim Value" xml:space="preserve"><value>পারমিশনের মান</value></data>
+  <data name="Class" xml:space="preserve"><value>শ্রেণি</value></data>
+  <data name="Class / session" xml:space="preserve"><value>শ্রেণি / সেশন</value></data>
+  <data name="Class :" xml:space="preserve"><value>শ্রেণি :</value></data>
+  <data name="Class Eight" xml:space="preserve"><value>অষ্টম শ্রেণি</value></data>
+  <data name="Class Fee" xml:space="preserve"><value>শ্রেণির ফি</value></data>
+  <data name="Class Fee List Details" xml:space="preserve"><value>শ্রেণির ফি তালিকার বিস্তারিত</value></data>
+  <data name="Class Fee List Edit" xml:space="preserve"><value>শ্রেণির ফি তালিকা সম্পাদনা</value></data>
+  <data name="Class Fee Lists" xml:space="preserve"><value>শ্রেণির ফি তালিকা</value></data>
+  <data name="Class Fee Setup" xml:space="preserve"><value>শ্রেণির ফি সেটআপ</value></data>
+  <data name="Class Name" xml:space="preserve"><value>শ্রেণির নাম</value></data>
+  <data name="Class Nine" xml:space="preserve"><value>নবম শ্রেণি</value></data>
+  <data name="Class Position" xml:space="preserve"><value>শ্রেণিতে অবস্থান</value></data>
+  <data name="Class Rank" xml:space="preserve"><value>শ্রেণিতে অবস্থান</value></data>
+  <data name="Class Roll" xml:space="preserve"><value>রোল নম্বর</value></data>
+  <data name="Class Roll*" xml:space="preserve"><value>রোল নম্বর*</value></data>
+  <data name="Class Routine" xml:space="preserve"><value>ক্লাস রুটিন</value></data>
+  <data name="Class Seven" xml:space="preserve"><value>সপ্তম শ্রেণি</value></data>
+  <data name="Class Six" xml:space="preserve"><value>ষষ্ঠ শ্রেণি</value></data>
+  <data name="Class Teacher" xml:space="preserve"><value>শ্রেণি শিক্ষক</value></data>
+  <data name="Class Ten" xml:space="preserve"><value>দশম শ্রেণি</value></data>
+  <data name="Class completed" xml:space="preserve"><value>শ্রেণি সম্পন্ন</value></data>
+  <data name="Class roll (1-999)" xml:space="preserve"><value>রোল নম্বর (১-৯৯৯)</value></data>
+  <data name="Class*" xml:space="preserve"><value>শ্রেণি*</value></data>
+  <data name="Class-Wise Allocation" xml:space="preserve"><value>শ্রেণিভিত্তিক বরাদ্দ</value></data>
+  <data name="Class-Wise Result" xml:space="preserve"><value>শ্রেণিভিত্তিক ফলাফল</value></data>
+  <data name="Class-Wise Result 1" xml:space="preserve"><value>শ্রেণিভিত্তিক ফলাফল ১</value></data>
+  <data name="Class-wise Result" xml:space="preserve"><value>শ্রেণিভিত্তিক ফলাফল</value></data>
+  <data name="Class-wise Results" xml:space="preserve"><value>শ্রেণিভিত্তিক ফলাফল</value></data>
+  <data name="Class-wise Student Distribution" xml:space="preserve"><value>শ্রেণিভিত্তিক শিক্ষার্থী বণ্টন</value></data>
+  <data name="Class-wise Subjects" xml:space="preserve"><value>শ্রেণিভিত্তিক বিষয়</value></data>
+  <data name="Class:" xml:space="preserve"><value>শ্রেণি:</value></data>
+  <data name="Classes" xml:space="preserve"><value>শ্রেণিসমূহ</value></data>
+  <data name="Classes offered" xml:space="preserve"><value>প্রস্তাবিত শ্রেণি</value></data>
+  <data name="Clear" xml:space="preserve"><value>মুছুন</value></data>
+  <data name="Click or drop an image here" xml:space="preserve"><value>এখানে ক্লিক করুন বা ছবি ছেড়ে দিন</value></data>
+  <data name="Click to view exams" xml:space="preserve"><value>পরীক্ষা দেখতে ক্লিক করুন</value></data>
+  <data name="Close" xml:space="preserve"><value>বন্ধ করুন</value></data>
+  <data name="Closed At" xml:space="preserve"><value>বন্ধের সময়</value></data>
+  <data name="Closed:" xml:space="preserve"><value>বন্ধ:</value></data>
+  <data name="Closing Time" xml:space="preserve"><value>ছুটির সময়</value></data>
+  <data name="Closing soon" xml:space="preserve"><value>শীঘ্রই বন্ধ হবে</value></data>
+  <data name="Code" xml:space="preserve"><value>কোড</value></data>
+  <data name="Code from SMS" xml:space="preserve"><value>এসএমএসে পাওয়া কোড</value></data>
+  <data name="Code from SMS / এসএমএস কোড" xml:space="preserve"><value>এসএমএস কোড</value></data>
+  <data name="Collection" xml:space="preserve"><value>আদায়</value></data>
+  <data name="College" xml:space="preserve"><value>কলেজ</value></data>
+  <data name="Color" xml:space="preserve"><value>রং</value></data>
+  <data name="Comment" xml:space="preserve"><value>মন্তব্য</value></data>
+  <data name="Comments" xml:space="preserve"><value>মন্তব্য</value></data>
+  <data name="Communications" xml:space="preserve"><value>যোগাযোগ</value></data>
+  <data name="Compact" xml:space="preserve"><value>সংক্ষিপ্ত</value></data>
+  <data name="Components" xml:space="preserve"><value>উপাদান</value></data>
+  <data name="Composed messages (exactly as sent)" xml:space="preserve"><value>লেখা বার্তা (যেভাবে পাঠানো হয়েছে)</value></data>
+  <data name="Compulsory Subject" xml:space="preserve"><value>আবশ্যিক বিষয়</value></data>
+  <data name="Config" xml:space="preserve"><value>কনফিগ</value></data>
+  <data name="Config Name" xml:space="preserve"><value>কনফিগের নাম</value></data>
+  <data name="ConfigName" xml:space="preserve"><value>কনফিগের নাম</value></data>
+  <data name="Configure Parameter" xml:space="preserve"><value>প্যারামিটার কনফিগার</value></data>
+  <data name="Confirm" xml:space="preserve"><value>নিশ্চিত করুন</value></data>
+  <data name="Confirm Password" xml:space="preserve"><value>পাসওয়ার্ড নিশ্চিত করুন</value></data>
+  <data name="Confirm new password" xml:space="preserve"><value>নতুন পাসওয়ার্ড নিশ্চিত করুন</value></data>
+  <data name="Confirm password" xml:space="preserve"><value>পাসওয়ার্ড নিশ্চিত করুন</value></data>
+  <data name="Connection" xml:space="preserve"><value>সংযোগ</value></data>
+  <data name="Contact" xml:space="preserve"><value>যোগাযোগ</value></data>
+  <data name="Contact Information" xml:space="preserve"><value>যোগাযোগের তথ্য</value></data>
+  <data name="Contact mobile for school updates" xml:space="preserve"><value>প্রতিষ্ঠানের হালনাগাদ তথ্যের জন্য মোবাইল নম্বর</value></data>
+  <data name="Contact no" xml:space="preserve"><value>যোগাযোগ নং</value></data>
+  <data name="Contact:" xml:space="preserve"><value>যোগাযোগ:</value></data>
+  <data name="Content Type" xml:space="preserve"><value>কনটেন্টের ধরন</value></data>
+  <data name="Contra Fee Head" xml:space="preserve"><value>বিপরীত ফি খাত</value></data>
+  <data name="Conversion funnel" xml:space="preserve"><value>ভর্তির ধাপভিত্তিক চিত্র</value></data>
+  <data name="Copy" xml:space="preserve"><value>কপি</value></data>
+  <data name="Correct them in your file and upload again if you need them imported." xml:space="preserve"><value>ইমপোর্ট করতে চাইলে ফাইলে সংশোধন করে আবার আপলোড করুন।</value></data>
+  <data name="Correction deadline" xml:space="preserve"><value>সংশোধনের শেষ তারিখ</value></data>
+  <data name="Correction required" xml:space="preserve"><value>সংশোধন প্রয়োজন</value></data>
+  <data name="Create" xml:space="preserve"><value>তৈরি করুন</value></data>
+  <data name="Create Configure Parameter" xml:space="preserve"><value>প্যারামিটার কনফিগার তৈরি করুন</value></data>
+  <data name="Create Exam Groups" xml:space="preserve"><value>পরীক্ষার গ্রুপ তৈরি করুন</value></data>
+  <data name="Create Expense Type" xml:space="preserve"><value>খরচের ধরন তৈরি করুন</value></data>
+  <data name="Create Grading List" xml:space="preserve"><value>গ্রেডিং তালিকা তৈরি করুন</value></data>
+  <data name="Create New" xml:space="preserve"><value>নতুন তৈরি করুন</value></data>
+  <data name="Create New Allocation" xml:space="preserve"><value>নতুন বরাদ্দ তৈরি করুন</value></data>
+  <data name="Create New Class" xml:space="preserve"><value>নতুন শ্রেণি তৈরি করুন</value></data>
+  <data name="Create New Fee Allocation" xml:space="preserve"><value>নতুন ফি বরাদ্দ তৈরি করুন</value></data>
+  <data name="Create New Group Allocation" xml:space="preserve"><value>নতুন গ্রুপ বরাদ্দ তৈরি করুন</value></data>
+  <data name="Create New Groups" xml:space="preserve"><value>নতুন গ্রুপ তৈরি করুন</value></data>
+  <data name="Create New Section" xml:space="preserve"><value>নতুন শাখা তৈরি করুন</value></data>
+  <data name="Create New Session" xml:space="preserve"><value>নতুন সেশন তৈরি করুন</value></data>
+  <data name="Create Project Module" xml:space="preserve"><value>প্রজেক্ট মডিউল তৈরি করুন</value></data>
+  <data name="Create Question" xml:space="preserve"><value>প্রশ্ন তৈরি করুন</value></data>
+  <data name="Create Question Format" xml:space="preserve"><value>প্রশ্নের ফরম্যাট তৈরি করুন</value></data>
+  <data name="Create Role" xml:space="preserve"><value>রোল তৈরি করুন</value></data>
+  <data name="Create Student Fee Allocation" xml:space="preserve"><value>শিক্ষার্থীর ফি বরাদ্দ তৈরি করুন</value></data>
+  <data name="Create Student Fee Head" xml:space="preserve"><value>শিক্ষার্থীর ফি খাত তৈরি করুন</value></data>
+  <data name="Create a request for this student" xml:space="preserve"><value>এই শিক্ষার্থীর জন্য অনুরোধ তৈরি করুন</value></data>
+  <data name="Create account" xml:space="preserve"><value>অ্যাকাউন্ট তৈরি করুন</value></data>
+  <data name="Create an account with your mobile number, or sign in." xml:space="preserve"><value>মোবাইল নম্বর দিয়ে অ্যাকাউন্ট তৈরি করুন, অথবা সাইন ইন করুন।</value></data>
+  <data name="Create new Academic Session" xml:space="preserve"><value>নতুন শিক্ষাবর্ষ তৈরি করুন</value></data>
+  <data name="Create new Chapter" xml:space="preserve"><value>নতুন অধ্যায় তৈরি করুন</value></data>
+  <data name="Create new Claims" xml:space="preserve"><value>নতুন পারমিশন তৈরি করুন</value></data>
+  <data name="Create new Section" xml:space="preserve"><value>নতুন শাখা তৈরি করুন</value></data>
+  <data name="Create one" xml:space="preserve"><value>একটি তৈরি করুন</value></data>
+  <data name="Create student record" xml:space="preserve"><value>শিক্ষার্থীর রেকর্ড তৈরি করুন</value></data>
+  <data name="Create/Update Sub Module" xml:space="preserve"><value>সাব-মডিউল তৈরি/হালনাগাদ</value></data>
+  <data name="Created" xml:space="preserve"><value>তৈরি হয়েছে</value></data>
+  <data name="Created / Updated by" xml:space="preserve"><value>তৈরি / হালনাগাদ করেছেন</value></data>
+  <data name="Created At" xml:space="preserve"><value>তৈরির সময়</value></data>
+  <data name="Created By" xml:space="preserve"><value>তৈরি করেছেন</value></data>
+  <data name="Created Time" xml:space="preserve"><value>তৈরির সময়</value></data>
+  <data name="Created by" xml:space="preserve"><value>তৈরি করেছেন</value></data>
+  <data name="Creating Exam..." xml:space="preserve"><value>পরীক্ষা তৈরি হচ্ছে...</value></data>
+  <data name="Criteria by class" xml:space="preserve"><value>শ্রেণিভিত্তিক শর্ত</value></data>
+  <data name="Current CGPA" xml:space="preserve"><value>বর্তমান সিজিপিএ</value></data>
+  <data name="Current Class Rank" xml:space="preserve"><value>শ্রেণিতে বর্তমান অবস্থান</value></data>
+  <data name="Current Due Amount :" xml:space="preserve"><value>বর্তমান বকেয়া :</value></data>
+  <data name="Current Students" xml:space="preserve"><value>বর্তমান শিক্ষার্থী</value></data>
+  <data name="CurrentSession" xml:space="preserve"><value>বর্তমান সেশন</value></data>
+  <data name="Curriculum" xml:space="preserve"><value>শিক্ষাক্রম</value></data>
+  <data name="Custom SMS" xml:space="preserve"><value>নিজস্ব এসএমএস</value></data>
+  <data name="DOB:" xml:space="preserve"><value>জন্ম তারিখ:</value></data>
+  <data name="Daily Attedance 1" xml:space="preserve"><value>দৈনিক হাজিরা ১</value></data>
+  <data name="Daily Attedance 2" xml:space="preserve"><value>দৈনিক হাজিরা ২</value></data>
+  <data name="Daily Attendance Info" xml:space="preserve"><value>দৈনিক হাজিরার তথ্য</value></data>
+  <data name="Daily Attendance Report" xml:space="preserve"><value>দৈনিক হাজিরা রিপোর্ট</value></data>
+  <data name="Daily Collection SMS" xml:space="preserve"><value>দৈনিক আদায়ের এসএমএস</value></data>
+  <data name="Dashboard" xml:space="preserve"><value>ড্যাশবোর্ড</value></data>
+  <data name="Data Not Found!" xml:space="preserve"><value>কোনো তথ্য পাওয়া যায়নি!</value></data>
+  <data name="Data not found" xml:space="preserve"><value>কোনো তথ্য পাওয়া যায়নি</value></data>
+  <data name="Data not found. To get data, search with type of user and date." xml:space="preserve"><value>কোনো তথ্য পাওয়া যায়নি। ব্যবহারকারীর ধরন ও তারিখ দিয়ে খুঁজুন।</value></data>
+  <data name="Date" xml:space="preserve"><value>তারিখ</value></data>
+  <data name="Date From" xml:space="preserve"><value>শুরুর তারিখ</value></data>
+  <data name="Date To" xml:space="preserve"><value>শেষ তারিখ</value></data>
+  <data name="Date of Birth" xml:space="preserve"><value>জন্ম তারিখ</value></data>
+  <data name="Date of Birth*" xml:space="preserve"><value>জন্ম তারিখ*</value></data>
+  <data name="Date of Leaving" xml:space="preserve"><value>প্রস্থানের তারিখ</value></data>
+  <data name="Date of birth" xml:space="preserve"><value>জন্ম তারিখ</value></data>
+  <data name="Dates are best written as" xml:space="preserve"><value>তারিখ এভাবে লিখুন</value></data>
+  <data name="Day" xml:space="preserve"><value>দিন</value></data>
+  <data name="Day Off Type" xml:space="preserve"><value>ছুটির ধরন</value></data>
+  <data name="Day off type" xml:space="preserve"><value>ছুটির ধরন</value></data>
+  <data name="Days" xml:space="preserve"><value>দিন</value></data>
+  <data name="Days Absent" xml:space="preserve"><value>অনুপস্থিত দিন</value></data>
+  <data name="Days Present" xml:space="preserve"><value>উপস্থিত দিন</value></data>
+  <data name="Deadline (optional)" xml:space="preserve"><value>শেষ তারিখ (ঐচ্ছিক)</value></data>
+  <data name="Deadline:" xml:space="preserve"><value>শেষ তারিখ:</value></data>
+  <data name="Decision" xml:space="preserve"><value>সিদ্ধান্ত</value></data>
+  <data name="Default" xml:space="preserve"><value>ডিফল্ট</value></data>
+  <data name="Delete" xml:space="preserve"><value>মুছুন</value></data>
+  <data name="Delete Academic Exam Type" xml:space="preserve"><value>পরীক্ষার ধরন মুছুন</value></data>
+  <data name="Delete Class Fee List" xml:space="preserve"><value>শ্রেণির ফি তালিকা মুছুন</value></data>
+  <data name="Delete Confirm" xml:space="preserve"><value>মুছে ফেলা নিশ্চিত করুন</value></data>
+  <data name="Delete Confirmation" xml:space="preserve"><value>মুছে ফেলার নিশ্চয়তা</value></data>
+  <data name="Delete Exam Group" xml:space="preserve"><value>পরীক্ষার গ্রুপ মুছুন</value></data>
+  <data name="Delete From this exam list" xml:space="preserve"><value>এই পরীক্ষার তালিকা থেকে মুছুন</value></data>
+  <data name="Delete Grading Point" xml:space="preserve"><value>গ্রেডিং পয়েন্ট মুছুন</value></data>
+  <data name="Delete Result" xml:space="preserve"><value>ফলাফল মুছুন</value></data>
+  <data name="Delete Ticket" xml:space="preserve"><value>টিকেট মুছুন</value></data>
+  <data name="Delete User" xml:space="preserve"><value>ব্যবহারকারী মুছুন</value></data>
+  <data name="Delete this ticket?" xml:space="preserve"><value>এই টিকেটটি মুছবেন?</value></data>
+  <data name="Delivery Date" xml:space="preserve"><value>প্রদানের তারিখ</value></data>
+  <data name="Department" xml:space="preserve"><value>বিভাগ</value></data>
+  <data name="Describe what you need." xml:space="preserve"><value>কী প্রয়োজন তা লিখুন।</value></data>
+  <data name="Description" xml:space="preserve"><value>বিবরণ</value></data>
+  <data name="Design" xml:space="preserve"><value>ডিজাইন</value></data>
+  <data name="Designation" xml:space="preserve"><value>পদবি</value></data>
+  <data name="Designation :" xml:space="preserve"><value>পদবি :</value></data>
+  <data name="Designation Category" xml:space="preserve"><value>পদবির শ্রেণি</value></data>
+  <data name="Designation Name" xml:space="preserve"><value>পদবির নাম</value></data>
+  <data name="Designation Type" xml:space="preserve"><value>পদবির ধরন</value></data>
+  <data name="Designation Type Name" xml:space="preserve"><value>পদবির ধরনের নাম</value></data>
+  <data name="DesignationType" xml:space="preserve"><value>পদবির ধরন</value></data>
+  <data name="Details" xml:space="preserve"><value>বিস্তারিত</value></data>
+  <data name="Details Academic Subject Type (" xml:space="preserve"><value>বিষয়ের ধরনের বিস্তারিত (</value></data>
+  <data name="Details of Districts" xml:space="preserve"><value>জেলার বিস্তারিত</value></data>
+  <data name="Details of Division" xml:space="preserve"><value>বিভাগের বিস্তারিত</value></data>
+  <data name="Deu (Fees)" xml:space="preserve"><value>বকেয়া (ফি)</value></data>
+  <data name="Developer Action" xml:space="preserve"><value>ডেভেলপার অ্যাকশন</value></data>
+  <data name="Device uploads to /iclock on its own; no IP is dialled" xml:space="preserve"><value>ডিভাইস নিজেই /iclock-এ তথ্য পাঠায়; কোনো আইপিতে সংযোগ করা হয় না</value></data>
+  <data name="Devices" xml:space="preserve"><value>ডিভাইস</value></data>
+  <data name="Didn't get it? Send a new code" xml:space="preserve"><value>পাননি? নতুন কোড পাঠান</value></data>
+  <data name="Didn't get the code?" xml:space="preserve"><value>কোড পাননি?</value></data>
+  <data name="Discipline" xml:space="preserve"><value>শৃঙ্খলা</value></data>
+  <data name="Discussion" xml:space="preserve"><value>আলোচনা</value></data>
+  <data name="Display Order" xml:space="preserve"><value>প্রদর্শনের ক্রম</value></data>
+  <data name="Display order cannot be negative." xml:space="preserve"><value>প্রদর্শনের ক্রম ঋণাত্মক হতে পারবে না।</value></data>
+  <data name="Distribution" xml:space="preserve"><value>বণ্টন</value></data>
+  <data name="District" xml:space="preserve"><value>জেলা</value></data>
+  <data name="Division" xml:space="preserve"><value>বিভাগ</value></data>
+  <data name="Division List" xml:space="preserve"><value>বিভাগের তালিকা</value></data>
+  <data name="Do you want to Delete this Exam Group?" xml:space="preserve"><value>আপনি কি এই পরীক্ষার গ্রুপটি মুছতে চান?</value></data>
+  <data name="Do you want to Delete this Item?" xml:space="preserve"><value>আপনি কি এটি মুছতে চান?</value></data>
+  <data name="Do you want to Delete this item!" xml:space="preserve"><value>আপনি কি এটি মুছতে চান!</value></data>
+  <data name="Do you want to delete this item?" xml:space="preserve"><value>আপনি কি এটি মুছতে চান?</value></data>
+  <data name="Do you want to delete this user?" xml:space="preserve"><value>আপনি কি এই ব্যবহারকারীকে মুছতে চান?</value></data>
+  <data name="Do you want to delete?" xml:space="preserve"><value>আপনি কি মুছতে চান?</value></data>
+  <data name="Document" xml:space="preserve"><value>কাগজপত্র</value></data>
+  <data name="Document Not Found" xml:space="preserve"><value>কাগজপত্র পাওয়া যায়নি</value></data>
+  <data name="Documents" xml:space="preserve"><value>কাগজপত্র</value></data>
+  <data name="Documents applicants upload" xml:space="preserve"><value>আবেদনকারীরা যেসব কাগজপত্র আপলোড করবেন</value></data>
+  <data name="DocumentsName" xml:space="preserve"><value>কাগজপত্রের নাম</value></data>
+  <data name="Don't know" xml:space="preserve"><value>জানা নেই</value></data>
+  <data name="Don't post to the fee ledger" xml:space="preserve"><value>ফি খতিয়ানে যোগ করবেন না</value></data>
+  <data name="Download" xml:space="preserve"><value>ডাউনলোড</value></data>
+  <data name="Download CSV" xml:space="preserve"><value>CSV ডাউনলোড</value></data>
+  <data name="Download PDF" xml:space="preserve"><value>পিডিএফ ডাউনলোড</value></data>
+  <data name="Download as CSV" xml:space="preserve"><value>CSV হিসেবে ডাউনলোড</value></data>
+  <data name="Download as Excel (.xlsx)" xml:space="preserve"><value>এক্সেল (.xlsx) হিসেবে ডাউনলোড</value></data>
+  <data name="Download logins (CSV)" xml:space="preserve"><value>লগইন তথ্য ডাউনলোড (CSV)</value></data>
+  <data name="Download template" xml:space="preserve"><value>টেমপ্লেট ডাউনলোড</value></data>
+  <data name="Download the template and fill in one row per student." xml:space="preserve"><value>টেমপ্লেট ডাউনলোড করে প্রতি শিক্ষার্থীর জন্য একটি সারি পূরণ করুন।</value></data>
+  <data name="Drivers" xml:space="preserve"><value>চালক</value></data>
+  <data name="Dry-run SMS test" xml:space="preserve"><value>এসএমএস পরীক্ষামূলক চালনা</value></data>
+  <data name="Due" xml:space="preserve"><value>বকেয়া</value></data>
+  <data name="Due Date" xml:space="preserve"><value>শেষ তারিখ</value></data>
+  <data name="Due Payment" xml:space="preserve"><value>বকেয়া পেমেন্ট</value></data>
+  <data name="Due Payment (Current)" xml:space="preserve"><value>বকেয়া পেমেন্ট (বর্তমান)</value></data>
+  <data name="Due Payment (Previous)" xml:space="preserve"><value>বকেয়া পেমেন্ট (পূর্ববর্তী)</value></data>
+  <data name="Due Payment List" xml:space="preserve"><value>বকেয়া পেমেন্টের তালিকা</value></data>
+  <data name="Due Payments (current)" xml:space="preserve"><value>বকেয়া পেমেন্ট (বর্তমান)</value></data>
+  <data name="Due Payments (previous)" xml:space="preserve"><value>বকেয়া পেমেন্ট (পূর্ববর্তী)</value></data>
+  <data name="Due amount" xml:space="preserve"><value>বকেয়া পরিমাণ</value></data>
+  <data name="Duty Roster" xml:space="preserve"><value>ডিউটি রোস্টার</value></data>
+  <data name="E-mail" xml:space="preserve"><value>ইমেইল</value></data>
+  <data name="EIIN must contain digits only." xml:space="preserve"><value>EIIN-এ শুধু সংখ্যা থাকবে।</value></data>
+  <data name="Each imported student gets a login automatically." xml:space="preserve"><value>ইমপোর্ট করা প্রত্যেক শিক্ষার্থী স্বয়ংক্রিয়ভাবে একটি লগইন পাবে।</value></data>
+  <data name="Edit" xml:space="preserve"><value>সম্পাদনা</value></data>
+  <data name="Edit Academic Class" xml:space="preserve"><value>শ্রেণি সম্পাদনা</value></data>
+  <data name="Edit Academic Subject (" xml:space="preserve"><value>বিষয় সম্পাদনা (</value></data>
+  <data name="Edit Exam Group" xml:space="preserve"><value>পরীক্ষার গ্রুপ সম্পাদনা</value></data>
+  <data name="Edit Group" xml:space="preserve"><value>গ্রুপ সম্পাদনা</value></data>
+  <data name="Edit Link" xml:space="preserve"><value>লিংক সম্পাদনা</value></data>
+  <data name="Edit Name" xml:space="preserve"><value>নাম সম্পাদনা</value></data>
+  <data name="Edit Ticket" xml:space="preserve"><value>টিকেট সম্পাদনা</value></data>
+  <data name="Edit User" xml:space="preserve"><value>ব্যবহারকারী সম্পাদনা</value></data>
+  <data name="Edit details" xml:space="preserve"><value>বিস্তারিত সম্পাদনা</value></data>
+  <data name="Edit institute information" xml:space="preserve"><value>প্রতিষ্ঠানের তথ্য সম্পাদনা</value></data>
+  <data name="Edit/Update" xml:space="preserve"><value>সম্পাদনা/হালনাগাদ</value></data>
+  <data name="Edited At" xml:space="preserve"><value>সম্পাদনার সময়</value></data>
+  <data name="Edited By" xml:space="preserve"><value>সম্পাদনা করেছেন</value></data>
+  <data name="Edited at" xml:space="preserve"><value>সম্পাদনার সময়</value></data>
+  <data name="Educational Institute Identification Number." xml:space="preserve"><value>শিক্ষা প্রতিষ্ঠান শনাক্তকরণ নম্বর।</value></data>
+  <data name="Eligibility" xml:space="preserve"><value>যোগ্যতা</value></data>
+  <data name="Eligibility checks" xml:space="preserve"><value>যোগ্যতা যাচাই</value></data>
+  <data name="Eligibility criteria not met at submission" xml:space="preserve"><value>জমা দেওয়ার সময় যোগ্যতার শর্ত পূরণ হয়নি</value></data>
+  <data name="Eligibility notes" xml:space="preserve"><value>যোগ্যতা সংক্রান্ত নোট</value></data>
+  <data name="Email" xml:space="preserve"><value>ইমেইল</value></data>
+  <data name="Email (optional)" xml:space="preserve"><value>ইমেইল (ঐচ্ছিক)</value></data>
+  <data name="Email :" xml:space="preserve"><value>ইমেইল :</value></data>
+  <data name="Email Address" xml:space="preserve"><value>ইমেইল ঠিকানা</value></data>
+  <data name="Email Confirmed" xml:space="preserve"><value>ইমেইল নিশ্চিত</value></data>
+  <data name="Email Create" xml:space="preserve"><value>ইমেইল তৈরি</value></data>
+  <data name="Email List" xml:space="preserve"><value>ইমেইলের তালিকা</value></data>
+  <data name="Email Panel" xml:space="preserve"><value>ইমেইল প্যানেল</value></data>
+  <data name="Email unverified" xml:space="preserve"><value>ইমেইল যাচাই হয়নি</value></data>
+  <data name="Email verified" xml:space="preserve"><value>ইমেইল যাচাইকৃত</value></data>
+  <data name="Email/Username" xml:space="preserve"><value>ইমেইল/ইউজারনেম</value></data>
+  <data name="EmailConfirmed" xml:space="preserve"><value>ইমেইল নিশ্চিত</value></data>
+  <data name="Emp. Name (Bangla)" xml:space="preserve"><value>কর্মীর নাম (বাংলা)</value></data>
+  <data name="EmpType" xml:space="preserve"><value>কর্মীর ধরন</value></data>
+  <data name="Employee" xml:space="preserve"><value>কর্মী</value></data>
+  <data name="Employee Evaluation" xml:space="preserve"><value>কর্মী মূল্যায়ন</value></data>
+  <data name="Employee Export Preview" xml:space="preserve"><value>কর্মী এক্সপোর্টের প্রিভিউ</value></data>
+  <data name="Employee ID" xml:space="preserve"><value>কর্মী আইডি</value></data>
+  <data name="Employee Id" xml:space="preserve"><value>কর্মী আইডি</value></data>
+  <data name="Employee List" xml:space="preserve"><value>কর্মীর তালিকা</value></data>
+  <data name="Employee Name" xml:space="preserve"><value>কর্মীর নাম</value></data>
+  <data name="Employee Related" xml:space="preserve"><value>কর্মী সংক্রান্ত</value></data>
+  <data name="Employee Type" xml:space="preserve"><value>কর্মীর ধরন</value></data>
+  <data name="Employeee" xml:space="preserve"><value>কর্মী</value></data>
+  <data name="Employees" xml:space="preserve"><value>কর্মীবৃন্দ</value></data>
+  <data name="Employees Attendance" xml:space="preserve"><value>কর্মীদের হাজিরা</value></data>
+  <data name="Employees Only" xml:space="preserve"><value>শুধু কর্মী</value></data>
+  <data name="Enable to input marks for all sections of the same exam at once" xml:space="preserve"><value>একই পরীক্ষার সব শাখার নম্বর একসাথে দিতে চালু করুন</value></data>
+  <data name="End Date" xml:space="preserve"><value>শেষ তারিখ</value></data>
+  <data name="EndDate" xml:space="preserve"><value>শেষ তারিখ</value></data>
+  <data name="English 1st Paper" xml:space="preserve"><value>ইংরেজি ১ম পত্র</value></data>
+  <data name="English Basic" xml:space="preserve"><value>ইংরেজি বেসিক</value></data>
+  <data name="Enrol Admission Applicant" xml:space="preserve"><value>ভর্তি আবেদনকারীকে তালিকাভুক্ত করুন</value></data>
+  <data name="Enrol student" xml:space="preserve"><value>শিক্ষার্থী তালিকাভুক্ত করুন</value></data>
+  <data name="Enrol with exception" xml:space="preserve"><value>ব্যতিক্রমসহ তালিকাভুক্ত করুন</value></data>
+  <data name="Enroll Now" xml:space="preserve"><value>এখনই তালিকাভুক্ত করুন</value></data>
+  <data name="Enrolled" xml:space="preserve"><value>তালিকাভুক্ত</value></data>
+  <data name="Enrollment" xml:space="preserve"><value>তালিকাভুক্তি</value></data>
+  <data name="Enrolment" xml:space="preserve"><value>তালিকাভুক্তি</value></data>
+  <data name="Enter Username" xml:space="preserve"><value>ইউজারনেম দিন</value></data>
+  <data name="Enter a valid email" xml:space="preserve"><value>সঠিক ইমেইল দিন</value></data>
+  <data name="Enter a valid email address, or leave it empty." xml:space="preserve"><value>সঠিক ইমেইল ঠিকানা দিন, অথবা খালি রাখুন।</value></data>
+  <data name="Enter a valid email address." xml:space="preserve"><value>সঠিক ইমেইল ঠিকানা দিন।</value></data>
+  <data name="Enter a valid phone number, e.g. 01712345678." xml:space="preserve"><value>সঠিক ফোন নম্বর দিন, যেমন 01712345678।</value></data>
+  <data name="Enter a valid phone number." xml:space="preserve"><value>সঠিক ফোন নম্বর দিন।</value></data>
+  <data name="Enter the 6-digit code sent by SMS to" xml:space="preserve"><value>এসএমএসে পাঠানো ৬ অঙ্কের কোডটি দিন, যে নম্বরে পাঠানো হয়েছে:</value></data>
+  <data name="Enter the 6-digit code." xml:space="preserve"><value>৬ অঙ্কের কোডটি দিন।</value></data>
+  <data name="Enter the amount paid." xml:space="preserve"><value>পরিশোধিত পরিমাণ লিখুন।</value></data>
+  <data name="Enter the application number." xml:space="preserve"><value>আবেদন নম্বর লিখুন।</value></data>
+  <data name="Enter the code sent to" xml:space="preserve"><value>যে নম্বরে কোড পাঠানো হয়েছে:</value></data>
+  <data name="Enter the full web address. If you leave off https://, we'll add it." xml:space="preserve"><value>সম্পূর্ণ ওয়েব ঠিকানা লিখুন। https:// না দিলে আমরা যোগ করে দেব।</value></data>
+  <data name="Enter the guardian's mobile number." xml:space="preserve"><value>অভিভাবকের মোবাইল নম্বর লিখুন।</value></data>
+  <data name="Enter the mobile number you registered with. We'll text you a code to set a new password." xml:space="preserve"><value>নিবন্ধনের মোবাইল নম্বরটি লিখুন। নতুন পাসওয়ার্ড দেওয়ার জন্য আমরা একটি কোড পাঠাব।</value></data>
+  <data name="Enter the new password." xml:space="preserve"><value>নতুন পাসওয়ার্ড দিন।</value></data>
+  <data name="Enter the payment date." xml:space="preserve"><value>পেমেন্টের তারিখ দিন।</value></data>
+  <data name="Enter the transaction / reference number." xml:space="preserve"><value>লেনদেন / রেফারেন্স নম্বর দিন।</value></data>
+  <data name="Enter verification code" xml:space="preserve"><value>যাচাইকরণ কোড দিন</value></data>
+  <data name="Enter your full name." xml:space="preserve"><value>আপনার পূর্ণ নাম লিখুন।</value></data>
+  <data name="Enter your mobile number." xml:space="preserve"><value>আপনার মোবাইল নম্বর লিখুন।</value></data>
+  <data name="Enter your password" xml:space="preserve"><value>আপনার পাসওয়ার্ড দিন</value></data>
+  <data name="Enter your password." xml:space="preserve"><value>আপনার পাসওয়ার্ড দিন।</value></data>
+  <data name="Error" xml:space="preserve"><value>ত্রুটি</value></data>
+  <data name="Ex: 01700000000" xml:space="preserve"><value>যেমন: 01700000000</value></data>
+  <data name="Ex: 01725252525" xml:space="preserve"><value>যেমন: 01725252525</value></data>
+  <data name="Ex: 103" xml:space="preserve"><value>যেমন: 103</value></data>
+  <data name="Ex: 2020-2021" xml:space="preserve"><value>যেমন: 2020-2021</value></data>
+  <data name="Ex: 500" xml:space="preserve"><value>যেমন: 500</value></data>
+  <data name="Ex: Class 6 (Six)" xml:space="preserve"><value>যেমন: ষষ্ঠ শ্রেণি</value></data>
+  <data name="Ex: Monthly Fee" xml:space="preserve"><value>যেমন: মাসিক ফি</value></data>
+  <data name="Ex: Section A" xml:space="preserve"><value>যেমন: শাখা ক</value></data>
+  <data name="Ex:123456789" xml:space="preserve"><value>যেমন: 123456789</value></data>
+  <data name="Exam" xml:space="preserve"><value>পরীক্ষা</value></data>
+  <data name="Exam Category" xml:space="preserve"><value>পরীক্ষার ক্যাটাগরি</value></data>
+  <data name="Exam Group" xml:space="preserve"><value>পরীক্ষার গ্রুপ</value></data>
+  <data name="Exam Group Details" xml:space="preserve"><value>পরীক্ষার গ্রুপের বিস্তারিত</value></data>
+  <data name="Exam Group Name" xml:space="preserve"><value>পরীক্ষার গ্রুপের নাম</value></data>
+  <data name="Exam Group Types" xml:space="preserve"><value>পরীক্ষার গ্রুপের ধরন</value></data>
+  <data name="Exam Groups" xml:space="preserve"><value>পরীক্ষার গ্রুপসমূহ</value></data>
+  <data name="Exam Information" xml:space="preserve"><value>পরীক্ষার তথ্য</value></data>
+  <data name="Exam Month" xml:space="preserve"><value>পরীক্ষার মাস</value></data>
+  <data name="Exam Name" xml:space="preserve"><value>পরীক্ষার নাম</value></data>
+  <data name="Exam Results" xml:space="preserve"><value>পরীক্ষার ফলাফল</value></data>
+  <data name="Exam Teacher" xml:space="preserve"><value>পরীক্ষক</value></data>
+  <data name="Exam Type" xml:space="preserve"><value>পরীক্ষার ধরন</value></data>
+  <data name="Exam Type Info" xml:space="preserve"><value>পরীক্ষার ধরনের তথ্য</value></data>
+  <data name="Exam Type Name" xml:space="preserve"><value>পরীক্ষার ধরনের নাম</value></data>
+  <data name="Exam Type is not available" xml:space="preserve"><value>পরীক্ষার ধরন পাওয়া যায়নি</value></data>
+  <data name="Exam/Subject Name" xml:space="preserve"><value>পরীক্ষা/বিষয়ের নাম</value></data>
+  <data name="ExamCategory" xml:space="preserve"><value>পরীক্ষার ক্যাটাগরি</value></data>
+  <data name="Examination Types" xml:space="preserve"><value>পরীক্ষার ধরনসমূহ</value></data>
+  <data name="Examinations" xml:space="preserve"><value>পরীক্ষাসমূহ</value></data>
+  <data name="Exams" xml:space="preserve"><value>পরীক্ষাসমূহ</value></data>
+  <data name="Exams Result" xml:space="preserve"><value>পরীক্ষার ফলাফল</value></data>
+  <data name="Excel" xml:space="preserve"><value>এক্সেল</value></data>
+  <data name="Excel (.xlsx)" xml:space="preserve"><value>এক্সেল (.xlsx)</value></data>
+  <data name="Exception" xml:space="preserve"><value>ব্যতিক্রম</value></data>
+  <data name="Exception Details" xml:space="preserve"><value>ব্যতিক্রমের বিস্তারিত</value></data>
+  <data name="Exception approved:" xml:space="preserve"><value>ব্যতিক্রম অনুমোদিত:</value></data>
+  <data name="Existing Attachments" xml:space="preserve"><value>বিদ্যমান সংযুক্তি</value></data>
+  <data name="Expense" xml:space="preserve"><value>খরচ</value></data>
+  <data name="Expense Type" xml:space="preserve"><value>খরচের ধরন</value></data>
+  <data name="Expense Type List" xml:space="preserve"><value>খরচের ধরনের তালিকা</value></data>
+  <data name="ExpenseTypeName" xml:space="preserve"><value>খরচের ধরনের নাম</value></data>
+  <data name="Export" xml:space="preserve"><value>এক্সপোর্ট</value></data>
+  <data name="Export Mark Entry Sheet" xml:space="preserve"><value>নম্বর প্রদানের শিট এক্সপোর্ট</value></data>
+  <data name="Export PDF" xml:space="preserve"><value>পিডিএফ এক্সপোর্ট</value></data>
+  <data name="Export Students" xml:space="preserve"><value>শিক্ষার্থী এক্সপোর্ট</value></data>
+  <data name="Export doc" xml:space="preserve"><value>ডক এক্সপোর্ট</value></data>
+  <data name="Export xls" xml:space="preserve"><value>এক্সেল এক্সপোর্ট</value></data>
+  <data name="Fail" xml:space="preserve"><value>অকৃতকার্য</value></data>
+  <data name="Fail/s" xml:space="preserve"><value>অকৃতকার্য</value></data>
+  <data name="Failed in" xml:space="preserve"><value>অকৃতকার্য বিষয়</value></data>
+  <data name="Father" xml:space="preserve"><value>পিতা</value></data>
+  <data name="Father Name" xml:space="preserve"><value>পিতার নাম</value></data>
+  <data name="Father's NID" xml:space="preserve"><value>পিতার এনআইডি</value></data>
+  <data name="Father's Name" xml:space="preserve"><value>পিতার নাম</value></data>
+  <data name="Father's Name (Bangla)" xml:space="preserve"><value>পিতার নাম (বাংলা)</value></data>
+  <data name="Father's Name (বাংলা)" xml:space="preserve"><value>পিতার নাম (বাংলা)</value></data>
+  <data name="Father's name" xml:space="preserve"><value>পিতার নাম</value></data>
+  <data name="Father:" xml:space="preserve"><value>পিতা:</value></data>
+  <data name="Fee" xml:space="preserve"><value>ফি</value></data>
+  <data name="Fee Allocation Group" xml:space="preserve"><value>ফি বরাদ্দের গ্রুপ</value></data>
+  <data name="Fee Allocations" xml:space="preserve"><value>ফি বরাদ্দ</value></data>
+  <data name="Fee Head" xml:space="preserve"><value>ফি খাত</value></data>
+  <data name="Fee Head Name" xml:space="preserve"><value>ফি খাতের নাম</value></data>
+  <data name="Fee Name" xml:space="preserve"><value>ফি-এর নাম</value></data>
+  <data name="Fee Type" xml:space="preserve"><value>ফি-এর ধরন</value></data>
+  <data name="Fee configuration" xml:space="preserve"><value>ফি কনফিগারেশন</value></data>
+  <data name="Fee head" xml:space="preserve"><value>ফি খাত</value></data>
+  <data name="Fee payable" xml:space="preserve"><value>প্রদেয় ফি</value></data>
+  <data name="Fee period" xml:space="preserve"><value>ফি-এর মেয়াদ</value></data>
+  <data name="Fee period from" xml:space="preserve"><value>ফি-এর মেয়াদ শুরু</value></data>
+  <data name="Fees Collection" xml:space="preserve"><value>ফি আদায়</value></data>
+  <data name="Field" xml:space="preserve"><value>ঘর</value></data>
+  <data name="Fields" xml:space="preserve"><value>ঘরসমূহ</value></data>
+  <data name="File Name" xml:space="preserve"><value>ফাইলের নাম</value></data>
+  <data name="File types" xml:space="preserve"><value>ফাইলের ধরন</value></data>
+  <data name="Fill in the student, guardian and previous-school details (you can save a draft at any time)." xml:space="preserve"><value>শিক্ষার্থী, অভিভাবক ও পূর্ববর্তী প্রতিষ্ঠানের তথ্য পূরণ করুন (যেকোনো সময় খসড়া সংরক্ষণ করতে পারবেন)।</value></data>
+  <data name="Filter" xml:space="preserve"><value>ফিল্টার</value></data>
+  <data name="Filter Summary" xml:space="preserve"><value>ফিল্টারের সারাংশ</value></data>
+  <data name="Filter by Module" xml:space="preserve"><value>মডিউল অনুযায়ী ফিল্টার</value></data>
+  <data name="Filter by Status" xml:space="preserve"><value>অবস্থা অনুযায়ী ফিল্টার</value></data>
+  <data name="Filter by Sub Module" xml:space="preserve"><value>সাব-মডিউল অনুযায়ী ফিল্টার</value></data>
+  <data name="Filters" xml:space="preserve"><value>ফিল্টার</value></data>
+  <data name="Final Grade" xml:space="preserve"><value>চূড়ান্ত গ্রেড</value></data>
+  <data name="Finance" xml:space="preserve"><value>অর্থ</value></data>
+  <data name="Financial Management" xml:space="preserve"><value>আর্থিক ব্যবস্থাপনা</value></data>
+  <data name="Find" xml:space="preserve"><value>খুঁজুন</value></data>
+  <data name="Fines" xml:space="preserve"><value>জরিমানা</value></data>
+  <data name="Fingerprint Machines" xml:space="preserve"><value>ফিঙ্গারপ্রিন্ট মেশিন</value></data>
+  <data name="Firmware" xml:space="preserve"><value>ফার্মওয়্যার</value></data>
+  <data name="First group" xml:space="preserve"><value>প্রথম গ্রুপ</value></data>
+  <data name="First, create a free account with your mobile number (or sign in if you already have one)." xml:space="preserve"><value>প্রথমে মোবাইল নম্বর দিয়ে একটি বিনামূল্যের অ্যাকাউন্ট তৈরি করুন (আগে থেকে থাকলে সাইন ইন করুন)।</value></data>
+  <data name="Fix any rows flagged in red, then confirm to import." xml:space="preserve"><value>লাল চিহ্নিত সারিগুলো ঠিক করে ইমপোর্ট নিশ্চিত করুন।</value></data>
+  <data name="Fixed" xml:space="preserve"><value>নির্দিষ্ট</value></data>
+  <data name="Fluid" xml:space="preserve"><value>পূর্ণ প্রস্থ</value></data>
+  <data name="Forget Password?" xml:space="preserve"><value>পাসওয়ার্ড ভুলে গেছেন?</value></data>
+  <data name="Forgot Password" xml:space="preserve"><value>পাসওয়ার্ড ভুলে গেছেন</value></data>
+  <data name="Forgot Password?" xml:space="preserve"><value>পাসওয়ার্ড ভুলে গেছেন?</value></data>
+  <data name="Forgot password" xml:space="preserve"><value>পাসওয়ার্ড ভুলে গেছেন</value></data>
+  <data name="Forgot password?" xml:space="preserve"><value>পাসওয়ার্ড ভুলে গেছেন?</value></data>
+  <data name="Format:" xml:space="preserve"><value>ফরম্যাট:</value></data>
+  <data name="Formation" xml:space="preserve"><value>গঠন</value></data>
+  <data name="Formation Name" xml:space="preserve"><value>গঠনের নাম</value></data>
+  <data name="From" xml:space="preserve"><value>থেকে</value></data>
+  <data name="Full Mark" xml:space="preserve"><value>পূর্ণমান</value></data>
+  <data name="Full Profile" xml:space="preserve"><value>সম্পূর্ণ প্রোফাইল</value></data>
+  <data name="Full notice" xml:space="preserve"><value>সম্পূর্ণ নোটিশ</value></data>
+  <data name="FullScreen" xml:space="preserve"><value>পূর্ণ পর্দা</value></data>
+  <data name="GPA" xml:space="preserve"><value>জিপিএ</value></data>
+  <data name="GPA (if any)" xml:space="preserve"><value>জিপিএ (যদি থাকে)</value></data>
+  <data name="Gender" xml:space="preserve"><value>লিঙ্গ</value></data>
+  <data name="Gender:" xml:space="preserve"><value>লিঙ্গ:</value></data>
+  <data name="General" xml:space="preserve"><value>সাধারণ</value></data>
+  <data name="General Informations" xml:space="preserve"><value>সাধারণ তথ্য</value></data>
+  <data name="General Math" xml:space="preserve"><value>সাধারণ গণিত</value></data>
+  <data name="General Science" xml:space="preserve"><value>সাধারণ বিজ্ঞান</value></data>
+  <data name="Generate" xml:space="preserve"><value>তৈরি করুন</value></data>
+  <data name="Generate Cards" xml:space="preserve"><value>কার্ড তৈরি করুন</value></data>
+  <data name="Generate printable ID cards for the filtered students" xml:space="preserve"><value>ফিল্টার করা শিক্ষার্থীদের প্রিন্টযোগ্য আইডি কার্ড তৈরি করুন</value></data>
+  <data name="Generated password:" xml:space="preserve"><value>তৈরি করা পাসওয়ার্ড:</value></data>
+  <data name="Get Report" xml:space="preserve"><value>রিপোর্ট দেখুন</value></data>
+  <data name="Get list" xml:space="preserve"><value>তালিকা দেখুন</value></data>
+  <data name="Give any kind of name" xml:space="preserve"><value>যেকোনো নাম দিন</value></data>
+  <data name="Give the ticket a short title." xml:space="preserve"><value>টিকেটের একটি সংক্ষিপ্ত শিরোনাম দিন।</value></data>
+  <data name="Go" xml:space="preserve"><value>যান</value></data>
+  <data name="Go to Home" xml:space="preserve"><value>হোমে যান</value></data>
+  <data name="Grade" xml:space="preserve"><value>গ্রেড</value></data>
+  <data name="Grade Comments" xml:space="preserve"><value>গ্রেড মন্তব্য</value></data>
+  <data name="Grade Point" xml:space="preserve"><value>গ্রেড পয়েন্ট</value></data>
+  <data name="Grade Sheets" xml:space="preserve"><value>গ্রেড শিট</value></data>
+  <data name="Grading" xml:space="preserve"><value>গ্রেডিং</value></data>
+  <data name="Grading Information" xml:space="preserve"><value>গ্রেডিংয়ের তথ্য</value></data>
+  <data name="Grading System" xml:space="preserve"><value>গ্রেডিং পদ্ধতি</value></data>
+  <data name="Grading Table" xml:space="preserve"><value>গ্রেডিং টেবিল</value></data>
+  <data name="Grand Interval" xml:space="preserve"><value>সর্বমোট ব্যবধান</value></data>
+  <data name="Group Fee Allocation" xml:space="preserve"><value>গ্রুপ ফি বরাদ্দ</value></data>
+  <data name="Group Payment" xml:space="preserve"><value>গ্রুপ পেমেন্ট</value></data>
+  <data name="Group Status" xml:space="preserve"><value>গ্রুপের অবস্থা</value></data>
+  <data name="Guardian" xml:space="preserve"><value>অভিভাবক</value></data>
+  <data name="Guardian Phone" xml:space="preserve"><value>অভিভাবকের ফোন</value></data>
+  <data name="Guardian mobile" xml:space="preserve"><value>অভিভাবকের মোবাইল</value></data>
+  <data name="Guardian's Phone" xml:space="preserve"><value>অভিভাবকের ফোন</value></data>
+  <data name="Guardian's mobile / অভিভাবকের মোবাইল" xml:space="preserve"><value>অভিভাবকের মোবাইল</value></data>
+  <data name="Guardians Information" xml:space="preserve"><value>অভিভাবকের তথ্য</value></data>
+  <data name="HR" xml:space="preserve"><value>মানবসম্পদ</value></data>
+  <data name="HR Setup" xml:space="preserve"><value>মানবসম্পদ সেটআপ</value></data>
+  <data name="Header Brand color" xml:space="preserve"><value>হেডারের ব্র্যান্ড রং</value></data>
+  <data name="Header Position" xml:space="preserve"><value>হেডারের অবস্থান</value></data>
+  <data name="Header color" xml:space="preserve"><value>হেডারের রং</value></data>
+  <data name="Help" xml:space="preserve"><value>সাহায্য</value></data>
+  <data name="Helpline phone" xml:space="preserve"><value>হেল্পলাইন ফোন</value></data>
+  <data name="Here to login" xml:space="preserve"><value>লগইন করতে এখানে</value></data>
+  <data name="History" xml:space="preserve"><value>ইতিহাস</value></data>
+  <data name="Holiday" xml:space="preserve"><value>ছুটি</value></data>
+  <data name="Holiday End Date" xml:space="preserve"><value>ছুটি শেষের তারিখ</value></data>
+  <data name="Holiday Information" xml:space="preserve"><value>ছুটির তথ্য</value></data>
+  <data name="Holiday Name" xml:space="preserve"><value>ছুটির নাম</value></data>
+  <data name="Holiday Type" xml:space="preserve"><value>ছুটির ধরন</value></data>
+  <data name="Holidays" xml:space="preserve"><value>ছুটিসমূহ</value></data>
+  <data name="Holidays Type" xml:space="preserve"><value>ছুটির ধরন</value></data>
+  <data name="Home" xml:space="preserve"><value>হোম</value></data>
+  <data name="House, road, area, district" xml:space="preserve"><value>বাড়ি, রাস্তা, এলাকা, জেলা</value></data>
+  <data name="How Many Exam" xml:space="preserve"><value>কয়টি পরীক্ষা</value></data>
+  <data name="How it works" xml:space="preserve"><value>যেভাবে কাজ করে</value></data>
+  <data name="How many data" xml:space="preserve"><value>কতগুলো তথ্য</value></data>
+  <data name="How many question? 3/4" xml:space="preserve"><value>কয়টি প্রশ্ন? 3/4</value></data>
+  <data name="How the institute is named on every page and document." xml:space="preserve"><value>প্রতিটি পাতা ও কাগজপত্রে প্রতিষ্ঠানের নাম যেভাবে দেখাবে।</value></data>
+  <data name="How to apply" xml:space="preserve"><value>যেভাবে আবেদন করবেন</value></data>
+  <data name="How to pay" xml:space="preserve"><value>যেভাবে পরিশোধ করবেন</value></data>
+  <data name="I already have an account" xml:space="preserve"><value>আমার আগেই অ্যাকাউন্ট আছে</value></data>
+  <data name="I have paid - send the details to the school" xml:space="preserve"><value>আমি পরিশোধ করেছি - প্রতিষ্ঠানে তথ্য পাঠান</value></data>
+  <data name="I have read and accept the" xml:space="preserve"><value>আমি পড়েছি এবং মেনে নিচ্ছি</value></data>
+  <data name="I have read the" xml:space="preserve"><value>আমি পড়েছি</value></data>
+  <data name="ICT" xml:space="preserve"><value>আইসিটি</value></data>
+  <data name="ID :" xml:space="preserve"><value>আইডি :</value></data>
+  <data name="ID Cards" xml:space="preserve"><value>আইডি কার্ড</value></data>
+  <data name="ID NO" xml:space="preserve"><value>আইডি নং</value></data>
+  <data name="IP : Port" xml:space="preserve"><value>আইপি : পোর্ট</value></data>
+  <data name="IP Address" xml:space="preserve"><value>আইপি ঠিকানা</value></data>
+  <data name="ISManual" xml:space="preserve"><value>হাতে করা</value></data>
+  <data name="If found, please return this card to the institute office." xml:space="preserve"><value>কার্ডটি পাওয়া গেলে অনুগ্রহ করে প্রতিষ্ঠানের অফিসে ফেরত দিন।</value></data>
+  <data name="If the details you enter do not meet a criterion, the form tells you which one before you submit. The school decides on any exception." xml:space="preserve"><value>দেওয়া তথ্য কোনো শর্ত পূরণ না করলে জমা দেওয়ার আগেই ফর্মে তা জানানো হবে। কোনো ব্যতিক্রমের সিদ্ধান্ত প্রতিষ্ঠান নেবে।</value></data>
+  <data name="Image" xml:space="preserve"><value>ছবি</value></data>
+  <data name="Images" xml:space="preserve"><value>ছবিসমূহ</value></data>
+  <data name="Images or PDF only. Up to 2 MB each." xml:space="preserve"><value>শুধু ছবি বা পিডিএফ। প্রতিটি সর্বোচ্চ ২ এমবি।</value></data>
+  <data name="Import another file" xml:space="preserve"><value>আরেকটি ফাইল ইমপোর্ট করুন</value></data>
+  <data name="Import complete" xml:space="preserve"><value>ইমপোর্ট সম্পন্ন</value></data>
+  <data name="Import many students from a CSV or Excel file" xml:space="preserve"><value>CSV বা এক্সেল ফাইল থেকে একসাথে অনেক শিক্ষার্থী ইমপোর্ট করুন</value></data>
+  <data name="Important dates" xml:space="preserve"><value>গুরুত্বপূর্ণ তারিখ</value></data>
+  <data name="Important dates (exam, interview, results...)" xml:space="preserve"><value>গুরুত্বপূর্ণ তারিখ (পরীক্ষা, সাক্ষাৎকার, ফলাফল...)</value></data>
+  <data name="Inactive" xml:space="preserve"><value>নিষ্ক্রিয়</value></data>
+  <data name="Inactive Employees" xml:space="preserve"><value>নিষ্ক্রিয় কর্মী</value></data>
+  <data name="Inactive Only" xml:space="preserve"><value>শুধু নিষ্ক্রিয়</value></data>
+  <data name="Income" xml:space="preserve"><value>আয়</value></data>
+  <data name="Incomplete:" xml:space="preserve"><value>অসম্পূর্ণ:</value></data>
+  <data name="Index" xml:space="preserve"><value>তালিকা</value></data>
+  <data name="Individual/Single" xml:space="preserve"><value>একক</value></data>
+  <data name="Information" xml:space="preserve"><value>তথ্য</value></data>
+  <data name="Input Chapter Name" xml:space="preserve"><value>অধ্যায়ের নাম লিখুন</value></data>
+  <data name="Input Chapter Number" xml:space="preserve"><value>অধ্যায় নম্বর লিখুন</value></data>
+  <data name="Input Chapter name" xml:space="preserve"><value>অধ্যায়ের নাম লিখুন</value></data>
+  <data name="Input Class roll" xml:space="preserve"><value>রোল নম্বর লিখুন</value></data>
+  <data name="Input Config Name" xml:space="preserve"><value>কনফিগের নাম লিখুন</value></data>
+  <data name="Input Config Value" xml:space="preserve"><value>কনফিগের মান লিখুন</value></data>
+  <data name="Input Student Roll Number" xml:space="preserve"><value>শিক্ষার্থীর রোল নম্বর লিখুন</value></data>
+  <data name="Input User Id" xml:space="preserve"><value>ইউজার আইডি লিখুন</value></data>
+  <data name="Input remarks" xml:space="preserve"><value>মন্তব্য লিখুন</value></data>
+  <data name="Input role name" xml:space="preserve"><value>রোলের নাম লিখুন</value></data>
+  <data name="Input user Id" xml:space="preserve"><value>ইউজার আইডি লিখুন</value></data>
+  <data name="Institute" xml:space="preserve"><value>প্রতিষ্ঠান</value></data>
+  <data name="Institute Closing Time" xml:space="preserve"><value>প্রতিষ্ঠান ছুটির সময়</value></data>
+  <data name="Institute Name" xml:space="preserve"><value>প্রতিষ্ঠানের নাম</value></data>
+  <data name="Institute Opening Time" xml:space="preserve"><value>প্রতিষ্ঠান শুরুর সময়</value></data>
+  <data name="Institute Profile" xml:space="preserve"><value>প্রতিষ্ঠানের প্রোফাইল</value></data>
+  <data name="Institute info" xml:space="preserve"><value>প্রতিষ্ঠানের তথ্য</value></data>
+  <data name="Institute:" xml:space="preserve"><value>প্রতিষ্ঠান:</value></data>
+  <data name="Institution information" xml:space="preserve"><value>প্রতিষ্ঠানের তথ্য</value></data>
+  <data name="Instructions for the guardian" xml:space="preserve"><value>অভিভাবকের জন্য নির্দেশনা</value></data>
+  <data name="Integration" xml:space="preserve"><value>সংযুক্তি</value></data>
+  <data name="Internal note" xml:space="preserve"><value>অভ্যন্তরীণ নোট</value></data>
+  <data name="Is Active" xml:space="preserve"><value>সক্রিয়</value></data>
+  <data name="Is Present" xml:space="preserve"><value>উপস্থিত</value></data>
+  <data name="Is Residential" xml:space="preserve"><value>আবাসিক</value></data>
+  <data name="Is Synced" xml:space="preserve"><value>সিঙ্ক হয়েছে</value></data>
+  <data name="IsActive" xml:space="preserve"><value>সক্রিয়</value></data>
+  <data name="IsPublished" xml:space="preserve"><value>প্রকাশিত</value></data>
+  <data name="IsSMSSend" xml:space="preserve"><value>এসএমএস পাঠানো হয়েছে</value></data>
+  <data name="Islam Studies" xml:space="preserve"><value>ইসলাম শিক্ষা</value></data>
+  <data name="Issue" xml:space="preserve"><value>সমস্যা</value></data>
+  <data name="Issue Date" xml:space="preserve"><value>প্রদানের তারিখ</value></data>
+  <data name="Items" xml:space="preserve"><value>আইটেম</value></data>
+  <data name="Items per page" xml:space="preserve"><value>প্রতি পাতায় আইটেম</value></data>
+  <data name="JPG, PNG or PDF, up to 2 MB" xml:space="preserve"><value>JPG, PNG বা PDF, সর্বোচ্চ ২ এমবি</value></data>
+  <data name="Joining Date" xml:space="preserve"><value>যোগদানের তারিখ</value></data>
+  <data name="Joining Date :" xml:space="preserve"><value>যোগদানের তারিখ :</value></data>
+  <data name="Keep the title under 200 characters." xml:space="preserve"><value>শিরোনাম ২০০ অক্ষরের মধ্যে রাখুন।</value></data>
+  <data name="Keyword" xml:space="preserve"><value>কীওয়ার্ড</value></data>
+  <data name="Languages" xml:space="preserve"><value>ভাষা</value></data>
+  <data name="Last 3 months" xml:space="preserve"><value>গত ৩ মাস</value></data>
+  <data name="Last Edited BY:" xml:space="preserve"><value>সর্বশেষ সম্পাদনা করেছেন:</value></data>
+  <data name="Last Edited Date:" xml:space="preserve"><value>সর্বশেষ সম্পাদনার তারিখ:</value></data>
+  <data name="Last Error" xml:space="preserve"><value>সর্বশেষ ত্রুটি</value></data>
+  <data name="Last Exam" xml:space="preserve"><value>সর্বশেষ পরীক্ষা</value></data>
+  <data name="Last Modified" xml:space="preserve"><value>সর্বশেষ পরিবর্তন</value></data>
+  <data name="Last Modified by:" xml:space="preserve"><value>সর্বশেষ পরিবর্তন করেছেন:</value></data>
+  <data name="Last Modified date:" xml:space="preserve"><value>সর্বশেষ পরিবর্তনের তারিখ:</value></data>
+  <data name="Last Semester CGPA" xml:space="preserve"><value>গত সেমিস্টারের সিজিপিএ</value></data>
+  <data name="Last Sync" xml:space="preserve"><value>সর্বশেষ সিঙ্ক</value></data>
+  <data name="Last Sync At" xml:space="preserve"><value>সর্বশেষ সিঙ্কের সময়</value></data>
+  <data name="Last Updated At" xml:space="preserve"><value>সর্বশেষ হালনাগাদের সময়</value></data>
+  <data name="Last Updated By" xml:space="preserve"><value>সর্বশেষ হালনাগাদ করেছেন</value></data>
+  <data name="Last Updated:" xml:space="preserve"><value>সর্বশেষ হালনাগাদ:</value></data>
+  <data name="Last updated" xml:space="preserve"><value>সর্বশেষ হালনাগাদ</value></data>
+  <data name="Late" xml:space="preserve"><value>দেরি</value></data>
+  <data name="Late After" xml:space="preserve"><value>দেরি ধরা হবে যার পরে</value></data>
+  <data name="Late Arrivals" xml:space="preserve"><value>দেরিতে আগমন</value></data>
+  <data name="Late Start Time" xml:space="preserve"><value>দেরি শুরুর সময়</value></data>
+  <data name="Late Time" xml:space="preserve"><value>দেরির সময়</value></data>
+  <data name="Latest Exam" xml:space="preserve"><value>সর্বশেষ পরীক্ষা</value></data>
+  <data name="Latest published result" xml:space="preserve"><value>সর্বশেষ প্রকাশিত ফলাফল</value></data>
+  <data name="Layout Settings" xml:space="preserve"><value>লেআউট সেটিংস</value></data>
+  <data name="Layout Type" xml:space="preserve"><value>লেআউটের ধরন</value></data>
+  <data name="Leave blank for all / enter a roll for one" xml:space="preserve"><value>সবার জন্য খালি রাখুন / একজনের জন্য রোল দিন</value></data>
+  <data name="Leave empty if the child has not been to school before." xml:space="preserve"><value>শিশু আগে কোনো প্রতিষ্ঠানে না পড়ে থাকলে খালি রাখুন।</value></data>
+  <data name="Leave empty to keep the current image." xml:space="preserve"><value>বর্তমান ছবি রাখতে খালি রাখুন।</value></data>
+  <data name="Leaves" xml:space="preserve"><value>ছুটি</value></data>
+  <data name="Ledger" xml:space="preserve"><value>খতিয়ান</value></data>
+  <data name="Left" xml:space="preserve"><value>বাম</value></data>
+  <data name="Lesson Plan" xml:space="preserve"><value>পাঠ পরিকল্পনা</value></data>
+  <data name="Letter Grade" xml:space="preserve"><value>লেটার গ্রেড</value></data>
+  <data name="Library" xml:space="preserve"><value>লাইব্রেরি</value></data>
+  <data name="Link Title" xml:space="preserve"><value>লিংকের শিরোনাম</value></data>
+  <data name="Link Type" xml:space="preserve"><value>লিংকের ধরন</value></data>
+  <data name="Linked student / employee record id" xml:space="preserve"><value>সংযুক্ত শিক্ষার্থী / কর্মীর রেকর্ড আইডি</value></data>
+  <data name="Linking" xml:space="preserve"><value>সংযুক্তকরণ</value></data>
+  <data name="List" xml:space="preserve"><value>তালিকা</value></data>
+  <data name="Live Result" xml:space="preserve"><value>লাইভ ফলাফল</value></data>
+  <data name="Live Time" xml:space="preserve"><value>বর্তমান সময়</value></data>
+  <data name="Load Report" xml:space="preserve"><value>রিপোর্ট দেখুন</value></data>
+  <data name="Loading..." xml:space="preserve"><value>লোড হচ্ছে...</value></data>
+  <data name="Location" xml:space="preserve"><value>অবস্থান</value></data>
+  <data name="Lock" xml:space="preserve"><value>লক</value></data>
+  <data name="Locked" xml:space="preserve"><value>লক করা</value></data>
+  <data name="Log Out" xml:space="preserve"><value>লগ আউট</value></data>
+  <data name="Log in" xml:space="preserve"><value>লগ ইন</value></data>
+  <data name="Login" xml:space="preserve"><value>লগইন</value></data>
+  <data name="Login as this user for testing" xml:space="preserve"><value>পরীক্ষার জন্য এই ব্যবহারকারী হিসেবে লগইন করুন</value></data>
+  <data name="Login name mirrors the email address and is set from it on save." xml:space="preserve"><value>লগইন নাম ইমেইল ঠিকানার মতোই, সংরক্ষণের সময় সেখান থেকে নেওয়া হয়।</value></data>
+  <data name="Logins that could not be created" xml:space="preserve"><value>যেসব লগইন তৈরি করা যায়নি</value></data>
+  <data name="Logo" xml:space="preserve"><value>লোগো</value></data>
+  <data name="Logout" xml:space="preserve"><value>লগআউট</value></data>
+  <data name="Logs" xml:space="preserve"><value>লগ</value></data>
+  <data name="Loss of this card must be reported to the office immediately." xml:space="preserve"><value>কার্ড হারালে অবিলম্বে অফিসে জানাতে হবে।</value></data>
+  <data name="Machine Name" xml:space="preserve"><value>মেশিনের নাম</value></data>
+  <data name="Machine No" xml:space="preserve"><value>মেশিন নং</value></data>
+  <data name="Machine Serial No" xml:space="preserve"><value>মেশিনের সিরিয়াল নং</value></data>
+  <data name="Machine User ID" xml:space="preserve"><value>মেশিনের ইউজার আইডি</value></data>
+  <data name="Main Gate, Library..." xml:space="preserve"><value>প্রধান ফটক, লাইব্রেরি...</value></data>
+  <data name="Main navigation" xml:space="preserve"><value>প্রধান মেনু</value></data>
+  <data name="Make By" xml:space="preserve"><value>তৈরি করেছেন</value></data>
+  <data name="Make Payment" xml:space="preserve"><value>পেমেন্ট করুন</value></data>
+  <data name="Make Question" xml:space="preserve"><value>প্রশ্ন তৈরি করুন</value></data>
+  <data name="Make a Payment" xml:space="preserve"><value>পেমেন্ট করুন</value></data>
+  <data name="Make corrections" xml:space="preserve"><value>সংশোধন করুন</value></data>
+  <data name="Manage" xml:space="preserve"><value>ব্যবস্থাপনা</value></data>
+  <data name="Manage Classes" xml:space="preserve"><value>শ্রেণি ব্যবস্থাপনা</value></data>
+  <data name="Manage Devices" xml:space="preserve"><value>ডিভাইস ব্যবস্থাপনা</value></data>
+  <data name="Manage User Enrollment" xml:space="preserve"><value>ব্যবহারকারী তালিকাভুক্তি ব্যবস্থাপনা</value></data>
+  <data name="Mandatory" xml:space="preserve"><value>আবশ্যিক</value></data>
+  <data name="Mark" xml:space="preserve"><value>নম্বর</value></data>
+  <data name="Mark Distribution" xml:space="preserve"><value>নম্বর বণ্টন</value></data>
+  <data name="Mark Distribution (Merged)" xml:space="preserve"><value>নম্বর বণ্টন (একত্রিত)</value></data>
+  <data name="Mark Sheet" xml:space="preserve"><value>মার্কশিট</value></data>
+  <data name="Mark Sheets Info" xml:space="preserve"><value>মার্কশিটের তথ্য</value></data>
+  <data name="Mark all read" xml:space="preserve"><value>সব পঠিত হিসেবে চিহ্নিত করুন</value></data>
+  <data name="Mark offer expired" xml:space="preserve"><value>প্রস্তাবের মেয়াদ শেষ হিসেবে চিহ্নিত করুন</value></data>
+  <data name="Mark-Sheet" xml:space="preserve"><value>মার্কশিট</value></data>
+  <data name="Mark-Sheet Automation" xml:space="preserve"><value>মার্কশিট স্বয়ংক্রিয়করণ</value></data>
+  <data name="Marks" xml:space="preserve"><value>নম্বর</value></data>
+  <data name="Marks are summed across all published exams in the session; CGPA, grade and rank come from the latest exam in that session." xml:space="preserve"><value>সেশনের সব প্রকাশিত পরীক্ষার নম্বর যোগ করা হয়; সিজিপিএ, গ্রেড ও অবস্থান সেই সেশনের সর্বশেষ পরীক্ষা থেকে নেওয়া হয়।</value></data>
+  <data name="Max size" xml:space="preserve"><value>সর্বোচ্চ আকার</value></data>
+  <data name="Max size (KB)" xml:space="preserve"><value>সর্বোচ্চ আকার (কেবি)</value></data>
+  <data name="Max upload size (KB)" xml:space="preserve"><value>সর্বোচ্চ আপলোড আকার (কেবি)</value></data>
+  <data name="Maximum 9 Info" xml:space="preserve"><value>সর্বোচ্চ ৯টি তথ্য</value></data>
+  <data name="Maximum age (years)" xml:space="preserve"><value>সর্বোচ্চ বয়স (বছর)</value></data>
+  <data name="Menu" xml:space="preserve"><value>মেনু</value></data>
+  <data name="Merge Mode" xml:space="preserve"><value>একত্রীকরণ মোড</value></data>
+  <data name="Merged View Active" xml:space="preserve"><value>একত্রিত দৃশ্য চালু</value></data>
+  <data name="Merit Rank" xml:space="preserve"><value>মেধাক্রম</value></data>
+  <data name="Message" xml:space="preserve"><value>বার্তা</value></data>
+  <data name="Message from the school:" xml:space="preserve"><value>প্রতিষ্ঠানের বার্তা:</value></data>
+  <data name="Message guardian" xml:space="preserve"><value>অভিভাবককে বার্তা পাঠান</value></data>
+  <data name="Messages" xml:space="preserve"><value>বার্তা</value></data>
+  <data name="Messaging Suits" xml:space="preserve"><value>বার্তা সেবা</value></data>
+  <data name="Method" xml:space="preserve"><value>মাধ্যম</value></data>
+  <data name="Method:" xml:space="preserve"><value>মাধ্যম:</value></data>
+  <data name="Minimum Age(10) is Requered" xml:space="preserve"><value>ন্যূনতম বয়স (১০) প্রয়োজন</value></data>
+  <data name="Minimum age (years)" xml:space="preserve"><value>ন্যূনতম বয়স (বছর)</value></data>
+  <data name="Minimum previous GPA" xml:space="preserve"><value>পূর্ববর্তী ন্যূনতম জিপিএ</value></data>
+  <data name="Mobile" xml:space="preserve"><value>মোবাইল</value></data>
+  <data name="Mobile number / মোবাইল নম্বর" xml:space="preserve"><value>মোবাইল নম্বর</value></data>
+  <data name="Model" xml:space="preserve"><value>মডেল</value></data>
+  <data name="Model / Brand" xml:space="preserve"><value>মডেল / ব্র্যান্ড</value></data>
+  <data name="Module" xml:space="preserve"><value>মডিউল</value></data>
+  <data name="Module Hierarchy" xml:space="preserve"><value>মডিউলের স্তরবিন্যাস</value></data>
+  <data name="Module List" xml:space="preserve"><value>মডিউলের তালিকা</value></data>
+  <data name="Module Name" xml:space="preserve"><value>মডিউলের নাম</value></data>
+  <data name="Module/Sub Module" xml:space="preserve"><value>মডিউল/সাব-মডিউল</value></data>
+  <data name="Month" xml:space="preserve"><value>মাস</value></data>
+  <data name="Monthly Att. (student)" xml:space="preserve"><value>মাসিক হাজিরা (শিক্ষার্থী)</value></data>
+  <data name="Monthly Attendance" xml:space="preserve"><value>মাসিক হাজিরা</value></data>
+  <data name="Monthly Attendance Report" xml:space="preserve"><value>মাসিক হাজিরা রিপোর্ট</value></data>
+  <data name="Monthly Income" xml:space="preserve"><value>মাসিক আয়</value></data>
+  <data name="Monthly SMS" xml:space="preserve"><value>মাসিক এসএমএস</value></data>
+  <data name="Monthly Total" xml:space="preserve"><value>মাসিক মোট</value></data>
+  <data name="Mother" xml:space="preserve"><value>মাতা</value></data>
+  <data name="Mother Name" xml:space="preserve"><value>মাতার নাম</value></data>
+  <data name="Mother's NID" xml:space="preserve"><value>মাতার এনআইডি</value></data>
+  <data name="Mother's Name" xml:space="preserve"><value>মাতার নাম</value></data>
+  <data name="Mother's Name (Bangla)" xml:space="preserve"><value>মাতার নাম (বাংলা)</value></data>
+  <data name="Mother's Name (বাংলা)" xml:space="preserve"><value>মাতার নাম (বাংলা)</value></data>
+  <data name="Mother's name" xml:space="preserve"><value>মাতার নাম</value></data>
+  <data name="Mother:" xml:space="preserve"><value>মাতা:</value></data>
+  <data name="Multiple/Group" xml:space="preserve"><value>একাধিক/গ্রুপ</value></data>
+  <data name="My Attendance" xml:space="preserve"><value>আমার হাজিরা</value></data>
+  <data name="My Dashboard" xml:space="preserve"><value>আমার ড্যাশবোর্ড</value></data>
+  <data name="My Fees" xml:space="preserve"><value>আমার ফি</value></data>
+  <data name="My Profile" xml:space="preserve"><value>আমার প্রোফাইল</value></data>
+  <data name="My Result" xml:space="preserve"><value>আমার ফলাফল</value></data>
+  <data name="My applications" xml:space="preserve"><value>আমার আবেদনসমূহ</value></data>
+  <data name="N/A" xml:space="preserve"><value>প্রযোজ্য নয়</value></data>
+  <data name="NID" xml:space="preserve"><value>এনআইডি</value></data>
+  <data name="NID Card" xml:space="preserve"><value>এনআইডি কার্ড</value></data>
+  <data name="NID No" xml:space="preserve"><value>এনআইডি নং</value></data>
+  <data name="NIDCard" xml:space="preserve"><value>এনআইডি কার্ড</value></data>
+  <data name="Name" xml:space="preserve"><value>নাম</value></data>
+  <data name="Name (Bangla)" xml:space="preserve"><value>নাম (বাংলা)</value></data>
+  <data name="Name / Roll / ID / Phone" xml:space="preserve"><value>নাম / রোল / আইডি / ফোন</value></data>
+  <data name="Name / Student ID / Roll" xml:space="preserve"><value>নাম / শিক্ষার্থী আইডি / রোল</value></data>
+  <data name="Name :" xml:space="preserve"><value>নাম :</value></data>
+  <data name="Name of the formation; eg:1:3 / 1:4" xml:space="preserve"><value>গঠনের নাম; যেমন: 1:3 / 1:4</value></data>
+  <data name="National ID" xml:space="preserve"><value>জাতীয় পরিচয়পত্র</value></data>
+  <data name="Nationality" xml:space="preserve"><value>জাতীয়তা</value></data>
+  <data name="Nationality:" xml:space="preserve"><value>জাতীয়তা:</value></data>
+  <data name="Needs correction" xml:space="preserve"><value>সংশোধন প্রয়োজন</value></data>
+  <data name="Never" xml:space="preserve"><value>কখনো না</value></data>
+  <data name="Never share your password or SMS code with anyone, including school staff." xml:space="preserve"><value>প্রতিষ্ঠানের কর্মীসহ কাউকে কখনো আপনার পাসওয়ার্ড বা এসএমএস কোড দেবেন না।</value></data>
+  <data name="New (full)" xml:space="preserve"><value>নতুন (সম্পূর্ণ)</value></data>
+  <data name="New Admissions" xml:space="preserve"><value>নতুন ভর্তি</value></data>
+  <data name="New Allocation" xml:space="preserve"><value>নতুন বরাদ্দ</value></data>
+  <data name="New Nationality Create" xml:space="preserve"><value>নতুন জাতীয়তা যোগ করুন</value></data>
+  <data name="New Password" xml:space="preserve"><value>নতুন পাসওয়ার্ড</value></data>
+  <data name="New Payment" xml:space="preserve"><value>নতুন পেমেন্ট</value></data>
+  <data name="New Ticket" xml:space="preserve"><value>নতুন টিকেট</value></data>
+  <data name="New admission session" xml:space="preserve"><value>নতুন ভর্তি সেশন</value></data>
+  <data name="New here? Create an account" xml:space="preserve"><value>নতুন? অ্যাকাউন্ট তৈরি করুন</value></data>
+  <data name="New password" xml:space="preserve"><value>নতুন পাসওয়ার্ড</value></data>
+  <data name="Next" xml:space="preserve"><value>পরবর্তী</value></data>
+  <data name="Next step:" xml:space="preserve"><value>পরবর্তী ধাপ:</value></data>
+  <data name="No Data Found" xml:space="preserve"><value>কোনো তথ্য পাওয়া যায়নি</value></data>
+  <data name="No SMS is sent" xml:space="preserve"><value>কোনো এসএমএস পাঠানো হয় না</value></data>
+  <data name="No Section" xml:space="preserve"><value>শাখা নেই</value></data>
+  <data name="No activity logs found." xml:space="preserve"><value>কোনো কার্যক্রমের লগ পাওয়া যায়নি।</value></data>
+  <data name="No additional criteria." xml:space="preserve"><value>অতিরিক্ত কোনো শর্ত নেই।</value></data>
+  <data name="No admission is open right now." xml:space="preserve"><value>এই মুহূর্তে কোনো ভর্তি চালু নেই।</value></data>
+  <data name="No admission sessions yet." xml:space="preserve"><value>এখনো কোনো ভর্তি সেশন নেই।</value></data>
+  <data name="No admission sessions yet. Create one to publish an admission notice." xml:space="preserve"><value>এখনো কোনো ভর্তি সেশন নেই। ভর্তির নোটিশ প্রকাশ করতে একটি তৈরি করুন।</value></data>
+  <data name="No application matches this number and mobile. Please check both and try again." xml:space="preserve"><value>এই নম্বর ও মোবাইলের সাথে কোনো আবেদন মেলেনি। দুটোই যাচাই করে আবার চেষ্টা করুন।</value></data>
+  <data name="No applications match." xml:space="preserve"><value>কোনো আবেদন মেলেনি।</value></data>
+  <data name="No collection data today" xml:space="preserve"><value>আজ কোনো আদায়ের তথ্য নেই</value></data>
+  <data name="No discussion yet. Start it below." xml:space="preserve"><value>এখনো কোনো আলোচনা নেই। নিচে শুরু করুন।</value></data>
+  <data name="No documents are required for this admission." xml:space="preserve"><value>এই ভর্তির জন্য কোনো কাগজপত্র লাগবে না।</value></data>
+  <data name="No documents attached." xml:space="preserve"><value>কোনো কাগজপত্র সংযুক্ত নেই।</value></data>
+  <data name="No documents configured." xml:space="preserve"><value>কোনো কাগজপত্র নির্ধারণ করা হয়নি।</value></data>
+  <data name="No documents uploaded." xml:space="preserve"><value>কোনো কাগজপত্র আপলোড করা হয়নি।</value></data>
+  <data name="No dues found" xml:space="preserve"><value>কোনো বকেয়া নেই</value></data>
+  <data name="No fee is due at this stage." xml:space="preserve"><value>এই ধাপে কোনো ফি বকেয়া নেই।</value></data>
+  <data name="No fee required" xml:space="preserve"><value>কোনো ফি লাগবে না</value></data>
+  <data name="No files attached." xml:space="preserve"><value>কোনো ফাইল সংযুক্ত নেই।</value></data>
+  <data name="No limit" xml:space="preserve"><value>সীমা নেই</value></data>
+  <data name="No links added yet." xml:space="preserve"><value>এখনো কোনো লিংক যোগ করা হয়নি।</value></data>
+  <data name="No new messages" xml:space="preserve"><value>নতুন কোনো বার্তা নেই</value></data>
+  <data name="No new notifications" xml:space="preserve"><value>নতুন কোনো বিজ্ঞপ্তি নেই</value></data>
+  <data name="No notices have been added." xml:space="preserve"><value>কোনো নোটিশ যোগ করা হয়নি।</value></data>
+  <data name="No payment is needed to save a draft." xml:space="preserve"><value>খসড়া সংরক্ষণে কোনো পেমেন্ট লাগবে না।</value></data>
+  <data name="No payment records found." xml:space="preserve"><value>কোনো পেমেন্টের রেকর্ড পাওয়া যায়নি।</value></data>
+  <data name="No payments." xml:space="preserve"><value>কোনো পেমেন্ট নেই।</value></data>
+  <data name="No published result yet" xml:space="preserve"><value>এখনো কোনো ফলাফল প্রকাশিত হয়নি</value></data>
+  <data name="No recent students" xml:space="preserve"><value>সাম্প্রতিক কোনো শিক্ষার্থী নেই</value></data>
+  <data name="No release notes recorded for this version." xml:space="preserve"><value>এই সংস্করণের কোনো রিলিজ নোট নেই।</value></data>
+  <data name="No sliders have been added." xml:space="preserve"><value>কোনো স্লাইডার যোগ করা হয়নি।</value></data>
+  <data name="No student data available" xml:space="preserve"><value>শিক্ষার্থীর কোনো তথ্য নেই</value></data>
+  <data name="No students match the selected filters." xml:space="preserve"><value>নির্বাচিত ফিল্টারে কোনো শিক্ষার্থী পাওয়া যায়নি।</value></data>
+  <data name="No user assigned yet!" xml:space="preserve"><value>এখনো কোনো ব্যবহারকারী নির্ধারিত হয়নি!</value></data>
+  <data name="Nominee" xml:space="preserve"><value>নমিনি</value></data>
+  <data name="Nominee Name" xml:space="preserve"><value>নমিনির নাম</value></data>
+  <data name="Nominee Phone" xml:space="preserve"><value>নমিনির ফোন</value></data>
+  <data name="NomineeName" xml:space="preserve"><value>নমিনির নাম</value></data>
+  <data name="NomineePhone" xml:space="preserve"><value>নমিনির ফোন</value></data>
+  <data name="Non Residential" xml:space="preserve"><value>অনাবাসিক</value></data>
+  <data name="Non-Residential" xml:space="preserve"><value>অনাবাসিক</value></data>
+  <data name="Non-residential" xml:space="preserve"><value>অনাবাসিক</value></data>
+  <data name="None" xml:space="preserve"><value>কোনোটি নয়</value></data>
+  <data name="Normalized Email" xml:space="preserve"><value>স্বাভাবিককৃত ইমেইল</value></data>
+  <data name="NormalizedEmail" xml:space="preserve"><value>স্বাভাবিককৃত ইমেইল</value></data>
+  <data name="Not Assigned" xml:space="preserve"><value>নির্ধারিত নয়</value></data>
+  <data name="Not allowed" xml:space="preserve"><value>অনুমতি নেই</value></data>
+  <data name="Not published" xml:space="preserve"><value>প্রকাশিত হয়নি</value></data>
+  <data name="Not uploaded" xml:space="preserve"><value>আপলোড হয়নি</value></data>
+  <data name="Note" xml:space="preserve"><value>নোট</value></data>
+  <data name="Note (optional)" xml:space="preserve"><value>নোট (ঐচ্ছিক)</value></data>
+  <data name="Note it down or copy it now; it is not shown again after saving." xml:space="preserve"><value>এখনই লিখে রাখুন বা কপি করুন; সংরক্ষণের পরে আর দেখানো হবে না।</value></data>
+  <data name="Note to include with the offer (optional)" xml:space="preserve"><value>প্রস্তাবের সাথে নোট (ঐচ্ছিক)</value></data>
+  <data name="Notes from the school" xml:space="preserve"><value>প্রতিষ্ঠানের নোট</value></data>
+  <data name="Nothing Found" xml:space="preserve"><value>কিছু পাওয়া যায়নি</value></data>
+  <data name="Notice" xml:space="preserve"><value>নোটিশ</value></data>
+  <data name="Notice details" xml:space="preserve"><value>নোটিশের বিস্তারিত</value></data>
+  <data name="Notice summary" xml:space="preserve"><value>নোটিশের সারাংশ</value></data>
+  <data name="Notification Settings" xml:space="preserve"><value>বিজ্ঞপ্তির সেটিংস</value></data>
+  <data name="Notification Setup" xml:space="preserve"><value>বিজ্ঞপ্তির সেটআপ</value></data>
+  <data name="Notifications" xml:space="preserve"><value>বিজ্ঞপ্তি</value></data>
+  <data name="Number Range" xml:space="preserve"><value>নম্বরের সীমা</value></data>
+  <data name="Number Range(Max)" xml:space="preserve"><value>নম্বরের সীমা (সর্বোচ্চ)</value></data>
+  <data name="Number Range(Min)" xml:space="preserve"><value>নম্বরের সীমা (সর্বনিম্ন)</value></data>
+  <data name="Number of Question" xml:space="preserve"><value>প্রশ্নের সংখ্যা</value></data>
+  <data name="Number of question for an uddipak" xml:space="preserve"><value>উদ্দীপক প্রতি প্রশ্নের সংখ্যা</value></data>
+  <data name="OCR Mark Import" xml:space="preserve"><value>OCR নম্বর ইমপোর্ট</value></data>
+  <data name="OK" xml:space="preserve"><value>ঠিক আছে</value></data>
+  <data name="Obtained" xml:space="preserve"><value>প্রাপ্ত</value></data>
+  <data name="Obtained Marks" xml:space="preserve"><value>প্রাপ্ত নম্বর</value></data>
+  <data name="Occupation" xml:space="preserve"><value>পেশা</value></data>
+  <data name="Off Day Name" xml:space="preserve"><value>ছুটির দিনের নাম</value></data>
+  <data name="Off Day Type Information" xml:space="preserve"><value>ছুটির ধরনের তথ্য</value></data>
+  <data name="Off Day Type Name" xml:space="preserve"><value>ছুটির ধরনের নাম</value></data>
+  <data name="Offer valid for (days)" xml:space="preserve"><value>প্রস্তাবের মেয়াদ (দিন)</value></data>
+  <data name="Official Information" xml:space="preserve"><value>দাপ্তরিক তথ্য</value></data>
+  <data name="Offline" xml:space="preserve"><value>অফলাইন</value></data>
+  <data name="Offline (bank / mobile banking)" xml:space="preserve"><value>অফলাইন (ব্যাংক / মোবাইল ব্যাংকিং)</value></data>
+  <data name="Offline payment (bank / mobile banking / cash)" xml:space="preserve"><value>অফলাইন পেমেন্ট (ব্যাংক / মোবাইল ব্যাংকিং / নগদ)</value></data>
+  <data name="Offline payment instructions" xml:space="preserve"><value>অফলাইন পেমেন্টের নির্দেশনা</value></data>
+  <data name="Offline payment instructions (shown to guardians)" xml:space="preserve"><value>অফলাইন পেমেন্টের নির্দেশনা (অভিভাবকদের দেখানো হয়)</value></data>
+  <data name="On submission" xml:space="preserve"><value>জমা দেওয়ার সময়</value></data>
+  <data name="One account can apply for more than one child. Use a mobile number you can receive SMS on - the school sends updates to it." xml:space="preserve"><value>একটি অ্যাকাউন্ট থেকে একাধিক সন্তানের জন্য আবেদন করা যায়। এমন মোবাইল নম্বর দিন যেখানে এসএমএস পান - প্রতিষ্ঠান সেখানে হালনাগাদ তথ্য পাঠাবে।</value></data>
+  <data name="Online" xml:space="preserve"><value>অনলাইন</value></data>
+  <data name="Online - cancelled" xml:space="preserve"><value>অনলাইন - বাতিল</value></data>
+  <data name="Online - failed" xml:space="preserve"><value>অনলাইন - ব্যর্থ</value></data>
+  <data name="Online - pending" xml:space="preserve"><value>অনলাইন - অপেক্ষমাণ</value></data>
+  <data name="Online card/mobile wallet checkout is not available yet. Cash can also be paid at the school office; the cashier will give you a receipt." xml:space="preserve"><value>অনলাইনে কার্ড/মোবাইল ওয়ালেটে পরিশোধ এখনো চালু হয়নি। প্রতিষ্ঠানের অফিসে নগদেও পরিশোধ করা যায়; ক্যাশিয়ার রসিদ দেবেন।</value></data>
+  <data name="Online gateway - not configured yet" xml:space="preserve"><value>অনলাইন গেটওয়ে - এখনো চালু করা হয়নি</value></data>
+  <data name="Onlinepayment gateway" xml:space="preserve"><value>অনলাইন পেমেন্ট গেটওয়ে</value></data>
+  <data name="Only my tickets" xml:space="preserve"><value>শুধু আমার টিকেট</value></data>
+  <data name="Only students with a due" xml:space="preserve"><value>শুধু বকেয়া আছে এমন শিক্ষার্থী</value></data>
+  <data name="Open" xml:space="preserve"><value>খোলা</value></data>
+  <data name="Open application queue" xml:space="preserve"><value>আবেদনের সারি খুলুন</value></data>
+  <data name="Opening Time" xml:space="preserve"><value>শুরুর সময়</value></data>
+  <data name="Opens a WhatsApp chat (wa.me link)." xml:space="preserve"><value>হোয়াটসঅ্যাপ চ্যাট খোলে (wa.me লিংক)।</value></data>
+  <data name="Operations" xml:space="preserve"><value>কার্যক্রম</value></data>
+  <data name="Optional - added to the discussion with the change." xml:space="preserve"><value>ঐচ্ছিক - পরিবর্তনের সাথে আলোচনায় যোগ হবে।</value></data>
+  <data name="Optional Subject" xml:space="preserve"><value>ঐচ্ছিক বিষয়</value></data>
+  <data name="Optional last-exam line (printed only if filled):" xml:space="preserve"><value>ঐচ্ছিক সর্বশেষ পরীক্ষার লাইন (পূরণ করলে তবেই ছাপা হবে):</value></data>
+  <data name="Optional link or route" xml:space="preserve"><value>ঐচ্ছিক লিংক বা পথ</value></data>
+  <data name="Optional second number" xml:space="preserve"><value>ঐচ্ছিক দ্বিতীয় নম্বর</value></data>
+  <data name="Optional. PNG, JPG, GIF, WEBP, SVG, ICO or BMP, up to 5 MB each." xml:space="preserve"><value>ঐচ্ছিক। PNG, JPG, GIF, WEBP, SVG, ICO বা BMP, প্রতিটি সর্বোচ্চ ৫ এমবি।</value></data>
+  <data name="Order" xml:space="preserve"><value>ক্রম</value></data>
+  <data name="Other" xml:space="preserve"><value>অন্যান্য</value></data>
+  <data name="Other Information" xml:space="preserve"><value>অন্যান্য তথ্য</value></data>
+  <data name="Other SMS Service" xml:space="preserve"><value>অন্যান্য এসএমএস সেবা</value></data>
+  <data name="Other criteria for this class (shown on the Eligibility page)" xml:space="preserve"><value>এই শ্রেণির অন্যান্য শর্ত (যোগ্যতা পাতায় দেখানো হয়)</value></data>
+  <data name="Other's Information" xml:space="preserve"><value>অন্যান্য তথ্য</value></data>
+  <data name="Others" xml:space="preserve"><value>অন্যান্য</value></data>
+  <data name="Others Attendance SMS Service" xml:space="preserve"><value>অন্যান্য হাজিরা এসএমএস সেবা</value></data>
+  <data name="Overall Attendance" xml:space="preserve"><value>সার্বিক হাজিরা</value></data>
+  <data name="Overview" xml:space="preserve"><value>সারসংক্ষেপ</value></data>
+  <data name="PNG or JPG only, max 1 MB." xml:space="preserve"><value>শুধু PNG বা JPG, সর্বোচ্চ ১ এমবি।</value></data>
+  <data name="PNG, JPG, GIF or WebP up to 5 MB. Leave empty for a text-only slide." xml:space="preserve"><value>PNG, JPG, GIF বা WebP, সর্বোচ্চ ৫ এমবি। শুধু লেখার স্লাইডের জন্য খালি রাখুন।</value></data>
+  <data name="Page Permission" xml:space="preserve"><value>পাতার পারমিশন</value></data>
+  <data name="Page is under construction" xml:space="preserve"><value>পাতাটি নির্মাণাধীন</value></data>
+  <data name="Page navigation" xml:space="preserve"><value>পাতা পরিবর্তন</value></data>
+  <data name="Paid" xml:space="preserve"><value>পরিশোধিত</value></data>
+  <data name="Paid Amount" xml:space="preserve"><value>পরিশোধিত পরিমাণ</value></data>
+  <data name="Paid Date" xml:space="preserve"><value>পরিশোধের তারিখ</value></data>
+  <data name="Paid For" xml:space="preserve"><value>যে বাবদ পরিশোধ</value></data>
+  <data name="Paid on" xml:space="preserve"><value>পরিশোধের তারিখ</value></data>
+  <data name="Paid through / পরিশোধের মাধ্যম" xml:space="preserve"><value>পরিশোধের মাধ্যম</value></data>
+  <data name="Paper Size" xml:space="preserve"><value>কাগজের আকার</value></data>
+  <data name="ParamSL" xml:space="preserve"><value>প্যারামিটার ক্রম</value></data>
+  <data name="ParamValue" xml:space="preserve"><value>প্যারামিটারের মান</value></data>
+  <data name="Partial Paid" xml:space="preserve"><value>আংশিক পরিশোধিত</value></data>
+  <data name="Password" xml:space="preserve"><value>পাসওয়ার্ড</value></data>
+  <data name="Password / পাসওয়ার্ড" xml:space="preserve"><value>পাসওয়ার্ড</value></data>
+  <data name="Password and Confirmation Password does not match." xml:space="preserve"><value>পাসওয়ার্ড এবং নিশ্চিতকরণ পাসওয়ার্ড মিলছে না।</value></data>
+  <data name="Password should be same" xml:space="preserve"><value>পাসওয়ার্ড একই হতে হবে</value></data>
+  <data name="Pay" xml:space="preserve"><value>পরিশোধ করুন</value></data>
+  <data name="Pay fee" xml:space="preserve"><value>ফি পরিশোধ করুন</value></data>
+  <data name="PayCode" xml:space="preserve"><value>পেমেন্ট কোড</value></data>
+  <data name="Payable" xml:space="preserve"><value>প্রদেয়</value></data>
+  <data name="Payment" xml:space="preserve"><value>পেমেন্ট</value></data>
+  <data name="Payment Category" xml:space="preserve"><value>পেমেন্টের ধরন</value></data>
+  <data name="Payment Date" xml:space="preserve"><value>পেমেন্টের তারিখ</value></data>
+  <data name="Payment For" xml:space="preserve"><value>যে বাবদ পেমেন্ট</value></data>
+  <data name="Payment History" xml:space="preserve"><value>পেমেন্টের ইতিহাস</value></data>
+  <data name="Payment Related SMS" xml:space="preserve"><value>পেমেন্ট সংক্রান্ত এসএমএস</value></data>
+  <data name="Payment SMS Service" xml:space="preserve"><value>পেমেন্ট এসএমএস সেবা</value></data>
+  <data name="Payment Structure" xml:space="preserve"><value>পেমেন্টের কাঠামো</value></data>
+  <data name="Payment Type" xml:space="preserve"><value>পেমেন্টের ধরন</value></data>
+  <data name="Payment Verification" xml:space="preserve"><value>পেমেন্ট যাচাই</value></data>
+  <data name="Payment date / পরিশোধের তারিখ" xml:space="preserve"><value>পরিশোধের তারিখ</value></data>
+  <data name="Payment details" xml:space="preserve"><value>পেমেন্টের বিস্তারিত</value></data>
+  <data name="Payment fee head" xml:space="preserve"><value>পেমেন্টের ফি খাত</value></data>
+  <data name="Payment for" xml:space="preserve"><value>যে বাবদ পেমেন্ট</value></data>
+  <data name="Payment instructions" xml:space="preserve"><value>পেমেন্টের নির্দেশনা</value></data>
+  <data name="Payment pending" xml:space="preserve"><value>পেমেন্ট অপেক্ষমাণ</value></data>
+  <data name="Payment statement (PDF)" xml:space="preserve"><value>পেমেন্ট বিবরণী (পিডিএফ)</value></data>
+  <data name="Payment type" xml:space="preserve"><value>পেমেন্টের ধরন</value></data>
+  <data name="Payment verification pending" xml:space="preserve"><value>পেমেন্ট যাচাই অপেক্ষমাণ</value></data>
+  <data name="Payments" xml:space="preserve"><value>পেমেন্টসমূহ</value></data>
+  <data name="Payroll" xml:space="preserve"><value>বেতন</value></data>
+  <data name="Payroll Management" xml:space="preserve"><value>বেতন ব্যবস্থাপনা</value></data>
+  <data name="Pending" xml:space="preserve"><value>অপেক্ষমাণ</value></data>
+  <data name="Pending verification" xml:space="preserve"><value>যাচাই অপেক্ষমাণ</value></data>
+  <data name="Per page" xml:space="preserve"><value>প্রতি পাতায়</value></data>
+  <data name="Percentage" xml:space="preserve"><value>শতকরা হার</value></data>
+  <data name="Performance appraisals" xml:space="preserve"><value>কর্মমূল্যায়ন</value></data>
+  <data name="Period 1" xml:space="preserve"><value>পিরিয়ড ১</value></data>
+  <data name="Period 2" xml:space="preserve"><value>পিরিয়ড ২</value></data>
+  <data name="Period 3" xml:space="preserve"><value>পিরিয়ড ৩</value></data>
+  <data name="Period 4" xml:space="preserve"><value>পিরিয়ড ৪</value></data>
+  <data name="Period 5" xml:space="preserve"><value>পিরিয়ড ৫</value></data>
+  <data name="Period 6" xml:space="preserve"><value>পিরিয়ড ৬</value></data>
+  <data name="Permanent Address" xml:space="preserve"><value>স্থায়ী ঠিকানা</value></data>
+  <data name="Permanent Address Information" xml:space="preserve"><value>স্থায়ী ঠিকানার তথ্য</value></data>
+  <data name="Permanent District" xml:space="preserve"><value>স্থায়ী জেলা</value></data>
+  <data name="Permanent District*" xml:space="preserve"><value>স্থায়ী জেলা*</value></data>
+  <data name="Permanent Division*" xml:space="preserve"><value>স্থায়ী বিভাগ*</value></data>
+  <data name="Permanent Upazila" xml:space="preserve"><value>স্থায়ী উপজেলা</value></data>
+  <data name="Permanent:" xml:space="preserve"><value>স্থায়ী:</value></data>
+  <data name="Permissions" xml:space="preserve"><value>পারমিশন</value></data>
+  <data name="Personal Information" xml:space="preserve"><value>ব্যক্তিগত তথ্য</value></data>
+  <data name="Phone" xml:space="preserve"><value>ফোন</value></data>
+  <data name="Phone (1)" xml:space="preserve"><value>ফোন (১)</value></data>
+  <data name="Phone (2)" xml:space="preserve"><value>ফোন (২)</value></data>
+  <data name="Phone 1" xml:space="preserve"><value>ফোন ১</value></data>
+  <data name="Phone 2" xml:space="preserve"><value>ফোন ২</value></data>
+  <data name="Phone :" xml:space="preserve"><value>ফোন :</value></data>
+  <data name="Phone Confirmed" xml:space="preserve"><value>ফোন নিশ্চিত</value></data>
+  <data name="Phone No" xml:space="preserve"><value>ফোন নং</value></data>
+  <data name="Phone Number" xml:space="preserve"><value>ফোন নম্বর</value></data>
+  <data name="Phone Number allow only 11 digit" xml:space="preserve"><value>ফোন নম্বর শুধু ১১ অঙ্কের হবে</value></data>
+  <data name="Phone field is required" xml:space="preserve"><value>ফোন নম্বর আবশ্যক</value></data>
+  <data name="Phone number" xml:space="preserve"><value>ফোন নম্বর</value></data>
+  <data name="Phone unverified" xml:space="preserve"><value>ফোন যাচাই হয়নি</value></data>
+  <data name="Phone verified" xml:space="preserve"><value>ফোন যাচাইকৃত</value></data>
+  <data name="Phone(1)" xml:space="preserve"><value>ফোন (১)</value></data>
+  <data name="Phone(2)" xml:space="preserve"><value>ফোন (২)</value></data>
+  <data name="Phone*" xml:space="preserve"><value>ফোন*</value></data>
+  <data name="PhoneNumber" xml:space="preserve"><value>ফোন নম্বর</value></data>
+  <data name="PhoneNumberConfirmed" xml:space="preserve"><value>ফোন নম্বর নিশ্চিত</value></data>
+  <data name="Photo" xml:space="preserve"><value>ছবি</value></data>
+  <data name="Pick the card accent colour" xml:space="preserve"><value>কার্ডের রং বেছে নিন</value></data>
+  <data name="Pipeline" xml:space="preserve"><value>ধাপসমূহ</value></data>
+  <data name="Plan" xml:space="preserve"><value>পরিকল্পনা</value></data>
+  <data name="Please Input the field" xml:space="preserve"><value>ঘরটি পূরণ করুন</value></data>
+  <data name="Please Insert a 17 digit valid number" xml:space="preserve"><value>১৭ অঙ্কের সঠিক নম্বর দিন</value></data>
+  <data name="Please Insert a valid phone number" xml:space="preserve"><value>সঠিক ফোন নম্বর দিন</value></data>
+  <data name="Please Select all the field" xml:space="preserve"><value>সব ঘর নির্বাচন করুন</value></data>
+  <data name="Please Select the field" xml:space="preserve"><value>ঘরটি নির্বাচন করুন</value></data>
+  <data name="Please Select the required field" xml:space="preserve"><value>প্রয়োজনীয় ঘরটি নির্বাচন করুন</value></data>
+  <data name="Please complete these before submitting:" xml:space="preserve"><value>জমা দেওয়ার আগে এগুলো সম্পন্ন করুন:</value></data>
+  <data name="Please enter a title for the link." xml:space="preserve"><value>লিংকের একটি শিরোনাম দিন।</value></data>
+  <data name="Please enter a valid roll" xml:space="preserve"><value>সঠিক রোল দিন</value></data>
+  <data name="Please enter the URL." xml:space="preserve"><value>URL লিখুন।</value></data>
+  <data name="Please enter the institute name." xml:space="preserve"><value>প্রতিষ্ঠানের নাম লিখুন।</value></data>
+  <data name="Please input Class roll" xml:space="preserve"><value>রোল নম্বর লিখুন</value></data>
+  <data name="Please input separate payments according to payment type." xml:space="preserve"><value>পেমেন্টের ধরন অনুযায়ী আলাদা আলাদা পেমেন্ট দিন।</value></data>
+  <data name="Please resubmit by" xml:space="preserve"><value>পুনরায় জমা দেওয়ার শেষ তারিখ</value></data>
+  <data name="Please select a student." xml:space="preserve"><value>একজন শিক্ষার্থী নির্বাচন করুন।</value></data>
+  <data name="Please wait while the data is loading..." xml:space="preserve"><value>তথ্য লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</value></data>
+  <data name="Please wait while we create exam records for students." xml:space="preserve"><value>শিক্ষার্থীদের পরীক্ষার রেকর্ড তৈরি হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন।</value></data>
+  <data name="Policy Name as it is" xml:space="preserve"><value>পলিসির নাম হুবহু</value></data>
+  <data name="Policy version" xml:space="preserve"><value>পলিসির সংস্করণ</value></data>
+  <data name="Port" xml:space="preserve"><value>পোর্ট</value></data>
+  <data name="Portal Settings" xml:space="preserve"><value>পোর্টালের সেটিংস</value></data>
+  <data name="Portal settings" xml:space="preserve"><value>পোর্টালের সেটিংস</value></data>
+  <data name="Position" xml:space="preserve"><value>অবস্থান</value></data>
+  <data name="Post Code" xml:space="preserve"><value>পোস্ট কোড</value></data>
+  <data name="Post Comment" xml:space="preserve"><value>মন্তব্য পোস্ট করুন</value></data>
+  <data name="Post Office" xml:space="preserve"><value>ডাকঘর</value></data>
+  <data name="Post fee to fee head" xml:space="preserve"><value>ফি খাতে যোগ করুন</value></data>
+  <data name="Post office" xml:space="preserve"><value>ডাকঘর</value></data>
+  <data name="Post to fee head at enrolment" xml:space="preserve"><value>তালিকাভুক্তির সময় ফি খাতে যোগ করুন</value></data>
+  <data name="Present" xml:space="preserve"><value>উপস্থিত</value></data>
+  <data name="Present Address" xml:space="preserve"><value>বর্তমান ঠিকানা</value></data>
+  <data name="Present Address Information" xml:space="preserve"><value>বর্তমান ঠিকানার তথ্য</value></data>
+  <data name="Present District" xml:space="preserve"><value>বর্তমান জেলা</value></data>
+  <data name="Present District*" xml:space="preserve"><value>বর্তমান জেলা*</value></data>
+  <data name="Present Division" xml:space="preserve"><value>বর্তমান বিভাগ</value></data>
+  <data name="Present Division*" xml:space="preserve"><value>বর্তমান বিভাগ*</value></data>
+  <data name="Present Today" xml:space="preserve"><value>আজ উপস্থিত</value></data>
+  <data name="Present Upazila" xml:space="preserve"><value>বর্তমান উপজেলা</value></data>
+  <data name="Present:" xml:space="preserve"><value>উপস্থিত:</value></data>
+  <data name="Preview" xml:space="preserve"><value>প্রিভিউ</value></data>
+  <data name="Preview costs nothing. Sending uses real gateway balance." xml:space="preserve"><value>প্রিভিউতে কোনো খরচ নেই। পাঠালে গেটওয়ের প্রকৃত ব্যালান্স খরচ হবে।</value></data>
+  <data name="Previous" xml:space="preserve"><value>পূর্ববর্তী</value></data>
+  <data name="Previous Due Payment List" xml:space="preserve"><value>পূর্ববর্তী বকেয়া পেমেন্টের তালিকা</value></data>
+  <data name="Previous Rank" xml:space="preserve"><value>পূর্ববর্তী অবস্থান</value></data>
+  <data name="Previous School" xml:space="preserve"><value>পূর্ববর্তী প্রতিষ্ঠান</value></data>
+  <data name="Previous class result required" xml:space="preserve"><value>পূর্ববর্তী শ্রেণির ফলাফল আবশ্যক</value></data>
+  <data name="Previous result required" xml:space="preserve"><value>পূর্ববর্তী ফলাফল আবশ্যক</value></data>
+  <data name="Previous school" xml:space="preserve"><value>পূর্ববর্তী প্রতিষ্ঠান</value></data>
+  <data name="Previous school:" xml:space="preserve"><value>পূর্ববর্তী প্রতিষ্ঠান:</value></data>
+  <data name="Primary card title" xml:space="preserve"><value>প্রধান কার্ডের শিরোনাম</value></data>
+  <data name="Print" xml:space="preserve"><value>প্রিন্ট</value></data>
+  <data name="Print / View" xml:space="preserve"><value>প্রিন্ট / দেখুন</value></data>
+  <data name="Print Admit Cards" xml:space="preserve"><value>প্রবেশপত্র প্রিন্ট করুন</value></data>
+  <data name="Print Seat Plan" xml:space="preserve"><value>আসন বিন্যাস প্রিন্ট করুন</value></data>
+  <data name="Print the list as shown" xml:space="preserve"><value>দেখানো তালিকাটি প্রিন্ট করুন</value></data>
+  <data name="Printed on documents so parents can reach the institute." xml:space="preserve"><value>কাগজপত্রে ছাপা হয়, যাতে অভিভাবকরা প্রতিষ্ঠানের সাথে যোগাযোগ করতে পারেন।</value></data>
+  <data name="Problems" xml:space="preserve"><value>সমস্যা</value></data>
+  <data name="Procedure, documents and verification, selection (test/interview/lottery), fees, refund and cancellation, seats and waiting list, corrections, withdrawal, false information, contact." xml:space="preserve"><value>প্রক্রিয়া, কাগজপত্র ও যাচাই, নির্বাচন (পরীক্ষা/সাক্ষাৎকার/লটারি), ফি, ফেরত ও বাতিল, আসন ও অপেক্ষমাণ তালিকা, সংশোধন, প্রত্যাহার, মিথ্যা তথ্য, যোগাযোগ।</value></data>
+  <data name="Process" xml:space="preserve"><value>প্রক্রিয়া</value></data>
+  <data name="Process OCR" xml:space="preserve"><value>OCR প্রক্রিয়া করুন</value></data>
+  <data name="Process Result" xml:space="preserve"><value>ফলাফল প্রস্তুত করুন</value></data>
+  <data name="Profile" xml:space="preserve"><value>প্রোফাইল</value></data>
+  <data name="Project Module" xml:space="preserve"><value>প্রজেক্ট মডিউল</value></data>
+  <data name="Project Modules" xml:space="preserve"><value>প্রজেক্ট মডিউলসমূহ</value></data>
+  <data name="Proof of payment (optional photo or PDF)" xml:space="preserve"><value>পেমেন্টের প্রমাণ (ঐচ্ছিক ছবি বা পিডিএফ)</value></data>
+  <data name="Properties" xml:space="preserve"><value>বৈশিষ্ট্য</value></data>
+  <data name="Public link for the school website's admission notice:" xml:space="preserve"><value>প্রতিষ্ঠানের ওয়েবসাইটে ভর্তির নোটিশের লিংক:</value></data>
+  <data name="Public notice" xml:space="preserve"><value>প্রকাশ্য নোটিশ</value></data>
+  <data name="Public state" xml:space="preserve"><value>প্রকাশের অবস্থা</value></data>
+  <data name="Publish from" xml:space="preserve"><value>প্রকাশ শুরু</value></data>
+  <data name="Publish from (optional)" xml:space="preserve"><value>প্রকাশ শুরু (ঐচ্ছিক)</value></data>
+  <data name="Publish notice" xml:space="preserve"><value>নোটিশ প্রকাশ করুন</value></data>
+  <data name="Published" xml:space="preserve"><value>প্রকাশিত</value></data>
+  <data name="PublishedFrom" xml:space="preserve"><value>প্রকাশ শুরু</value></data>
+  <data name="PublishedTo" xml:space="preserve"><value>প্রকাশ শেষ</value></data>
+  <data name="Pull attendance now" xml:space="preserve"><value>এখনই হাজিরা আনুন</value></data>
+  <data name="Punch Date Time" xml:space="preserve"><value>পাঞ্চের তারিখ ও সময়</value></data>
+  <data name="Punch Time" xml:space="preserve"><value>পাঞ্চের সময়</value></data>
+  <data name="Punching Time" xml:space="preserve"><value>পাঞ্চের সময়</value></data>
+  <data name="Push Endpoint" xml:space="preserve"><value>পুশ এন্ডপয়েন্ট</value></data>
+  <data name="Q. Count" xml:space="preserve"><value>প্রশ্ন সংখ্যা</value></data>
+  <data name="Question" xml:space="preserve"><value>প্রশ্ন</value></data>
+  <data name="Question Bank" xml:space="preserve"><value>প্রশ্ন ব্যাংক</value></data>
+  <data name="Question Formation" xml:space="preserve"><value>প্রশ্নের গঠন</value></data>
+  <data name="Question Image" xml:space="preserve"><value>প্রশ্নের ছবি</value></data>
+  <data name="QuestionFormatId" xml:space="preserve"><value>প্রশ্নের ফরম্যাট</value></data>
+  <data name="Questions" xml:space="preserve"><value>প্রশ্নসমূহ</value></data>
+  <data name="Quick fee periods" xml:space="preserve"><value>দ্রুত ফি-এর মেয়াদ</value></data>
+  <data name="Quick period:" xml:space="preserve"><value>দ্রুত মেয়াদ:</value></data>
+  <data name="Raise Date" xml:space="preserve"><value>টিকেট খোলার তারিখ</value></data>
+  <data name="Raise Ticket" xml:space="preserve"><value>টিকেট খুলুন</value></data>
+  <data name="Raise a Ticket" xml:space="preserve"><value>টিকেট খুলুন</value></data>
+  <data name="Raised" xml:space="preserve"><value>খোলা হয়েছে</value></data>
+  <data name="Raised By" xml:space="preserve"><value>খুলেছেন</value></data>
+  <data name="Raised:" xml:space="preserve"><value>খোলা হয়েছে:</value></data>
+  <data name="Rank" xml:space="preserve"><value>অবস্থান</value></data>
+  <data name="Read the" xml:space="preserve"><value>পড়ুন</value></data>
+  <data name="Read the full step-by-step guide" xml:space="preserve"><value>সম্পূর্ণ ধাপে ধাপে নির্দেশিকা পড়ুন</value></data>
+  <data name="Reason (optional)" xml:space="preserve"><value>কারণ (ঐচ্ছিক)</value></data>
+  <data name="Reason (shown to the guardian), e.g. reference not found, amount does not match" xml:space="preserve"><value>কারণ (অভিভাবককে দেখানো হবে), যেমন রেফারেন্স পাওয়া যায়নি, পরিমাণ মিলছে না</value></data>
+  <data name="Reason for Leaving" xml:space="preserve"><value>প্রস্থানের কারণ</value></data>
+  <data name="Reason for enrolling before full payment" xml:space="preserve"><value>পূর্ণ পরিশোধের আগে তালিকাভুক্তির কারণ</value></data>
+  <data name="Reason for rejection (required, shown to the guardian)" xml:space="preserve"><value>বাতিলের কারণ (আবশ্যক, অভিভাবককে দেখানো হবে)</value></data>
+  <data name="Reason for the exception (required)" xml:space="preserve"><value>ব্যতিক্রমের কারণ (আবশ্যক)</value></data>
+  <data name="Receipt" xml:space="preserve"><value>রসিদ</value></data>
+  <data name="Receipt No" xml:space="preserve"><value>রসিদ নং</value></data>
+  <data name="Receipt no." xml:space="preserve"><value>রসিদ নং</value></data>
+  <data name="Received By" xml:space="preserve"><value>গ্রহণ করেছেন</value></data>
+  <data name="Received Date" xml:space="preserve"><value>গ্রহণের তারিখ</value></data>
+  <data name="Recently Added Students" xml:space="preserve"><value>সম্প্রতি যোগ করা শিক্ষার্থী</value></data>
+  <data name="Recipient Type" xml:space="preserve"><value>প্রাপকের ধরন</value></data>
+  <data name="Recipient's username" xml:space="preserve"><value>প্রাপকের ইউজারনেম</value></data>
+  <data name="Record cash received at school" xml:space="preserve"><value>প্রতিষ্ঠানে প্রাপ্ত নগদ লিপিবদ্ধ করুন</value></data>
+  <data name="Records" xml:space="preserve"><value>রেকর্ড</value></data>
+  <data name="Records on Device" xml:space="preserve"><value>ডিভাইসে থাকা রেকর্ড</value></data>
+  <data name="RefId" xml:space="preserve"><value>রেফারেন্স আইডি</value></data>
+  <data name="Reference" xml:space="preserve"><value>রেফারেন্স</value></data>
+  <data name="Reference Docs" xml:space="preserve"><value>রেফারেন্স কাগজপত্র</value></data>
+  <data name="Reference Id" xml:space="preserve"><value>রেফারেন্স আইডি</value></data>
+  <data name="Reference:" xml:space="preserve"><value>রেফারেন্স:</value></data>
+  <data name="Register" xml:space="preserve"><value>নিবন্ধন</value></data>
+  <data name="Reject" xml:space="preserve"><value>বাতিল করুন</value></data>
+  <data name="Reject / ask to correct" xml:space="preserve"><value>বাতিল / সংশোধন করতে বলুন</value></data>
+  <data name="Rejected" xml:space="preserve"><value>বাতিল</value></data>
+  <data name="Religion" xml:space="preserve"><value>ধর্ম</value></data>
+  <data name="Religion Name (" xml:space="preserve"><value>ধর্মের নাম (</value></data>
+  <data name="Religion:" xml:space="preserve"><value>ধর্ম:</value></data>
+  <data name="Remaining" xml:space="preserve"><value>অবশিষ্ট</value></data>
+  <data name="Remark" xml:space="preserve"><value>মন্তব্য</value></data>
+  <data name="Remarks" xml:space="preserve"><value>মন্তব্য</value></data>
+  <data name="Remarks (optional)" xml:space="preserve"><value>মন্তব্য (ঐচ্ছিক)</value></data>
+  <data name="Remarks (required to reject)" xml:space="preserve"><value>মন্তব্য (বাতিলের জন্য আবশ্যক)</value></data>
+  <data name="Remarks / Descriptions" xml:space="preserve"><value>মন্তব্য / বিবরণ</value></data>
+  <data name="Remarks:" xml:space="preserve"><value>মন্তব্য:</value></data>
+  <data name="Remember" xml:space="preserve"><value>মনে রাখুন</value></data>
+  <data name="Remember me" xml:space="preserve"><value>আমাকে মনে রাখুন</value></data>
+  <data name="Remove" xml:space="preserve"><value>সরান</value></data>
+  <data name="Repeatedly" xml:space="preserve"><value>পুনরাবৃত্তি</value></data>
+  <data name="Reply, add detail, or ask a question." xml:space="preserve"><value>উত্তর দিন, বিস্তারিত যোগ করুন বা প্রশ্ন করুন।</value></data>
+  <data name="Report Page" xml:space="preserve"><value>রিপোর্ট পাতা</value></data>
+  <data name="Reports" xml:space="preserve"><value>রিপোর্ট</value></data>
+  <data name="Request ID:" xml:space="preserve"><value>অনুরোধ আইডি:</value></data>
+  <data name="Request correction" xml:space="preserve"><value>সংশোধনের অনুরোধ</value></data>
+  <data name="Required" xml:space="preserve"><value>আবশ্যক</value></data>
+  <data name="Reset" xml:space="preserve"><value>রিসেট</value></data>
+  <data name="Reset Password" xml:space="preserve"><value>পাসওয়ার্ড রিসেট</value></data>
+  <data name="Reset User Password" xml:space="preserve"><value>ব্যবহারকারীর পাসওয়ার্ড রিসেট</value></data>
+  <data name="Reset!" xml:space="preserve"><value>রিসেট করুন!</value></data>
+  <data name="Residential" xml:space="preserve"><value>আবাসিক</value></data>
+  <data name="Result" xml:space="preserve"><value>ফলাফল</value></data>
+  <data name="Result Porcess" xml:space="preserve"><value>ফলাফল প্রস্তুত</value></data>
+  <data name="Result of the previous class is required." xml:space="preserve"><value>পূর্ববর্তী শ্রেণির ফলাফল আবশ্যক।</value></data>
+  <data name="Result:" xml:space="preserve"><value>ফলাফল:</value></data>
+  <data name="Results" xml:space="preserve"><value>ফলাফল</value></data>
+  <data name="Return" xml:space="preserve"><value>ফেরত</value></data>
+  <data name="Review everything, accept the guidelines and submit. You will get an application number by SMS." xml:space="preserve"><value>সবকিছু যাচাই করুন, নির্দেশিকা মেনে নিয়ে জমা দিন। এসএমএসে একটি আবেদন নম্বর পাবেন।</value></data>
+  <data name="Reviewed by" xml:space="preserve"><value>পর্যালোচনা করেছেন</value></data>
+  <data name="Right" xml:space="preserve"><value>ডান</value></data>
+  <data name="Role Assignment" xml:space="preserve"><value>রোল নির্ধারণ</value></data>
+  <data name="Role Edit" xml:space="preserve"><value>রোল সম্পাদনা</value></data>
+  <data name="Role List" xml:space="preserve"><value>রোলের তালিকা</value></data>
+  <data name="Role Management" xml:space="preserve"><value>রোল ব্যবস্থাপনা</value></data>
+  <data name="Role Name" xml:space="preserve"><value>রোলের নাম</value></data>
+  <data name="Roles" xml:space="preserve"><value>রোলসমূহ</value></data>
+  <data name="Roll" xml:space="preserve"><value>রোল</value></data>
+  <data name="Roll :" xml:space="preserve"><value>রোল :</value></data>
+  <data name="Roster file (.csv or .xlsx)" xml:space="preserve"><value>তালিকার ফাইল (.csv বা .xlsx)</value></data>
+  <data name="Route" xml:space="preserve"><value>পথ</value></data>
+  <data name="Routes" xml:space="preserve"><value>পথসমূহ</value></data>
+  <data name="Row" xml:space="preserve"><value>সারি</value></data>
+  <data name="SL" xml:space="preserve"><value>ক্রম</value></data>
+  <data name="SMS" xml:space="preserve"><value>এসএমএস</value></data>
+  <data name="SMS Balance" xml:space="preserve"><value>এসএমএস ব্যালান্স</value></data>
+  <data name="SMS Control" xml:space="preserve"><value>এসএমএস নিয়ন্ত্রণ</value></data>
+  <data name="SMS Count:" xml:space="preserve"><value>এসএমএস সংখ্যা:</value></data>
+  <data name="SMS Create" xml:space="preserve"><value>এসএমএস তৈরি</value></data>
+  <data name="SMS Dashboard" xml:space="preserve"><value>এসএমএস ড্যাশবোর্ড</value></data>
+  <data name="SMS Dry-Run Test" xml:space="preserve"><value>এসএমএস পরীক্ষামূলক চালনা</value></data>
+  <data name="SMS For" xml:space="preserve"><value>এসএমএস যার জন্য</value></data>
+  <data name="SMS List" xml:space="preserve"><value>এসএমএসের তালিকা</value></data>
+  <data name="SMS Not Sent" xml:space="preserve"><value>এসএমএস পাঠানো হয়নি</value></data>
+  <data name="SMS Panel" xml:space="preserve"><value>এসএমএস প্যানেল</value></data>
+  <data name="SMS Rate" xml:space="preserve"><value>এসএমএসের হার</value></data>
+  <data name="SMS Sent" xml:space="preserve"><value>এসএমএস পাঠানো হয়েছে</value></data>
+  <data name="SMS Service" xml:space="preserve"><value>এসএমএস সেবা</value></data>
+  <data name="SMS Setup" xml:space="preserve"><value>এসএমএস সেটআপ</value></data>
+  <data name="SMS Text" xml:space="preserve"><value>এসএমএসের লেখা</value></data>
+  <data name="SMS name used:" xml:space="preserve"><value>ব্যবহৃত এসএমএস নাম:</value></data>
+  <data name="SMS updates and the student's login are sent to this number." xml:space="preserve"><value>হালনাগাদ এসএমএস ও শিক্ষার্থীর লগইন তথ্য এই নম্বরে পাঠানো হয়।</value></data>
+  <data name="SMS uses the school's existing SMS gateway and respects the global SMS switch." xml:space="preserve"><value>এসএমএস প্রতিষ্ঠানের বিদ্যমান এসএমএস গেটওয়ে ব্যবহার করে এবং সার্বিক এসএমএস সুইচ মেনে চলে।</value></data>
+  <data name="SMSType" xml:space="preserve"><value>এসএমএসের ধরন</value></data>
+  <data name="Sales" xml:space="preserve"><value>বিক্রয়</value></data>
+  <data name="Same as Present Address" xml:space="preserve"><value>বর্তমান ঠিকানার মতো</value></data>
+  <data name="Same as present address" xml:space="preserve"><value>বর্তমান ঠিকানার মতো</value></data>
+  <data name="Saturday" xml:space="preserve"><value>শনিবার</value></data>
+  <data name="Save" xml:space="preserve"><value>সংরক্ষণ করুন</value></data>
+  <data name="Save Changes" xml:space="preserve"><value>পরিবর্তন সংরক্ষণ করুন</value></data>
+  <data name="Save Institute Profile" xml:space="preserve"><value>প্রতিষ্ঠানের প্রোফাইল সংরক্ষণ করুন</value></data>
+  <data name="Save New Password" xml:space="preserve"><value>নতুন পাসওয়ার্ড সংরক্ষণ করুন</value></data>
+  <data name="Save changes" xml:space="preserve"><value>পরিবর্তন সংরক্ষণ করুন</value></data>
+  <data name="Save draft" xml:space="preserve"><value>খসড়া সংরক্ষণ করুন</value></data>
+  <data name="Save settings" xml:space="preserve"><value>সেটিংস সংরক্ষণ করুন</value></data>
+  <data name="Schedule" xml:space="preserve"><value>সময়সূচি</value></data>
+  <data name="Schedule wise paid" xml:space="preserve"><value>সময়সূচি অনুযায়ী পরিশোধিত</value></data>
+  <data name="Scheduled publication: stays hidden until this date." xml:space="preserve"><value>নির্ধারিত প্রকাশ: এই তারিখ পর্যন্ত লুকানো থাকবে।</value></data>
+  <data name="Schedules" xml:space="preserve"><value>সময়সূচি</value></data>
+  <data name="School" xml:space="preserve"><value>স্কুল</value></data>
+  <data name="School Closing Time" xml:space="preserve"><value>স্কুল ছুটির সময়</value></data>
+  <data name="School Hours" xml:space="preserve"><value>স্কুলের সময়</value></data>
+  <data name="School Opening Time" xml:space="preserve"><value>স্কুল শুরুর সময়</value></data>
+  <data name="School Time Table" xml:space="preserve"><value>স্কুলের সময়সূচি</value></data>
+  <data name="School Time Update" xml:space="preserve"><value>স্কুলের সময় হালনাগাদ</value></data>
+  <data name="School Time setting" xml:space="preserve"><value>স্কুলের সময় নির্ধারণ</value></data>
+  <data name="School name" xml:space="preserve"><value>প্রতিষ্ঠানের নাম</value></data>
+  <data name="School time" xml:space="preserve"><value>স্কুলের সময়</value></data>
+  <data name="Scored Mark" xml:space="preserve"><value>প্রাপ্ত নম্বর</value></data>
+  <data name="Search" xml:space="preserve"><value>খুঁজুন</value></data>
+  <data name="Search Exam for Result" xml:space="preserve"><value>ফলাফলের জন্য পরীক্ষা খুঁজুন</value></data>
+  <data name="Search by Phone" xml:space="preserve"><value>ফোন দিয়ে খুঁজুন</value></data>
+  <data name="Search by Text" xml:space="preserve"><value>লেখা দিয়ে খুঁজুন</value></data>
+  <data name="Search by message, level, or exception..." xml:space="preserve"><value>বার্তা, স্তর বা ব্যতিক্রম দিয়ে খুঁজুন...</value></data>
+  <data name="Search by name/roll..." xml:space="preserve"><value>নাম/রোল দিয়ে খুঁজুন...</value></data>
+  <data name="Search..." xml:space="preserve"><value>খুঁজুন...</value></data>
+  <data name="Seat Plan" xml:space="preserve"><value>আসন বিন্যাস</value></data>
+  <data name="Seats" xml:space="preserve"><value>আসন</value></data>
+  <data name="Seats by class" xml:space="preserve"><value>শ্রেণিভিত্তিক আসন</value></data>
+  <data name="Secondary card title" xml:space="preserve"><value>দ্বিতীয় কার্ডের শিরোনাম</value></data>
+  <data name="Section" xml:space="preserve"><value>শাখা</value></data>
+  <data name="Section :" xml:space="preserve"><value>শাখা :</value></data>
+  <data name="Section A" xml:space="preserve"><value>শাখা ক</value></data>
+  <data name="Section B" xml:space="preserve"><value>শাখা খ</value></data>
+  <data name="Section C" xml:space="preserve"><value>শাখা গ</value></data>
+  <data name="Section Details" xml:space="preserve"><value>শাখার বিস্তারিত</value></data>
+  <data name="Section List" xml:space="preserve"><value>শাখার তালিকা</value></data>
+  <data name="Sections Included:" xml:space="preserve"><value>অন্তর্ভুক্ত শাখা:</value></data>
+  <data name="Security" xml:space="preserve"><value>নিরাপত্তা</value></data>
+  <data name="See All Messages" xml:space="preserve"><value>সব বার্তা দেখুন</value></data>
+  <data name="See All Notifications" xml:space="preserve"><value>সব বিজ্ঞপ্তি দেখুন</value></data>
+  <data name="See all admission notices" xml:space="preserve"><value>ভর্তির সব নোটিশ দেখুন</value></data>
+  <data name="Select" xml:space="preserve"><value>নির্বাচন করুন</value></data>
+  <data name="Select Academic Class" xml:space="preserve"><value>শ্রেণি নির্বাচন করুন</value></data>
+  <data name="Select Academic Section" xml:space="preserve"><value>শাখা নির্বাচন করুন</value></data>
+  <data name="Select Academic Session" xml:space="preserve"><value>শিক্ষাবর্ষ নির্বাচন করুন</value></data>
+  <data name="Select Academic Session fromt list" xml:space="preserve"><value>তালিকা থেকে শিক্ষাবর্ষ নির্বাচন করুন</value></data>
+  <data name="Select Blood Group" xml:space="preserve"><value>রক্তের গ্রুপ নির্বাচন করুন</value></data>
+  <data name="Select Class" xml:space="preserve"><value>শ্রেণি নির্বাচন করুন</value></data>
+  <data name="Select Designation" xml:space="preserve"><value>পদবি নির্বাচন করুন</value></data>
+  <data name="Select Designation Category" xml:space="preserve"><value>পদবির শ্রেণি নির্বাচন করুন</value></data>
+  <data name="Select District" xml:space="preserve"><value>জেলা নির্বাচন করুন</value></data>
+  <data name="Select District First" xml:space="preserve"><value>আগে জেলা নির্বাচন করুন</value></data>
+  <data name="Select Division" xml:space="preserve"><value>বিভাগ নির্বাচন করুন</value></data>
+  <data name="Select Division First" xml:space="preserve"><value>আগে বিভাগ নির্বাচন করুন</value></data>
+  <data name="Select Division Name" xml:space="preserve"><value>বিভাগের নাম নির্বাচন করুন</value></data>
+  <data name="Select Employee" xml:space="preserve"><value>কর্মী নির্বাচন করুন</value></data>
+  <data name="Select Employee Type" xml:space="preserve"><value>কর্মীর ধরন নির্বাচন করুন</value></data>
+  <data name="Select Exam Group" xml:space="preserve"><value>পরীক্ষার গ্রুপ নির্বাচন করুন</value></data>
+  <data name="Select Fee Head" xml:space="preserve"><value>ফি খাত নির্বাচন করুন</value></data>
+  <data name="Select Fields to Export" xml:space="preserve"><value>এক্সপোর্টের ঘর নির্বাচন করুন</value></data>
+  <data name="Select Gender" xml:space="preserve"><value>লিঙ্গ নির্বাচন করুন</value></data>
+  <data name="Select Group" xml:space="preserve"><value>গ্রুপ নির্বাচন করুন</value></data>
+  <data name="Select Image Position" xml:space="preserve"><value>ছবির অবস্থান নির্বাচন করুন</value></data>
+  <data name="Select Module" xml:space="preserve"><value>মডিউল নির্বাচন করুন</value></data>
+  <data name="Select Month" xml:space="preserve"><value>মাস নির্বাচন করুন</value></data>
+  <data name="Select Nationality" xml:space="preserve"><value>জাতীয়তা নির্বাচন করুন</value></data>
+  <data name="Select Nationality from the list" xml:space="preserve"><value>তালিকা থেকে জাতীয়তা নির্বাচন করুন</value></data>
+  <data name="Select Payment" xml:space="preserve"><value>পেমেন্ট নির্বাচন করুন</value></data>
+  <data name="Select Position" xml:space="preserve"><value>অবস্থান নির্বাচন করুন</value></data>
+  <data name="Select Question Format" xml:space="preserve"><value>প্রশ্নের ফরম্যাট নির্বাচন করুন</value></data>
+  <data name="Select Recipient" xml:space="preserve"><value>প্রাপক নির্বাচন করুন</value></data>
+  <data name="Select Religion" xml:space="preserve"><value>ধর্ম নির্বাচন করুন</value></data>
+  <data name="Select Role" xml:space="preserve"><value>রোল নির্বাচন করুন</value></data>
+  <data name="Select SMS Type" xml:space="preserve"><value>এসএমএসের ধরন নির্বাচন করুন</value></data>
+  <data name="Select Section" xml:space="preserve"><value>শাখা নির্বাচন করুন</value></data>
+  <data name="Select Session" xml:space="preserve"><value>সেশন নির্বাচন করুন</value></data>
+  <data name="Select Session First" xml:space="preserve"><value>আগে সেশন নির্বাচন করুন</value></data>
+  <data name="Select Student" xml:space="preserve"><value>শিক্ষার্থী নির্বাচন করুন</value></data>
+  <data name="Select Sub Module" xml:space="preserve"><value>সাব-মডিউল নির্বাচন করুন</value></data>
+  <data name="Select Subject" xml:space="preserve"><value>বিষয় নির্বাচন করুন</value></data>
+  <data name="Select Subject First" xml:space="preserve"><value>আগে বিষয় নির্বাচন করুন</value></data>
+  <data name="Select Subject For" xml:space="preserve"><value>বিষয় যার জন্য নির্বাচন করুন</value></data>
+  <data name="Select Subject Type" xml:space="preserve"><value>বিষয়ের ধরন নির্বাচন করুন</value></data>
+  <data name="Select Type" xml:space="preserve"><value>ধরন নির্বাচন করুন</value></data>
+  <data name="Select Type of Employee" xml:space="preserve"><value>কর্মীর ধরন নির্বাচন করুন</value></data>
+  <data name="Select Upazila" xml:space="preserve"><value>উপজেলা নির্বাচন করুন</value></data>
+  <data name="Select User" xml:space="preserve"><value>ব্যবহারকারী নির্বাচন করুন</value></data>
+  <data name="Select User:" xml:space="preserve"><value>ব্যবহারকারী নির্বাচন করুন:</value></data>
+  <data name="Select a Class" xml:space="preserve"><value>একটি শ্রেণি নির্বাচন করুন</value></data>
+  <data name="Select a month" xml:space="preserve"><value>একটি মাস নির্বাচন করুন</value></data>
+  <data name="Select all" xml:space="preserve"><value>সব নির্বাচন করুন</value></data>
+  <data name="Select class" xml:space="preserve"><value>শ্রেণি নির্বাচন করুন</value></data>
+  <data name="Select criteria to load students" xml:space="preserve"><value>শিক্ষার্থী দেখতে শর্ত নির্বাচন করুন</value></data>
+  <data name="Select month and class" xml:space="preserve"><value>মাস ও শ্রেণি নির্বাচন করুন</value></data>
+  <data name="Select religion from the list" xml:space="preserve"><value>তালিকা থেকে ধর্ম নির্বাচন করুন</value></data>
+  <data name="Select the fields you want to include in the export:" xml:space="preserve"><value>এক্সপোর্টে যেসব ঘর রাখতে চান তা নির্বাচন করুন:</value></data>
+  <data name="Semester GPA" xml:space="preserve"><value>সেমিস্টার জিপিএ</value></data>
+  <data name="Send SMS" xml:space="preserve"><value>এসএমএস পাঠান</value></data>
+  <data name="Send SMS Notification" xml:space="preserve"><value>এসএমএস বিজ্ঞপ্তি পাঠান</value></data>
+  <data name="Send SMS updates to guardians" xml:space="preserve"><value>অভিভাবকদের এসএমএসে হালনাগাদ পাঠান</value></data>
+  <data name="Send a new code" xml:space="preserve"><value>নতুন কোড পাঠান</value></data>
+  <data name="Send code" xml:space="preserve"><value>কোড পাঠান</value></data>
+  <data name="Send request" xml:space="preserve"><value>অনুরোধ পাঠান</value></data>
+  <data name="Serial" xml:space="preserve"><value>ক্রমিক</value></data>
+  <data name="Serial Number" xml:space="preserve"><value>ক্রমিক নম্বর</value></data>
+  <data name="Service Charge" xml:space="preserve"><value>সার্ভিস চার্জ</value></data>
+  <data name="Session" xml:space="preserve"><value>সেশন</value></data>
+  <data name="Session :" xml:space="preserve"><value>সেশন :</value></data>
+  <data name="Session Name" xml:space="preserve"><value>সেশনের নাম</value></data>
+  <data name="Session summary" xml:space="preserve"><value>সেশনের সারাংশ</value></data>
+  <data name="Set Optional Subject" xml:space="preserve"><value>ঐচ্ছিক বিষয় নির্ধারণ করুন</value></data>
+  <data name="Set Password" xml:space="preserve"><value>পাসওয়ার্ড নির্ধারণ করুন</value></data>
+  <data name="Set Up Institute Profile" xml:space="preserve"><value>প্রতিষ্ঠানের প্রোফাইল তৈরি করুন</value></data>
+  <data name="Set User Password" xml:space="preserve"><value>ব্যবহারকারীর পাসওয়ার্ড নির্ধারণ করুন</value></data>
+  <data name="Set a new password" xml:space="preserve"><value>নতুন পাসওয়ার্ড দিন</value></data>
+  <data name="Setting" xml:space="preserve"><value>সেটিং</value></data>
+  <data name="Setting Panel" xml:space="preserve"><value>সেটিং প্যানেল</value></data>
+  <data name="Settings" xml:space="preserve"><value>সেটিংস</value></data>
+  <data name="Setup" xml:space="preserve"><value>সেটআপ</value></data>
+  <data name="Setup Report" xml:space="preserve"><value>সেটআপ রিপোর্ট</value></data>
+  <data name="Short Name" xml:space="preserve"><value>সংক্ষিপ্ত নাম</value></data>
+  <data name="Short summary (shown on the notice board)" xml:space="preserve"><value>সংক্ষিপ্ত সারাংশ (নোটিশ বোর্ডে দেখানো হয়)</value></data>
+  <data name="Short summary of the request" xml:space="preserve"><value>অনুরোধের সংক্ষিপ্ত সারাংশ</value></data>
+  <data name="ShortName" xml:space="preserve"><value>সংক্ষিপ্ত নাম</value></data>
+  <data name="Show" xml:space="preserve"><value>দেখান</value></data>
+  <data name="Show &quot;Closing soon&quot; this many days before the deadline" xml:space="preserve"><value>শেষ তারিখের এত দিন আগে থেকে "শীঘ্রই বন্ধ হবে" দেখান</value></data>
+  <data name="Show Email Notifications" xml:space="preserve"><value>ইমেইল বিজ্ঞপ্তি দেখান</value></data>
+  <data name="Show Notifications" xml:space="preserve"><value>বিজ্ঞপ্তি দেখান</value></data>
+  <data name="Show Online Status" xml:space="preserve"><value>অনলাইন অবস্থা দেখান</value></data>
+  <data name="Show Result" xml:space="preserve"><value>ফলাফল দেখুন</value></data>
+  <data name="Show Task Notifications" xml:space="preserve"><value>কাজের বিজ্ঞপ্তি দেখান</value></data>
+  <data name="Show password" xml:space="preserve"><value>পাসওয়ার্ড দেখান</value></data>
+  <data name="Shown on the notice, landing page, user manual and application screens. Leave a field empty to hide it - nothing is shown in its place." xml:space="preserve"><value>নোটিশ, প্রথম পাতা, ব্যবহার নির্দেশিকা ও আবেদনের পাতায় দেখানো হয়। কোনো ঘর লুকাতে খালি রাখুন - সেখানে কিছু দেখানো হবে না।</value></data>
+  <data name="Sidebar Color" xml:space="preserve"><value>সাইডবারের রং</value></data>
+  <data name="Sidebar Position" xml:space="preserve"><value>সাইডবারের অবস্থান</value></data>
+  <data name="Sidebar Style" xml:space="preserve"><value>সাইডবারের ধরন</value></data>
+  <data name="Sign in" xml:space="preserve"><value>সাইন ইন</value></data>
+  <data name="Sign in as different user" xml:space="preserve"><value>অন্য ব্যবহারকারী হিসেবে সাইন ইন করুন</value></data>
+  <data name="Sign out" xml:space="preserve"><value>সাইন আউট</value></data>
+  <data name="Signatory" xml:space="preserve"><value>স্বাক্ষরকারী</value></data>
+  <data name="Signatory (shown on the printed certificate):" xml:space="preserve"><value>স্বাক্ষরকারী (প্রিন্ট করা সনদে দেখানো হবে):</value></data>
+  <data name="Signatory Name" xml:space="preserve"><value>স্বাক্ষরকারীর নাম</value></data>
+  <data name="Single Payment" xml:space="preserve"><value>একক পেমেন্ট</value></data>
+  <data name="Single day" xml:space="preserve"><value>এক দিন</value></data>
+  <data name="Size (bytes)" xml:space="preserve"><value>আকার (বাইট)</value></data>
+  <data name="Slider" xml:space="preserve"><value>স্লাইডার</value></data>
+  <data name="Slogan" xml:space="preserve"><value>স্লোগান</value></data>
+  <data name="Solved" xml:space="preserve"><value>সমাধান হয়েছে</value></data>
+  <data name="SortingOrder" xml:space="preserve"><value>ক্রম</value></data>
+  <data name="Staff" xml:space="preserve"><value>কর্মী</value></data>
+  <data name="Staff Management" xml:space="preserve"><value>কর্মী ব্যবস্থাপনা</value></data>
+  <data name="Staff allocation to courses" xml:space="preserve"><value>কোর্সে কর্মী বরাদ্দ</value></data>
+  <data name="Start Date" xml:space="preserve"><value>শুরুর তারিখ</value></data>
+  <data name="Start review" xml:space="preserve"><value>পর্যালোচনা শুরু করুন</value></data>
+  <data name="Start review for selected" xml:space="preserve"><value>নির্বাচিতগুলোর পর্যালোচনা শুরু করুন</value></data>
+  <data name="StartDate" xml:space="preserve"><value>শুরুর তারিখ</value></data>
+  <data name="Status" xml:space="preserve"><value>অবস্থা</value></data>
+  <data name="Status :" xml:space="preserve"><value>অবস্থা :</value></data>
+  <data name="Status Filter" xml:space="preserve"><value>অবস্থার ফিল্টার</value></data>
+  <data name="Status:" xml:space="preserve"><value>অবস্থা:</value></data>
+  <data name="Stock" xml:space="preserve"><value>মজুদ</value></data>
+  <data name="Stop accepting applications" xml:space="preserve"><value>আবেদন গ্রহণ বন্ধ করুন</value></data>
+  <data name="Stops" xml:space="preserve"><value>স্টপেজ</value></data>
+  <data name="Stored File" xml:space="preserve"><value>সংরক্ষিত ফাইল</value></data>
+  <data name="Stu. Custom Reports" xml:space="preserve"><value>শিক্ষার্থীর কাস্টম রিপোর্ট</value></data>
+  <data name="Student" xml:space="preserve"><value>শিক্ষার্থী</value></data>
+  <data name="Student (" xml:space="preserve"><value>শিক্ষার্থী (</value></data>
+  <data name="Student Active/Inactive" xml:space="preserve"><value>শিক্ষার্থী সক্রিয়/নিষ্ক্রিয়</value></data>
+  <data name="Student Attendance" xml:space="preserve"><value>শিক্ষার্থীর হাজিরা</value></data>
+  <data name="Student Fee Allocation" xml:space="preserve"><value>শিক্ষার্থীর ফি বরাদ্দ</value></data>
+  <data name="Student Fee Head" xml:space="preserve"><value>শিক্ষার্থীর ফি খাত</value></data>
+  <data name="Student Fee Head Delete" xml:space="preserve"><value>শিক্ষার্থীর ফি খাত মুছুন</value></data>
+  <data name="Student Fee Head Details" xml:space="preserve"><value>শিক্ষার্থীর ফি খাতের বিস্তারিত</value></data>
+  <data name="Student Fee Head Edit" xml:space="preserve"><value>শিক্ষার্থীর ফি খাত সম্পাদনা</value></data>
+  <data name="Student Fees" xml:space="preserve"><value>শিক্ষার্থীর ফি</value></data>
+  <data name="Student Financials" xml:space="preserve"><value>শিক্ষার্থীর আর্থিক তথ্য</value></data>
+  <data name="Student ID" xml:space="preserve"><value>শিক্ষার্থী আইডি</value></data>
+  <data name="Student ID Cards" xml:space="preserve"><value>শিক্ষার্থীর আইডি কার্ড</value></data>
+  <data name="Student ID:" xml:space="preserve"><value>শিক্ষার্থী আইডি:</value></data>
+  <data name="Student Image" xml:space="preserve"><value>শিক্ষার্থীর ছবি</value></data>
+  <data name="Student List" xml:space="preserve"><value>শিক্ষার্থীর তালিকা</value></data>
+  <data name="Student Management" xml:space="preserve"><value>শিক্ষার্থী ব্যবস্থাপনা</value></data>
+  <data name="Student Name" xml:space="preserve"><value>শিক্ষার্থীর নাম</value></data>
+  <data name="Student Name (Bangla)" xml:space="preserve"><value>শিক্ষার্থীর নাম (বাংলা)</value></data>
+  <data name="Student Name (বাংলা)" xml:space="preserve"><value>শিক্ষার্থীর নাম (বাংলা)</value></data>
+  <data name="Student Name field is required" xml:space="preserve"><value>শিক্ষার্থীর নাম আবশ্যক</value></data>
+  <data name="Student Name(Bangla)" xml:space="preserve"><value>শিক্ষার্থীর নাম (বাংলা)</value></data>
+  <data name="Student Name*" xml:space="preserve"><value>শিক্ষার্থীর নাম*</value></data>
+  <data name="Student Payment" xml:space="preserve"><value>শিক্ষার্থীর পেমেন্ট</value></data>
+  <data name="Student Payment Type List" xml:space="preserve"><value>শিক্ষার্থীর পেমেন্টের ধরনের তালিকা</value></data>
+  <data name="Student Payments Details" xml:space="preserve"><value>শিক্ষার্থীর পেমেন্টের বিস্তারিত</value></data>
+  <data name="Student Phone" xml:space="preserve"><value>শিক্ষার্থীর ফোন</value></data>
+  <data name="Student Registration" xml:space="preserve"><value>শিক্ষার্থী নিবন্ধন</value></data>
+  <data name="Student Slider" xml:space="preserve"><value>শিক্ষার্থী স্লাইডার</value></data>
+  <data name="Student Type" xml:space="preserve"><value>শিক্ষার্থীর ধরন</value></data>
+  <data name="Student Wise SMS Service" xml:space="preserve"><value>শিক্ষার্থীভিত্তিক এসএমএস সেবা</value></data>
+  <data name="Student financial details" xml:space="preserve"><value>শিক্ষার্থীর আর্থিক বিবরণ</value></data>
+  <data name="Student name" xml:space="preserve"><value>শিক্ষার্থীর নাম</value></data>
+  <data name="Student status" xml:space="preserve"><value>শিক্ষার্থীর অবস্থা</value></data>
+  <data name="Student's name (English)" xml:space="preserve"><value>শিক্ষার্থীর নাম (ইংরেজি)</value></data>
+  <data name="Student(Single) Payment Report Info" xml:space="preserve"><value>শিক্ষার্থীর (একক) পেমেন্ট রিপোর্টের তথ্য</value></data>
+  <data name="Student-Wise Results" xml:space="preserve"><value>শিক্ষার্থীভিত্তিক ফলাফল</value></data>
+  <data name="Student-wise SMS Service" xml:space="preserve"><value>শিক্ষার্থীভিত্তিক এসএমএস সেবা</value></data>
+  <data name="StudentFeeHead" xml:space="preserve"><value>শিক্ষার্থীর ফি খাত</value></data>
+  <data name="StudentPayment" xml:space="preserve"><value>শিক্ষার্থীর পেমেন্ট</value></data>
+  <data name="StudentPaymentDetails" xml:space="preserve"><value>শিক্ষার্থীর পেমেন্টের বিস্তারিত</value></data>
+  <data name="StudentPaymentId" xml:space="preserve"><value>শিক্ষার্থীর পেমেন্ট</value></data>
+  <data name="Students" xml:space="preserve"><value>শিক্ষার্থী</value></data>
+  <data name="Students (Boys)" xml:space="preserve"><value>শিক্ষার্থী (ছাত্র)</value></data>
+  <data name="Students (Girls)" xml:space="preserve"><value>শিক্ষার্থী (ছাত্রী)</value></data>
+  <data name="Students Information" xml:space="preserve"><value>শিক্ষার্থীদের তথ্য</value></data>
+  <data name="Students List" xml:space="preserve"><value>শিক্ষার্থীদের তালিকা</value></data>
+  <data name="Students Only" xml:space="preserve"><value>শুধু শিক্ষার্থী</value></data>
+  <data name="Students Payments" xml:space="preserve"><value>শিক্ষার্থীদের পেমেন্ট</value></data>
+  <data name="Sub Module" xml:space="preserve"><value>সাব-মডিউল</value></data>
+  <data name="Sub Module Name" xml:space="preserve"><value>সাব-মডিউলের নাম</value></data>
+  <data name="Sub Modules" xml:space="preserve"><value>সাব-মডিউলসমূহ</value></data>
+  <data name="Sub-Module" xml:space="preserve"><value>সাব-মডিউল</value></data>
+  <data name="Sub-Modules" xml:space="preserve"><value>সাব-মডিউলসমূহ</value></data>
+  <data name="Subject" xml:space="preserve"><value>বিষয়</value></data>
+  <data name="Subject Code" xml:space="preserve"><value>বিষয় কোড</value></data>
+  <data name="Subject Enrollment" xml:space="preserve"><value>বিষয় তালিকাভুক্তি</value></data>
+  <data name="Subject For" xml:space="preserve"><value>বিষয় যার জন্য</value></data>
+  <data name="Subject Information" xml:space="preserve"><value>বিষয়ের তথ্য</value></data>
+  <data name="Subject Name" xml:space="preserve"><value>বিষয়ের নাম</value></data>
+  <data name="Subject Type" xml:space="preserve"><value>বিষয়ের ধরন</value></data>
+  <data name="Subject Wise Result" xml:space="preserve"><value>বিষয়ভিত্তিক ফলাফল</value></data>
+  <data name="Subject-Wise Result" xml:space="preserve"><value>বিষয়ভিত্তিক ফলাফল</value></data>
+  <data name="Subject-wise Result" xml:space="preserve"><value>বিষয়ভিত্তিক ফলাফল</value></data>
+  <data name="Subject-wise Result / Mark sheet" xml:space="preserve"><value>বিষয়ভিত্তিক ফলাফল / মার্কশিট</value></data>
+  <data name="Subject-wise Results" xml:space="preserve"><value>বিষয়ভিত্তিক ফলাফল</value></data>
+  <data name="Subject-wise progress" xml:space="preserve"><value>বিষয়ভিত্তিক অগ্রগতি</value></data>
+  <data name="Subjects" xml:space="preserve"><value>বিষয়সমূহ</value></data>
+  <data name="Submit" xml:space="preserve"><value>জমা দিন</value></data>
+  <data name="Submit All Marks" xml:space="preserve"><value>সব নম্বর জমা দিন</value></data>
+  <data name="Submit Payment" xml:space="preserve"><value>পেমেন্ট জমা দিন</value></data>
+  <data name="Submit payment details" xml:space="preserve"><value>পেমেন্টের তথ্য জমা দিন</value></data>
+  <data name="Submitted" xml:space="preserve"><value>জমা দেওয়া হয়েছে</value></data>
+  <data name="Submitted:" xml:space="preserve"><value>জমা:</value></data>
+  <data name="Subtitle" xml:space="preserve"><value>উপশিরোনাম</value></data>
+  <data name="Suggested: next free roll." xml:space="preserve"><value>প্রস্তাবিত: পরবর্তী খালি রোল।</value></data>
+  <data name="Summary SMS Service" xml:space="preserve"><value>সারাংশ এসএমএস সেবা</value></data>
+  <data name="Sun-Thu, 9 am - 4 pm" xml:space="preserve"><value>রবি-বৃহস্পতি, সকাল ৯টা - বিকাল ৪টা</value></data>
+  <data name="SuperAdmin" xml:space="preserve"><value>সুপার অ্যাডমিন</value></data>
+  <data name="Support hours" xml:space="preserve"><value>সহায়তার সময়</value></data>
+  <data name="Support message" xml:space="preserve"><value>সহায়তা বার্তা</value></data>
+  <data name="Switch to Separate View" xml:space="preserve"><value>আলাদা দৃশ্যে যান</value></data>
+  <data name="Sync Users" xml:space="preserve"><value>ব্যবহারকারী সিঙ্ক করুন</value></data>
+  <data name="System Note" xml:space="preserve"><value>সিস্টেম নোট</value></data>
+  <data name="TO CSV" xml:space="preserve"><value>CSV-তে</value></data>
+  <data name="TO PDF" xml:space="preserve"><value>পিডিএফ-এ</value></data>
+  <data name="Take payment" xml:space="preserve"><value>পেমেন্ট নিন</value></data>
+  <data name="Taken" xml:space="preserve"><value>নেওয়া হয়েছে</value></data>
+  <data name="Taken / enrolled" xml:space="preserve"><value>নেওয়া / তালিকাভুক্ত</value></data>
+  <data name="TargetUrl" xml:space="preserve"><value>লিংক</value></data>
+  <data name="Teacher" xml:space="preserve"><value>শিক্ষক</value></data>
+  <data name="Technical details" xml:space="preserve"><value>কারিগরি বিবরণ</value></data>
+  <data name="Template" xml:space="preserve"><value>টেমপ্লেট</value></data>
+  <data name="Test Connection" xml:space="preserve"><value>সংযোগ পরীক্ষা করুন</value></data>
+  <data name="Test mobile number" xml:space="preserve"><value>পরীক্ষার মোবাইল নম্বর</value></data>
+  <data name="Testimonials" xml:space="preserve"><value>প্রশংসাপত্র</value></data>
+  <data name="Text" xml:space="preserve"><value>লেখা</value></data>
+  <data name="The 17-digit number on the online birth registration certificate." xml:space="preserve"><value>অনলাইন জন্ম নিবন্ধন সনদের ১৭ অঙ্কের নম্বর।</value></data>
+  <data name="The code has 6 digits." xml:space="preserve"><value>কোডটি ৬ অঙ্কের।</value></data>
+  <data name="The device uploads to" xml:space="preserve"><value>ডিভাইস তথ্য পাঠায়:</value></data>
+  <data name="The field must be a number." xml:space="preserve"><value>ঘরটিতে একটি সংখ্যা দিতে হবে।</value></data>
+  <data name="The field {0} must be a number." xml:space="preserve"><value>{0} ঘরে একটি সংখ্যা দিতে হবে।</value></data>
+  <data name="The field {0} must be a string or array type with a maximum length of '{1}'." xml:space="preserve"><value>{0} সর্বোচ্চ '{1}' অক্ষরের হতে পারবে।</value></data>
+  <data name="The field {0} must be a string or array type with a minimum length of '{1}'." xml:space="preserve"><value>{0} অন্তত '{1}' অক্ষরের হতে হবে।</value></data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>{0} সর্বোচ্চ {1} অক্ষরের হতে পারবে।</value></data>
+  <data name="The field {0} must be a string with a minimum length of {2} and a maximum length of {1}." xml:space="preserve"><value>{0} অন্তত {2} এবং সর্বোচ্চ {1} অক্ষরের হতে হবে।</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>{0} অবশ্যই {1} থেকে {2}-এর মধ্যে হতে হবে।</value></data>
+  <data name="The field {0} must match the regular expression '{1}'." xml:space="preserve"><value>{0} সঠিক ফরম্যাটে নেই।</value></data>
+  <data name="The file could not be processed:" xml:space="preserve"><value>ফাইলটি প্রক্রিয়া করা যায়নি:</value></data>
+  <data name="The holder must carry this card at all times within the campus." xml:space="preserve"><value>ক্যাম্পাসে সবসময় কার্ডটি সাথে রাখতে হবে।</value></data>
+  <data name="The password must be at least 5 characters." xml:space="preserve"><value>পাসওয়ার্ড অন্তত ৫ অক্ষরের হতে হবে।</value></data>
+  <data name="The password must be at least 6 characters." xml:space="preserve"><value>পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।</value></data>
+  <data name="The roll must be between 1 and 999." xml:space="preserve"><value>রোল ১ থেকে ৯৯৯-এর মধ্যে হতে হবে।</value></data>
+  <data name="The school confirms the admission and sends the student ID." xml:space="preserve"><value>প্রতিষ্ঠান ভর্তি নিশ্চিত করে শিক্ষার্থী আইডি পাঠাবে।</value></data>
+  <data name="The student's photo is always required and does not need to be listed here." xml:space="preserve"><value>শিক্ষার্থীর ছবি সবসময় আবশ্যক, এখানে উল্লেখ করার দরকার নেই।</value></data>
+  <data name="The supplied value is invalid for {0}." xml:space="preserve"><value>{0}-এর জন্য দেওয়া মানটি সঠিক নয়।</value></data>
+  <data name="The supplied value is invalid." xml:space="preserve"><value>দেওয়া মানটি সঠিক নয়।</value></data>
+  <data name="The two passwords do not match." xml:space="preserve"><value>দুটি পাসওয়ার্ড মিলছে না।</value></data>
+  <data name="The user's old password stops working as soon as you save. Tell them the new password in person or by phone." xml:space="preserve"><value>সংরক্ষণ করা মাত্র ব্যবহারকারীর পুরোনো পাসওয়ার্ড কাজ করবে না। নতুন পাসওয়ার্ডটি সরাসরি বা ফোনে জানিয়ে দিন।</value></data>
+  <data name="The value '{0}' is invalid." xml:space="preserve"><value>'{0}' মানটি সঠিক নয়।</value></data>
+  <data name="The value '{0}' is not valid for {1}." xml:space="preserve"><value>'{0}' মানটি {1}-এর জন্য সঠিক নয়।</value></data>
+  <data name="The value '{0}' is not valid." xml:space="preserve"><value>'{0}' মানটি সঠিক নয়।</value></data>
+  <data name="The value must be Greater than 0 and Smaller than 100" xml:space="preserve"><value>মানটি ০-এর বেশি এবং ১০০-এর কম হতে হবে</value></data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve"><value>{0} সঠিক ইমেইল ঠিকানা নয়।</value></data>
+  <data name="The {0} field is not a valid fully-qualified http, https, or ftp URL." xml:space="preserve"><value>{0} সঠিক http, https বা ftp ঠিকানা নয়।</value></data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve"><value>{0} সঠিক ফোন নম্বর নয়।</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>{0} আবশ্যক।</value></data>
+  <data name="There are no admission notices at the moment. Please check again later." xml:space="preserve"><value>এই মুহূর্তে ভর্তির কোনো নোটিশ নেই। পরে আবার দেখুন।</value></data>
+  <data name="There has no any formation available" xml:space="preserve"><value>কোনো গঠন পাওয়া যায়নি</value></data>
+  <data name="There have no any chapter created yet!" xml:space="preserve"><value>এখনো কোনো অধ্যায় তৈরি করা হয়নি!</value></data>
+  <data name="There is no exam created in this group!" xml:space="preserve"><value>এই গ্রুপে কোনো পরীক্ষা তৈরি করা হয়নি!</value></data>
+  <data name="These columns were not recognised and will be ignored:" xml:space="preserve"><value>এই কলামগুলো চেনা যায়নি, বাদ দেওয়া হবে:</value></data>
+  <data name="This account is not linked to an employee record." xml:space="preserve"><value>এই অ্যাকাউন্টটি কোনো কর্মীর রেকর্ডের সাথে যুক্ত নয়।</value></data>
+  <data name="This card is the property of the institute and is non-transferable." xml:space="preserve"><value>এই কার্ডটি প্রতিষ্ঠানের সম্পত্তি এবং হস্তান্তরযোগ্য নয়।</value></data>
+  <data name="This month" xml:space="preserve"><value>এই মাস</value></data>
+  <data name="This portion is under construction" xml:space="preserve"><value>এই অংশটি নির্মাণাধীন</value></data>
+  <data name="This receipt confirms payment only. Admission is confirmed when the school completes enrolment." xml:space="preserve"><value>এই রসিদ শুধু পরিশোধ নিশ্চিত করে। প্রতিষ্ঠান তালিকাভুক্তি সম্পন্ন করলে ভর্তি নিশ্চিত হবে।</value></data>
+  <data name="This sign-in is for parents and guardians applying for admission. School staff and students use the main EIMS login." xml:space="preserve"><value>এই সাইন ইন ভর্তির আবেদনকারী অভিভাবকদের জন্য। প্রতিষ্ঠানের কর্মী ও শিক্ষার্থীরা মূল EIMS লগইন ব্যবহার করবেন।</value></data>
+  <data name="This student's result appears here once an exam is processed and published." xml:space="preserve"><value>পরীক্ষার ফলাফল প্রস্তুত ও প্রকাশিত হলে এই শিক্ষার্থীর ফলাফল এখানে দেখা যাবে।</value></data>
+  <data name="Ticket" xml:space="preserve"><value>টিকেট</value></data>
+  <data name="Ticket Desk" xml:space="preserve"><value>টিকেট ডেস্ক</value></data>
+  <data name="Tickets" xml:space="preserve"><value>টিকেটসমূহ</value></data>
+  <data name="Time" xml:space="preserve"><value>সময়</value></data>
+  <data name="Time Schedule" xml:space="preserve"><value>সময়সূচি</value></data>
+  <data name="Time in a year" xml:space="preserve"><value>বছরে কতবার</value></data>
+  <data name="Times in a Year" xml:space="preserve"><value>বছরে কতবার</value></data>
+  <data name="Tip: choose a fee head for each class so verified admission fees are posted to the student's fee ledger at enrolment." xml:space="preserve"><value>পরামর্শ: প্রতিটি শ্রেণির জন্য একটি ফি খাত নির্বাচন করুন, যাতে যাচাইকৃত ভর্তি ফি তালিকাভুক্তির সময় শিক্ষার্থীর ফি খতিয়ানে যোগ হয়।</value></data>
+  <data name="Tips" xml:space="preserve"><value>পরামর্শ</value></data>
+  <data name="Title" xml:space="preserve"><value>শিরোনাম</value></data>
+  <data name="Title Icon" xml:space="preserve"><value>শিরোনামের আইকন</value></data>
+  <data name="Title or description" xml:space="preserve"><value>শিরোনাম বা বিবরণ</value></data>
+  <data name="Tk" xml:space="preserve"><value>টাকা</value></data>
+  <data name="To" xml:space="preserve"><value>পর্যন্ত</value></data>
+  <data name="To update user role go to" xml:space="preserve"><value>ব্যবহারকারীর রোল হালনাগাদ করতে যান</value></data>
+  <data name="Today" xml:space="preserve"><value>আজ</value></data>
+  <data name="Today's Absent Students" xml:space="preserve"><value>আজকের অনুপস্থিত শিক্ষার্থী</value></data>
+  <data name="Today's Collection" xml:space="preserve"><value>আজকের আদায়</value></data>
+  <data name="Today's Collection by Class" xml:space="preserve"><value>শ্রেণিভিত্তিক আজকের আদায়</value></data>
+  <data name="Toggle" xml:space="preserve"><value>পরিবর্তন</value></data>
+  <data name="Token SMS" xml:space="preserve"><value>টোকেন এসএমএস</value></data>
+  <data name="Top" xml:space="preserve"><value>উপরে</value></data>
+  <data name="Total" xml:space="preserve"><value>মোট</value></data>
+  <data name="Total (Auto-calc)" xml:space="preserve"><value>মোট (স্বয়ংক্রিয় হিসাব)</value></data>
+  <data name="Total Attended" xml:space="preserve"><value>মোট উপস্থিত</value></data>
+  <data name="Total Balance" xml:space="preserve"><value>মোট ব্যালান্স</value></data>
+  <data name="Total Charecter:" xml:space="preserve"><value>মোট অক্ষর:</value></data>
+  <data name="Total Days" xml:space="preserve"><value>মোট দিন</value></data>
+  <data name="Total Due" xml:space="preserve"><value>মোট বকেয়া</value></data>
+  <data name="Total Employees" xml:space="preserve"><value>মোট কর্মী</value></data>
+  <data name="Total Exams" xml:space="preserve"><value>মোট পরীক্ষা</value></data>
+  <data name="Total Fail" xml:space="preserve"><value>মোট অকৃতকার্য</value></data>
+  <data name="Total Marks" xml:space="preserve"><value>মোট নম্বর</value></data>
+  <data name="Total Paid" xml:space="preserve"><value>মোট পরিশোধিত</value></data>
+  <data name="Total Payable" xml:space="preserve"><value>মোট প্রদেয়</value></data>
+  <data name="Total SMS" xml:space="preserve"><value>মোট এসএমএস</value></data>
+  <data name="Total Sections" xml:space="preserve"><value>মোট শাখা</value></data>
+  <data name="Total Students" xml:space="preserve"><value>মোট শিক্ষার্থী</value></data>
+  <data name="Total User" xml:space="preserve"><value>মোট ব্যবহারকারী</value></data>
+  <data name="Total days" xml:space="preserve"><value>মোট দিন</value></data>
+  <data name="Total due" xml:space="preserve"><value>মোট বকেয়া</value></data>
+  <data name="Total paid" xml:space="preserve"><value>মোট পরিশোধিত</value></data>
+  <data name="Total payable" xml:space="preserve"><value>মোট প্রদেয়</value></data>
+  <data name="Track application" xml:space="preserve"><value>আবেদনের অবস্থা দেখুন</value></data>
+  <data name="Track your application. If it is approved, pay the admission fee as instructed." xml:space="preserve"><value>আবেদনের অবস্থা দেখুন। অনুমোদিত হলে নির্দেশনা অনুযায়ী ভর্তি ফি পরিশোধ করুন।</value></data>
+  <data name="Transaction / reference" xml:space="preserve"><value>লেনদেন / রেফারেন্স</value></data>
+  <data name="Transaction / reference no. / ট্রানজেকশন নম্বর" xml:space="preserve"><value>ট্রানজেকশন নম্বর</value></data>
+  <data name="Transfer Certificates" xml:space="preserve"><value>ছাড়পত্র</value></data>
+  <data name="Transfers" xml:space="preserve"><value>বদলি</value></data>
+  <data name="Transport" xml:space="preserve"><value>পরিবহন</value></data>
+  <data name="Trial Balance" xml:space="preserve"><value>রেওয়ামিল</value></data>
+  <data name="Type" xml:space="preserve"><value>ধরন</value></data>
+  <data name="Type Name" xml:space="preserve"><value>ধরনের নাম</value></data>
+  <data name="Type of Holiday" xml:space="preserve"><value>ছুটির ধরন</value></data>
+  <data name="Type the new password again." xml:space="preserve"><value>নতুন পাসওয়ার্ডটি আবার লিখুন।</value></data>
+  <data name="Type the password again." xml:space="preserve"><value>পাসওয়ার্ডটি আবার লিখুন।</value></data>
+  <data name="Type:" xml:space="preserve"><value>ধরন:</value></data>
+  <data name="Types" xml:space="preserve"><value>ধরনসমূহ</value></data>
+  <data name="Types of Designation" xml:space="preserve"><value>পদবির ধরনসমূহ</value></data>
+  <data name="Under review" xml:space="preserve"><value>পর্যালোচনাধীন</value></data>
+  <data name="Unexpected Error." xml:space="preserve"><value>অপ্রত্যাশিত ত্রুটি।</value></data>
+  <data name="Unique ID" xml:space="preserve"><value>অনন্য আইডি</value></data>
+  <data name="Unique ID :" xml:space="preserve"><value>অনন্য আইডি :</value></data>
+  <data name="Unique Id" xml:space="preserve"><value>অনন্য আইডি</value></data>
+  <data name="Unpublish" xml:space="preserve"><value>প্রকাশ বন্ধ করুন</value></data>
+  <data name="Up to this month" xml:space="preserve"><value>এই মাস পর্যন্ত</value></data>
+  <data name="Upadila" xml:space="preserve"><value>উপজেলা</value></data>
+  <data name="Upazila" xml:space="preserve"><value>উপজেলা</value></data>
+  <data name="Upazila / thana" xml:space="preserve"><value>উপজেলা / থানা</value></data>
+  <data name="Upazila Name" xml:space="preserve"><value>উপজেলার নাম</value></data>
+  <data name="Upazila/Police Station" xml:space="preserve"><value>উপজেলা/থানা</value></data>
+  <data name="Upazila/Police Station*" xml:space="preserve"><value>উপজেলা/থানা*</value></data>
+  <data name="Upcoming Installments" xml:space="preserve"><value>আসন্ন কিস্তি</value></data>
+  <data name="Update" xml:space="preserve"><value>হালনাগাদ করুন</value></data>
+  <data name="Update By" xml:space="preserve"><value>হালনাগাদ করেছেন</value></data>
+  <data name="Update Configure Parameter" xml:space="preserve"><value>প্যারামিটার কনফিগার হালনাগাদ</value></data>
+  <data name="Update General Information" xml:space="preserve"><value>সাধারণ তথ্য হালনাগাদ</value></data>
+  <data name="Update Grading List" xml:space="preserve"><value>গ্রেডিং তালিকা হালনাগাদ</value></data>
+  <data name="Update Status" xml:space="preserve"><value>অবস্থা হালনাগাদ</value></data>
+  <data name="Update User" xml:space="preserve"><value>ব্যবহারকারী হালনাগাদ</value></data>
+  <data name="Updated At" xml:space="preserve"><value>হালনাগাদের সময়</value></data>
+  <data name="Updated By" xml:space="preserve"><value>হালনাগাদ করেছেন</value></data>
+  <data name="Updated by" xml:space="preserve"><value>হালনাগাদ করেছেন</value></data>
+  <data name="Upload New" xml:space="preserve"><value>নতুন আপলোড</value></data>
+  <data name="Upload a clear scan or phone photo of each document. Your other answers are kept if an upload fails - just try again." xml:space="preserve"><value>প্রতিটি কাগজের স্পষ্ট স্ক্যান বা ফোনে তোলা ছবি আপলোড করুন। আপলোড ব্যর্থ হলেও অন্যান্য তথ্য থেকে যাবে - আবার চেষ্টা করুন।</value></data>
+  <data name="Upload a roster file" xml:space="preserve"><value>তালিকার ফাইল আপলোড করুন</value></data>
+  <data name="Upload the student's photo and the documents listed below." xml:space="preserve"><value>শিক্ষার্থীর ছবি ও নিচে উল্লেখিত কাগজপত্র আপলোড করুন।</value></data>
+  <data name="Uploads are accepted only for this exact serial." xml:space="preserve"><value>শুধু এই সিরিয়ালের আপলোড গ্রহণ করা হয়।</value></data>
+  <data name="Upper limit for any single upload." xml:space="preserve"><value>একটি আপলোডের সর্বোচ্চ সীমা।</value></data>
+  <data name="Usage" xml:space="preserve"><value>ব্যবহার</value></data>
+  <data name="Use Push Mode" xml:space="preserve"><value>পুশ মোড ব্যবহার করুন</value></data>
+  <data name="Use this page to detail your site's privacy policy." xml:space="preserve"><value>সাইটের গোপনীয়তা নীতি জানাতে এই পাতা ব্যবহার করুন।</value></data>
+  <data name="Used by attendance: arriving after the late time counts as late." xml:space="preserve"><value>হাজিরায় ব্যবহৃত: দেরির সময়ের পরে এলে দেরি ধরা হবে।</value></data>
+  <data name="Used where space is short, such as ID cards." xml:space="preserve"><value>যেখানে জায়গা কম, যেমন আইডি কার্ডে ব্যবহৃত হয়।</value></data>
+  <data name="User" xml:space="preserve"><value>ব্যবহারকারী</value></data>
+  <data name="User :" xml:space="preserve"><value>ব্যবহারকারী :</value></data>
+  <data name="User Enrollment" xml:space="preserve"><value>ব্যবহারকারী তালিকাভুক্তি</value></data>
+  <data name="User Information" xml:space="preserve"><value>ব্যবহারকারীর তথ্য</value></data>
+  <data name="User List" xml:space="preserve"><value>ব্যবহারকারীর তালিকা</value></data>
+  <data name="User Login" xml:space="preserve"><value>ব্যবহারকারী লগইন</value></data>
+  <data name="User Name" xml:space="preserve"><value>ইউজারনেম</value></data>
+  <data name="User Profile" xml:space="preserve"><value>ব্যবহারকারীর প্রোফাইল</value></data>
+  <data name="User Registration" xml:space="preserve"><value>ব্যবহারকারী নিবন্ধন</value></data>
+  <data name="User Report" xml:space="preserve"><value>ব্যবহারকারী রিপোর্ট</value></data>
+  <data name="User Setting" xml:space="preserve"><value>ব্যবহারকারীর সেটিং</value></data>
+  <data name="User Type" xml:space="preserve"><value>ব্যবহারকারীর ধরন</value></data>
+  <data name="User name, email, phone, name, class roll or employee ID" xml:space="preserve"><value>ইউজারনেম, ইমেইল, ফোন, নাম, রোল বা কর্মী আইডি</value></data>
+  <data name="User pages" xml:space="preserve"><value>ব্যবহারকারীর পাতা</value></data>
+  <data name="UserName" xml:space="preserve"><value>ইউজারনেম</value></data>
+  <data name="UserType" xml:space="preserve"><value>ব্যবহারকারীর ধরন</value></data>
+  <data name="Username" xml:space="preserve"><value>ইউজারনেম</value></data>
+  <data name="Users" xml:space="preserve"><value>ব্যবহারকারী</value></data>
+  <data name="Users Roles" xml:space="preserve"><value>ব্যবহারকারীর রোল</value></data>
+  <data name="Users on Device" xml:space="preserve"><value>ডিভাইসে থাকা ব্যবহারকারী</value></data>
+  <data name="Value" xml:space="preserve"><value>মান</value></data>
+  <data name="Vehicles" xml:space="preserve"><value>যানবাহন</value></data>
+  <data name="Verification" xml:space="preserve"><value>যাচাই</value></data>
+  <data name="Verification code" xml:space="preserve"><value>যাচাইকরণ কোড</value></data>
+  <data name="Verified admission payments are recorded as a student payment under this head." xml:space="preserve"><value>যাচাইকৃত ভর্তি পেমেন্ট এই খাতে শিক্ষার্থীর পেমেন্ট হিসেবে লিপিবদ্ধ হয়।</value></data>
+  <data name="Verified amount:" xml:space="preserve"><value>যাচাইকৃত পরিমাণ:</value></data>
+  <data name="Verified on" xml:space="preserve"><value>যাচাইয়ের তারিখ</value></data>
+  <data name="Verified:" xml:space="preserve"><value>যাচাইকৃত:</value></data>
+  <data name="Verify" xml:space="preserve"><value>যাচাই করুন</value></data>
+  <data name="Verify Mode" xml:space="preserve"><value>যাচাইয়ের মোড</value></data>
+  <data name="Verify OTP" xml:space="preserve"><value>OTP যাচাই করুন</value></data>
+  <data name="Verify guardian mobile by SMS code" xml:space="preserve"><value>এসএমএস কোডের মাধ্যমে অভিভাবকের মোবাইল যাচাই করুন</value></data>
+  <data name="Version Info" xml:space="preserve"><value>সংস্করণের তথ্য</value></data>
+  <data name="Version:" xml:space="preserve"><value>সংস্করণ:</value></data>
+  <data name="View" xml:space="preserve"><value>দেখুন</value></data>
+  <data name="View All Employees" xml:space="preserve"><value>সব কর্মী দেখুন</value></data>
+  <data name="View All Payments" xml:space="preserve"><value>সব পেমেন্ট দেখুন</value></data>
+  <data name="View All Students" xml:space="preserve"><value>সব শিক্ষার্থী দেখুন</value></data>
+  <data name="View Exception" xml:space="preserve"><value>ব্যতিক্রম দেখুন</value></data>
+  <data name="View NID" xml:space="preserve"><value>এনআইডি দেখুন</value></data>
+  <data name="View NID card" xml:space="preserve"><value>এনআইডি কার্ড দেখুন</value></data>
+  <data name="View PDF" xml:space="preserve"><value>পিডিএফ দেখুন</value></data>
+  <data name="View current" xml:space="preserve"><value>বর্তমানটি দেখুন</value></data>
+  <data name="View proof" xml:space="preserve"><value>প্রমাণ দেখুন</value></data>
+  <data name="View status" xml:space="preserve"><value>অবস্থা দেখুন</value></data>
+  <data name="Vill / Area / Road" xml:space="preserve"><value>গ্রাম / এলাকা / রাস্তা</value></data>
+  <data name="Vill/Area" xml:space="preserve"><value>গ্রাম/এলাকা</value></data>
+  <data name="Village / area / road" xml:space="preserve"><value>গ্রাম / এলাকা / রাস্তা</value></data>
+  <data name="Vouchers" xml:space="preserve"><value>ভাউচার</value></data>
+  <data name="Waiting for verification" xml:space="preserve"><value>যাচাইয়ের অপেক্ষায়</value></data>
+  <data name="Waiting for verification:" xml:space="preserve"><value>যাচাইয়ের অপেক্ষায়:</value></data>
+  <data name="Waitlist" xml:space="preserve"><value>অপেক্ষমাণ তালিকা</value></data>
+  <data name="Waiver" xml:space="preserve"><value>মওকুফ</value></data>
+  <data name="Waiver For" xml:space="preserve"><value>যে বাবদ মওকুফ</value></data>
+  <data name="What happened, what you expected, and how to reproduce it." xml:space="preserve"><value>কী ঘটেছে, কী আশা করেছিলেন এবং কীভাবে আবার ঘটানো যায়।</value></data>
+  <data name="What must the guardian fix? (shown to them)" xml:space="preserve"><value>অভিভাবককে কী ঠিক করতে হবে? (তাঁকে দেখানো হবে)</value></data>
+  <data name="What to correct:" xml:space="preserve"><value>যা সংশোধন করতে হবে:</value></data>
+  <data name="What's new in this version" xml:space="preserve"><value>এই সংস্করণে নতুন কী</value></data>
+  <data name="WhatsApp" xml:space="preserve"><value>হোয়াটসঅ্যাপ</value></data>
+  <data name="WhatsApp number" xml:space="preserve"><value>হোয়াটসঅ্যাপ নম্বর</value></data>
+  <data name="When full" xml:space="preserve"><value>পূর্ণ হলে</value></data>
+  <data name="When seats are full" xml:space="preserve"><value>আসন পূর্ণ হলে</value></data>
+  <data name="Where/how to pay, account or merchant number, what reference to use, office hours." xml:space="preserve"><value>কোথায়/কীভাবে পরিশোধ করবেন, অ্যাকাউন্ট বা মার্চেন্ট নম্বর, কোন রেফারেন্স দেবেন, অফিসের সময়।</value></data>
+  <data name="Who can apply: age, previous class/result, documents, other conditions and exceptions." xml:space="preserve"><value>কে আবেদন করতে পারবে: বয়স, পূর্ববর্তী শ্রেণি/ফলাফল, কাগজপত্র, অন্যান্য শর্ত ও ব্যতিক্রম।</value></data>
+  <data name="Whole session" xml:space="preserve"><value>পুরো সেশন</value></data>
+  <data name="Withdraw application" xml:space="preserve"><value>আবেদন প্রত্যাহার করুন</value></data>
+  <data name="Withdraw this application" xml:space="preserve"><value>এই আবেদন প্রত্যাহার করুন</value></data>
+  <data name="Working" xml:space="preserve"><value>কর্মরত</value></data>
+  <data name="Write" xml:space="preserve"><value>লিখুন</value></data>
+  <data name="Write a suitable Grade by letter" xml:space="preserve"><value>অক্ষরে উপযুক্ত গ্রেড লিখুন</value></data>
+  <data name="Write something about the Grade point" xml:space="preserve"><value>গ্রেড পয়েন্ট সম্পর্কে কিছু লিখুন</value></data>
+  <data name="Write something about this grade" xml:space="preserve"><value>এই গ্রেড সম্পর্কে কিছু লিখুন</value></data>
+  <data name="Write your uddipok here" xml:space="preserve"><value>এখানে উদ্দীপক লিখুন</value></data>
+  <data name="Yearly Frequency" xml:space="preserve"><value>বার্ষিক পুনরাবৃত্তি</value></data>
+  <data name="You are not eligible to access this page." xml:space="preserve"><value>এই পাতায় প্রবেশের অনুমতি আপনার নেই।</value></data>
+  <data name="You are testing as another user. Actions count as them." xml:space="preserve"><value>আপনি অন্য ব্যবহারকারী হিসেবে পরীক্ষা করছেন। সব কাজ তাঁর নামে গণ্য হবে।</value></data>
+  <data name="You can apply from" xml:space="preserve"><value>আবেদন করা যাবে যে তারিখ থেকে</value></data>
+  <data name="You can go back to earlier steps without losing what you typed." xml:space="preserve"><value>লেখা তথ্য না হারিয়েই আগের ধাপে ফিরে যেতে পারবেন।</value></data>
+  <data name="You have no notifications." xml:space="preserve"><value>আপনার কোনো বিজ্ঞপ্তি নেই।</value></data>
+  <data name="You will be asked to confirm that you have read these guidelines before you submit. The version you accepted is recorded with your application." xml:space="preserve"><value>জমা দেওয়ার আগে নির্দেশিকা পড়েছেন কিনা তা নিশ্চিত করতে বলা হবে। আপনার গৃহীত সংস্করণটি আবেদনের সাথে সংরক্ষিত থাকবে।</value></data>
+  <data name="Your full name / আপনার পূর্ণ নাম" xml:space="preserve"><value>আপনার পূর্ণ নাম</value></data>
+  <data name="Your institute overview at a glance" xml:space="preserve"><value>এক নজরে আপনার প্রতিষ্ঠান</value></data>
+  <data name="Your password is reset. Please click" xml:space="preserve"><value>আপনার পাসওয়ার্ড রিসেট হয়েছে। অনুগ্রহ করে ক্লিক করুন</value></data>
+  <data name="absent" xml:space="preserve"><value>অনুপস্থিত</value></data>
+  <data name="add New" xml:space="preserve"><value>নতুন যোগ করুন</value></data>
+  <data name="admission eligibility" xml:space="preserve"><value>ভর্তির যোগ্যতা</value></data>
+  <data name="admission guidelines" xml:space="preserve"><value>ভর্তির নির্দেশিকা</value></data>
+  <data name="and" xml:space="preserve"><value>এবং</value></data>
+  <data name="and a" xml:space="preserve"><value>এবং একটি</value></data>
+  <data name="and choose a new password." xml:space="preserve"><value>এবং একটি নতুন পাসওয়ার্ড দিন।</value></data>
+  <data name="are required." xml:space="preserve"><value>আবশ্যক।</value></data>
+  <data name="attended" xml:space="preserve"><value>উপস্থিত</value></data>
+  <data name="cGPA" xml:space="preserve"><value>সিজিপিএ</value></data>
+  <data name="chat" xml:space="preserve"><value>চ্যাট</value></data>
+  <data name="class" xml:space="preserve"><value>শ্রেণি</value></data>
+  <data name="colour" xml:space="preserve"><value>রং</value></data>
+  <data name="column(s) selected" xml:space="preserve"><value>টি কলাম নির্বাচিত</value></data>
+  <data name="design" xml:space="preserve"><value>ডিজাইন</value></data>
+  <data name="e.g. 01712345678" xml:space="preserve"><value>যেমন 01712345678</value></data>
+  <data name="e.g. ADM-2027-00012" xml:space="preserve"><value>যেমন ADM-2027-00012</value></data>
+  <data name="e.g. Admission 2027 - Class 1 to 9" xml:space="preserve"><value>যেমন ভর্তি ২০২৭ - ১ম থেকে ৯ম শ্রেণি</value></data>
+  <data name="e.g. Birth registration certificate" xml:space="preserve"><value>যেমন জন্ম নিবন্ধন সনদ</value></data>
+  <data name="e.g. Class 5" xml:space="preserve"><value>যেমন ৫ম শ্রেণি</value></data>
+  <data name="e.g. For privacy, staff will confirm your application number and mobile before discussing it." xml:space="preserve"><value>যেমন গোপনীয়তার জন্য আলোচনার আগে কর্মীরা আপনার আবেদন নম্বর ও মোবাইল নিশ্চিত করবেন।</value></data>
+  <data name="e.g. GPA 5.00 / Grade A+ / 85%" xml:space="preserve"><value>যেমন জিপিএ 5.00 / গ্রেড A+ / 85%</value></data>
+  <data name="e.g. Knowledge is power" xml:space="preserve"><value>যেমন জ্ঞানই শক্তি</value></data>
+  <data name="e.g. Main Campus" xml:space="preserve"><value>যেমন প্রধান ক্যাম্পাস</value></data>
+  <data name="e.g. Monthly Exam" xml:space="preserve"><value>যেমন মাসিক পরীক্ষা</value></data>
+  <data name="e.g. Online copy with the 17-digit number clearly visible" xml:space="preserve"><value>যেমন ১৭ অঙ্কের নম্বর স্পষ্ট দেখা যায় এমন অনলাইন কপি</value></data>
+  <data name="e.g. bKash TrxID 9ABC12DEF3" xml:space="preserve"><value>যেমন বিকাশ TrxID 9ABC12DEF3</value></data>
+  <data name="e.g:1,2,3,4 or 2,4,4" xml:space="preserve"><value>যেমন: 1,2,3,4 অথবা 2,4,4</value></data>
+  <data name="edit" xml:space="preserve"><value>সম্পাদনা</value></data>
+  <data name="eligibility" xml:space="preserve"><value>যোগ্যতা</value></data>
+  <data name="gradeComments" xml:space="preserve"><value>গ্রেড মন্তব্য</value></data>
+  <data name="here" xml:space="preserve"><value>এখানে</value></data>
+  <data name="if you have an account with us, we have sent an email with the instructions to reset your password." xml:space="preserve"><value>আপনার অ্যাকাউন্ট থাকলে পাসওয়ার্ড রিসেট করার নির্দেশনাসহ একটি ইমেইল পাঠানো হয়েছে।</value></data>
+  <data name="mark of every question one by one" xml:space="preserve"><value>প্রতিটি প্রশ্নের নম্বর একে একে</value></data>
+  <data name="marks" xml:space="preserve"><value>নম্বর</value></data>
+  <data name="names, not ID numbers" xml:space="preserve"><value>নাম, আইডি নম্বর নয়</value></data>
+  <data name="no change" xml:space="preserve"><value>কোনো পরিবর্তন নেই</value></data>
+  <data name="please select Subject" xml:space="preserve"><value>বিষয় নির্বাচন করুন</value></data>
+  <data name="please select class" xml:space="preserve"><value>শ্রেণি নির্বাচন করুন</value></data>
+  <data name="required" xml:space="preserve"><value>আবশ্যক</value></data>
+  <data name="results, payments, attendance or notices" xml:space="preserve"><value>ফলাফল, পেমেন্ট, হাজিরা বা নোটিশ</value></data>
+  <data name="s for School and c for College" xml:space="preserve"><value>স্কুলের জন্য s এবং কলেজের জন্য c</value></data>
+  <data name="settings" xml:space="preserve"><value>সেটিংস</value></data>
+  <data name="sign in" xml:space="preserve"><value>সাইন ইন</value></data>
+  <data name="students)" xml:space="preserve"><value>জন শিক্ষার্থী)</value></data>
+  <data name="subject(s) in this exam." xml:space="preserve"><value>টি বিষয় এই পরীক্ষায়।</value></data>
+  <data name="to" xml:space="preserve"><value>পর্যন্ত</value></data>
+  <data name="update" xml:space="preserve"><value>হালনাগাদ করুন</value></data>
+  <data name="write here if any comment" xml:space="preserve"><value>কোনো মন্তব্য থাকলে এখানে লিখুন</value></data>
+</root>

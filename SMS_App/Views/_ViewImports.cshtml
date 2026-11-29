@@ -3,6 +3,11 @@
 @using SMS_App.ViewModels
 @using SMS.BLL.Contracts
 @using Microsoft.AspNetCore.Identity
+@using Microsoft.Extensions.Localization
+@using SMS_App.Localization
 
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @addTagHelper *, SchoolManagementSystem
+
+@* Screen text in the user's language: @L["English text"] (falls back to the English). *@
+@inject IStringLocalizer<SMS_App.SharedResource> L

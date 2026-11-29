@@ -1,0 +1,24 @@
+@* Bangla labels for the list tables (search, paging, "Showing 1 to 30 of 120"). Include it
+   right after the DataTables script; nothing is emitted in English. *@
+@if (AppLanguages.IsBangla)
+{
+    <script>
+        (function () {
+            if (!window.jQuery || !jQuery.fn.dataTable) { return; }
+            jQuery.extend(true, jQuery.fn.dataTable.defaults, {
+                language: {
+                    emptyTable: "টেবিলে কোনো তথ্য নেই",
+                    info: "মোট _TOTAL_ টির মধ্যে _START_ থেকে _END_ পর্যন্ত",
+                    infoEmpty: "কোনো তথ্য নেই",
+                    infoFiltered: "(মোট _MAX_ টি থেকে বাছাই করা)",
+                    lengthMenu: "প্রতি পাতায় _MENU_ টি",
+                    loadingRecords: "লোড হচ্ছে...",
+                    processing: "প্রক্রিয়া চলছে...",
+                    search: "খুঁজুন:",
+                    zeroRecords: "মিলে এমন কিছু পাওয়া যায়নি",
+                    paginate: { first: "প্রথম", last: "শেষ", next: "পরবর্তী", previous: "পূর্ববর্তী" }
+                }
+            });
+        })();
+    </script>
+}

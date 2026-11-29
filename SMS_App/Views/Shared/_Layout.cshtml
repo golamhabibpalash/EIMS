@@ -57,14 +57,14 @@
     }
     else
     {
-        <a asp-area="Identity" asp-page="/Account/Login">Log in</a>
+        <a asp-area="Identity" asp-page="/Account/Login">@L["Log in"]</a>
     }
 
 }
 
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@AppLanguages.Current">
     <!-- BEGIN HEAD -->
     @await Html.PartialAsync("_HeadPartial", headerVM)
     @await RenderSectionAsync("Styles", required: false)
@@ -74,7 +74,7 @@
     @if (Context.Session.GetString("ImpersonatorId") != null)
     {
         <div class="alert alert-warning text-center mb-0" role="alert" style="position:fixed;top:0;left:0;right:0;z-index:10060;">
-            <i class="fa fa-user-secret"></i> You are testing as another user. Actions count as them.
+            <i class="fa fa-user-secret"></i> @L["You are testing as another user. Actions count as them."]
             <a asp-controller="Accounts" asp-action="StopImpersonation" class="btn btn-sm btn-danger ms-2">Stop &amp; return to my account</a>
         </div>
     }
@@ -118,7 +118,7 @@
                     <ul class="nav navbar-nav navbar-left in">
                         <li>
                             <a href="#" class="menu-toggler sidebar-toggler" data-bs-toggle="collapse" data-bs-target=".sidemenu-container">
-                                <i class="icon-menu"></i>@(GlobalUI.PageTitle ?? "Dashboard")
+                                <i class="icon-menu"></i>@L.T(GlobalUI.PageTitle ?? "Dashboard")
                             </a>
                         </li>
 
@@ -126,7 +126,7 @@
                     </ul>
                     <form class="search-form-opened" action="#" method="GET">
                         <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Search..." name="query">
+                            <input type="text" class="form-control" placeholder="@L["Search..."]" name="query">
                             <span class="input-group-btn">
                                 <a href="javascript:;" class="btn submit">
                                     <i class="icon-magnifier"></i>
@@ -144,26 +144,9 @@
                         <ul class="nav navbar-nav pull-right">
                             <li class="hidden-320"><a class="fullscreen-btn"><i data-feather="maximize"></i></a></li>
                             <!-- start language menu -->
-                            @* <li class="dropdown language-switch">
-                                    <a class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <img src="~/lib/Theme/smart/assets/img/flags/gb.png" class="position-left" alt="">
-                                        English
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        <li>
-                                            <a class="german"><img src="~/lib/Theme/smart/assets/img/flags/de.png" alt="">
-                                                German</a>
-                                        </li>
-                                        <li>
-                                            <a class="french"><img src="~/lib/Theme/smart/assets/img/flags/fr.png" alt="">
-                                                French</a>
-                                        </li>
-                                        <li>
-                                            <a class="english"><img src="~/lib/Theme/smart/assets/img/flags/gb.png" alt="">
-                                                English</a>
-                                        </li>
-                                    </ul>
-                                </li> *@
+                            <li class="language-switch-item">
+                                <partial name="_LanguageSwitcher" view-data='@(new ViewDataDictionary(ViewData) { { "LanguageSwitcherClass", "btn btn-link language-switch-btn" } })' />
+                            </li>
                             <!-- end language menu -->
                             <!-- start notification dropdown -->
                             <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
@@ -174,20 +157,20 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="external d-flex justify-content-between align-items-center">
-                                        <h3 class="mb-0"><span class="bold">Notifications</span>
+                                        <h3 class="mb-0"><span class="bold">@L["Notifications"]</span>
                                             <span class="notification-label purple-bgcolor" id="notif-count-label">@(await Component.InvokeAsync("NotificationCount"))</span>
                                         </h3>
-                                        <a href="javascript:void(0)" id="notif-mark-all" class="small">Mark all read</a>
+                                        <a href="javascript:void(0)" id="notif-mark-all" class="small">@L["Mark all read"]</a>
                                     </li>
                                     <li>
                                         <ul class="dropdown-menu-list small-slimscroll-style" data-handle-color="#637283" id="notif-list">
                                             <li class="text-center text-muted p-3" data-notif-empty="1">
-                                                <p class="mb-0">No new notifications</p>
+                                                <p class="mb-0">@L["No new notifications"]</p>
                                             </li>
                                         </ul>
                                     </li>
                                     <div class="dropdown-menu-footer">
-                                        <a href="/Notifications"> All notifications </a>
+                                        <a href="/Notifications"> @L["All notifications"] </a>
                                     </div>
                                 </ul>
                             </li>
@@ -201,18 +184,18 @@
                                 </a>
                                 <ul class="dropdown-menu">
 <li class="external">
-                                        <h3><span class="bold">Messages</span></h3>
+                                        <h3><span class="bold">@L["Messages"]</span></h3>
                                         <span class="notification-label cyan-bgcolor">0</span>
                                     </li>
                                     <li>
                                         <ul class="dropdown-menu-list small-slimscroll-style" data-handle-color="#637283">
                                             <li class="text-center text-muted p-3">
-                                                <p class="mb-0">No new messages</p>
+                                                <p class="mb-0">@L["No new messages"]</p>
                                             </li>
                                         </ul>
                                     </li>
                                     <div class="dropdown-menu-footer">
-                                        <a href="javascript:void(0)"> All messages </a>
+                                        <a href="javascript:void(0)"> @L["All messages"] </a>
                                     </div>
                                 </ul>
                             </li>
@@ -227,28 +210,28 @@
                                 <ul class="dropdown-menu dropdown-menu-default">
                                     <li>
                                         <a asp-action="Details" asp-controller="Employees" asp-route-id="@user?.ReferenceId">
-                                            <i class="icon-user"></i> Profile
+                                            <i class="icon-user"></i> @L["Profile"]
                                         </a>
                                     </li>
                                     <li>
                                         <a asp-area="Identity" asp-page="/Account/Manage/ChangePassword">
-                                            <i class="icon-key"></i> Change Password
+                                            <i class="icon-key"></i> @L["Change Password"]
                                         </a>
                                     </li>
                                     <li>
                                         <a href="#">
-                                            <i class="icon-settings"></i> Settings
+                                            <i class="icon-settings"></i> @L["Settings"]
                                         </a>
                                     </li>
                                     <li>
                                         <a href="#">
-                                            <i class="icon-directions"></i> Help
+                                            <i class="icon-directions"></i> @L["Help"]
                                         </a>
                                     </li>
                                     <li class="divider"> </li>
                                     <li>
                                         <a asp-action="LockScreen" asp-controller="Accounts">
-                                            <i class="icon-lock"></i> Lock
+                                            <i class="icon-lock"></i> @L["Lock"]
                                         </a>
                                     </li>
                                     <li>
@@ -256,7 +239,7 @@
                                               style="display:inline;">
                                             <button type="submit" class="dropdown-item"
                                                     style="background:none; border:none; padding:6px 20px; width:100%; text-align:left;">
-                                                <i class="icon-logout"></i> Log Out
+                                                <i class="icon-logout"></i> @L["Log Out"]
                                             </button>
                                         </form>
                                     </li>
@@ -282,12 +265,12 @@
                 <div class="settingSidebar-body ps-container ps-theme-default">
                     <div class=" fade show active">
                         <div class="setting-panel-header">
-                            Setting Panel
+                            @L["Setting Panel"]
                         </div>
                         <div class="quick-setting slimscroll-style">
                             <ul id="themecolors">
                                 <li>
-                                    <p class="sidebarSettingTitle">Sidebar Color</p>
+                                    <p class="sidebarSettingTitle">@L["Sidebar Color"]</p>
                                 </li>
                                 <li class="complete">
                                     <div class="theme-color sidebar-theme">
@@ -315,7 +298,7 @@
                                     </div>
                                 </li>
                                 <li>
-                                    <p class="sidebarSettingTitle">Header Brand color</p>
+                                    <p class="sidebarSettingTitle">@L["Header Brand color"]</p>
                                 </li>
                                 <li class="theme-option">
                                     <div class="theme-color logo-theme">
@@ -343,7 +326,7 @@
                                     </div>
                                 </li>
                                 <li>
-                                    <p class="sidebarSettingTitle">Header color</p>
+                                    <p class="sidebarSettingTitle">@L["Header color"]</p>
                                 </li>
                                 <li class="theme-option">
                                     <div class="theme-color header-theme">
@@ -395,7 +378,7 @@
                                 @await Component.InvokeAsync("Navigation")
                                 <li class="position-fixed bottom-0">
                                     <span class="alert">
-                                        Version:
+                                        @L["Version:"]
                                         <span class="btn btn-sm p-0 m-0 text-light" data-bs-toggle="modal"
                                               data-bs-target="#versionModal">
                                             @BuildInfo.ShortDisplay
@@ -423,14 +406,14 @@
                         <ul class="nav nav-tabs">
                             <li class="nav-item">
                                 <a href="#quick_sidebar_tab_1" class="nav-link active tab-icon" data-bs-toggle="tab">
-                                    <i class="material-icons">chat</i>Chat
+                                    <i class="material-icons">@L["chat"]</i>@L["Chat"]
                                     <span class="badge badge-danger">0</span>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a href="#quick_sidebar_tab_3" class="nav-link tab-icon" data-bs-toggle="tab">
-                                    <i class="material-icons">settings</i>
-                                    Settings
+                                    <i class="material-icons">@L["settings"]</i>
+                                    @L["Settings"]
                                 </a>
                             </li>
                         </ul>
@@ -442,15 +425,15 @@
                                     <div class="chat-sidebar-chat-users slimscroll-style" data-rail-color="#ddd"
                                          data-wrapper-class="chat-sidebar-list">
                                         <div class="chat-header">
-                                            <h5 class="list-heading">Online</h5>
+                                            <h5 class="list-heading">@L["Online"]</h5>
                                         </div>
                                         <ul class="media-list list-items">
                                             <li class="media">
                                                 <img class="media-object" src="~/lib/Theme/smart/assets/img/user/user5.jpg"
                                                      width="35" height="35" alt="...">
                                                 <div class="media-body">
-                                                    <h5 class="media-heading">Rajesh</h5>
-                                                    <div class="media-heading-sub">Ortho Surgeon</div>
+                                                    <h5 class="media-heading">@L["Rajesh"]</h5>
+                                                    <div class="media-heading-sub">@L["Ortho Surgeon"]</div>
                                                 </div>
                                             </li>
                                             <li class="media">
@@ -460,16 +443,16 @@
                                                             src="~/lib/Theme/smart/assets/img/user/user1.jpg" width="35" height="35"
                                                             alt="...">
                                                 <div class="media-body">
-                                                    <h5 class="media-heading">Jacob Ryan</h5>
-                                                    <div class="media-heading-sub">Ortho Surgeon</div>
+                                                    <h5 class="media-heading">@L["Jacob Ryan"]</h5>
+                                                    <div class="media-heading-sub">@L["Ortho Surgeon"]</div>
                                                 </div>
                                             </li>
                                             <li class="media">
                                                 <img class="media-object" src="~/lib/Theme/smart/assets/img/user/user4.jpg"
                                                      width="35" height="35" alt="...">
                                                 <div class="media-body">
-                                                    <h5 class="media-heading">Sarah Smith</h5>
-                                                    <div class="media-heading-sub">Anatomy</div>
+                                                    <h5 class="media-heading">@L["Sarah Smith"]</h5>
+                                                    <div class="media-heading-sub">@L["Anatomy"]</div>
                                                 </div>
                                             </li>
                                             <li class="media">
@@ -479,21 +462,21 @@
                                                             src="~/lib/Theme/smart/assets/img/user/user2.jpg" width="35" height="35"
                                                             alt="...">
                                                 <div class="media-body">
-                                                    <h5 class="media-heading">John Deo</h5>
-                                                    <div class="media-heading-sub">Dentist</div>
+                                                    <h5 class="media-heading">@L["John Deo"]</h5>
+                                                    <div class="media-heading-sub">@L["Dentist"]</div>
                                                 </div>
                                             </li>
                                             <li class="media">
                                                 <img class="media-object" src="~/lib/Theme/smart/assets/img/user/user3.jpg"
                                                      width="35" height="35" alt="...">
                                                 <div class="media-body">
-                                                    <h5 class="media-heading">Genelia James</h5>
-                                                    <div class="media-heading-sub">Cardiology</div>
+                                                    <h5 class="media-heading">@L["Genelia James"]</h5>
+                                                    <div class="media-heading-sub">@L["Cardiology"]</div>
                                                 </div>
                                             </li>
                                         </ul>
                                         <div class="chat-header">
-                                            <h5 class="list-heading">Offline</h5>
+                                            <h5 class="list-heading">@L["Offline"]</h5>
                                         </div>
                                         <ul class="media-list list-items">
                                             <li class="media">
@@ -503,18 +486,18 @@
                                                             src="~/lib/Theme/smart/assets/img/user/user6.jpg" width="35" height="35"
                                                             alt="...">
                                                 <div class="media-body">
-                                                    <h5 class="media-heading">Jennifer Maklen</h5>
-                                                    <div class="media-heading-sub">Neurology</div>
-                                                    <div class="media-heading-small">Last seen 01:20 AM</div>
+                                                    <h5 class="media-heading">@L["Jennifer Maklen"]</h5>
+                                                    <div class="media-heading-sub">@L["Neurology"]</div>
+                                                    <div class="media-heading-small">@L["Last seen 01:20 AM"]</div>
                                                 </div>
                                             </li>
                                             <li class="media">
                                                 <img class="media-object" src="~/lib/Theme/smart/assets/img/user/user7.jpg"
                                                      width="35" height="35" alt="...">
                                                 <div class="media-body">
-                                                    <h5 class="media-heading">Lina Smith</h5>
-                                                    <div class="media-heading-sub">Ortho Surgeon</div>
-                                                    <div class="media-heading-small">Last seen 11:14 PM</div>
+                                                    <h5 class="media-heading">@L["Lina Smith"]</h5>
+                                                    <div class="media-heading-sub">@L["Ortho Surgeon"]</div>
+                                                    <div class="media-heading-small">@L["Last seen 11:14 PM"]</div>
                                                 </div>
                                             </li>
                                             <li class="media">
@@ -524,18 +507,18 @@
                                                             src="~/lib/Theme/smart/assets/img/user/user8.jpg" width="35" height="35"
                                                             alt="...">
                                                 <div class="media-body">
-                                                    <h5 class="media-heading">Jeff Adam</h5>
-                                                    <div class="media-heading-sub">Anatomy</div>
-                                                    <div class="media-heading-small">Last seen 3:31 PM</div>
+                                                    <h5 class="media-heading">@L["Jeff Adam"]</h5>
+                                                    <div class="media-heading-sub">@L["Anatomy"]</div>
+                                                    <div class="media-heading-small">@L["Last seen 3:31 PM"]</div>
                                                 </div>
                                             </li>
                                             <li class="media">
                                                 <img class="media-object" src="~/lib/Theme/smart/assets/img/user/user9.jpg"
                                                      width="35" height="35" alt="...">
                                                 <div class="media-body">
-                                                    <h5 class="media-heading">Anjelina Cardella</h5>
-                                                    <div class="media-heading-sub">Physiology</div>
-                                                    <div class="media-heading-small">Last seen 7:45 PM</div>
+                                                    <h5 class="media-heading">@L["Anjelina Cardella"]</h5>
+                                                    <div class="media-heading-sub">@L["Physiology"]</div>
+                                                    <div class="media-heading-small">@L["Last seen 7:45 PM"]</div>
                                                 </div>
                                             </li>
                                         </ul>
@@ -547,90 +530,90 @@
                             <div class="tab-pane chat-sidebar-settings" role="tabpanel" id="quick_sidebar_tab_3">
                                 <div class="chat-sidebar-settings-list slimscroll-style">
                                     <div class="chat-header">
-                                        <h5 class="list-heading">Layout Settings</h5>
+                                        <h5 class="list-heading">@L["Layout Settings"]</h5>
                                     </div>
                                     <div class="chatp">
                                         <div class="settings-item">
-                                            <div class="settings-name">Sidebar Position</div>
+                                            <div class="settings-name">@L["Sidebar Position"]</div>
                                             <div class="settings-value">
                                                 <select class="sidebar-pos-option form-control input-inline input-sm input-small ">
-                                                    <option value="left" selected="selected">Left</option>
-                                                    <option value="right">Right</option>
+                                                    <option value="left" selected="selected">@L["Left"]</option>
+                                                    <option value="right">@L["Right"]</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="settings-item">
-                                            <div class="settings-name">Header Position</div>
+                                            <div class="settings-name">@L["Header Position"]</div>
                                             <div class="settings-value">
                                                 <select class="page-header-option form-control input-inline input-sm input-small ">
-                                                    <option value="fixed" selected="selected">Fixed</option>
-                                                    <option value="default">Default</option>
+                                                    <option value="fixed" selected="selected">@L["Fixed"]</option>
+                                                    <option value="default">@L["Default"]</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="settings-item">
-                                            <div class="settings-name">Sidebar Style </div>
+                                            <div class="settings-name">@L["Sidebar Style"] </div>
                                             <div class="settings-value">
                                                 <select class="sidebar-style-option form-control input-inline input-sm input-small ">
-                                                    <option value="default" selected="selected">Default</option>
-                                                    <option value="compact">Compact</option>
+                                                    <option value="default" selected="selected">@L["Default"]</option>
+                                                    <option value="compact">@L["Compact"]</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="settings-item">
-                                            <div class="settings-name">Layout Type</div>
+                                            <div class="settings-name">@L["Layout Type"]</div>
                                             <div class="settings-value">
                                                 <select class="layout-option form-control input-inline input-sm input-small ">
-                                                    <option value="fluid" selected="selected">Fluid</option>
-                                                    <option value="boxed">Boxed</option>
+                                                    <option value="fluid" selected="selected">@L["Fluid"]</option>
+                                                    <option value="boxed">@L["Boxed"]</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="settings-item">
-                                            <div class="settings-name">Chat Type</div>
+                                            <div class="settings-name">@L["Chat Type"]</div>
                                             <div class="settings-value">
                                                 <select class="chat-option form-control input-inline input-sm input-small ">
-                                                    <option value="always">Always</option>
-                                                    <option value="never" selected="selected">Never</option>
+                                                    <option value="always">@L["Always"]</option>
+                                                    <option value="never" selected="selected">@L["Never"]</option>
                                                 </select>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="chat-header">
-                                        <h5 class="list-heading">Account Settings</h5>
+                                        <h5 class="list-heading">@L["Account Settings"]</h5>
                                     </div>
                                     <div class="chatp">
                                         <div class="settings-item">
-                                            <div class="settings-name">Chat Notifications</div>
+                                            <div class="settings-name">@L["Chat Notifications"]</div>
                                             <div class="settings-value">
                                                 <input type="checkbox" class="js-switch" checked />
                                             </div>
                                         </div>
                                         <div class="settings-item">
-                                            <div class="settings-name">Show Online Status</div>
+                                            <div class="settings-name">@L["Show Online Status"]</div>
                                             <div class="settings-value">
                                                 <input type="checkbox" class="js-switch" checked />
                                             </div>
                                         </div>
                                     </div>
                                     <div class="chat-header">
-                                        <h5 class="list-heading">Notification Settings</h5>
+                                        <h5 class="list-heading">@L["Notification Settings"]</h5>
                                     </div>
                                     <div class="chatp">
                                         <div class="settings-item">
-                                            <div class="settings-name">Show Notifications</div>
+                                            <div class="settings-name">@L["Show Notifications"]</div>
                                             <div class="settings-value">
                                                 <input type="checkbox" class="js-switch" checked />
                                             </div>
                                         </div>
                                         <div class="settings-item">
-                                            <div class="settings-name">Show Task Notifications</div>
+                                            <div class="settings-name">@L["Show Task Notifications"]</div>
                                             <div class="settings-value">
                                                 <input type="checkbox" class="js-switch" checked />
                                             </div>
                                         </div>
                                         <div class="settings-item">
-                                            <div class="settings-name">Show Email Notifications</div>
+                                            <div class="settings-name">@L["Show Email Notifications"]</div>
                                             <div class="settings-value">
                                                 <input type="checkbox" class="js-switch" checked />
                                             </div>
@@ -651,18 +634,18 @@
 
                         <!-- Part 1: Version -->
                         <div class="footer-version text-start col-12 col-md-4 mb-2 mb-md-0">
-                            <strong>Version:</strong> @BuildInfo.ShortDisplay
+                            <strong>@L["Version:"]</strong> @BuildInfo.ShortDisplay
                         </div>
 
                         <!-- Part 2: Institute Name -->
                         <div class="footer-institute text-center col-12 col-md-4 mb-2 mb-md-0">
-                            <strong>Institute:</strong> @instituteName
+                            <strong>@L["Institute:"]</strong> @instituteName
                         </div>
 
                         <!-- Part 3: Developer Info -->
                         <div class="footer-developer text-end col-12 col-md-4">
                             @DateTime.Today.Year &copy; SchoolBD! Developed By
-                            <a href="http://hekzor.com/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">HEKZOR</a>
+                            <a href="http://hekzor.com/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">@L["HEKZOR"]</a>
                         </div>
 
                     </div>
@@ -683,8 +666,8 @@
             <div class="modal-dialog modal-lg modal-dialog-scrollable">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Version Info</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <h1 class="modal-title fs-5" id="staticBackdropLabel">@L["Version Info"]</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Close"]"></button>
                     </div>
                     <div class="modal-body">
                         <div class="d-flex flex-wrap align-items-baseline gap-2 mb-3">
@@ -695,7 +678,7 @@
                             }
                         </div>
 
-                        <h2 class="fs-6 fw-semibold text-uppercase text-muted mb-2">What's new in this version</h2>
+                        <h2 class="fs-6 fw-semibold text-uppercase text-muted mb-2">@L["What's new in this version"]</h2>
                         @if (ReleaseNotes.HasNotes)
                         {
                             foreach (var section in ReleaseNotes.Sections)
@@ -729,28 +712,28 @@
                         }
                         else
                         {
-                            <p class="text-muted">No release notes recorded for this version.</p>
+                            <p class="text-muted">@L["No release notes recorded for this version."]</p>
                         }
 
                         <details class="mt-3 border-top pt-2">
-                            <summary class="text-muted small" style="cursor:pointer">Technical details</summary>
+                            <summary class="text-muted small" style="cursor:pointer">@L["Technical details"]</summary>
                             <dl class="row mb-0 mt-2 small">
-                                <dt class="col-5">Build</dt>
+                                <dt class="col-5">@L["Build"]</dt>
                                 <dd class="col-7">@(BuildInfo.IsOfficialBuild ? "Deployment build" : "Local build")</dd>
 
-                                <dt class="col-5">Commit</dt>
+                                <dt class="col-5">@L["Commit"]</dt>
                                 <dd class="col-7"><code>@BuildInfo.Commit</code></dd>
 
                                 @if (!string.IsNullOrWhiteSpace(BuildInfo.BuiltUtc))
                                 {
-                                    <dt class="col-5">Built (UTC)</dt>
+                                    <dt class="col-5">@L["Built (UTC)"]</dt>
                                     <dd class="col-7">@BuildInfo.BuiltUtc</dd>
                                 }
 
-                                <dt class="col-5">Institute</dt>
+                                <dt class="col-5">@L["Institute"]</dt>
                                 <dd class="col-7">@instituteName</dd>
 
-                                <dt class="col-5">Components</dt>
+                                <dt class="col-5">@L["Components"]</dt>
                                 <dd class="col-7">
                                     @foreach (var component in BuildInfo.ComponentCommits())
                                     {
@@ -761,7 +744,7 @@
                         </details>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">@L["Close"]</button>
                     </div>
                 </div>
             </div>
