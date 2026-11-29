@@ -25,6 +25,13 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [2.9.1] - 2026-11-29
+
+### Fixed
+
+- CI Setting up a new school on the SchoolBD platform no longer stops with an error before the
+  admin gets their menus and permissions.
+
 ## [2.9.0] - 2026-11-28
 
 ### Added
