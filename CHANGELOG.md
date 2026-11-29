@@ -25,6 +25,16 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-11-29
+
+### Added
+
+- New "Class Attendance" page (Attendance > Manage) to take today's attendance for a whole class
+  or one section on a single screen. Students who punched on the attendance machine already show
+  as present with their time and cannot be changed. Mark the others present (the current time is
+  filled in and can be changed) or absent, use "Mark all present", search by name, roll or ID,
+  then review and save. It works on phones too, and only for today's date.
+
 ## [2.10.0] - 2026-11-29
 
 ### Added
