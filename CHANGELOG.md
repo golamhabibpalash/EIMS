@@ -25,6 +25,13 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [2.9.2] - 2026-11-29
+
+### Added
+
+- Everyone can now change their own password: "Change Password" in the user menu (top right),
+  and the key icon at the bottom of the side menu on teacher and student pages.
+
 ## [2.9.1] - 2026-11-29
 
 ### Fixed
