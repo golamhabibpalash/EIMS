@@ -122,6 +122,11 @@ public static class PermissionSeeder
 
         await db.SaveChangesAsync();
 
+        // A freshly created admin (DbSeeder in the same scope) is still tracked, while `admin` may be a
+        // second, untracked copy loaded by FindByEmailAsync (NoTracking is global). AddClaimsAsync
+        // attaches it, which throws on the duplicate key, so start the claims step with a clean tracker.
+        db.ChangeTracker.Clear();
+
         // Grant the admin every policy. A claim's Type satisfies the policy; its Value (the policy
         // name) is what NavigationViewComponent matches menu items against.
         var existing = (await userManager.GetClaimsAsync(admin))

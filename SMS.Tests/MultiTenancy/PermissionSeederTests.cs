@@ -70,5 +70,26 @@ namespace SMS.Tests.MultiTenancy
             var second = await PermissionSeeder.SeedAsync(db, siteMap, users, admin);
             Assert.Equal(new PermissionSeeder.Result(0, 0, 0, 0), second);
         }
+
+        [Fact]
+        public async Task Grants_a_just_created_admin_loaded_again_without_tracking()
+        {
+            // Same shape as PlatformCli.InitTenantDatabaseAsync on a brand-new school: global NoTracking,
+            // one context, CreateAsync (tracks the user), then FindByEmailAsync (a second, untracked copy).
+            using var db = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString())
+                .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking).Options);
+            var users = new UserManager<ApplicationUser>(new UserStore<ApplicationUser>(db), null,
+                new PasswordHasher<ApplicationUser>(), null, null, new UpperInvariantLookupNormalizer(),
+                new IdentityErrorDescriber(), null, null);
+            Assert.True((await users.CreateAsync(new ApplicationUser { UserName = "admin@tum", Email = "admin@tum", UserType = 'e' })).Succeeded);
+            var admin = await users.FindByEmailAsync("admin@tum");
+
+            var result = await PermissionSeeder.SeedAsync(db, LoadSiteMap(), users, admin);
+
+            var expected = AuthorizationPolicies.PolicyClaims.Select(p => (p.ClaimType, p.Policy)).Distinct().Count();
+            Assert.Equal(expected, result.AdminClaims);
+            Assert.Equal(expected, (await users.GetClaimsAsync(admin)).Count);
+        }
     }
 }
