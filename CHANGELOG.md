@@ -25,6 +25,21 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-02
+
+### Added
+
+- Class teachers: Admin > Academic > Class Teachers lets you give each class one class teacher,
+  or a class teacher for each section, and replace or remove them at any time. For each class
+  teacher you choose whether they can take and change attendance or only view it.
+- Every change is kept: Class Teacher History shows who was class teacher of which class or
+  section, from when to when, with which attendance setting, and who made the change.
+- Teachers see their own classes under Attendance > My Classes. On Class Attendance they see only
+  their classes and sections, can view earlier days, and can change today's attendance only when
+  allowed. Replacing or removing a class teacher takes away their access straight away.
+- CI Needs Resources/sql/ClassTeachers_SqlServer.sql (or _PostgreSQL.sql) on every school before
+  deploying.
+
 ## [2.11.2] - 2026-12-02
 
 ### Fixed
