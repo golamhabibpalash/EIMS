@@ -2008,4 +2008,5 @@
   <data name="This student has no roll, ID or machine PIN, so attendance cannot be recorded." xml:space="preserve"><value>এই শিক্ষার্থীর রোল, আইডি বা মেশিন পিন নেই, তাই হাজিরা দেওয়া যাবে না।</value></data>
   <data name="Attendance saved: {0} marked present, {1} time changed, {2} marked absent." xml:space="preserve"><value>হাজিরা সংরক্ষিত: {0} জন উপস্থিত, {1} জনের সময় পরিবর্তন, {2} জন অনুপস্থিত।</value></data>
   <data name="{0} student(s) were already punched on the machine and were left unchanged." xml:space="preserve"><value>{0} জন শিক্ষার্থী আগেই মেশিনে পাঞ্চ করেছে, তাদের হাজিরা অপরিবর্তিত রাখা হয়েছে।</value></data>
+  <data name="Subject Types" xml:space="preserve"><value>বিষয়ের ধরনসমূহ</value></data>
 </root>

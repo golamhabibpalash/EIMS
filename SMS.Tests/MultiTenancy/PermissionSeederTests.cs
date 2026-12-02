@@ -91,5 +91,33 @@ namespace SMS.Tests.MultiTenancy
             Assert.Equal(expected, result.AdminClaims);
             Assert.Equal(expected, (await users.GetClaimsAsync(admin)).Count);
         }
+        [Fact]
+        public async Task Subject_types_get_a_menu_item_and_all_five_assignable_permissions()
+        {
+            using var db = NewDb();
+            var users = Users(db);
+            var admin = new ApplicationUser { UserName = "admin@torsa", Email = "admin@torsa", UserType = 'e' };
+            Assert.True((await users.CreateAsync(admin)).Succeeded);
+            var siteMap = LoadSiteMap();
+
+            await PermissionSeeder.SeedAsync(db, siteMap, users, admin);
+
+            var item = siteMap.Modules.SelectMany(m => m.Submodules).SelectMany(s => s.Items)
+                .Single(i => i.Controller == "AcademicSubjectTypes");
+            Assert.Equal("Index", item.Action);
+            Assert.Equal("IndexAcademicSubjectTypesPolicy", item.Claim);
+
+            // Every Subject Type permission is listed (so it can be given to a role) under Admin > Academic.
+            var academic = await db.ProjectSubModules.SingleAsync(s => s.SubModuleName == "AcademicSetup");
+            var expected = new[] { "Index", "Details", "Create", "Edit", "Delete" }.Select(a => a + "AcademicSubjectTypesPolicy").ToList();
+            var stored = await db.ClaimStores.Where(c => expected.Contains(c.ClaimValue)).ToListAsync();
+            Assert.Equal(expected.OrderBy(x => x), stored.Select(c => c.ClaimValue).OrderBy(x => x));
+            Assert.All(stored, c => Assert.Equal(academic.Id, c.SubModuleId));
+            // Claim types stay exactly as the policies require (including the historical double space).
+            Assert.Equal("Create  Subject Type", stored.Single(c => c.ClaimValue == "CreateAcademicSubjectTypesPolicy").ClaimType);
+
+            var granted = (await users.GetClaimsAsync(admin)).Select(c => (c.Type, c.Value)).ToHashSet();
+            Assert.All(stored, c => Assert.Contains((c.ClaimType, c.ClaimValue), granted));
+        }
     }
 }
