@@ -25,6 +25,13 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-02
+
+### Fixed
+
+- Attendance > Add Attendance no longer fails on a new school whose check-in and check-out
+  times are not set yet; the page opens and simply leaves out the time hint.
+
 ## [3.0.0] - 2026-12-02
 
 ### Added

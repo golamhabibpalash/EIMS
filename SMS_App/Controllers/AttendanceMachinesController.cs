@@ -188,11 +188,14 @@ public class AttendanceMachinesController : Controller
     public async Task<ActionResult> Create()
     {
         ViewData["AcademicClassList"] = new SelectList(await _academicClassManager.GetAllAsync(),"Id","Name");
+        // Check-in / check-out windows (Admin > Institute > Config, ParamSL 1-4). A new school has
+        // none yet: show the page without the hint instead of failing.
         var configs = await _paramBusConfigManager.GetAllAsync();
-        ViewBag.checkinStart = configs.FirstOrDefault(s => s.ParamSL == 1).ParamValue;
-        ViewBag.checkinEnd = configs.FirstOrDefault(s => s.ParamSL == 2).ParamValue;
-        ViewBag.checkoutStart = configs.FirstOrDefault(s => s.ParamSL == 3).ParamValue;
-        ViewBag.checkoutEnd = configs.FirstOrDefault(s => s.ParamSL == 4).ParamValue;
+        string Param(int sl) => configs.FirstOrDefault(s => s.ParamSL == sl)?.ParamValue;
+        ViewBag.checkinStart = Param(1);
+        ViewBag.checkinEnd = Param(2);
+        ViewBag.checkoutStart = Param(3);
+        ViewBag.checkoutEnd = Param(4);
         return View();
     }
 

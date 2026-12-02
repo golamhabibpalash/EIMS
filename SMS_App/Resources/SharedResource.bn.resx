@@ -2084,4 +2084,6 @@
   <data name="You may view this class's attendance but not change it." xml:space="preserve"><value>আপনি এই শ্রেণির হাজিরা দেখতে পারবেন, কিন্তু পরিবর্তন করতে পারবেন না।</value></data>
   <data name="now" xml:space="preserve"><value>এখন পর্যন্ত</value></data>
   <data name="Assign Class Teacher" xml:space="preserve"><value>শ্রেণি শিক্ষক নির্ধারণ</value></data>
+  <data name="Check In From:" xml:space="preserve"><value>প্রবেশের সময়:</value></data>
+  <data name="Check Out From:" xml:space="preserve"><value>প্রস্থানের সময়:</value></data>
 </root>

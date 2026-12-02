@@ -34,8 +34,14 @@
                 </div>
                 <input type="hidden" asp-for="ISManual"  value="Y" />
                 <input type="hidden" asp-for="MachineNo"  value="0" />
-                <span class="text-danger">(Check In From: @ViewBag.checkinStart to @ViewBag.checkinEnd)</span>
-                <span class="text-danger">(Check Out From: @ViewBag.checkoutStart to @ViewBag.checkoutEnd)</span>
+                @if (!string.IsNullOrEmpty(ViewBag.checkinStart as string) && !string.IsNullOrEmpty(ViewBag.checkinEnd as string))
+                {
+                    <span class="text-danger">(@L["Check In From:"] @ViewBag.checkinStart @L["to"] @ViewBag.checkinEnd)</span>
+                }
+                @if (!string.IsNullOrEmpty(ViewBag.checkoutStart as string) && !string.IsNullOrEmpty(ViewBag.checkoutEnd as string))
+                {
+                    <span class="text-danger">(@L["Check Out From:"] @ViewBag.checkoutStart @L["to"] @ViewBag.checkoutEnd)</span>
+                }
                 <div class="form-group text-end">
                     <input type="submit" value="@L["Create"]" class="btn btn-primary" />
                 </div>
