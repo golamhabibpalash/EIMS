@@ -25,6 +25,14 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [2.11.2] - 2026-12-02
+
+### Fixed
+
+- The Create and Edit Subject Type pages have a clean layout again (the name box was squeezed
+  into an oval). The name is now required and must be unique, Active is on by default, and
+  editing a subject type no longer erases who created it and when.
+
 ## [2.11.1] - 2026-12-02
 
 ### Fixed
