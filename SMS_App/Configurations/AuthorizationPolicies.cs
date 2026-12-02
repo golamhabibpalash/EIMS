@@ -108,6 +108,10 @@ public class AuthorizationPolicies
         options.AddPolicy("EditAcademicSubjectTypesPolicy", policy => policy.RequireClaim("Edit Subject Type"));
         options.AddPolicy("DeleteAcademicSubjectTypesPolicy", policy => policy.RequireClaim("Delete Subject Type"));
 
+        //Class Teachers (assignment of a teacher to a class / section, with history)
+        options.AddPolicy("IndexClassTeachersPolicy", policy => policy.RequireClaim("View Class Teachers"));
+        options.AddPolicy("ManageClassTeachersPolicy", policy => policy.RequireClaim("Manage Class Teachers"));
+
         //Accounts
         options.AddPolicy("RegisterAccountsPolicy", policy => policy.RequireClaim("Register New User"));
         options.AddPolicy("UserListAccountsPolicy", policy => policy.RequireClaim("User List"));

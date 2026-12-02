@@ -1,0 +1,130 @@
+@model SMS_App.ViewModels.ClassTeachers.ClassTeacherHistoryVM
+@using System.Globalization
+@{
+    ViewData["Title"] = "Class Teacher History";
+    GlobalUI.PageTitle = "Class Teacher History";
+    string Who(string id) => string.IsNullOrEmpty(id) ? "" : (Model.UserNames.TryGetValue(id, out var n) ? n : id);
+    string Reason(string r) => r switch
+    {
+        "Replaced" => L["Replaced"],
+        "Removed" => L["Removed"],
+        "Permission" => L["Attendance setting changed"],
+        _ => r
+    };
+}
+<partial name="_ClassTeacherStyles" />
+
+<div class="ct-page">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-history" aria-hidden="true"></i> @L["Class Teacher History"]</h2>
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary"><i class="fa fa-list" aria-hidden="true"></i> @L["Class Teachers"]</a>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="History" class="row g-2 align-items-end">
+                <div class="col-md-3 col-12 mb-2">
+                    <label for="classId" class="form-label">@L["Class"]</label>
+                    <select id="classId" name="classId" asp-items="Model.Classes" class="form-control form-select">
+                        <option value="">@L["All classes"]</option>
+                    </select>
+                </div>
+                <div class="col-md-3 col-12 mb-2">
+                    <label for="sectionId" class="form-label">@L["Section"]</label>
+                    <select id="sectionId" name="sectionId" asp-items="Model.Sections" class="form-control form-select" disabled="@(Model.ClassId == null)">
+                        <option value="">@L["All sections"]</option>
+                    </select>
+                </div>
+                <div class="col-md-4 col-12 mb-2">
+                    <label for="employeeId" class="form-label">@L["Class Teacher"]</label>
+                    <select id="employeeId" name="employeeId" asp-items="Model.Teachers" class="form-control form-select">
+                        <option value="">@L["All teachers"]</option>
+                    </select>
+                </div>
+                <div class="col-md-2 col-12 mb-2 d-flex" style="gap:6px">
+                    <button type="submit" class="btn btn-primary flex-fill">@L["Filter"]</button>
+                    <a asp-action="History" class="btn btn-outline-secondary">@L["Clear"]</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            @if (!Model.Periods.Any())
+            {
+                <p class="muted mb-0">@L["No class teacher assignments match."]</p>
+            }
+            else
+            {
+                <table class="table table-sm table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Class"]</th>
+                            <th>@L["Section"]</th>
+                            <th>@L["Class Teacher"]</th>
+                            <th>@L["Period"]</th>
+                            <th>@L["Attendance"]</th>
+                            <th>@L["Status"]</th>
+                            <th>@L["By"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model.Periods)
+                        {
+                            <tr>
+                                <td data-label="@L["Class"]">@p.ClassName</td>
+                                <td data-label="@L["Section"]">@(p.SectionName ?? L["Whole class"])</td>
+                                <td data-label="@L["Class Teacher"]"><span class="teacher">@p.EmployeeName</span></td>
+                                <td data-label="@L["Period"]" class="text-nowrap">
+                                    @p.StartDate.ToString("dd MMM yyyy", CultureInfo.InvariantCulture) –
+                                    @(p.EndDate?.ToString("dd MMM yyyy", CultureInfo.InvariantCulture) ?? L["now"])
+                                </td>
+                                <td data-label="@L["Attendance"]">
+                                    @if (p.CanManageAttendance)
+                                    {
+                                        <span class="badge-soft b-manage">@L["Can manage"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-soft b-view">@L["View only"]</span>
+                                    }
+                                </td>
+                                <td data-label="@L["Status"]">
+                                    @if (p.IsCurrent)
+                                    {
+                                        <span class="badge-soft b-current">@L["Current"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-soft b-previous">@L["Previous"]</span>
+                                        <div class="muted">@Reason(p.EndReason)</div>
+                                    }
+                                    @if (!string.IsNullOrEmpty(p.Note))
+                                    {
+                                        <div class="muted">@p.Note</div>
+                                    }
+                                </td>
+                                <td data-label="@L["By"]" class="muted">
+                                    @Who(p.CreatedBy)
+                                    @if (!p.IsCurrent && !string.IsNullOrEmpty(p.EndedBy))
+                                    {
+                                        <div>@L["Ended by"] @Who(p.EndedBy)</div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Choosing a class reloads its sections into the filter.
+        document.getElementById('classId').addEventListener('change', function () {
+            var s = document.getElementById('sectionId'); s.value = ''; this.form.submit();
+        });
+    </script>
+}

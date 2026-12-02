@@ -148,6 +148,7 @@ namespace SMS.DB
         #region T
         public DbSet<Tran_MachineRawPunch> Tran_MachineRawPunch { get; set; }
         public DbSet<TeacherSubjectMap> TeacherSubjectMaps { get; set; }
+        public DbSet<ClassTeacherAssignment> ClassTeacherAssignments { get; set; }
         #endregion
 
         #region A_M
@@ -215,6 +216,26 @@ namespace SMS.DB
             builder.Entity<ClaimStores>()
                 .HasIndex(p => new { p.ClaimValue, p.ClaimType })
                 .IsUnique(true);
+
+            // Class teacher history. Deleting a class, section or employee must never wipe it
+            // (and SQL Server rejects the multiple cascade paths anyway).
+            builder.Entity<ClassTeacherAssignment>(e =>
+            {
+                e.HasOne(a => a.AcademicClass).WithMany().HasForeignKey(a => a.AcademicClassId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(a => a.AcademicSection).WithMany().HasForeignKey(a => a.AcademicSectionId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(a => a.Employee).WithMany().HasForeignKey(a => a.EmployeeId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(a => new { a.AcademicClassId, a.AcademicSectionId, a.EndDate });
+                e.HasIndex(a => new { a.EmployeeId, a.EndDate });
+                // One current teacher per whole class, and one per section. Two filtered indexes
+                // because PostgreSQL treats NULL section ids as distinct in a single unique index.
+                // Double-quoted identifiers work on both providers.
+                e.HasIndex(a => a.AcademicClassId).IsUnique()
+                    .HasDatabaseName("UX_ClassTeacherAssignments_CurrentClass")
+                    .HasFilter("\"EndDate\" IS NULL AND \"AcademicSectionId\" IS NULL");
+                e.HasIndex(a => a.AcademicSectionId).IsUnique()
+                    .HasDatabaseName("UX_ClassTeacherAssignments_CurrentSection")
+                    .HasFilter("\"EndDate\" IS NULL AND \"AcademicSectionId\" IS NOT NULL");
+            });
 
             builder.Entity<ProjectModule>()
                 .HasIndex(p => new { p.ModuleName })

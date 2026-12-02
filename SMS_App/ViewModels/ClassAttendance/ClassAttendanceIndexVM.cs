@@ -14,4 +14,7 @@ public class ClassAttendanceIndexVM
     public int? ClassId { get; set; }
     public int? SectionId { get; set; }
     public IEnumerable<SelectListItem> Classes { get; set; } = new List<SelectListItem>();
+
+    /// <summary>School-wide attendance permission (every class, every section).</summary>
+    public bool FullAccess { get; set; }
 }

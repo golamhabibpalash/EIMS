@@ -1,0 +1,98 @@
+@model SMS_App.ViewModels.ClassTeachers.ClassTeacherBoardVM
+@{
+    ViewData["Title"] = "Class Teachers";
+    GlobalUI.PageTitle = "Class Teachers";
+}
+<partial name="_ClassTeacherStyles" />
+
+<div class="ct-page">
+    @if (TempData["success"] != null) { <div class="alert alert-success" role="status">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger" role="alert">@TempData["error"]</div> }
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-chalkboard-teacher" aria-hidden="true"></i> @L["Class Teachers"]</h2>
+            <a asp-action="History" class="btn btn-sm btn-outline-secondary"><i class="fa fa-history" aria-hidden="true"></i> @L["Assignment history"]</a>
+        </div>
+        <div class="card-body">
+            <p class="muted mb-0">
+                @L["Give each class one class teacher, or a class teacher for each of its sections. With attendance management on, the class teacher can take and change today's attendance for that class or section; with it off, they can only view it. Every change is kept in the history."]
+            </p>
+        </div>
+    </div>
+
+    @if (!Model.Classes.Any())
+    {
+        <div class="alert alert-info">@L["No active classes yet."]</div>
+    }
+
+    @foreach (var group in Model.Classes)
+    {
+        <div class="card" id="class-@group.ClassId">
+            <div class="card-header">
+                <h2>@group.ClassName</h2>
+                <a asp-action="History" asp-route-classId="@group.ClassId" class="btn btn-sm btn-link"><i class="fa fa-history" aria-hidden="true"></i> @L["History"]</a>
+            </div>
+            <div class="card-body pt-0">
+                <table class="table table-sm table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Section"]</th>
+                            <th>@L["Class Teacher"]</th>
+                            <th>@L["Attendance"]</th>
+                            <th>@L["Since"]</th>
+                            <th class="text-end">@L["Action"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in group.Rows)
+                        {
+                            <tr>
+                                <td data-label="@L["Section"]"><strong>@row.SectionName</strong></td>
+                                <td data-label="@L["Class Teacher"]">
+                                    @if (row.Current != null)
+                                    {
+                                        <span class="teacher">@row.Current.EmployeeName</span>
+                                    }
+                                    else if (row.BlockedReason != null)
+                                    {
+                                        <span class="badge-soft b-blocked" title="@row.BlockedReason">@row.BlockedReason</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-soft b-none">@L["Not Assigned"]</span>
+                                    }
+                                </td>
+                                <td data-label="@L["Attendance"]">
+                                    @if (row.Current != null)
+                                    {
+                                        @if (row.Current.CanManageAttendance)
+                                        {
+                                            <span class="badge-soft b-manage"><i class="fa fa-pen" aria-hidden="true"></i> @L["Can manage"]</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge-soft b-view"><i class="fa fa-eye" aria-hidden="true"></i> @L["View only"]</span>
+                                        }
+                                    }
+                                </td>
+                                <td data-label="@L["Since"]" class="muted">@row.Current?.StartDate.ToString("dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
+                                <td data-label="@L["Action"]" class="text-end text-nowrap">
+                                    @if (Model.CanManage && row.BlockedReason == null)
+                                    {
+                                        <a class="btn btn-sm @(row.Current == null ? "btn-primary" : "btn-outline-primary")"
+                                           asp-action="Assign" asp-route-classId="@row.ClassId" asp-route-sectionId="@row.SectionId">
+                                            @(row.Current == null ? L["Assign"] : L["Change"])
+                                        </a>
+                                    }
+                                    <a class="btn btn-sm btn-link" asp-action="History" asp-route-classId="@row.ClassId" asp-route-sectionId="@row.SectionId"
+                                       title="@L["History"]" aria-label="@L["History"]"><i class="fa fa-history" aria-hidden="true"></i></a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

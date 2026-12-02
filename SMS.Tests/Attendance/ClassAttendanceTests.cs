@@ -297,10 +297,11 @@ namespace SMS.Tests.Attendance
         public void Bad_times_are_rejected(string text) => Assert.Null(ClassAttendanceRules.ParseTime(text));
 
         [Fact]
-        public void Only_staff_who_may_add_attendance_can_open_or_save_the_page()
+        public void The_page_needs_a_login_and_saving_needs_the_anti_forgery_token()
         {
-            var policy = typeof(ClassAttendanceController).GetCustomAttribute<AuthorizeAttribute>();
-            Assert.Equal("CreateAttendanceMachinesPolicy", policy?.Policy);
+            // Who may open which class is decided per request (school-wide permission or a current
+            // class teacher assignment) - see ClassTeacherAccessTests.
+            Assert.NotNull(typeof(ClassAttendanceController).GetCustomAttribute<AuthorizeAttribute>());
             Assert.Null(typeof(ClassAttendanceController).GetCustomAttribute<AllowAnonymousAttribute>());
 
             var save = typeof(ClassAttendanceController).GetMethod(nameof(ClassAttendanceController.Save));

@@ -23,6 +23,9 @@
         ["invalidTime"] = L["Enter a valid time."],
         ["reviewPresent"] = L["Mark present"], ["reviewAbsent"] = L["Mark absent"], ["reviewRetime"] = L["Change time"],
         ["changes"] = L["unsaved change(s)"],
+        ["readOnlyPast"] = L["You are viewing an earlier day. Attendance can only be changed for today."],
+        ["readOnlyTeacher"] = L["You can view this class's attendance. Changing it is not enabled for you."],
+        ["absentNoPunch"] = L["Absent"],
     };
 }
 
@@ -70,7 +73,8 @@
     .cls-att .loading { display: none; text-align: center; padding: 32px 8px; color: #475569; }
     .cls-att.is-loading .loading { display: block; }
     .cls-att.is-loading .list, .cls-att.is-loading .empty { display: none; }
-    .cls-att .savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; background: #0f172a; color: #fff; padding: 10px 16px; display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: 0 -4px 14px rgba(0, 0, 0, .15); }
+    /* Above the teacher layout's fixed footer (Bootstrap .fixed-bottom is 1030). */
+    .cls-att .savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1045; background: #0f172a; color: #fff; padding: 10px 16px; display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: 0 -4px 14px rgba(0, 0, 0, .15); }
     .cls-att .savebar.show { display: flex; }
     .cls-att .review { display: none; border: 2px solid #6366f1; }
     .cls-att .review.show { display: block; }
@@ -87,7 +91,7 @@
 <div class="cls-att" id="classAttendance"
      data-today="@Model.Today" data-now="@Model.Now" data-token="@token"
      data-class-id="@Model.ClassId" data-section-id="@Model.SectionId"
-     data-students-url="@Url.Action("Students")" data-save-url="@Url.Action("Save")">
+     data-students-url="@Url.Action("Students")" data-sections-url="@Url.Action("Sections")" data-save-url="@Url.Action("Save")">
 
     <div class="panel">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-3" style="gap:8px">
@@ -97,7 +101,7 @@
             </span>
         </div>
         <div class="row filters">
-            <div class="col-md-4 col-12 mb-2">
+            <div class="col-md-3 col-12 mb-2">
                 <label for="caClass">@L["Class"]</label>
                 <select id="caClass" class="form-control form-select">
                     <option value="">@L["Select Class"]</option>
@@ -107,13 +111,17 @@
                     }
                 </select>
             </div>
-            <div class="col-md-4 col-12 mb-2">
+            <div class="col-md-3 col-12 mb-2">
                 <label for="caSection">@L["Section"]</label>
                 <select id="caSection" class="form-control form-select" disabled>
                     <option value="">@L["All sections"]</option>
                 </select>
             </div>
-            <div class="col-md-4 col-12 mb-2">
+            <div class="col-md-3 col-6 mb-2">
+                <label for="caDate">@L["Date"]</label>
+                <input id="caDate" type="date" class="form-control" value="@Model.Today" max="@Model.Today" />
+            </div>
+            <div class="col-md-3 col-6 mb-2">
                 <label for="caSearch">@L["Search"]</label>
                 <input id="caSearch" type="search" class="form-control" placeholder="@L["Name, roll or ID"]" autocomplete="off" disabled />
             </div>
@@ -125,6 +133,7 @@
     </div>
 
     <div id="caMessage" role="status" aria-live="polite"></div>
+    <div id="caReadOnly" class="alert alert-info" role="note" hidden></div>
 
     <div class="panel" id="caStatsPanel" hidden>
         <div class="stats">
@@ -175,6 +184,7 @@
             var root = document.getElementById('classAttendance');
             var els = {
                 cls: document.getElementById('caClass'), section: document.getElementById('caSection'),
+                date: document.getElementById('caDate'), readOnly: document.getElementById('caReadOnly'),
                 search: document.getElementById('caSearch'), list: document.getElementById('caList'),
                 empty: document.getElementById('caEmpty'), msg: document.getElementById('caMessage'),
                 stats: document.getElementById('caStatsPanel'), toolbar: document.getElementById('caToolbar'),
@@ -182,7 +192,7 @@
                 changeCount: document.getElementById('caChangeCount'), changeLabel: document.getElementById('caChangeLabel'),
                 review: document.getElementById('caReview'), reviewList: document.getElementById('caReviewList')
             };
-            var state = { today: root.dataset.today, students: [], clockOffset: 0, busy: false, errorId: null };
+            var state = { today: root.dataset.today, day: root.dataset.today, canManage: false, students: [], clockOffset: 0, busy: false, errorId: null };
 
             // Server clock (institute time) minus the browser's, so "now" defaults match the server.
             function syncClock(serverHHmm) {
@@ -206,7 +216,7 @@
             }
 
             function isChanged(s) {
-                if (s.source === 'machine') return false;
+                if (s.source === 'machine' || !state.canManage) return false;
                 var wasPresent = s.source === 'manual';
                 if (s.present !== wasPresent) return true;
                 return s.present && wasPresent && s.time !== s.savedTime;
@@ -269,9 +279,10 @@
                 li.appendChild(who);
 
                 var ctl = el('div', 'controls');
-                if (s.source === 'machine') {
+                if (s.source === 'machine' || !state.canManage) {
                     var lock = el('div', 'locked');
-                    lock.title = T.machineLocked;
+                    if (!s.present) { lock.style.color = '#b91c1c'; lock.appendChild(el('span', null, '\u2716 ' + T.absentNoPunch)); ctl.appendChild(lock); li.appendChild(ctl); return li; }
+                    if (s.source === 'machine') lock.title = T.machineLocked;
                     lock.appendChild(el('span', null, '✔ ' + T.present));
                     lock.appendChild(el('span', 't', s.timeDisplay || ''));
                     ctl.appendChild(lock);
@@ -326,8 +337,14 @@
             }
 
             function load(data) {
-                state.today = data.date;
+                state.today = data.today;
+                state.day = data.date;
+                state.canManage = !!data.canManage;
                 syncClock(data.now);
+                els.readOnly.hidden = state.canManage;
+                els.readOnly.textContent = state.day !== state.today ? T.readOnlyPast : T.readOnlyTeacher;
+                document.getElementById('caAllPresent').hidden = !state.canManage;
+                document.getElementById('caAllAbsent').hidden = !state.canManage;
                 state.students = data.students.map(function (s) {
                     s.present = s.source !== 'none';
                     s.savedTime = s.time;
@@ -343,6 +360,7 @@
                 var p = new URLSearchParams();
                 if (els.cls.value) p.set('classId', els.cls.value);
                 if (els.section.value) p.set('sectionId', els.section.value);
+                if (els.date.value && els.date.value !== root.dataset.today) p.set('date', els.date.value);
                 return p;
             }
 
@@ -362,19 +380,20 @@
 
             function loadSections(classId, selected) {
                 els.section.innerHTML = '';
-                els.section.appendChild(new Option(T.allSections, ''));
                 els.section.disabled = !classId;
-                if (!classId) return Promise.resolve();
-                return fetch('/api/academicsections/getbyclasswithsessionId?classId=' + encodeURIComponent(classId) + '&sessionId=0', { credentials: 'same-origin' })
-                    .then(function (r) { return r.ok ? r.json() : []; })
-                    .then(function (list) {
-                        (list || []).forEach(function (sec) {
+                if (!classId) { els.section.appendChild(new Option(T.allSections, '')); return Promise.resolve(); }
+                // Only the sections this user may open; a section teacher gets no "All sections".
+                return fetch(root.dataset.sectionsUrl + '?classId=' + encodeURIComponent(classId), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+                    .then(function (r) { return r.ok ? r.json() : { wholeClass: false, sections: [] }; })
+                    .then(function (res) {
+                        if (res.wholeClass) els.section.appendChild(new Option(T.allSections, ''));
+                        (res.sections || []).forEach(function (sec) {
                             var o = new Option(sec.name, sec.id);
                             if (String(sec.id) === String(selected)) o.selected = true;
                             els.section.appendChild(o);
                         });
                     })
-                    .catch(function () { /* sections are optional: "All sections" still works */ });
+                    .catch(function () { els.section.appendChild(new Option(T.allSections, '')); });
             }
 
             function confirmDiscard() { return !changes().length || window.confirm(T.switchClass); }
@@ -393,6 +412,12 @@
                 fetchStudents();
             });
             els.search.addEventListener('input', render);
+            els.date.addEventListener('change', function () {
+                if (els.date.value > root.dataset.today) els.date.value = root.dataset.today;
+                if (!confirmDiscard()) { els.date.value = state.day; return; }
+                show(null, '');
+                fetchStudents();
+            });
 
             function bulk(present) {
                 visible().forEach(function (s) {

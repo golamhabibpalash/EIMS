@@ -98,6 +98,9 @@ public static class DependencyInjectionConfiguration
         services.AddScoped<IAttendanceMachineRepository, AttendanceMachineRepository>();
         services.AddScoped<IAttendanceMachineManager, AttendanceMachineManager>();
         services.AddScoped<IClassAttendanceManager, SMS.BLL.Managers.ClassAttendance.ClassAttendanceManager>();
+        services.AddScoped<IClassTeacherAssignmentRepository, ClassTeacherAssignmentRepository>();
+        services.AddScoped<IClassTeacherManager, SMS.BLL.Managers.ClassTeachers.ClassTeacherManager>();
+        services.AddScoped<SMS_App.Utilities.ClassTeachers.IClassTeacherAccess, SMS_App.Utilities.ClassTeachers.ClassTeacherAccess>();
 
         services.AddScoped<IAttendanceMachineDeviceRepository, AttendanceMachineDeviceRepository>();
         services.AddScoped<IAttendanceMachineDeviceManager, AttendanceMachineDeviceManager>();

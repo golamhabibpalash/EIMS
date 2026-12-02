@@ -1,0 +1,51 @@
+@model IReadOnlyList<SMS.Entities.AdditionalModels.ClassTeacherAssignmentInfo>
+@{
+    ViewData["Title"] = "My Classes";
+    GlobalUI.PageTitle = "My Classes";
+}
+<partial name="~/Views/ClassTeachers/_ClassTeacherStyles.cshtml" />
+
+<div class="ct-page">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-chalkboard-teacher" aria-hidden="true"></i> @L["My Classes"]</h2>
+        </div>
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <p class="muted mb-0">@L["You are not the class teacher of any class right now."]</p>
+            }
+            else
+            {
+                <p class="muted">@L["The classes and sections you are the class teacher of. Open one to see its attendance."]</p>
+                <div class="row">
+                    @foreach (var a in Model)
+                    {
+                        <div class="col-lg-4 col-md-6 col-12 mb-3">
+                            <div class="card h-100 mb-0" style="background:#f8fafc">
+                                <div class="card-body">
+                                    <div class="teacher" style="font-size:1.1rem">@a.ClassName</div>
+                                    <div class="muted mb-2">@(a.SectionName ?? L["Whole class"]) · @L["Since"] @a.StartDate.ToString("dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</div>
+                                    @if (a.CanManageAttendance)
+                                    {
+                                        <span class="badge-soft b-manage"><i class="fa fa-pen" aria-hidden="true"></i> @L["You can take attendance"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-soft b-view"><i class="fa fa-eye" aria-hidden="true"></i> @L["View only"]</span>
+                                    }
+                                    <div class="mt-3">
+                                        <a class="btn btn-sm btn-primary" asp-controller="ClassAttendance" asp-action="Index"
+                                           asp-route-classId="@a.ClassId" asp-route-sectionId="@a.SectionId">
+                                            <i class="fa fa-check-square" aria-hidden="true"></i> @(a.CanManageAttendance ? L["Take attendance"] : L["View attendance"])
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

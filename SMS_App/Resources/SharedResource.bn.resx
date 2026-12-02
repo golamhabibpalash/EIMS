@@ -2018,4 +2018,70 @@
   <data name="Keep the name under 100 characters." xml:space="preserve"><value>নাম ১০০ অক্ষরের মধ্যে রাখুন।</value></data>
   <data name="A subject type with this name already exists." xml:space="preserve"><value>এই নামে একটি বিষয়ের ধরন আগে থেকেই আছে।</value></data>
   <data name="The subject type could not be saved. Please try again." xml:space="preserve"><value>বিষয়ের ধরন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</value></data>
+  <data name="All teachers" xml:space="preserve"><value>সব শিক্ষক</value></data>
+  <data name="Assign" xml:space="preserve"><value>নির্ধারণ করুন</value></data>
+  <data name="Assignment history" xml:space="preserve"><value>দায়িত্বের ইতিহাস</value></data>
+  <data name="Attendance for a future date cannot be shown." xml:space="preserve"><value>ভবিষ্যতের তারিখের হাজিরা দেখানো যায় না।</value></data>
+  <data name="Attendance management" xml:space="preserve"><value>হাজিরা ব্যবস্থাপনা</value></data>
+  <data name="Attendance setting changed" xml:space="preserve"><value>হাজিরার সেটিং পরিবর্তিত</value></data>
+  <data name="By" xml:space="preserve"><value>যিনি করেছেন</value></data>
+  <data name="Can manage" xml:space="preserve"><value>পরিচালনা করতে পারবেন</value></data>
+  <data name="Can manage attendance" xml:space="preserve"><value>হাজিরা পরিচালনা করতে পারবেন</value></data>
+  <data name="Can only view attendance" xml:space="preserve"><value>শুধু হাজিরা দেখতে পারবেন</value></data>
+  <data name="Class Teacher History" xml:space="preserve"><value>শ্রেণি শিক্ষকের ইতিহাস</value></data>
+  <data name="Class Teachers" xml:space="preserve"><value>শ্রেণি শিক্ষক</value></data>
+  <data name="Class teacher of" xml:space="preserve"><value>শ্রেণি শিক্ষক:</value></data>
+  <data name="Current" xml:space="preserve"><value>বর্তমান</value></data>
+  <data name="Current class teacher" xml:space="preserve"><value>বর্তমান শ্রেণি শিক্ষক</value></data>
+  <data name="Ended by" xml:space="preserve"><value>শেষ করেছেন</value></data>
+  <data name="Enter a valid date." xml:space="preserve"><value>সঠিক তারিখ দিন।</value></data>
+  <data name="Give each class one class teacher, or a class teacher for each of its sections. With attendance management on, the class teacher can take and change today's attendance for that class or section; with it off, they can only view it. Every change is kept in the history." xml:space="preserve"><value>প্রতিটি শ্রেণির জন্য একজন শ্রেণি শিক্ষক, অথবা প্রতিটি শাখার জন্য আলাদা শ্রেণি শিক্ষক দিন। হাজিরা ব্যবস্থাপনা চালু থাকলে শ্রেণি শিক্ষক সেই শ্রেণি বা শাখার আজকের হাজিরা নিতে ও পরিবর্তন করতে পারবেন; বন্ধ থাকলে শুধু দেখতে পারবেন। প্রতিটি পরিবর্তন ইতিহাসে সংরক্ষিত থাকে।</value></data>
+  <data name="Has section teachers" xml:space="preserve"><value>শাখাভিত্তিক শিক্ষক আছেন</value></data>
+  <data name="Keep the note under 500 characters." xml:space="preserve"><value>নোট ৫০০ অক্ষরের মধ্যে রাখুন।</value></data>
+  <data name="My Classes" xml:space="preserve"><value>আমার শ্রেণিসমূহ</value></data>
+  <data name="No active classes yet." xml:space="preserve"><value>এখনো কোনো সক্রিয় শ্রেণি নেই।</value></data>
+  <data name="No class teacher assignments match." xml:space="preserve"><value>মিলে এমন কোনো শ্রেণি শিক্ষকের দায়িত্ব নেই।</value></data>
+  <data name="No staff login has the Teacher role yet. Give the role to a teacher's login under Admin &gt; Security first." xml:space="preserve"><value>এখনো কোনো কর্মীর লগইনে Teacher রোল নেই। আগে Admin &gt; Security থেকে শিক্ষকের লগইনে রোলটি দিন।</value></data>
+  <data name="On: the class teacher can take and change today's attendance. Off: they can only view it." xml:space="preserve"><value>চালু: শ্রেণি শিক্ষক আজকের হাজিরা নিতে ও পরিবর্তন করতে পারবেন। বন্ধ: শুধু দেখতে পারবেন।</value></data>
+  <data name="Only staff whose login has the Teacher role are listed." xml:space="preserve"><value>শুধু যেসব কর্মীর লগইনে Teacher রোল আছে তাঁদের দেখানো হচ্ছে।</value></data>
+  <data name="Only staff with a login in the Teacher role can be class teachers." xml:space="preserve"><value>শুধু Teacher রোলধারী লগইনের কর্মীরাই শ্রেণি শিক্ষক হতে পারবেন।</value></data>
+  <data name="Optional reason" xml:space="preserve"><value>ঐচ্ছিক কারণ</value></data>
+  <data name="Optional, e.g. reason for the change" xml:space="preserve"><value>ঐচ্ছিক, যেমন পরিবর্তনের কারণ</value></data>
+  <data name="Period" xml:space="preserve"><value>সময়কাল</value></data>
+  <data name="Remove the class teacher" xml:space="preserve"><value>শ্রেণি শিক্ষককে সরান</value></data>
+  <data name="Remove this class teacher? They lose access to the attendance of this class at once." xml:space="preserve"><value>এই শ্রেণি শিক্ষককে সরাবেন? সঙ্গে সঙ্গে তিনি এই শ্রেণির হাজিরায় প্রবেশাধিকার হারাবেন।</value></data>
+  <data name="Removed" xml:space="preserve"><value>সরানো হয়েছে</value></data>
+  <data name="Replaced" xml:space="preserve"><value>বদলানো হয়েছে</value></data>
+  <data name="Saving a different teacher, or a different attendance setting, ends the current assignment today and starts a new one. The old one stays in the history." xml:space="preserve"><value>ভিন্ন শিক্ষক বা ভিন্ন হাজিরা সেটিং সংরক্ষণ করলে বর্তমান দায়িত্ব আজ শেষ হয়ে নতুন দায়িত্ব শুরু হবে। আগেরটি ইতিহাসে থাকবে।</value></data>
+  <data name="Select a class." xml:space="preserve"><value>একটি শ্রেণি নির্বাচন করুন।</value></data>
+  <data name="Select a teacher" xml:space="preserve"><value>একজন শিক্ষক নির্বাচন করুন</value></data>
+  <data name="Select a teacher." xml:space="preserve"><value>একজন শিক্ষক নির্বাচন করুন।</value></data>
+  <data name="Since" xml:space="preserve"><value>থেকে</value></data>
+  <data name="Someone else changed this class teacher just now. Reload the page and try again." xml:space="preserve"><value>এইমাত্র অন্য কেউ এই শ্রেণি শিক্ষক পরিবর্তন করেছেন। পাতাটি আবার লোড করে চেষ্টা করুন।</value></data>
+  <data name="Take attendance" xml:space="preserve"><value>হাজিরা নিন</value></data>
+  <data name="The assignment starts today." xml:space="preserve"><value>দায়িত্ব আজ থেকে শুরু হবে।</value></data>
+  <data name="The attendance permission was changed. The earlier setting is kept in the history." xml:space="preserve"><value>হাজিরার অনুমতি পরিবর্তন করা হয়েছে। আগের সেটিং ইতিহাসে রাখা হয়েছে।</value></data>
+  <data name="The class teacher was assigned." xml:space="preserve"><value>শ্রেণি শিক্ষক নির্ধারণ করা হয়েছে।</value></data>
+  <data name="The class teacher was removed. The assignment is kept in the history." xml:space="preserve"><value>শ্রেণি শিক্ষককে সরানো হয়েছে। দায়িত্বটি ইতিহাসে রাখা হয়েছে।</value></data>
+  <data name="The class teacher was replaced. The previous assignment is kept in the history." xml:space="preserve"><value>শ্রেণি শিক্ষক বদলানো হয়েছে। আগের দায়িত্ব ইতিহাসে রাখা হয়েছে।</value></data>
+  <data name="The classes and sections you are the class teacher of. Open one to see its attendance." xml:space="preserve"><value>যেসব শ্রেণি ও শাখার আপনি শ্রেণি শিক্ষক। হাজিরা দেখতে যেকোনোটি খুলুন।</value></data>
+  <data name="The selected class does not exist." xml:space="preserve"><value>নির্বাচিত শ্রেণিটি নেই।</value></data>
+  <data name="The selected section does not belong to this class." xml:space="preserve"><value>নির্বাচিত শাখাটি এই শ্রেণির নয়।</value></data>
+  <data name="The selected teacher is not an active employee." xml:space="preserve"><value>নির্বাচিত শিক্ষক সক্রিয় কর্মী নন।</value></data>
+  <data name="There is no class teacher to remove." xml:space="preserve"><value>সরানোর মতো কোনো শ্রেণি শিক্ষক নেই।</value></data>
+  <data name="This class has a teacher for the whole class. Remove that teacher first to assign section teachers." xml:space="preserve"><value>এই শ্রেণির পুরো শ্রেণির জন্য একজন শিক্ষক আছেন। শাখাভিত্তিক শিক্ষক দিতে আগে তাঁকে সরান।</value></data>
+  <data name="This class has section teachers. Remove them first to assign one teacher for the whole class." xml:space="preserve"><value>এই শ্রেণিতে শাখাভিত্তিক শিক্ষক আছেন। পুরো শ্রেণির জন্য একজন শিক্ষক দিতে আগে তাঁদের সরান।</value></data>
+  <data name="This teacher is already the class teacher with the same attendance setting." xml:space="preserve"><value>এই শিক্ষক একই হাজিরা সেটিংসহ আগে থেকেই শ্রেণি শিক্ষক।</value></data>
+  <data name="View attendance" xml:space="preserve"><value>হাজিরা দেখুন</value></data>
+  <data name="View only" xml:space="preserve"><value>শুধু দেখা</value></data>
+  <data name="Whole class" xml:space="preserve"><value>পুরো শ্রেণি</value></data>
+  <data name="Whole-class teacher assigned" xml:space="preserve"><value>পুরো শ্রেণির শিক্ষক নির্ধারিত</value></data>
+  <data name="You are not the class teacher of any class right now." xml:space="preserve"><value>এই মুহূর্তে আপনি কোনো শ্রেণির শ্রেণি শিক্ষক নন।</value></data>
+  <data name="You are not the class teacher of this class or section." xml:space="preserve"><value>আপনি এই শ্রেণি বা শাখার শ্রেণি শিক্ষক নন।</value></data>
+  <data name="You are viewing an earlier day. Attendance can only be changed for today." xml:space="preserve"><value>আপনি আগের একটি দিন দেখছেন। শুধু আজকের হাজিরা পরিবর্তন করা যায়।</value></data>
+  <data name="You can take attendance" xml:space="preserve"><value>আপনি হাজিরা নিতে পারবেন</value></data>
+  <data name="You can view this class's attendance. Changing it is not enabled for you." xml:space="preserve"><value>আপনি এই শ্রেণির হাজিরা দেখতে পারবেন। পরিবর্তনের অনুমতি আপনার নেই।</value></data>
+  <data name="You may view this class's attendance but not change it." xml:space="preserve"><value>আপনি এই শ্রেণির হাজিরা দেখতে পারবেন, কিন্তু পরিবর্তন করতে পারবেন না।</value></data>
+  <data name="now" xml:space="preserve"><value>এখন পর্যন্ত</value></data>
+  <data name="Assign Class Teacher" xml:space="preserve"><value>শ্রেণি শিক্ষক নির্ধারণ</value></data>
 </root>

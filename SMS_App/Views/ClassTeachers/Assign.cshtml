@@ -1,0 +1,104 @@
+@model SMS_App.ViewModels.ClassTeachers.ClassTeacherAssignVM
+@{
+    ViewData["Title"] = "Assign Class Teacher";
+    GlobalUI.PageTitle = "Assign Class Teacher";
+    var target = Model.SectionId == null ? $"{Model.ClassName} - {L["Whole class"]}" : $"{Model.ClassName} - {Model.SectionName}";
+}
+<partial name="_ClassTeacherStyles" />
+
+<div class="ct-page row justify-content-center">
+    <div class="col-xl-6 col-lg-8 col-12">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fa fa-chalkboard-teacher" aria-hidden="true"></i> @L["Class teacher of"] @target</h2>
+            </div>
+            <div class="card-body">
+                @if (Model.Current != null)
+                {
+                    <div class="alert alert-light border mb-3">
+                        <div class="muted">@L["Current class teacher"]</div>
+                        <div class="teacher">@Model.Current.EmployeeName</div>
+                        <div class="muted">
+                            @L["Since"] @Model.Current.StartDate.ToString("dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture) ·
+                            @(Model.Current.CanManageAttendance ? L["Can manage attendance"] : L["Can only view attendance"])
+                        </div>
+                    </div>
+                }
+
+                @if (Model.BlockedReason != null)
+                {
+                    <div class="alert alert-warning">@Model.BlockedReason</div>
+                    <div class="actions"><a asp-action="Index" asp-fragment="class-@Model.ClassId" class="btn btn-outline-secondary">@L["Back to List"]</a></div>
+                }
+                else
+                {
+                    <form asp-action="Assign" method="post" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+                        <input type="hidden" asp-for="ClassId" />
+                        <input type="hidden" asp-for="SectionId" />
+
+                        <div class="mb-3 form-group">
+                            <label asp-for="EmployeeId" class="form-label is-required"></label>
+                            <select asp-for="EmployeeId" asp-items="Model.Teachers" class="form-control form-select">
+                                <option value="0">@L["Select a teacher"]</option>
+                            </select>
+                            <span asp-validation-for="EmployeeId" class="text-danger small"></span>
+                            @if (!Model.Teachers.Any())
+                            {
+                                <div class="muted">@L["No staff login has the Teacher role yet. Give the role to a teacher's login under Admin > Security first."]</div>
+                            }
+                            else
+                            {
+                                <div class="muted">@L["Only staff whose login has the Teacher role are listed."]</div>
+                            }
+                        </div>
+
+                        <div class="mb-3 switch-row">
+                            <input type="checkbox" asp-for="CanManageAttendance" />
+                            <div>
+                                <label asp-for="CanManageAttendance">@L["Attendance management"]</label>
+                                <div class="muted">@L["On: the class teacher can take and change today's attendance. Off: they can only view it."]</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-group">
+                            <label asp-for="Note" class="form-label"></label>
+                            <input asp-for="Note" class="form-control" maxlength="500" placeholder="@L["Optional, e.g. reason for the change"]" />
+                            <span asp-validation-for="Note" class="text-danger small"></span>
+                        </div>
+
+                        <p class="muted">
+                            @(Model.Current == null
+                                ? L["The assignment starts today."]
+                                : L["Saving a different teacher, or a different attendance setting, ends the current assignment today and starts a new one. The old one stays in the history."])
+                        </p>
+
+                        <div class="actions">
+                            <a asp-action="Index" asp-fragment="class-@Model.ClassId" class="btn btn-outline-secondary">@L["Cancel"]</a>
+                            <button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save"]</button>
+                        </div>
+                    </form>
+
+                    @if (Model.Current != null)
+                    {
+                        <hr />
+                        <form asp-action="Remove" method="post" class="d-flex flex-wrap align-items-end" style="gap:8px"
+                              onsubmit="return confirm('@L["Remove this class teacher? They lose access to the attendance of this class at once."]');">
+                            <input type="hidden" name="classId" value="@Model.ClassId" />
+                            <input type="hidden" name="sectionId" value="@Model.SectionId" />
+                            <div class="flex-grow-1">
+                                <label for="removeNote" class="form-label">@L["Remove the class teacher"]</label>
+                                <input id="removeNote" name="note" class="form-control" maxlength="500" placeholder="@L["Optional reason"]" />
+                            </div>
+                            <button type="submit" class="btn btn-outline-danger"><i class="fa fa-user-times" aria-hidden="true"></i> @L["Remove"]</button>
+                        </form>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,32 @@
+<style>
+    .ct-page .card { border: 0; border-radius: 12px; box-shadow: 0 1px 4px rgba(15, 23, 42, .08); margin-bottom: 16px; }
+    .ct-page .card-header { background: #fff; border-bottom: 1px solid #eef2f7; padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .ct-page .card-header h2 { font-size: 1.05rem !important; font-weight: 600; margin: 0; }
+    .ct-page .card-body { padding: 16px 18px; }
+    .ct-page .badge-soft { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 3px 10px; font-size: .75rem; font-weight: 600; }
+    .ct-page .b-current { background: #dcfce7; color: #166534; }
+    .ct-page .b-previous { background: #f1f5f9; color: #475569; }
+    .ct-page .b-manage { background: #dbeafe; color: #1e40af; }
+    .ct-page .b-view { background: #fef3c7; color: #92400e; }
+    .ct-page .b-none { background: #fee2e2; color: #991b1b; }
+    .ct-page .b-blocked { background: #f1f5f9; color: #64748b; }
+    .ct-page table { margin: 0; }
+    .ct-page th { font-size: .78rem; text-transform: uppercase; letter-spacing: .02em; color: #64748b; border-top: 0; }
+    .ct-page td { vertical-align: middle; }
+    .ct-page .teacher { font-weight: 600; color: #0f172a; }
+    .ct-page .muted { color: #64748b; font-size: .82rem; }
+    .ct-page .form-control { border-radius: 6px !important; height: auto; padding: 8px 12px; }
+    .ct-page .form-label { font-weight: 600; color: #334155; margin-bottom: 6px; display: block; }
+    .ct-page .is-required::after { content: " *"; color: #dc2626; }
+    .ct-page [data-valmsg-for] { display: block; min-height: 1.25em; margin-top: 4px; }
+    .ct-page .switch-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .ct-page .switch-row input { width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 auto; }
+    .ct-page .switch-row label { margin: 0; font-weight: 600; color: #334155; }
+    .ct-page .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    @@media (max-width: 767.98px) {
+        .ct-page .table-stack thead { display: none; }
+        .ct-page .table-stack tr { display: block; border-bottom: 1px solid #eef2f7; padding: 8px 0; }
+        .ct-page .table-stack td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 4px 0; }
+        .ct-page .table-stack td::before { content: attr(data-label); color: #64748b; font-size: .78rem; font-weight: 600; }
+    }
+</style>

@@ -18,13 +18,22 @@ public class NavigationViewComponent : ViewComponent
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IProjectModuleManager _projectModuleManager;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly SMS_App.Utilities.ClassTeachers.IClassTeacherAccess _classTeacherAccess;
+
+    /// <summary>
+    /// Not a permission: shown to anyone who is currently a class teacher, so "My Classes"
+    /// appears (and disappears) with the assignment itself, with no role setup.
+    /// </summary>
+    public const string ClassTeacherMenuClaim = "ClassTeacherAccess";
 
     public NavigationViewComponent(
         SiteMap siteMap,
         IHttpContextAccessor httpContextAccessor,
         IProjectModuleManager projectModuleManager,
-        UserManager<ApplicationUser> userManager)
+        UserManager<ApplicationUser> userManager,
+        SMS_App.Utilities.ClassTeachers.IClassTeacherAccess classTeacherAccess)
     {
+        _classTeacherAccess = classTeacherAccess;
         _siteMap = siteMap;
         _httpContextAccessor = httpContextAccessor;
         _projectModuleManager = projectModuleManager;
@@ -54,6 +63,8 @@ public class NavigationViewComponent : ViewComponent
         var userClaims = user.Claims
                             .Select(c => c.Value.Trim())
                             .ToList();
+        if ((await _classTeacherAccess.GetMyAssignmentsAsync(user)).Count > 0)
+            userClaims.Add(ClassTeacherMenuClaim);
 
         // Get current route for active highlighting
         var routeData = _httpContextAccessor.HttpContext?.GetRouteData();
