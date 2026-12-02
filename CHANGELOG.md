@@ -25,6 +25,13 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [2.11.1] - 2026-12-02
+
+### Fixed
+
+- Subject Types now has its own menu item (Admin > Academic > Subject Types), and its View,
+  Details, Create, Edit and Delete permissions can be given to roles on new schools.
+
 ## [2.11.0] - 2026-11-29
 
 ### Added
