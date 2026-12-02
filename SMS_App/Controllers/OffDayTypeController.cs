@@ -43,7 +43,7 @@ public class OffDayTypeController : Controller
     public async Task<ActionResult> Details(int id)
     {
         var result = await _offDayTypeManager.GetByIdAsync(id);
-        return View(result);
+        return result == null ? NotFound() : View(result);
     }
 
     // GET: OffDayTypeController/Create

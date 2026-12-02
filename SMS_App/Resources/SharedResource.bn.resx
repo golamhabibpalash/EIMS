@@ -2086,4 +2086,71 @@
   <data name="Assign Class Teacher" xml:space="preserve"><value>শ্রেণি শিক্ষক নির্ধারণ</value></data>
   <data name="Check In From:" xml:space="preserve"><value>প্রবেশের সময়:</value></data>
   <data name="Check Out From:" xml:space="preserve"><value>প্রস্থানের সময়:</value></data>
+  <data name="Holiday Details" xml:space="preserve"><value>ছুটির বিস্তারিত</value></data>
+  <data name="Holiday Type Details" xml:space="preserve"><value>ছুটির ধরনের বিস্তারিত</value></data>
+  <data name="Grade Details" xml:space="preserve"><value>গ্রেডের বিস্তারিত</value></data>
+  <data name="Exam Type Details" xml:space="preserve"><value>পরীক্ষার ধরনের বিস্তারিত</value></data>
+  <data name="Year Holiday Planner" xml:space="preserve"><value>বার্ষিক ছুটির পরিকল্পনা</value></data>
+  <data name="Year Planner" xml:space="preserve"><value>বার্ষিক পরিকল্পনা</value></data>
+  <data name="January" xml:space="preserve"><value>জানুয়ারি</value></data>
+  <data name="February" xml:space="preserve"><value>ফেব্রুয়ারি</value></data>
+  <data name="March" xml:space="preserve"><value>মার্চ</value></data>
+  <data name="April" xml:space="preserve"><value>এপ্রিল</value></data>
+  <data name="May" xml:space="preserve"><value>মে</value></data>
+  <data name="June" xml:space="preserve"><value>জুন</value></data>
+  <data name="July" xml:space="preserve"><value>জুলাই</value></data>
+  <data name="August" xml:space="preserve"><value>আগস্ট</value></data>
+  <data name="September" xml:space="preserve"><value>সেপ্টেম্বর</value></data>
+  <data name="October" xml:space="preserve"><value>অক্টোবর</value></data>
+  <data name="November" xml:space="preserve"><value>নভেম্বর</value></data>
+  <data name="December" xml:space="preserve"><value>ডিসেম্বর</value></data>
+  <data name="Sat" xml:space="preserve"><value>শনি</value></data>
+  <data name="Sun" xml:space="preserve"><value>রবি</value></data>
+  <data name="Mon" xml:space="preserve"><value>সোম</value></data>
+  <data name="Tue" xml:space="preserve"><value>মঙ্গল</value></data>
+  <data name="Wed" xml:space="preserve"><value>বুধ</value></data>
+  <data name="Thu" xml:space="preserve"><value>বৃহঃ</value></data>
+  <data name="Fri" xml:space="preserve"><value>শুক্র</value></data>
+  <data name="Sunday" xml:space="preserve"><value>রবিবার</value></data>
+  <data name="Monday" xml:space="preserve"><value>সোমবার</value></data>
+  <data name="Tuesday" xml:space="preserve"><value>মঙ্গলবার</value></data>
+  <data name="Wednesday" xml:space="preserve"><value>বুধবার</value></data>
+  <data name="Thursday" xml:space="preserve"><value>বৃহস্পতিবার</value></data>
+  <data name="Friday" xml:space="preserve"><value>শুক্রবার</value></data>
+  <data name="Enter a name and choose a type under &quot;Pick dates&quot; first, then click the calendar." xml:space="preserve"><value>আগে "তারিখ বাছাই" অংশে নাম ও ধরন দিন, তারপর ক্যালেন্ডারে ক্লিক করুন।</value></data>
+  <data name="Choose a holiday type first." xml:space="preserve"><value>আগে ছুটির ধরন নির্বাচন করুন।</value></data>
+  <data name="Enter a holiday name first." xml:space="preserve"><value>আগে ছুটির নাম লিখুন।</value></data>
+  <data name="Enter the date for" xml:space="preserve"><value>তারিখ দিন:</value></data>
+  <data name="Already a holiday" xml:space="preserve"><value>আগে থেকেই ছুটি</value></data>
+  <data name="day(s) marked" xml:space="preserve"><value>দিন চিহ্নিত</value></data>
+  <data name="No days are marked. Mark some days first." xml:space="preserve"><value>কোনো দিন চিহ্নিত করা হয়নি। আগে কিছু দিন চিহ্নিত করুন।</value></data>
+  <data name="The holidays could not be saved. Please try again." xml:space="preserve"><value>ছুটি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</value></data>
+  <data name="You have marked days that are not saved. Leave without saving?" xml:space="preserve"><value>চিহ্নিত দিনগুলো সংরক্ষণ করা হয়নি। সংরক্ষণ না করেই চলে যাবেন?</value></data>
+  <data name="day(s)" xml:space="preserve"><value>দিন</value></data>
+  <data name="Saved: {0} holiday day(s) added." xml:space="preserve"><value>সংরক্ষিত: {0} দিন ছুটি যোগ হয়েছে।</value></data>
+  <data name="{0} day(s) were already holidays and were left as they were." xml:space="preserve"><value>{0} দিন আগে থেকেই ছুটি ছিল, অপরিবর্তিত রাখা হয়েছে।</value></data>
+  <data name="Mark the whole year's holidays here, then review and save them in one go. Days that are already holidays are shown in grey and are never added twice." xml:space="preserve"><value>এখানে পুরো বছরের ছুটি চিহ্নিত করে একবারে দেখে সংরক্ষণ করুন। যেসব দিন আগে থেকেই ছুটি সেগুলো ধূসর দেখায় এবং দুবার যোগ হয় না।</value></data>
+  <data name="Weekly off day" xml:space="preserve"><value>সাপ্তাহিক ছুটি</value></data>
+  <data name="Public holiday" xml:space="preserve"><value>সরকারি ছুটি</value></data>
+  <data name="Picked date" xml:space="preserve"><value>বাছাই করা তারিখ</value></data>
+  <data name="Add at least one holiday type first (for example &quot;Weekly holiday&quot; and &quot;Government holiday&quot;)." xml:space="preserve"><value>আগে অন্তত একটি ছুটির ধরন যোগ করুন (যেমন "সাপ্তাহিক ছুটি" ও "সরকারি ছুটি")।</value></data>
+  <data name="Add holiday type" xml:space="preserve"><value>ছুটির ধরন যোগ করুন</value></data>
+  <data name="Weekly off days" xml:space="preserve"><value>সাপ্তাহিক ছুটির দিন</value></data>
+  <data name="Holiday name" xml:space="preserve"><value>ছুটির নাম</value></data>
+  <data name="Weekly Holiday" xml:space="preserve"><value>সাপ্তাহিক ছুটি</value></data>
+  <data name="Holiday type" xml:space="preserve"><value>ছুটির ধরন</value></data>
+  <data name="Mark these days for the whole year" xml:space="preserve"><value>পুরো বছরের জন্য এই দিনগুলো চিহ্নিত করুন</value></data>
+  <data name="Public holidays" xml:space="preserve"><value>সরকারি ছুটি</value></data>
+  <data name="Tick the holidays to add. Dates that follow the moon must be entered each year. Check all dates against the government's holiday list." xml:space="preserve"><value>যোগ করার ছুটিগুলোতে টিক দিন। চাঁদ দেখার ওপর নির্ভরশীল তারিখ প্রতি বছর লিখতে হবে। সব তারিখ সরকারি ছুটির তালিকার সাথে মিলিয়ে নিন।</value></data>
+  <data name="Enter the date" xml:space="preserve"><value>তারিখ লিখুন</value></data>
+  <data name="Mark ticked holidays" xml:space="preserve"><value>টিক দেওয়া ছুটি চিহ্নিত করুন</value></data>
+  <data name="Pick dates" xml:space="preserve"><value>তারিখ বাছাই</value></data>
+  <data name="e.g. Winter vacation" xml:space="preserve"><value>যেমন শীতকালীন ছুটি</value></data>
+  <data name="Click a date on the calendar to add or remove it. Shift+click another date to add every day in between." xml:space="preserve"><value>ক্যালেন্ডারে তারিখে ক্লিক করে যোগ বা বাদ দিন। মাঝের সব দিন যোগ করতে Shift চেপে আরেকটি তারিখে ক্লিক করুন।</value></data>
+  <data name="Choose a valid year." xml:space="preserve"><value>সঠিক বছর নির্বাচন করুন।</value></data>
+  <data name="Too many days in one save." xml:space="preserve"><value>একবারে অনেক বেশি দিন।</value></data>
+  <data name="Every day must be a valid date in the chosen year." xml:space="preserve"><value>প্রতিটি দিন নির্বাচিত বছরের সঠিক তারিখ হতে হবে।</value></data>
+  <data name="Every holiday needs a name." xml:space="preserve"><value>প্রতিটি ছুটির নাম থাকতে হবে।</value></data>
+  <data name="Keep holiday names under 150 characters." xml:space="preserve"><value>ছুটির নাম ১৫০ অক্ষরের মধ্যে রাখুন।</value></data>
+  <data name="Choose a holiday type for every holiday." xml:space="preserve"><value>প্রতিটি ছুটির ধরন নির্বাচন করুন।</value></data>
 </root>

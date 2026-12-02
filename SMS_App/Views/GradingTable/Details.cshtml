@@ -1,0 +1,15 @@
+@model SMS.Entities.GradingTable
+@using System.Globalization
+@{
+    ViewData["Title"] = "Grade Details";
+    GlobalUI.PageTitle = "Grade Details";
+    var rows = new List<(string, string)>
+    {
+        (Html.DisplayNameFor(m => m.LetterGrade), Model.LetterGrade),
+        (Html.DisplayNameFor(m => m.GradePoint), Model.GradePoint.ToString("0.00", CultureInfo.InvariantCulture)),
+        (Html.DisplayNameFor(m => m.NumberRangeMin), Model.NumberRangeMin.ToString(CultureInfo.InvariantCulture)),
+        (Html.DisplayNameFor(m => m.NumberRangeMax), Model.NumberRangeMax.ToString(CultureInfo.InvariantCulture)),
+        (Html.DisplayNameFor(m => m.gradeComments), Model.gradeComments),
+    };
+}
+<partial name="_DetailsCard" model="@((L["Grade"].Value + " " + Model.LetterGrade, "fa-award", (IEnumerable<(string, string)>)rows, Model.Id))" />

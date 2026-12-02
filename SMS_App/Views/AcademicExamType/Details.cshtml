@@ -1,0 +1,13 @@
+@model SMS.Entities.AcademicExamType
+@using System.Globalization
+@{
+    ViewData["Title"] = "Exam Type Details";
+    GlobalUI.PageTitle = "Exam Type Details";
+    var rows = new List<(string, string)>
+    {
+        (Html.DisplayNameFor(m => m.ExamTypeName), Model.ExamTypeName),
+        (Html.DisplayNameFor(m => m.CountInAYear), Model.CountInAYear.ToString(CultureInfo.InvariantCulture)),
+        (Html.DisplayNameFor(m => m.Remarks), Model.Remarks),
+    };
+}
+<partial name="_DetailsCard" model="@((Model.ExamTypeName ?? L["Exam Type Details"].Value, "fa-clipboard-list", (IEnumerable<(string, string)>)rows, Model.Id))" />

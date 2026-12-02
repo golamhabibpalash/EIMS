@@ -41,9 +41,10 @@ public class GradingTableController(IGradingTableManager gradingTableManager) : 
     }
     
     [Authorize(Policy = "DetailsGradingTablePolicy")]
-    public IActionResult Details()
+    public async Task<IActionResult> Details(int id)
     {
-        return View();
+        var grade = await _gradingTableManager.GetByIdAsync(id);
+        return grade == null ? NotFound() : View(grade);
     }
     
     [Authorize(Policy = "CreateGradingTablePolicy")]

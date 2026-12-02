@@ -1,0 +1,36 @@
+@* A simple read-only details card. Model: (title, icon, rows[label, value], editId).
+   Used by small lookup screens (holidays, holiday types, grading, exam types). *@
+@model (string Title, string Icon, IEnumerable<(string Label, string Value)> Rows, int EditId)
+<style>
+    .details-card .card { border: 0; border-radius: 12px; box-shadow: 0 1px 4px rgba(15, 23, 42, .08); }
+    .details-card .card-header { background: #fff; border-bottom: 1px solid #eef2f7; padding: 14px 20px; }
+    .details-card .card-header h2 { font-size: 1.05rem !important; font-weight: 600; margin: 0; }
+    .details-card dt { color: #64748b; font-weight: 600; font-size: .85rem; }
+    .details-card dd { color: #0f172a; margin-bottom: 12px; }
+    .details-card .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; border-top: 1px solid #eef2f7; padding: 14px 20px; }
+</style>
+<div class="row justify-content-center details-card">
+    <div class="col-xl-6 col-lg-8 col-12">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fa @Model.Icon" aria-hidden="true"></i> @Model.Title</h2>
+            </div>
+            <div class="card-body px-4 pt-3">
+                <dl class="row mb-0">
+                    @foreach (var row in Model.Rows)
+                    {
+                        <dt class="col-sm-4">@row.Label</dt>
+                        <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(row.Value) ? "-" : row.Value)</dd>
+                    }
+                </dl>
+            </div>
+            <div class="actions">
+                <a asp-action="Index" class="btn btn-outline-secondary"><i class="fa fa-list" aria-hidden="true"></i> @L["Back to List"]</a>
+                @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.EditId" class="btn btn-primary"><i class="fa fa-edit" aria-hidden="true"></i> @L["Edit"]</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,343 @@
+@model SMS_App.ViewModels.Holidays.HolidayYearPlannerVM
+@using Microsoft.AspNetCore.Antiforgery
+@using System.Globalization
+@inject IAntiforgery Antiforgery
+@{
+    ViewData["Title"] = "Year Holiday Planner";
+    GlobalUI.PageTitle = "Year Holiday Planner";
+    var token = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+    var bangla = AppLanguages.IsBangla;
+    int.TryParse(Context.Request.Query["added"], out var addedDays);
+    int.TryParse(Context.Request.Query["skipped"], out var skippedDays);
+    var saved = Context.Request.Query.ContainsKey("added");
+
+    var text = new Dictionary<string, string>
+    {
+        ["months"] = string.Join(",", Enumerable.Range(1, 12).Select(m => L[CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(m)].Value)),
+        ["weekdays"] = string.Join(",", new[] { "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri" }.Select(d => L[d].Value)),
+        ["needCustom"] = L["Enter a name and choose a type under \"Pick dates\" first, then click the calendar."],
+        ["needType"] = L["Choose a holiday type first."],
+        ["needName"] = L["Enter a holiday name first."],
+        ["needDate"] = L["Enter the date for"],
+        ["already"] = L["Already a holiday"],
+        ["marked"] = L["day(s) marked"],
+        ["nothing"] = L["No days are marked. Mark some days first."],
+        ["saveFailed"] = L["The holidays could not be saved. Please try again."],
+        ["leave"] = L["You have marked days that are not saved. Leave without saving?"],
+        ["daysWord"] = L["day(s)"],
+    };
+}
+
+<style>
+    .hy .card { border: 0; border-radius: 12px; box-shadow: 0 1px 4px rgba(15, 23, 42, .08); margin-bottom: 14px; }
+    .hy .card-header { background: #fff; border-bottom: 1px solid #eef2f7; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .hy .card-header h2, .hy .card-header h3 { font-size: 1rem !important; font-weight: 600; margin: 0; }
+    .hy .card-body { padding: 14px 16px; }
+    .hy .form-control { border-radius: 6px !important; height: auto; padding: 6px 10px; }
+    .hy .lbl { font-size: .8rem; color: #64748b; font-weight: 600; margin-bottom: 4px; display: block; }
+    .hy .step { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #6366f1; color: #fff; font-size: .75rem; align-items: center; justify-content: center; margin-right: 6px; }
+    .hy .weekdays { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .hy .weekdays label { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #cbd5e1; border-radius: 999px; padding: 3px 10px; font-size: .85rem; cursor: pointer; margin: 0; }
+    .hy .weekdays input { margin: 0; }
+    .hy .ph-table { width: 100%; font-size: .82rem; }
+    .hy .ph-table td { padding: 4px 2px; vertical-align: middle; border-top: 1px solid #f1f5f9; }
+    .hy .ph-table input[type=date] { width: 140px; padding: 3px 6px; }
+    .hy .ph-table input[type=number] { width: 52px; padding: 3px 6px; }
+    .hy .ph-table .moon { color: #b45309; font-size: .72rem; }
+    .hy .yearnav { display: flex; align-items: center; gap: 6px; }
+    .hy .yearnav strong { font-size: 1.2rem; min-width: 56px; text-align: center; }
+    .hy .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: .78rem; color: #475569; }
+    .hy .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -2px; }
+    .hy .lg-existing::before { background: #cbd5e1; }
+    .hy .lg-weekly::before { background: #60a5fa; }
+    .hy .lg-public::before { background: #34d399; }
+    .hy .lg-custom::before { background: #fbbf24; }
+    .hy .months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .hy .month { border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; background: #fff; }
+    .hy .month h4 { font-size: .9rem !important; font-weight: 700; margin: 0 0 6px; text-align: center; color: #334155; }
+    .hy .month table { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+    .hy .month th { font-size: .65rem; color: #94a3b8; text-align: center; font-weight: 600; }
+    .hy .month td { text-align: center; font-size: .78rem; padding: 0; }
+    .hy .day { width: 100%; border: 0; background: #f8fafc; border-radius: 5px; padding: 4px 0; color: #0f172a; cursor: pointer; line-height: 1.2; }
+    .hy .day:hover { outline: 2px solid #a5b4fc; }
+    .hy .day.existing { background: #cbd5e1; color: #334155; cursor: not-allowed; }
+    .hy .day.weekly { background: #60a5fa; color: #fff; }
+    .hy .day.public { background: #34d399; color: #064e3b; }
+    .hy .day.custom { background: #fbbf24; color: #78350f; }
+    .hy .day.today { box-shadow: inset 0 0 0 2px #6366f1; }
+    .hy .savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1045; background: #0f172a; color: #fff; padding: 10px 16px; display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .hy .savebar.show { display: flex; }
+    .hy .review { display: none; border: 2px solid #6366f1; }
+    .hy .review.show { display: block; }
+    .hy { padding-bottom: 80px; }
+    @@media (max-width: 1199.98px) { .hy .months { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @@media (max-width: 575.98px) { .hy .months { grid-template-columns: 1fr; } }
+</style>
+
+<div class="hy" id="holidayPlanner" data-year="@Model.Year" data-token="@token" data-save-url="@Url.Action("Year")">
+    @if (saved)
+    {
+        <div class="alert alert-success" role="status">
+            @L["Saved: {0} holiday day(s) added.", addedDays]
+            @if (skippedDays > 0) { <span>@L["{0} day(s) were already holidays and were left as they were.", skippedDays]</span> }
+        </div>
+    }
+    <div id="hyMessage" role="status" aria-live="polite"></div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-calendar-alt" aria-hidden="true"></i> @L["Year Holiday Planner"]</h2>
+            <div class="yearnav">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Year" asp-route-year="@(Model.Year - 1)" aria-label="@L["Previous"]">&lsaquo;</a>
+                <strong>@Model.Year</strong>
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Year" asp-route-year="@(Model.Year + 1)" aria-label="@L["Next"]">&rsaquo;</a>
+                <a class="btn btn-sm btn-link" asp-action="Index"><i class="fa fa-list" aria-hidden="true"></i> @L["Holidays"]</a>
+            </div>
+        </div>
+        <div class="card-body">
+            <p class="text-muted small mb-2">@L["Mark the whole year's holidays here, then review and save them in one go. Days that are already holidays are shown in grey and are never added twice."]</p>
+            <div class="legend">
+                <span class="lg-existing">@L["Already a holiday"]</span>
+                <span class="lg-weekly">@L["Weekly off day"]</span>
+                <span class="lg-public">@L["Public holiday"]</span>
+                <span class="lg-custom">@L["Picked date"]</span>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Types.Any())
+    {
+        <div class="alert alert-warning">
+            @L["Add at least one holiday type first (for example \"Weekly holiday\" and \"Government holiday\")."]
+            <a asp-controller="OffDayType" asp-action="Create" class="alert-link">@L["Add holiday type"]</a>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-lg-4 col-12">
+            <div class="card">
+                <div class="card-header"><h3><span class="step">1</span>@L["Weekly off days"]</h3></div>
+                <div class="card-body">
+                    <div class="weekdays" role="group" aria-label="@L["Weekly off days"]">
+                        @foreach (var (value, name) in new[] { (6, "Saturday"), (0, "Sunday"), (1, "Monday"), (2, "Tuesday"), (3, "Wednesday"), (4, "Thursday"), (5, "Friday") })
+                        {
+                            <label><input type="checkbox" class="hy-weekday" value="@value" @(value == 5 ? "checked" : null) /> @L[name]</label>
+                        }
+                    </div>
+                    <label class="lbl" for="hyWeeklyName">@L["Holiday name"]</label>
+                    <input id="hyWeeklyName" class="form-control mb-2" maxlength="150" value="@L["Weekly Holiday"]" />
+                    <label class="lbl" for="hyWeeklyType">@L["Holiday type"]</label>
+                    <select id="hyWeeklyType" class="form-control form-select mb-2" asp-items="Model.Types"><option value="">@L["Select Type"]</option></select>
+                    <button type="button" class="btn btn-sm btn-primary" id="hyMarkWeekly"><i class="fa fa-check" aria-hidden="true"></i> @L["Mark these days for the whole year"]</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h3><span class="step">2</span>@L["Public holidays"]</h3></div>
+                <div class="card-body">
+                    <p class="small text-muted">@L["Tick the holidays to add. Dates that follow the moon must be entered each year. Check all dates against the government's holiday list."]</p>
+                    <label class="lbl" for="hyPublicType">@L["Holiday type"]</label>
+                    <select id="hyPublicType" class="form-control form-select mb-2" asp-items="Model.Types"><option value="">@L["Select Type"]</option></select>
+                    <table class="ph-table">
+                        <tbody>
+                            @for (var i = 0; i < Model.PublicHolidays.Count; i++)
+                            {
+                                var p = Model.PublicHolidays[i];
+                                var shown = bangla ? p.NameBangla : p.Name;
+                                <tr class="hy-ph" data-name="@shown">
+                                    <td><input type="checkbox" class="hy-ph-on" @(p.Date != null ? "checked" : null) aria-label="@shown" /></td>
+                                    <td>@shown @if (p.Date == null) { <div class="moon">@L["Enter the date"]</div> }</td>
+                                    <td><input type="date" class="form-control hy-ph-date" value="@p.Date" min="@Model.Year-01-01" max="@Model.Year-12-31" aria-label="@L["Date"] - @shown" /></td>
+                                    <td><input type="number" class="form-control hy-ph-days" value="@p.Days" min="1" max="15" aria-label="@L["Days"] - @shown" /></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <button type="button" class="btn btn-sm btn-primary mt-2" id="hyMarkPublic"><i class="fa fa-check" aria-hidden="true"></i> @L["Mark ticked holidays"]</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h3><span class="step">3</span>@L["Pick dates"]</h3></div>
+                <div class="card-body">
+                    <label class="lbl" for="hyCustomName">@L["Holiday name"]</label>
+                    <input id="hyCustomName" class="form-control mb-2" maxlength="150" placeholder="@L["e.g. Winter vacation"]" />
+                    <label class="lbl" for="hyCustomType">@L["Holiday type"]</label>
+                    <select id="hyCustomType" class="form-control form-select mb-2" asp-items="Model.Types"><option value="">@L["Select Type"]</option></select>
+                    <p class="small text-muted mb-0">@L["Click a date on the calendar to add or remove it. Shift+click another date to add every day in between."]</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8 col-12">
+            <div class="panel card review" id="hyReview" role="dialog" aria-labelledby="hyReviewTitle">
+                <div class="card-body">
+                    <h3 id="hyReviewTitle" style="font-size:1rem;font-weight:600">@L["Review before saving"]</h3>
+                    <ul id="hyReviewList" class="mb-3"></ul>
+                    <button type="button" class="btn btn-primary" id="hyConfirm"><i class="fa fa-save" aria-hidden="true"></i> @L["Confirm and save"]</button>
+                    <button type="button" class="btn btn-outline-secondary" id="hyCancel">@L["Back"]</button>
+                </div>
+            </div>
+            <div class="months" id="hyMonths"></div>
+        </div>
+    </div>
+
+    <div class="savebar" id="hySaveBar">
+        <span><strong id="hyCount">0</strong> <span id="hyCountLabel"></span></span>
+        <span class="d-flex" style="gap:8px">
+            <button type="button" class="btn btn-sm btn-outline-light" id="hyClear">@L["Clear"]</button>
+            <button type="button" class="btn btn-sm btn-success" id="hySave"><i class="fa fa-save" aria-hidden="true"></i> @L["Review and save"]</button>
+        </span>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            'use strict';
+            var T = @Json.Serialize(text);
+            var existing = @Json.Serialize(Model.Existing.ToDictionary(e => e.Date, e => e.Name));
+            var root = document.getElementById('holidayPlanner');
+            var year = +root.dataset.year;
+            var months = T.months.split(','), weekdays = T.weekdays.split(',');
+            var pending = {};   // 'yyyy-mm-dd' -> { name, typeId, kind }
+            var lastClicked = null;
+            var $ = function (id) { return document.getElementById(id); };
+
+            function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+            function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+            function message(kind, text) {
+                var box = $('hyMessage'); box.innerHTML = '';
+                if (!text) return;
+                var a = document.createElement('div'); a.className = 'alert alert-' + kind; a.textContent = text; box.appendChild(a);
+                a.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            function add(key, name, typeId, kind) {
+                if (existing[key] || parse(key).getFullYear() !== year) return;
+                pending[key] = { name: name, typeId: typeId, kind: kind };
+            }
+
+            function render() {
+                var host = $('hyMonths'); host.innerHTML = '';
+                var todayKey = iso(new Date());
+                for (var m = 0; m < 12; m++) {
+                    var box = document.createElement('div'); box.className = 'month';
+                    var h = document.createElement('h4'); h.textContent = months[m] + ' ' + year; box.appendChild(h);
+                    var table = document.createElement('table'), head = document.createElement('tr');
+                    weekdays.forEach(function (w) { var th = document.createElement('th'); th.textContent = w; head.appendChild(th); });
+                    table.appendChild(head);
+                    var first = new Date(year, m, 1), offset = (first.getDay() + 1) % 7;   // Saturday first
+                    var row = document.createElement('tr');
+                    for (var i = 0; i < offset; i++) row.appendChild(document.createElement('td'));
+                    for (var d = 1; d <= new Date(year, m + 1, 0).getDate(); d++) {
+                        var key = iso(new Date(year, m, d));
+                        var td = document.createElement('td'), btn = document.createElement('button');
+                        btn.type = 'button'; btn.className = 'day'; btn.textContent = d; btn.dataset.date = key;
+                        if (existing[key]) { btn.classList.add('existing'); btn.title = T.already + ': ' + existing[key]; btn.setAttribute('aria-disabled', 'true'); }
+                        else if (pending[key]) { btn.classList.add(pending[key].kind); btn.title = pending[key].name; }
+                        if (key === todayKey) btn.classList.add('today');
+                        td.appendChild(btn); row.appendChild(td);
+                        if ((offset + d) % 7 === 0) { table.appendChild(row); row = document.createElement('tr'); }
+                    }
+                    if (row.childNodes.length) table.appendChild(row);
+                    box.appendChild(table); host.appendChild(box);
+                }
+                var n = Object.keys(pending).length;
+                $('hyCount').textContent = n; $('hyCountLabel').textContent = T.marked;
+                $('hySaveBar').classList.toggle('show', n > 0);
+                if (!n) $('hyReview').classList.remove('show');
+            }
+
+            function customChoice() {
+                var name = $('hyCustomName').value.trim(), typeId = +$('hyCustomType').value;
+                if (!name || !typeId) { message('warning', T.needCustom); (!name ? $('hyCustomName') : $('hyCustomType')).focus(); return null; }
+                return { name: name, typeId: typeId };
+            }
+
+            $('hyMonths').addEventListener('click', function (e) {
+                var btn = e.target.closest('.day'); if (!btn || btn.classList.contains('existing')) return;
+                var key = btn.dataset.date;
+                if (pending[key] && !e.shiftKey) { delete pending[key]; lastClicked = key; render(); return; }
+                var c = customChoice(); if (!c) return;
+                message(null, '');
+                if (e.shiftKey && lastClicked) {
+                    var a = parse(lastClicked), b = parse(key);
+                    if (a > b) { var t = a; a = b; b = t; }
+                    for (var d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) add(iso(d), c.name, c.typeId, 'custom');
+                } else {
+                    add(key, c.name, c.typeId, 'custom');
+                }
+                lastClicked = key; render();
+            });
+
+            $('hyMarkWeekly').addEventListener('click', function () {
+                var days = [].slice.call(document.querySelectorAll('.hy-weekday:checked')).map(function (c) { return +c.value; });
+                var name = $('hyWeeklyName').value.trim(), typeId = +$('hyWeeklyType').value;
+                if (!name) { message('warning', T.needName); $('hyWeeklyName').focus(); return; }
+                if (!typeId) { message('warning', T.needType); $('hyWeeklyType').focus(); return; }
+                message(null, '');
+                for (var d = new Date(year, 0, 1); d.getFullYear() === year; d.setDate(d.getDate() + 1))
+                    if (days.indexOf(d.getDay()) >= 0 && !pending[iso(d)]) add(iso(d), name, typeId, 'weekly');
+                render();
+            });
+
+            $('hyMarkPublic').addEventListener('click', function () {
+                var typeId = +$('hyPublicType').value;
+                if (!typeId) { message('warning', T.needType); $('hyPublicType').focus(); return; }
+                var rows = [].slice.call(document.querySelectorAll('.hy-ph')).filter(function (r) { return r.querySelector('.hy-ph-on').checked; });
+                for (var i = 0; i < rows.length; i++) {
+                    var r = rows[i], date = r.querySelector('.hy-ph-date').value;
+                    if (!date) { message('warning', T.needDate + ' ' + r.dataset.name + '.'); r.querySelector('.hy-ph-date').focus(); return; }
+                }
+                message(null, '');
+                rows.forEach(function (r) {
+                    var start = parse(r.querySelector('.hy-ph-date').value), n = Math.max(1, Math.min(15, +r.querySelector('.hy-ph-days').value || 1));
+                    for (var k = 0; k < n; k++) { var d = new Date(start); d.setDate(d.getDate() + k); add(iso(d), r.dataset.name, typeId, 'public'); }
+                });
+                render();
+            });
+
+            $('hyClear').addEventListener('click', function () { pending = {}; render(); });
+
+            $('hySave').addEventListener('click', function () {
+                var keys = Object.keys(pending);
+                if (!keys.length) { message('info', T.nothing); return; }
+                var byName = {};
+                keys.forEach(function (k) { byName[pending[k].name] = (byName[pending[k].name] || 0) + 1; });
+                var list = $('hyReviewList'); list.innerHTML = '';
+                Object.keys(byName).sort().forEach(function (n) { var li = document.createElement('li'); li.textContent = n + ': ' + byName[n] + ' ' + T.daysWord; list.appendChild(li); });
+                $('hyReview').classList.add('show');
+                $('hyReview').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                $('hyConfirm').focus();
+            });
+            $('hyCancel').addEventListener('click', function () { $('hyReview').classList.remove('show'); });
+
+            $('hyConfirm').addEventListener('click', function () {
+                var btn = this; btn.disabled = true;
+                var items = Object.keys(pending).sort().map(function (k) { return { date: k, name: pending[k].name, typeId: pending[k].typeId }; });
+                fetch(root.dataset.saveUrl, {
+                    method: 'POST', credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'RequestVerificationToken': root.dataset.token },
+                    body: JSON.stringify({ year: year, items: items })
+                })
+                    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, body: b }; }); })
+                    .then(function (res) {
+                        if (res.ok && res.body.succeeded) {
+                            pending = {};
+                            location.href = location.pathname + '?year=' + year + '&added=' + res.body.daysAdded + '&skipped=' + res.body.daysSkipped;
+                        } else {
+                            message('danger', (res.body && res.body.message) || T.saveFailed);
+                        }
+                    })
+                    .catch(function () { message('danger', T.saveFailed); })
+                    .finally(function () { btn.disabled = false; });
+            });
+
+            window.addEventListener('beforeunload', function (e) {
+                if (Object.keys(pending).length) { e.preventDefault(); e.returnValue = T.leave; return T.leave; }
+            });
+
+            render();
+        })();
+    </script>
+}

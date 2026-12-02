@@ -1,0 +1,11 @@
+@model SMS.Entities.OffDayType
+@{
+    ViewData["Title"] = "Holiday Type Details";
+    GlobalUI.PageTitle = "Holiday Type Details";
+    var rows = new List<(string, string)>
+    {
+        (Html.DisplayNameFor(m => m.OffDayTypeName), Model.OffDayTypeName),
+        (Html.DisplayNameFor(m => m.Remarks), Model.Remarks),
+    };
+}
+<partial name="_DetailsCard" model="@((Model.OffDayTypeName ?? L["Holiday Type Details"].Value, "fa-tags", (IEnumerable<(string, string)>)rows, Model.Id))" />

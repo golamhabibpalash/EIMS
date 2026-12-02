@@ -1,0 +1,17 @@
+@model SMS.Entities.OffDay
+@using System.Globalization
+@{
+    ViewData["Title"] = "Holiday Details";
+    GlobalUI.PageTitle = "Holiday Details";
+    string Day(DateTime d) => d.ToString("dd MMM yyyy (dddd)", CultureInfo.InvariantCulture);
+    var rows = new List<(string, string)>
+    {
+        (Html.DisplayNameFor(m => m.OffDayName), Model.OffDayName),
+        (Html.DisplayNameFor(m => m.OffDayTypeId), ViewBag.OffDayTypeName as string),
+        (Html.DisplayNameFor(m => m.OffDayStartingDate), Day(Model.OffDayStartingDate)),
+        (Html.DisplayNameFor(m => m.OffDayEndDate), Day(Model.OffDayEndDate)),
+        (Html.DisplayNameFor(m => m.TotalDays), Model.TotalDays.ToString(CultureInfo.InvariantCulture)),
+        (Html.DisplayNameFor(m => m.Description), Model.Description),
+    };
+}
+<partial name="_DetailsCard" model="@((Model.OffDayName ?? L["Holiday Details"].Value, "fa-calendar-times", (IEnumerable<(string, string)>)rows, Model.Id))" />

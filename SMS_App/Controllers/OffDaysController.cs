@@ -5,7 +5,13 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS_App.Utilities.MACIPServices;
 using SMS.BLL.Contracts;
 using SMS.Entities;
+using SMS.BLL.Managers.Holidays;
+using SMS.Entities.AdditionalModels;
+using SMS_App.Utilities.Institutes;
+using SMS_App.ViewModels.Holidays;
 using System;
+using System.Globalization;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace SMS_App.Controllers;
@@ -33,7 +39,61 @@ public class OffDaysController : Controller
     public async Task<ActionResult> Details(int id)
     {
         OffDay offDay = await _offDayManager.GetByIdAsync(id);
+        if (offDay == null)
+        {
+            return NotFound();
+        }
+        // The holiday type is not loaded with the holiday; fetch its name for the page.
+        ViewBag.OffDayTypeName = (await _offDayTypeManager.GetByIdAsync(offDay.OffDayTypeId))?.OffDayTypeName;
         return View(offDay);
+    }
+
+    /// <summary>
+    /// Year holiday planner: mark a whole year's holidays at once - weekly off days, the public
+    /// holiday list, and any dates picked on a 12-month calendar - then save them together.
+    /// </summary>
+    [HttpGet]
+    [Authorize(Policy = "CreateOffDaysPolicy")]
+    public async Task<ActionResult> Year(int? year)
+    {
+        var y = year is >= 2000 and <= 2100 ? year.Value : InstituteClock.Now().Year;
+        var existing = await _offDayManager.GetHolidaysTouchingYearAsync(y);
+        var types = (await _offDayTypeManager.GetAllAsync()).OrderBy(t => t.OffDayTypeName).ToList();
+
+        return View(new HolidayYearPlannerVM
+        {
+            Year = y,
+            Types = types.Select(t => new SelectListItem(t.OffDayTypeName, t.Id.ToString(CultureInfo.InvariantCulture))).ToList(),
+            Existing = HolidayPlanRules.CoveredDays(existing)
+                .Where(d => d.Year == y)
+                .Select(d => new HolidayYearPlannerVM.ExistingDay
+                {
+                    Date = d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                    Name = existing.First(h => h.OffDayStartingDate.Date <= d && d <= (h.OffDayEndDate.Date < h.OffDayStartingDate.Date ? h.OffDayStartingDate.Date : h.OffDayEndDate.Date)).OffDayName
+                })
+                .OrderBy(d => d.Date)
+                .ToList(),
+            PublicHolidays = BangladeshPublicHolidays.All.Select(p => new HolidayYearPlannerVM.PublicHoliday
+            {
+                Name = p.Name,
+                NameBangla = p.NameBangla,
+                Date = BangladeshPublicHolidays.DateIn(p, y)?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                Days = p.Days
+            }).ToList()
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken] // header "RequestVerificationToken"
+    [Authorize(Policy = "CreateOffDaysPolicy")]
+    public async Task<IActionResult> Year([FromBody] HolidayPlanRequest request,
+        [FromServices] Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> l)
+    {
+        var typeIds = (await _offDayTypeManager.GetAllAsync()).Select(t => t.Id).ToHashSet();
+        var result = await _offDayManager.SaveYearPlanAsync(request, typeIds, HttpContext.Session.GetString("UserId"));
+        if (!result.Succeeded)
+            return BadRequest(new { succeeded = false, message = l[result.Error].Value });
+        return Json(new { succeeded = true, result.HolidaysAdded, result.DaysAdded, result.DaysSkipped });
     }
 
     // GET: OffDaysControllercs/Create

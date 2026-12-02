@@ -32,7 +32,7 @@ namespace SMS_App.Controllers;
         public async Task<ActionResult> Details(int id)
         {
             AcademicExamType academicExamType = await _academicExamTypeManager.GetByIdAsync(id);
-            return View(academicExamType);
+            return academicExamType == null ? NotFound() : View(academicExamType);
         }
 
         // GET: AcademicExamTypeController/Create
