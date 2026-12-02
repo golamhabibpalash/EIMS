@@ -1,0 +1,61 @@
+@model SMS.Entities.AcademicSubjectType
+@* Shared by Create and Edit. ViewData["FormAction"] = "Create" | "Edit". *@
+@{
+    var action = ViewData["FormAction"] as string ?? "Create";
+    var isEdit = action == "Edit";
+}
+
+<style>
+    .subject-type-form .card { border: 0; border-radius: 12px; box-shadow: 0 1px 4px rgba(15, 23, 42, .08); }
+    .subject-type-form .card-header { background: #fff; border-bottom: 1px solid #eef2f7; padding: 14px 20px; }
+    .subject-type-form .card-header h2 { font-size: 1.05rem !important; font-weight: 600; margin: 0; }
+    .subject-type-form .card-body { padding: 20px; }
+    .subject-type-form .form-label { font-weight: 600; color: #334155; margin-bottom: 6px; display: block; }
+    .subject-type-form .is-required::after { content: " *"; color: #dc2626; }
+    /* The theme rounds ".rounded" inputs into pills; keep a normal field here. */
+    .subject-type-form .form-control { border-radius: 6px !important; height: auto; padding: 8px 12px; }
+    .subject-type-form .hint { font-size: .8rem; color: #64748b; margin-top: 4px; }
+    /* Keep the error line's space even when empty: clearing a message must not shift the
+       form under the pointer mid-click (the Active switch would miss the click). */
+    .subject-type-form [data-valmsg-for] { display: block; min-height: 1.25em; margin-top: 4px; }
+    .subject-type-form .switch-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .subject-type-form .switch-row input { width: 18px; height: 18px; margin: 0; }
+    .subject-type-form .switch-row label { margin: 0; font-weight: 600; color: #334155; }
+    .subject-type-form .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; border-top: 1px solid #eef2f7; padding: 14px 20px; background: #fff; border-radius: 0 0 12px 12px; }
+</style>
+
+<div class="row justify-content-center subject-type-form">
+    <div class="col-xl-5 col-lg-6 col-md-8 col-12">
+        <form asp-action="@action" method="post" novalidate>
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fa fa-tags" aria-hidden="true"></i> @(isEdit ? L["Edit Subject Type"] : L["New Subject Type"])</h2>
+                </div>
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+                    @if (isEdit)
+                    {
+                        <input type="hidden" asp-for="Id" />
+                    }
+
+                    <div class="mb-3 form-group">
+                        <label asp-for="SubjectTypeName" class="form-label is-required"></label>
+                        <input asp-for="SubjectTypeName" class="form-control" maxlength="100" autocomplete="off" autofocus
+                               placeholder="@L["e.g. Compulsory, Optional, Elective"]" required />
+                        <span asp-validation-for="SubjectTypeName" class="text-danger small"></span>
+                        <div class="hint">@L["Shown as a choice when you add or edit a subject."]</div>
+                    </div>
+
+                    <div class="switch-row">
+                        <input type="checkbox" asp-for="Status" />
+                        <label asp-for="Status">@L["Active"]</label>
+                    </div>
+                </div>
+                <div class="actions">
+                    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fa fa-list" aria-hidden="true"></i> @L["Back to List"]</a>
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @(isEdit ? L["Save Changes"] : L["Create"])</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

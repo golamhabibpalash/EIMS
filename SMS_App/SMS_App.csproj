@@ -66,7 +66,6 @@
 	<ItemGroup>
 		<Content Remove="Views\AcademicExamType\Delete.cshtml" />
 		<!-- <Content Remove="Views\Shared\_layout.cshtml" /> -->
-		<Content Remove="Views\Shared\_LayoutAdminLte.cshtml" />
 		<Content Remove="wwwroot\Reports\rptAnnualReport.rdlc" />
 		<Content Remove="wwwroot\Reports\rptStudent1.rdlc" />
 		<Content Remove="wwwroot\Reports\RptStudentDynamicReport.rdlc" />

@@ -2009,4 +2009,13 @@
   <data name="Attendance saved: {0} marked present, {1} time changed, {2} marked absent." xml:space="preserve"><value>হাজিরা সংরক্ষিত: {0} জন উপস্থিত, {1} জনের সময় পরিবর্তন, {2} জন অনুপস্থিত।</value></data>
   <data name="{0} student(s) were already punched on the machine and were left unchanged." xml:space="preserve"><value>{0} জন শিক্ষার্থী আগেই মেশিনে পাঞ্চ করেছে, তাদের হাজিরা অপরিবর্তিত রাখা হয়েছে।</value></data>
   <data name="Subject Types" xml:space="preserve"><value>বিষয়ের ধরনসমূহ</value></data>
+  <data name="New Subject Type" xml:space="preserve"><value>নতুন বিষয়ের ধরন</value></data>
+  <data name="Edit Subject Type" xml:space="preserve"><value>বিষয়ের ধরন সম্পাদনা</value></data>
+  <data name="Create Subject Type" xml:space="preserve"><value>বিষয়ের ধরন তৈরি করুন</value></data>
+  <data name="e.g. Compulsory, Optional, Elective" xml:space="preserve"><value>যেমন আবশ্যিক, ঐচ্ছিক, নির্বাচনী</value></data>
+  <data name="Shown as a choice when you add or edit a subject." xml:space="preserve"><value>বিষয় যোগ বা সম্পাদনার সময় বেছে নেওয়ার জন্য দেখানো হয়।</value></data>
+  <data name="Please enter the subject type name." xml:space="preserve"><value>বিষয়ের ধরনের নাম লিখুন।</value></data>
+  <data name="Keep the name under 100 characters." xml:space="preserve"><value>নাম ১০০ অক্ষরের মধ্যে রাখুন।</value></data>
+  <data name="A subject type with this name already exists." xml:space="preserve"><value>এই নামে একটি বিষয়ের ধরন আগে থেকেই আছে।</value></data>
+  <data name="The subject type could not be saved. Please try again." xml:space="preserve"><value>বিষয়ের ধরন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</value></data>
 </root>
