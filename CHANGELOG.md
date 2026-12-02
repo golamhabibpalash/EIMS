@@ -25,6 +25,22 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-02
+
+### Added
+
+- Year Holiday Planner (Admin > Institute > Year Holiday Planner, or "Year Planner" on the
+  Holidays list): set up a whole year's holidays at once. Mark the weekly off days (e.g. every
+  Friday and Saturday) for the full year, tick the public holidays (fixed dates are filled in;
+  enter the moon-based ones such as Eid), and click or Shift+click dates on a 12-month calendar
+  for anything else. Review the list and save it in one go; days that are already holidays are
+  never added twice.
+
+### Fixed
+
+- The "Details" (info) button no longer shows an error page on Holidays, Holiday Types, Grading
+  and Exam Types; each now opens a clear details page with an Edit button.
+
 ## [3.0.1] - 2026-12-02
 
 ### Fixed
