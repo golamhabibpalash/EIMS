@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -34,6 +35,7 @@ namespace SMS_App.MultiTenancy
   platform domain-verify --domain abcschool.edu.bd
   platform tenant-status --code abc --status Active|Suspended|Disabled
   platform tenant-check --code abc                (test the school database connection)
+  platform tenant-backfill-logins --code abc [--apply]   (create missing student logins + repair the Student role; previews unless --apply)
   platform list";
 
         public static async Task<int> RunAsync(IServiceProvider services, string[] args)
@@ -94,6 +96,10 @@ namespace SMS_App.MultiTenancy
 
                     case "tenant-check":
                         result = await admin.TestTenantDatabaseAsync(Req(opts, "code"));
+                        break;
+
+                    case "tenant-backfill-logins":
+                        result = await BackfillStudentLoginsAsync(services, Req(opts, "code"), opts.ContainsKey("apply"));
                         break;
 
                     case "list":
@@ -160,6 +166,136 @@ namespace SMS_App.MultiTenancy
             var permissions = await PermissionSeeder.SeedAsync(db, scope.ServiceProvider.GetRequiredService<ViewModels.ModuleSubModuleVM.SiteMap>(), userManager, admin);
 
             return AdminResult.Success($"{resolution.Tenant}: schema {(created ? "created" : "already present")}, admin {adminEmail} ready; permissions {permissions}.");
+        }
+
+        /// <summary>
+        /// Creates a login for every student that has none and makes sure every student
+        /// login carries the "Student" role. Needed to repair schools whose bulk import
+        /// ran before the Student role existed: those imports saved the students but could
+        /// not create (most of) their logins. Previews the counts unless --apply is passed;
+        /// with --apply it prints a CSV of the new credentials to stdout so they can be
+        /// distributed. Idempotent: re-running only touches students still missing a login.
+        /// </summary>
+        private static async Task<AdminResult> BackfillStudentLoginsAsync(IServiceProvider services, string code, bool apply)
+        {
+            using var lookupScope = services.CreateScope();
+            var catalog = lookupScope.ServiceProvider.GetRequiredService<ITenantCatalog>();
+            var resolution = await catalog.ResolveCodeAsync(code, requireActive: false);
+            if (resolution.Tenant?.ConnectionString == null)
+            {
+                return AdminResult.Error($"Cannot backfill '{code}': {resolution.Reason}");
+            }
+
+            using var scope = services.CreateScope();
+            scope.ServiceProvider.GetRequiredService<ITenantContext>().Set(resolution.Tenant);
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+            var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+
+            if (!await roleManager.RoleExistsAsync("Student"))
+                await roleManager.CreateAsync(new IdentityRole("Student"));
+
+            var students = await db.Student
+                .Select(s => new { s.Name, s.UniqueId, s.ClassRoll, s.PhoneNo, s.Email })
+                .ToListAsync();
+
+            // Student logins are linked by UserType 's' + ReferenceId == numeric UniqueId.
+            var existingByRef = (await userManager.Users
+                    .Where(u => u.UserType == 's')
+                    .Select(u => new { u.Id, u.ReferenceId })
+                    .ToListAsync())
+                .GroupBy(u => u.ReferenceId)
+                .ToDictionary(g => g.Key, g => g.First().Id);
+
+            int created = 0, roleFixed = 0, skipped = 0, failed = 0;
+            var csv = new StringBuilder();
+            csv.AppendLine("Name,ClassRoll,UserName,Password,PhoneNo");
+
+            foreach (var student in students)
+            {
+                if (!int.TryParse(student.UniqueId, out int referenceId))
+                {
+                    skipped++;
+                    continue;
+                }
+
+                if (existingByRef.TryGetValue(referenceId, out var existingUserId))
+                {
+                    // Login exists; only make sure it is in the Student role (the aborted
+                    // imports created a handful of logins but never assigned the role).
+                    var existing = await userManager.FindByIdAsync(existingUserId);
+                    if (existing != null && !await userManager.IsInRoleAsync(existing, "Student"))
+                    {
+                        if (apply) await userManager.AddToRoleAsync(existing, "Student");
+                        roleFixed++;
+                    }
+                    continue;
+                }
+
+                if (!apply)
+                {
+                    created++;
+                    continue;
+                }
+
+                var user = new ApplicationUser
+                {
+                    UserName = student.UniqueId,
+                    Email = student.Email,
+                    EmailConfirmed = true,
+                    PhoneNumberConfirmed = true,
+                    PhoneNumber = student.PhoneNo,
+                    NormalizedUserName = student.Name,
+                    UserType = 's',
+                    ReferenceId = referenceId
+                };
+
+                string password = GenerateLoginPassword();
+                var result = await userManager.CreateAsync(user, password);
+                if (!result.Succeeded)
+                {
+                    failed++;
+                    Console.Error.WriteLine($"  [skip] {student.UniqueId} ({student.Name}): {string.Join("; ", result.Errors.Select(e => e.Description))}");
+                    continue;
+                }
+
+                await userManager.AddToRoleAsync(user, "Student");
+                created++;
+                csv.AppendLine($"{CsvCell(student.Name)},{student.ClassRoll},{CsvCell(student.UniqueId)},{CsvCell(password)},{CsvCell(student.PhoneNo)}");
+            }
+
+            if (!apply)
+            {
+                return AdminResult.Success(
+                    $"{resolution.Tenant}: {students.Count} students; {created} login(s) WOULD be created, " +
+                    $"{roleFixed} existing login(s) WOULD get the Student role, {skipped} skipped (non-numeric id). " +
+                    "Re-run with --apply to make the changes.");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("----- BEGIN NEW STUDENT CREDENTIALS (CSV) -----");
+            Console.Write(csv.ToString());
+            Console.WriteLine("----- END NEW STUDENT CREDENTIALS (CSV) -----");
+            Console.WriteLine();
+
+            return AdminResult.Success(
+                $"{resolution.Tenant}: {created} login(s) created, {roleFixed} role(s) repaired, " +
+                $"{skipped} skipped (non-numeric id), {failed} failed. Save the CSV above - the passwords are not stored.");
+        }
+
+        private static string GenerateLoginPassword()
+        {
+            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            var random = new Random();
+            return new string(Enumerable.Repeat(chars, 6).Select(s => s[random.Next(s.Length)]).ToArray());
+        }
+
+        private static string CsvCell(string value)
+        {
+            value ??= string.Empty;
+            return value.Contains(',') || value.Contains('"') || value.Contains('\n')
+                ? "\"" + value.Replace("\"", "\"\"") + "\""
+                : value;
         }
 
         private static Dictionary<string, string> ParseOptions(string[] args)

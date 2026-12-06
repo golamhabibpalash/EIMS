@@ -19,11 +19,15 @@ public static class DbSeeder
         var userManager = serviceProvider.GetRequiredService<UserManager<ApplicationUser>>();
         var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
-        if (!await roleManager.RoleExistsAsync("SuperAdmin"))
-            await roleManager.CreateAsync(new IdentityRole("SuperAdmin"));
-
-        if (!await roleManager.RoleExistsAsync("Admin"))
-            await roleManager.CreateAsync(new IdentityRole("Admin"));
+        // Every role the app assigns on account creation must exist up-front. Student
+        // (bulk/single student import) and Teacher (employee create) were missing here,
+        // so on a freshly provisioned database AddToRoleAsync threw "Role ... does not
+        // exist" and aborted login creation. Seed all four.
+        foreach (var role in new[] { "SuperAdmin", "Admin", "Teacher", "Student" })
+        {
+            if (!await roleManager.RoleExistsAsync(role))
+                await roleManager.CreateAsync(new IdentityRole(role));
+        }
 
         var adminUser = await userManager.FindByEmailAsync(adminEmail);
         if (adminUser == null)

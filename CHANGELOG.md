@@ -25,6 +25,22 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [3.1.1] - 2026-12-06
+
+### Fixed
+
+- Bulk student upload now creates a login for **every** student in the file. Before, if the
+  school's user roles had not been set up, the upload saved all the students but stopped
+  making logins after the first one, so most students had no way to sign in. New schools now
+  have the Student and Teacher roles from the start, and a single bad row can no longer stop
+  the rest of the logins from being created.
+
+### Changed
+
+- CI Added `platform tenant-backfill-logins --code <school> [--apply]` to create the missing
+  student logins (and restore the Student role) for a school whose earlier bulk uploads were
+  affected; it prints the new usernames and passwords so they can be handed out.
+
 ## [3.1.0] - 2026-12-02
 
 ### Added

@@ -58,6 +58,7 @@ public class StudentsController : Controller
     private readonly IStudentFeeHeadManager _studentFeeHeadManager;
     private readonly IClassFeeListManager _classFeeListManager;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly RoleManager<IdentityRole> _roleManager;
     private readonly IPhoneSMSManager _phoneSMSManager;
     private readonly IAttendanceMachineManager _attendanceMachineManager;
     private readonly IInstituteManager _instituteManager;
@@ -73,9 +74,10 @@ public class StudentsController : Controller
     #region Constructor
     private readonly SMS_App.MultiTenancy.ITenantFileStorage _tenantFiles;
 
-    public StudentsController(IStudentManager studentManager, IAcademicClassManager academicClassManager, IWebHostEnvironment host, IMapper mapper, IAcademicSessionManager academicSessionManager, IStudentPaymentManager studentPaymentManager, IDistrictManager districtManager, IUpazilaManager upazilaManager, IAcademicSectionManager academicSectionManager, IBloodGroupManager bloodGroupManager, IDivisionManager divisionManager, INationalityManager nationalityManager, IGenderManager genderManager, IReligionManager religionManager, IStudentFeeHeadManager studentFeeHeadManager, IClassFeeListManager classFeeListManager, UserManager<ApplicationUser> userManager, IPhoneSMSManager phoneSMSManager, IAttendanceMachineManager attendanceMachineManager, IInstituteManager instituteManager, IStudentActivateHistManager studentActivateHistManager, IOffDayManager offDayManager, IStudentFeeAllocationManager studentFeeAllocationManager, IAppLogger appLogger, IStudentBulkImportManager studentBulkImportManager, SMS_App.MultiTenancy.ITenantFileStorage tenantFiles, IAcademicExamManager academicExamManager = null, IAttachDocManager attachDocManager = null, StudentNidFileStore nidFiles = null)
+    public StudentsController(IStudentManager studentManager, IAcademicClassManager academicClassManager, IWebHostEnvironment host, IMapper mapper, IAcademicSessionManager academicSessionManager, IStudentPaymentManager studentPaymentManager, IDistrictManager districtManager, IUpazilaManager upazilaManager, IAcademicSectionManager academicSectionManager, IBloodGroupManager bloodGroupManager, IDivisionManager divisionManager, INationalityManager nationalityManager, IGenderManager genderManager, IReligionManager religionManager, IStudentFeeHeadManager studentFeeHeadManager, IClassFeeListManager classFeeListManager, UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, IPhoneSMSManager phoneSMSManager, IAttendanceMachineManager attendanceMachineManager, IInstituteManager instituteManager, IStudentActivateHistManager studentActivateHistManager, IOffDayManager offDayManager, IStudentFeeAllocationManager studentFeeAllocationManager, IAppLogger appLogger, IStudentBulkImportManager studentBulkImportManager, SMS_App.MultiTenancy.ITenantFileStorage tenantFiles, IAcademicExamManager academicExamManager = null, IAttachDocManager attachDocManager = null, StudentNidFileStore nidFiles = null)
     {
         _tenantFiles = tenantFiles;
+        _roleManager = roleManager;
         _academicClassManager = academicClassManager;
         _host = host;
         _studentManager = studentManager;
@@ -881,46 +883,82 @@ public class StudentsController : Controller
 
             var commit = new StudentImportCommitResult { StudentsCreated = savedStudents.Count };
 
+            // The "Student" role must exist before AddToRoleAsync, which THROWS (it does
+            // not return a failed result) for a missing role. A freshly provisioned school
+            // only has SuperAdmin/Admin seeded, so without this the first student's role
+            // assignment threw and aborted logins for the whole batch.
+            await EnsureRoleExistsAsync("Student");
+
             // Give every imported student a login, exactly as Create does, but stay
-            // silent - a bulk import must not text hundreds of parents.
+            // silent - a bulk import must not text hundreds of parents. Each student is
+            // isolated: one failure must never abort the logins for the rest of the batch.
             foreach (var student in savedStudents)
             {
-                var studentUser = new ApplicationUser
+                try
                 {
-                    UserName = student.UniqueId,
-                    Email = student.Email,
-                    EmailConfirmed = true,
-                    PhoneNumberConfirmed = true,
-                    PhoneNumber = student.PhoneNo,
-                    NormalizedUserName = student.Name,
-                    UserType = 's',
-                    ReferenceId = Convert.ToInt32(student.UniqueId)
-                };
-
-                string password = GenerateStudentPassword();
-                var createResult = await _userManager.CreateAsync(studentUser, password);
-
-                if (createResult.Succeeded)
-                {
-                    await _userManager.AddToRoleAsync(studentUser, "Student");
-                    commit.AccountsCreated++;
-                    commit.Credentials.Add(new StudentImportCredential
+                    if (!int.TryParse(student.UniqueId, out int referenceId))
                     {
-                        Name = student.Name,
-                        ClassRoll = student.ClassRoll,
+                        commit.Failures.Add(new StudentImportIssue
+                        {
+                            Column = "Login",
+                            Value = student.UniqueId,
+                            Message = $"Student '{student.Name}' was saved but its ID '{student.UniqueId}' is not numeric, so no login was created.",
+                            Level = ImportIssueLevel.Warning
+                        });
+                        continue;
+                    }
+
+                    var studentUser = new ApplicationUser
+                    {
                         UserName = student.UniqueId,
-                        Password = password,
-                        PhoneNo = student.PhoneNo
-                    });
+                        Email = student.Email,
+                        EmailConfirmed = true,
+                        PhoneNumberConfirmed = true,
+                        PhoneNumber = student.PhoneNo,
+                        NormalizedUserName = student.Name,
+                        UserType = 's',
+                        ReferenceId = referenceId
+                    };
+
+                    string password = GenerateStudentPassword();
+                    var createResult = await _userManager.CreateAsync(studentUser, password);
+
+                    if (createResult.Succeeded)
+                    {
+                        await _userManager.AddToRoleAsync(studentUser, "Student");
+                        commit.AccountsCreated++;
+                        commit.Credentials.Add(new StudentImportCredential
+                        {
+                            Name = student.Name,
+                            ClassRoll = student.ClassRoll,
+                            UserName = student.UniqueId,
+                            Password = password,
+                            PhoneNo = student.PhoneNo
+                        });
+                    }
+                    else
+                    {
+                        commit.Failures.Add(new StudentImportIssue
+                        {
+                            Column = "Login",
+                            Value = student.UniqueId,
+                            Message = $"Student '{student.Name}' was saved but the login could not be created: "
+                                    + string.Join("; ", createResult.Errors.Select(e => e.Description)),
+                            Level = ImportIssueLevel.Warning
+                        });
+                    }
                 }
-                else
+                catch (Exception ex)
                 {
+                    // Keep going - the student is already saved; only the login failed.
+                    await _appLogger.ErrorAsync(
+                        $"Bulk import: login for student '{student.Name}' ({student.UniqueId}) failed: {ex.Message}",
+                        ex.StackTrace);
                     commit.Failures.Add(new StudentImportIssue
                     {
                         Column = "Login",
                         Value = student.UniqueId,
-                        Message = $"Student '{student.Name}' was saved but the login could not be created: "
-                                + string.Join("; ", createResult.Errors.Select(e => e.Description)),
+                        Message = $"Student '{student.Name}' was saved but the login could not be created: {ex.Message}",
                         Level = ImportIssueLevel.Warning
                     });
                 }
@@ -1020,6 +1058,13 @@ public class StudentsController : Controller
         const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
         var random = new Random();
         return new string(Enumerable.Repeat(chars, 6).Select(s => s[random.Next(s.Length)]).ToArray());
+    }
+
+    /// <summary>Creates the role if it is not already present, so AddToRoleAsync never throws.</summary>
+    private async Task EnsureRoleExistsAsync(string role)
+    {
+        if (!await _roleManager.RoleExistsAsync(role))
+            await _roleManager.CreateAsync(new IdentityRole(role));
     }
 
     private void TryDeleteTempFile(string path)
