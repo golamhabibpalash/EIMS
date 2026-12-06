@@ -25,6 +25,16 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [3.1.2] - 2026-12-06
+
+### Fixed
+
+- Student attendance on the profile / mobile app no longer shows a negative "days absent"
+  (e.g. -25) early in the session, and can no longer error out while loading. The "Overall
+  Attendance" figures and the month-by-month list now count only the holidays that have
+  already happened (a multi-day holiday counts as its number of days), so days absent never
+  drops below zero and the attendance percentage always stays between 0 and 100.
+
 ## [3.1.1] - 2026-12-06
 
 ### Fixed

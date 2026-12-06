@@ -171,25 +171,34 @@ namespace SMS.BLL.Managers
             
 
             //Overall Attendance
-            DateTime currentSessionStartDate = new DateTime(Convert.ToInt32(currentSession.Name.Substring(currentSession.Name.Length-4)), 1,1);
+            int sessionYear = Convert.ToInt32(currentSession.Name.Substring(currentSession.Name.Length - 4));
+            DateTime currentSessionStartDate = new DateTime(sessionYear, 1,1);
             int totalDaysInSession = (DateTime.Today - currentSessionStartDate).Days + 1;
-            var sessionWiseTotalOffDays = await _offDayManager.GetYearlyHolidaysAsync(Convert.ToInt32(currentSession.Name.Substring(currentSession.Name.Length - 4)));
-            int totalInstitutionOpendays = totalDaysInSession - sessionWiseTotalOffDays.Count;
+            var sessionWiseTotalOffDays = await _offDayManager.GetYearlyHolidaysAsync(sessionYear);
+            // Only subtract off-days that have actually occurred on/before today - the list
+            // covers the whole year, and a single record can span several days (TotalDays),
+            // so count holiday days to date, not rows (otherwise open days, and absences, go negative).
+            int offDaysToDate = sessionWiseTotalOffDays
+                .Where(o => o.OffDayStartingDate.Date <= DateTime.Today)
+                .Sum(o => Math.Max(1, o.TotalDays));
+            int totalInstitutionOpendays = Math.Max(0, totalDaysInSession - offDaysToDate);
             int totalPresent = Convert.ToInt32(currentSessonsAllAttendances?.Count());
-            profileAttendance.OverallAttendance = (totalPresent * 100) / totalInstitutionOpendays;
+            profileAttendance.OverallAttendance = totalInstitutionOpendays > 0
+                ? (totalPresent * 100) / totalInstitutionOpendays
+                : 0;
 
             //Days Present
             profileAttendance.DaysPresent = Convert.ToInt32(currentSessonsAllAttendances?.Count());
 
             //Days Absent
-            profileAttendance.DaysAbsent = totalInstitutionOpendays - totalPresent;
+            profileAttendance.DaysAbsent = Math.Max(0, totalInstitutionOpendays - totalPresent);
 
             //monthWiseAttendance
             foreach (var item in monthWiseAttendance)
             {
                 string name = CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(item.Key);
-                var monthlyOffDays = sessionWiseTotalOffDays.Where(o => o.OffDayStartingDate.Month == item.Key).Count();
-                var totalDaysInTheMonth = DateTime.DaysInMonth(Convert.ToInt32(currentSession.Name.Substring(currentSession.Name.Length - 4)), item.Key);
+                var monthlyOffDays = sessionWiseTotalOffDays.Where(o => o.OffDayStartingDate.Month == item.Key).Sum(o => Math.Max(1, o.TotalDays));
+                var totalDaysInTheMonth = DateTime.DaysInMonth(sessionYear, item.Key);
                 if (DateTime.Now.Month == item.Key)
                 {
                     totalDaysInTheMonth = DateTime.Now.Day;
@@ -207,9 +216,9 @@ namespace SMS.BLL.Managers
                     MonthName = name,
                     TotalDays =totalDays = totalDaysInTheMonth - monthlyOffDays,
                     DaysPresent = item.Value,
-                    DaysAbsent = totalDays - item.Value,
+                    DaysAbsent = Math.Max(0, totalDays - item.Value),
                     LateArrivals = delay,
-                    Percentage = percentage = (item.Value * 100) / (totalDaysInTheMonth - monthlyOffDays),
+                    Percentage = percentage = totalDays > 0 ? (item.Value * 100) / totalDays : 0,
                     Status = GetAttendanceStatus(percentage).Status,
                     StatusColor = GetAttendanceStatus(percentage).Color
                 };
