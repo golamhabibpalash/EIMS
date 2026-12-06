@@ -76,6 +76,8 @@ public class AttendanceSummaryDto
 public class MonthlyAttendanceDto
 {
     public string MonthName { get; set; }
+    public int MonthNumber { get; set; }
+    public bool IsCurrent { get; set; }
     public int TotalDays { get; set; }
     public int DaysPresent { get; set; }
     public int DaysAbsent { get; set; }

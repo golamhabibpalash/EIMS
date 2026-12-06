@@ -4,6 +4,7 @@ using SMS.DAL.Contracts;
 using SMS.Entities;
 using SMS.Entities.AdditionalModels;
 using SMS.Entities.AdditionalModels.StudentVM;
+using SMS.Entities.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -170,59 +171,54 @@ namespace SMS.BLL.Managers
             }
             
 
-            //Overall Attendance
-            int sessionYear = Convert.ToInt32(currentSession.Name.Substring(currentSession.Name.Length - 4));
-            DateTime currentSessionStartDate = new DateTime(sessionYear, 1,1);
-            int totalDaysInSession = (DateTime.Today - currentSessionStartDate).Days + 1;
-            var sessionWiseTotalOffDays = await _offDayManager.GetYearlyHolidaysAsync(sessionYear);
-            // Only subtract off-days that have actually occurred on/before today - the list
-            // covers the whole year, and a single record can span several days (TotalDays),
-            // so count holiday days to date, not rows (otherwise open days, and absences, go negative).
-            int offDaysToDate = sessionWiseTotalOffDays
-                .Where(o => o.OffDayStartingDate.Date <= DateTime.Today)
-                .Sum(o => Math.Max(1, o.TotalDays));
-            int totalInstitutionOpendays = Math.Max(0, totalDaysInSession - offDaysToDate);
-            int totalPresent = Convert.ToInt32(currentSessonsAllAttendances?.Count());
-            profileAttendance.OverallAttendance = totalInstitutionOpendays > 0
-                ? (totalPresent * 100) / totalInstitutionOpendays
+            //Overall Attendance - counted against the days school was actually held this
+            // session (distinct dates with any institute punch, up to today), not raw calendar
+            // days. Holidays and closed days carry no punches so they drop out naturally, and
+            // early in the session the figures stay sensible (no huge absent count before many
+            // days have been held). The session year is resolved from the name (handles range
+            // names like "2026-2027") and matches the year the punch queries use - see
+            // SessionYear / AttendanceMachineManager.
+            int sessionYear = SessionYear.Resolve(currentSession.Name, DateTime.Today.Year);
+            var instituteHeldDates = await _attendanceMachineManager.GetInstituteAttendanceDatesAsync(currentSession.Id);
+            int totalHeldDays = instituteHeldDates.Count;
+            int totalPresent = monthWiseAttendance.Values.Sum();   // distinct days present (built above)
+
+            profileAttendance.DaysPresent = totalPresent;
+            profileAttendance.DaysAbsent = Math.Max(0, totalHeldDays - totalPresent);
+            profileAttendance.OverallAttendance = totalHeldDays > 0
+                ? Math.Round((totalPresent * 100.0) / totalHeldDays, 1)
                 : 0;
 
-            //Days Present
-            profileAttendance.DaysPresent = Convert.ToInt32(currentSessonsAllAttendances?.Count());
+            //monthWiseAttendance - one row per month school was held (so a month the student
+            // missed entirely still shows), oldest first; the client flags the current month so
+            // it can be shown first and expanded.
+            var heldDaysByMonth = instituteHeldDates
+                .GroupBy(d => d.Month)
+                .ToDictionary(g => g.Key, g => g.Count());
+            bool currentSessionIsThisYear = sessionYear == DateTime.Today.Year;
 
-            //Days Absent
-            profileAttendance.DaysAbsent = Math.Max(0, totalInstitutionOpendays - totalPresent);
-
-            //monthWiseAttendance
-            foreach (var item in monthWiseAttendance)
+            foreach (var month in heldDaysByMonth.Keys.OrderBy(m => m))
             {
-                string name = CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(item.Key);
-                var monthlyOffDays = sessionWiseTotalOffDays.Where(o => o.OffDayStartingDate.Month == item.Key).Sum(o => Math.Max(1, o.TotalDays));
-                var totalDaysInTheMonth = DateTime.DaysInMonth(sessionYear, item.Key);
-                if (DateTime.Now.Month == item.Key)
+                int heldDays = heldDaysByMonth[month];
+                int present = monthWiseAttendance.TryGetValue(month, out int p) ? p : 0;
+                int delay = currentSessonsAllAttendances?
+                    .Where(s => s.PunchDatetime.Month == month)
+                    .Count(s => s.PunchDatetime.TimeOfDay > institute.StartingTime.TimeOfDay) ?? 0;
+                int percentage = heldDays > 0 ? (int)Math.Round((present * 100.0) / heldDays) : 0;
+
+                profileAttendance.MonthlyAttendances.Add(new MonthlyAttendance
                 {
-                    totalDaysInTheMonth = DateTime.Now.Day;
-                }
-                int totalDays = 0;
-                int delay = 0;
-                int percentage = 0;
-                var monthWiseAttendances = currentSessonsAllAttendances.Where(s => s.PunchDatetime.Month == item.Key);
-                if (monthWiseAttendances.Count()>0)
-                {
-                    delay = monthWiseAttendances.Count(s => s.PunchDatetime.TimeOfDay > institute.StartingTime.TimeOfDay);
-                }
-                MonthlyAttendance monthlyAttendance = new()
-                {
-                    MonthName = name,
-                    TotalDays =totalDays = totalDaysInTheMonth - monthlyOffDays,
-                    DaysPresent = item.Value,
-                    DaysAbsent = Math.Max(0, totalDays - item.Value),
+                    MonthName = CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(month),
+                    MonthNumber = month,
+                    IsCurrent = currentSessionIsThisYear && month == DateTime.Today.Month,
+                    TotalDays = heldDays,
+                    DaysPresent = present,
+                    DaysAbsent = Math.Max(0, heldDays - present),
                     LateArrivals = delay,
-                    Percentage = percentage = totalDays > 0 ? (item.Value * 100) / totalDays : 0,
+                    Percentage = percentage,
                     Status = GetAttendanceStatus(percentage).Status,
                     StatusColor = GetAttendanceStatus(percentage).Color
-                };
-                profileAttendance.MonthlyAttendances.Add(monthlyAttendance);
+                });
             }
 
             return profileAttendance;

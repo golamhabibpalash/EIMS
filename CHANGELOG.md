@@ -25,6 +25,23 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-06
+
+### Changed
+
+- Student attendance (the profile page and the mobile app) now measures attendance against the
+  days the school was **actually open so far** this session, instead of every calendar day since
+  January. This fixes the figures seen early in a session - a student is no longer shown as absent
+  for days before classes had even started, the percentage stays between 0 and 100, and present +
+  absent add up to the days held. It also correctly handles sessions named across two years (e.g.
+  "2026-2027") that run in the first year, which previously showed everyone as 0 present / 0 absent.
+
+### Added
+
+- The mobile app's attendance screen now lists every month school has run this session: the current
+  month shows first and opens automatically with today's status, and earlier months can be tapped to
+  expand their present / absent / late breakdown.
+
 ## [3.1.2] - 2026-12-06
 
 ### Fixed

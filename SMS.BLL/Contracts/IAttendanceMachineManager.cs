@@ -22,5 +22,7 @@ namespace SMS.BLL.Contracts
         Task<List<Tran_MachineRawPunch>> GetAttendanceByMonthSingleStudent(int studentId, string monthYear);
         /// <summary>A student's punches in the session year, matched by MachineUserId / UniqueId / roll (leading-zero tolerant).</summary>
         Task<List<Tran_MachineRawPunch>> GetSessionWiseAttendanceByStudentUniqueIdAsync(int sessionId, string uniqueId, string machineUserId = null, int classRoll = 0);
+        /// <summary>Distinct calendar dates (up to today) on which the institute recorded any attendance this session - i.e. the days school was actually held.</summary>
+        Task<List<DateTime>> GetInstituteAttendanceDatesAsync(int sessionId);
     }
 }

@@ -108,7 +108,10 @@ namespace SMS.BLL.Managers
         public async Task<List<Tran_MachineRawPunch>> GetSessionWiseAttendanceByStudentUniqueIdAsync(int sessionId, string uniqueId, string machineUserId = null, int classRoll = 0)
         {
             var academicSession = await _academicSessionRepository.GetByIdAsync(sessionId);
-            int sessionYear = Convert.ToInt32(academicSession.Name.Substring(academicSession.Name.Length - 4));
+            // A session named "2026-2027" runs in 2026 until the new year; the attendance
+            // we care about is the current calendar year's, so resolve the year that today
+            // falls in rather than blindly taking the last four characters of the name.
+            int sessionYear = SessionYear.Resolve(academicSession.Name, DateTime.Today.Year);
 
             // CardNo (raw punch, as the machine sent it) is matched against uniqueId with the same
             // leading-zero-tolerant comparison used everywhere else (AttendancePinMatcher) - that
@@ -119,6 +122,30 @@ namespace SMS.BLL.Managers
                 .ToListAsync();
 
             return yearPunches.Where(s => AttendancePinMatcher.MatchesStudent(s.CardNo, machineUserId, uniqueId, classRoll)).ToList();
+        }
+
+        public async Task<List<DateTime>> GetInstituteAttendanceDatesAsync(int sessionId)
+        {
+            var academicSession = await _academicSessionRepository.GetByIdAsync(sessionId);
+            int sessionYear = SessionYear.Resolve(academicSession.Name, DateTime.Today.Year);
+            var today = DateTime.Today;
+
+            // The days school was actually held = distinct dates with any punch this session,
+            // up to today. Holidays and closed days carry no punches, so they never appear;
+            // this is what the student profile counts against instead of raw calendar days.
+            // The year filter runs in the database (same proven pattern as the method above);
+            // the date work is done in memory so no provider-specific SQL translation is needed.
+            var punchTimes = await _attendanceMachineRepository.Table.AsNoTracking()
+                .Where(s => s.PunchDatetime.Year == sessionYear)
+                .Select(s => s.PunchDatetime)
+                .ToListAsync();
+
+            return punchTimes
+                .Where(t => t.Date <= today)
+                .Select(t => t.Date)
+                .Distinct()
+                .OrderBy(d => d)
+                .ToList();
         }
     }
 }
