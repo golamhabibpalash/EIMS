@@ -25,6 +25,22 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-07
+
+### Changed
+
+- Class Attendance can now only be **changed by the class teacher** of that class/section. A teacher
+  who is not the class teacher can still open and view a class, but can no longer edit or save its
+  attendance just because they hold the "Create Attendance" permission. Taking attendance for your
+  own class is unaffected.
+
+### Added
+
+- New **Attendance > Manage > Attendance Settings** page (Super Admin only) with one switch:
+  "Allow Admin / Super Admin to edit and assign class attendance". It is **on by default**, so
+  nothing changes until a Super Admin turns it off; when off, even admins can only view attendance
+  and only class teachers can record it.
+
 ## [3.2.1] - 2026-12-07
 
 ### Changed

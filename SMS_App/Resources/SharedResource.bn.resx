@@ -67,6 +67,7 @@
   <data name="Add" xml:space="preserve"><value>যোগ করুন</value></data>
   <data name="Add All Students" xml:space="preserve"><value>সব শিক্ষার্থী যোগ করুন</value></data>
   <data name="Add Attendance" xml:space="preserve"><value>হাজিরা যোগ করুন</value></data>
+  <data name="Attendance Settings" xml:space="preserve"><value>হাজিরা সেটিংস</value></data>
   <data name="Add Attendances" xml:space="preserve"><value>হাজিরা যোগ করুন</value></data>
   <data name="Add Employee" xml:space="preserve"><value>কর্মী যোগ করুন</value></data>
   <data name="Add Exam" xml:space="preserve"><value>পরীক্ষা যোগ করুন</value></data>

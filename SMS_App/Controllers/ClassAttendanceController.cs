@@ -73,7 +73,7 @@ public class ClassAttendanceController : Controller
 
         var now = _now();
         var classes = (await _classes.GetAllAsync())
-            .Where(c => c.Status && (scope.Full || scope.Assignments.Any(a => a.ClassId == c.Id)))
+            .Where(c => c.Status && (scope.SeesAllClasses || scope.Assignments.Any(a => a.ClassId == c.Id)))
             .OrderBy(c => c.ClassSerial)
             .ThenBy(c => c.Name)
             .Select(c => new SelectListItem(c.Name, c.Id.ToString(CultureInfo.InvariantCulture), c.Id == classId))
@@ -87,7 +87,7 @@ public class ClassAttendanceController : Controller
             ClassId = classId,
             SectionId = sectionId,
             Classes = classes,
-            FullAccess = scope.Full
+            FullAccess = scope.ManageAll
         });
     }
 

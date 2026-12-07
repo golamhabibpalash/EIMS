@@ -70,7 +70,7 @@ public class ClassAttendanceController : ControllerBase
 
         var classes = new List<AttendanceClassDto>();
         foreach (var c in (await _classes.GetAllAsync())
-                     .Where(c => c.Status && (scope.Full || scope.Assignments.Any(a => a.ClassId == c.Id)))
+                     .Where(c => c.Status && (scope.SeesAllClasses || scope.Assignments.Any(a => a.ClassId == c.Id)))
                      .OrderBy(c => c.ClassSerial)
                      .ThenBy(c => c.Name))
         {
@@ -106,7 +106,7 @@ public class ClassAttendanceController : ControllerBase
 
         return Ok(new MyAttendanceClassesDto
         {
-            FullAccess = scope.Full,
+            FullAccess = scope.ManageAll,
             Today = now.ToString(ClassAttendanceManager.DateFormat, CultureInfo.InvariantCulture),
             TodayDisplay = now.ToString("dddd, dd MMMM yyyy", CultureInfo.InvariantCulture),
             Now = now.ToString("HH:mm", CultureInfo.InvariantCulture),

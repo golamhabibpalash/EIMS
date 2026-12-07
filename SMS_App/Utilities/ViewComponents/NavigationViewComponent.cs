@@ -26,6 +26,12 @@ public class NavigationViewComponent : ViewComponent
     /// </summary>
     public const string ClassTeacherMenuClaim = "ClassTeacherAccess";
 
+    /// <summary>
+    /// Not a permission either: the Attendance Settings page is super-admin only, so its menu item
+    /// is shown only to users in the SuperAdmin role (the controller enforces the same).
+    /// </summary>
+    public const string AttendanceSettingsMenuClaim = "AttendanceSettingsAccess";
+
     public NavigationViewComponent(
         SiteMap siteMap,
         IHttpContextAccessor httpContextAccessor,
@@ -65,6 +71,8 @@ public class NavigationViewComponent : ViewComponent
                             .ToList();
         if ((await _classTeacherAccess.GetMyAssignmentsAsync(user)).Count > 0)
             userClaims.Add(ClassTeacherMenuClaim);
+        if (user.IsInRole("SuperAdmin"))
+            userClaims.Add(AttendanceSettingsMenuClaim);
 
         // Get current route for active highlighting
         var routeData = _httpContextAccessor.HttpContext?.GetRouteData();
