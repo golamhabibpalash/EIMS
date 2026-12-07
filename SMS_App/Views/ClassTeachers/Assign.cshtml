@@ -39,8 +39,8 @@
 
                         <div class="mb-3 form-group">
                             <label asp-for="EmployeeId" class="form-label is-required"></label>
-                            <select asp-for="EmployeeId" asp-items="Model.Teachers" class="form-control form-select">
-                                <option value="0">@L["Select a teacher"]</option>
+                            <select asp-for="EmployeeId" asp-items="Model.Teachers" class="form-control form-select select2" data-placeholder="@L["Select a teacher"]">
+                                <option value="">@L["Select a teacher"]</option>
                             </select>
                             <span asp-validation-for="EmployeeId" class="text-danger small"></span>
                             @if (!Model.Teachers.Any())

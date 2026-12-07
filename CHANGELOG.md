@@ -25,6 +25,13 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-07
+
+### Changed
+
+- The teacher list on Assign Class Teacher (Admin > Academic > Class Teachers) is now searchable:
+  start typing a name to filter instead of scrolling the whole dropdown.
+
 ## [3.2.0] - 2026-12-06
 
 ### Changed
