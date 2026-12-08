@@ -25,6 +25,17 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+### Added
+
+- **Teacher / Employee Evaluation (in progress).** A new module for anonymous, configurable monthly
+  evaluation of teachers and employees by students, teachers and employees. This release lays the
+  secure foundation: the data model and database scripts, the scoring/ranking engine, attendance
+  integration from existing machine punches, result approval and immutable published rankings, and
+  the mobile voting endpoints. Individual votes stay confidential — no one can see who voted or an
+  individual score. The staff web screens and public results pages are still being built, so the
+  module is not yet usable end to end from the website. Needs a schema script per instance
+  (`Resources/sql/Evaluation_*` and `Evaluation_Claims_*`) before it appears.
+
 ## [3.3.0] - 2026-12-07
 
 ### Changed
