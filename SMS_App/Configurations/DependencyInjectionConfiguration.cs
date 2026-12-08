@@ -243,6 +243,21 @@ public static class DependencyInjectionConfiguration
 
         //Logger =============================
         services.AddScoped<IAppLogger, AppLogger>();
+
+        //Teacher / Employee Evaluation module =====================
+        services.AddScoped<SMS.DAL.Contracts.Evaluation.IEvaluationTemplateRepository, SMS.DAL.Repositories.Evaluation.EvaluationTemplateRepository>();
+        services.AddScoped<SMS.DAL.Contracts.Evaluation.IEvaluationPeriodRepository, SMS.DAL.Repositories.Evaluation.EvaluationPeriodRepository>();
+        services.AddScoped<SMS.DAL.Contracts.Evaluation.IEvaluationBallotRepository, SMS.DAL.Repositories.Evaluation.EvaluationBallotRepository>();
+        services.AddScoped<SMS.DAL.Contracts.Evaluation.IEvaluationResultRepository, SMS.DAL.Repositories.Evaluation.EvaluationResultRepository>();
+        services.AddScoped<SMS.DAL.Contracts.Evaluation.IEvaluationPublicationRepository, SMS.DAL.Repositories.Evaluation.EvaluationPublicationRepository>();
+        services.AddScoped<SMS.DAL.Contracts.Evaluation.IEvaluationAuditRepository, SMS.DAL.Repositories.Evaluation.EvaluationAuditRepository>();
+
+        services.AddScoped<SMS.BLL.Contracts.Evaluation.IEvaluationTemplateManager, SMS.BLL.Managers.Evaluation.EvaluationTemplateManager>();
+        services.AddScoped<SMS.BLL.Contracts.Evaluation.IEvaluationPeriodManager, SMS.BLL.Managers.Evaluation.EvaluationPeriodManager>();
+        services.AddScoped<SMS.BLL.Contracts.Evaluation.IEvaluationVotingManager, SMS.BLL.Managers.Evaluation.EvaluationVotingManager>();
+        services.AddScoped<SMS.BLL.Contracts.Evaluation.IEvaluationResultManager, SMS.BLL.Managers.Evaluation.EvaluationResultManager>();
+        services.AddScoped<SMS.BLL.Contracts.Evaluation.IEvaluationPublicationManager, SMS.BLL.Managers.Evaluation.EvaluationPublicationManager>();
+
         return services;
     }
 }

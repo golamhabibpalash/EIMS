@@ -112,6 +112,15 @@ public class AuthorizationPolicies
         options.AddPolicy("IndexClassTeachersPolicy", policy => policy.RequireClaim("View Class Teachers"));
         options.AddPolicy("ManageClassTeachersPolicy", policy => policy.RequireClaim("Manage Class Teachers"));
 
+        //Teacher / Employee Evaluation (authority screens only; voting is gated by eligibility, not a claim)
+        options.AddPolicy("ViewEvaluationPolicy", policy => policy.RequireClaim("View Evaluation"));
+        options.AddPolicy("ManageEvaluationTemplatesPolicy", policy => policy.RequireClaim("Manage Evaluation Templates"));
+        options.AddPolicy("ManageEvaluationPeriodsPolicy", policy => policy.RequireClaim("Manage Evaluation Periods"));
+        options.AddPolicy("CalculateEvaluationResultsPolicy", policy => policy.RequireClaim("Calculate Evaluation Results"));
+        options.AddPolicy("ApproveEvaluationResultsPolicy", policy => policy.RequireClaim("Approve Evaluation Results"));
+        options.AddPolicy("PublishEvaluationResultsPolicy", policy => policy.RequireClaim("Publish Evaluation Results"));
+        options.AddPolicy("ViewEvaluationAnalyticsPolicy", policy => policy.RequireClaim("View Evaluation Analytics"));
+
         //Accounts
         options.AddPolicy("RegisterAccountsPolicy", policy => policy.RequireClaim("Register New User"));
         options.AddPolicy("UserListAccountsPolicy", policy => policy.RequireClaim("User List"));
