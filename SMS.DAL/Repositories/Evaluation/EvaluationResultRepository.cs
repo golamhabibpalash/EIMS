@@ -150,6 +150,16 @@ namespace SMS.DAL.Repositories.Evaluation
             return working;
         }
 
+        public async Task<Dictionary<int, string>> GetEmployeeMachineUserIdsAsync(IEnumerable<int> employeeIds)
+        {
+            var ids = employeeIds.Distinct().ToList();
+            return (await _context.Employee
+                    .Where(e => ids.Contains(e.Id))
+                    .Select(e => new { e.Id, e.MachineUserId })
+                    .ToListAsync())
+                .ToDictionary(x => x.Id, x => x.MachineUserId);
+        }
+
         public async Task<T> ExecuteInTransactionAsync<T>(Func<Task<T>> work, Func<T, bool> commit, IsolationLevel isolationLevel = IsolationLevel.Serializable)
         {
             var strategy = _context.Database.CreateExecutionStrategy();

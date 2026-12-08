@@ -31,6 +31,9 @@ namespace SMS.DAL.Contracts.Evaluation
         /// <summary>Calendar days in the range minus full-day holidays (OffDay) and weekly off days.</summary>
         Task<int> GetWorkingDaysAsync(DateTime fromInclusive, DateTime toInclusive);
 
+        /// <summary>Employee.Id -> MachineUserId for the given employees (for matching punches).</summary>
+        Task<Dictionary<int, string>> GetEmployeeMachineUserIdsAsync(IEnumerable<int> employeeIds);
+
         Task<T> ExecuteInTransactionAsync<T>(Func<Task<T>> work, Func<T, bool> commit, IsolationLevel isolationLevel = IsolationLevel.Serializable);
         Task UpsertAuthorityAssessmentAsync(EvaluationAuthorityAssessment assessment);
     }
