@@ -2154,4 +2154,8 @@
   <data name="Every holiday needs a name." xml:space="preserve"><value>প্রতিটি ছুটির নাম থাকতে হবে।</value></data>
   <data name="Keep holiday names under 150 characters." xml:space="preserve"><value>ছুটির নাম ১৫০ অক্ষরের মধ্যে রাখুন।</value></data>
   <data name="Choose a holiday type for every holiday." xml:space="preserve"><value>প্রতিটি ছুটির ধরন নির্বাচন করুন।</value></data>
+  <data name="Evaluation" xml:space="preserve"><value>মূল্যায়ন</value></data>
+  <data name="Templates" xml:space="preserve"><value>টেমপ্লেট</value></data>
+  <data name="Periods" xml:space="preserve"><value>মেয়াদ</value></data>
+  <data name="Publications" xml:space="preserve"><value>প্রকাশনা</value></data>
 </root>
