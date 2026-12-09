@@ -16,7 +16,7 @@
     }
     else
     {
-        <form asp-action="Vote" method="post" style="max-width:720px">
+        <form id="voteForm" asp-action="Vote" method="post" style="max-width:720px">
             @Html.AntiForgeryToken()
             <input type="hidden" name="periodId" value="@periodId" />
             <input type="hidden" name="targetId" value="@target.TargetId" />
@@ -48,15 +48,20 @@
 @section Scripts {
     <script>
         (function () {
-            var inputs = document.querySelectorAll('input[type=radio][name^="scores["]');
+            var form = document.getElementById('voteForm');
             var totalEl = document.getElementById('voteTotal');
+            if (!form || !totalEl) { return; }
             function recalc() {
                 var total = 0;
-                document.querySelectorAll('input[type=radio][name^="scores["]:checked')
+                form.querySelectorAll('input[type=radio][name^="scores["]:checked')
                     .forEach(function (r) { total += parseInt(r.value, 10) || 0; });
-                if (totalEl) { totalEl.textContent = total; }
+                totalEl.textContent = total;
             }
-            inputs.forEach(function (r) { r.addEventListener('change', recalc); });
+            // These score buttons use Bootstrap's data-toggle="buttons", which sets the radio's
+            // checked state programmatically on click - that does not fire a native "change" event,
+            // so listen for clicks too and recalc after Bootstrap has updated the state (setTimeout 0).
+            form.addEventListener('change', recalc);
+            form.addEventListener('click', function () { setTimeout(recalc, 0); });
             recalc();
         })();
     </script>
