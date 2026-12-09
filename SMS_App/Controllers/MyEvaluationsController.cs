@@ -7,8 +7,10 @@ using Microsoft.AspNetCore.Mvc;
 using SMS.BLL.Contracts;
 using SMS.BLL.Contracts.Evaluation;
 using SMS.Entities;
+using SMS.Entities.Enums;
 using SMS.Entities.Evaluation;
 using SMS_App.Utilities.Institutes;
+using SMS_App.ViewModels.Evaluation;
 
 namespace SMS_App.Controllers;
 
@@ -25,11 +27,13 @@ public class MyEvaluationsController : Controller
     private readonly UserManager<ApplicationUser> _users;
     private readonly IStudentManager _students;
     private readonly SMS_App.Utilities.Evaluation.IEvaluationAutoCycle _autoCycle;
+    private readonly IEvaluationPeriodManager _periods;
+    private readonly IEvaluationResultManager _results;
 
     public MyEvaluationsController(IEvaluationVotingManager voting, UserManager<ApplicationUser> users, IStudentManager students,
-        SMS_App.Utilities.Evaluation.IEvaluationAutoCycle autoCycle)
+        SMS_App.Utilities.Evaluation.IEvaluationAutoCycle autoCycle, IEvaluationPeriodManager periods, IEvaluationResultManager results)
     {
-        _voting = voting; _users = users; _students = students; _autoCycle = autoCycle;
+        _voting = voting; _users = users; _students = students; _autoCycle = autoCycle; _periods = periods; _results = results;
     }
 
     [HttpGet]
@@ -41,6 +45,38 @@ public class MyEvaluationsController : Controller
         if (voter == null) return View((VoterPeriodView)null);
         var view = await _voting.GetCurrentForVoterAsync(voter.Value.userType, voter.Value.referenceId, InstituteClock.Now());
         return View(view);
+    }
+
+    /// <summary>A staff member's own month-by-month evaluation history (score + rank). Votes stay anonymous.</summary>
+    [HttpGet]
+    public async Task<IActionResult> History()
+    {
+        await _autoCycle.EnsureCurrentAsync(InstituteClock.Now());
+        var rows = new List<MyEvaluationHistoryRow>();
+
+        var userId = _users.GetUserId(User);
+        var user = string.IsNullOrEmpty(userId) ? null : await _users.FindByIdAsync(userId);
+        // Only employees/teachers are evaluated, so only they have a score history.
+        if (user?.UserType == 'e' && user.ReferenceId > 0)
+        {
+            var empId = user.ReferenceId;
+            var finalized = (await _periods.GetPeriodsAsync(null, null, null))
+                .Where(p => p.Status >= (int)EvaluationPeriodStatus.Calculated && p.Status != (int)EvaluationPeriodStatus.Cancelled)
+                .OrderByDescending(p => p.Year).ThenByDescending(p => p.Month);
+            foreach (var p in finalized)
+            {
+                var mine = (await _results.GetMonthlyResultsAsync(p.Id))
+                    .FirstOrDefault(r => r.EvaluationTarget != null && r.EvaluationTarget.EmployeeId == empId);
+                if (mine != null)
+                    rows.Add(new MyEvaluationHistoryRow
+                    {
+                        Year = p.Year, Month = p.Month, Title = p.Title,
+                        Score = mine.VotingScore, Rank = mine.Rank,
+                        ValidBallotCount = mine.ValidBallotCount, MeetsThreshold = mine.MeetsParticipationThreshold
+                    });
+            }
+        }
+        return View(rows);
     }
 
     [HttpGet]

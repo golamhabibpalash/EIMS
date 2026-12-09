@@ -24,6 +24,18 @@ namespace SMS_App.ViewModels.Evaluation
         public int? TargetType { get; set; }
     }
 
+    /// <summary>One finalized month in a staff member's own evaluation history.</summary>
+    public class MyEvaluationHistoryRow
+    {
+        public int Year { get; set; }
+        public int Month { get; set; }
+        public string Title { get; set; }
+        public decimal? Score { get; set; }
+        public int? Rank { get; set; }
+        public int ValidBallotCount { get; set; }
+        public bool MeetsThreshold { get; set; }
+    }
+
     public class CriterionRowVM
     {
         public string Name { get; set; }

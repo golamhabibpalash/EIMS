@@ -2298,4 +2298,7 @@
   <data name="done" xml:space="preserve"><value>সম্পন্ন</value></data>
   <data name="excl." xml:space="preserve"><value>বাদে</value></data>
   <data name="pending" xml:space="preserve"><value>অপেক্ষমাণ</value></data>
+  <data name="My History" xml:space="preserve"><value>আমার ইতিহাস</value></data>
+  <data name="My score history" xml:space="preserve"><value>আমার স্কোরের ইতিহাস</value></data>
+  <data name="No evaluation history yet." xml:space="preserve"><value>এখনো কোনো মূল্যায়ন ইতিহাস নেই।</value></data>
 </root>
