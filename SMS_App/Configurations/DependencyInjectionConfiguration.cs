@@ -257,6 +257,7 @@ public static class DependencyInjectionConfiguration
         services.AddScoped<SMS.BLL.Contracts.Evaluation.IEvaluationVotingManager, SMS.BLL.Managers.Evaluation.EvaluationVotingManager>();
         services.AddScoped<SMS.BLL.Contracts.Evaluation.IEvaluationResultManager, SMS.BLL.Managers.Evaluation.EvaluationResultManager>();
         services.AddScoped<SMS.BLL.Contracts.Evaluation.IEvaluationPublicationManager, SMS.BLL.Managers.Evaluation.EvaluationPublicationManager>();
+        services.AddScoped<SMS_App.Utilities.Evaluation.IEvaluationAutoCycle, SMS_App.Utilities.Evaluation.EvaluationAutoCycle>();
 
         return services;
     }

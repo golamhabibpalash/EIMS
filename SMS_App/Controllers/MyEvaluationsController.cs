@@ -24,15 +24,19 @@ public class MyEvaluationsController : Controller
     private readonly IEvaluationVotingManager _voting;
     private readonly UserManager<ApplicationUser> _users;
     private readonly IStudentManager _students;
+    private readonly SMS_App.Utilities.Evaluation.IEvaluationAutoCycle _autoCycle;
 
-    public MyEvaluationsController(IEvaluationVotingManager voting, UserManager<ApplicationUser> users, IStudentManager students)
+    public MyEvaluationsController(IEvaluationVotingManager voting, UserManager<ApplicationUser> users, IStudentManager students,
+        SMS_App.Utilities.Evaluation.IEvaluationAutoCycle autoCycle)
     {
-        _voting = voting; _users = users; _students = students;
+        _voting = voting; _users = users; _students = students; _autoCycle = autoCycle;
     }
 
     [HttpGet]
     public async Task<IActionResult> Index()
     {
+        // Lazy: open this month / finalize ended months automatically, so no one has to "start" it.
+        await _autoCycle.EnsureCurrentAsync(InstituteClock.Now());
         var voter = await ResolveVoterAsync();
         if (voter == null) return View((VoterPeriodView)null);
         var view = await _voting.GetCurrentForVoterAsync(voter.Value.userType, voter.Value.referenceId, InstituteClock.Now());
