@@ -27,13 +27,16 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ### Added
 
-- **Teacher / Employee Evaluation (in progress).** A new module for anonymous, configurable monthly
-  evaluation of teachers and employees by students, teachers and employees. This release lays the
-  secure foundation: the data model and database scripts, the scoring/ranking engine, attendance
-  integration from existing machine punches, result approval and immutable published rankings, and
-  the mobile voting endpoints. Individual votes stay confidential — no one can see who voted or an
-  individual score. The staff web screens and public results pages are still being built, so the
-  module is not yet usable end to end from the website. Needs a schema script per instance
+- **Teacher / Employee Evaluation.** A new module for anonymous, configurable monthly evaluation of
+  teachers and employees by students, teachers and employees. Under **Administration > Evaluation**,
+  staff can build evaluation **Templates** (criteria and versions), open and close **Periods** (with
+  frozen eligibility and targets), **calculate** monthly and yearly results, record authority
+  assessments, **approve** them and **publish** immutable ranked results. A new **Attendance > Manage
+  > My Evaluations** screen lets any eligible student, teacher or employee cast their ballots (1–10
+  per criterion, one ballot per person per target), and published rankings appear on a public results
+  board at `/results` (visibility controlled per publication). Individual votes stay confidential —
+  no one, including administrators, can see who voted or any single person's score. The mobile app
+  can vote and read published results through the API. Needs a schema script per instance
   (`Resources/sql/Evaluation_*` and `Evaluation_Claims_*`) before it appears.
 
 ## [3.3.0] - 2026-12-07

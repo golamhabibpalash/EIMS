@@ -27,7 +27,7 @@ auth, per-provider idempotent SQL scripts, and JWT mobile API conventions).
 ## 2. Architecture (6 layers, downward only)
 
 ```
-SMS_App (Controllers/Views/API)        -> not built yet for web UI; mobile voting API done
+SMS_App (Controllers/Views/API)        -> authority + voter web UI, public board, mobile API
   SMS.BLL/Managers/Evaluation          -> Template/Period/Voting/Result/Publication managers
     + Scoring/ (pure engines)          -> EvaluationScoringEngine, AttendanceScoreCalculator,
                                           CombinedScoreCalculator, YearlyAggregator, PeriodRules
@@ -144,6 +144,15 @@ SuperAdmin by `Evaluation_Claims_*.sql`):
 All rules stay in `IEvaluationVotingManager`; the controller only resolves the bearer account to a
 voter and shapes JSON. No endpoint returns any target's score.
 
+Published results for the app are served by `Areas/API/Controllers/EvaluationResultsController.cs`
+(DTOs in `Areas/API/Models/EvaluationResultsModels.cs`), `[AllowAnonymous]` like `InstituteController`:
+
+- `GET /API/EvaluationResults/publications` — published, `Public`-audience publications past go-live.
+- `GET /API/EvaluationResults/publications/{id}` — one such publication with its frozen ranked items
+  (scores only when `ShowScores`).
+
+It returns **only** published Public snapshots — never a ballot, voter, or unpublished/limited result.
+
 ## 8. Deployment / migration
 
 Run per instance **before** deploying, in order (idempotent, safe to re-run):
@@ -172,17 +181,24 @@ permissions (`SuperAdminMenuScriptTests`).
 ## 10. Status / outstanding
 
 Done: domain + DbContext + SQL scripts (phases 1–3), repositories (4), managers + pure engines
-(5), DI/policies/nav (6), mobile voting API (part of 10), tests (11), this doc (12).
+(5), DI/policies/nav (6), authority web UI — dashboard, templates/criteria/versions, periods +
+eligibility + lifecycle, results (monthly/yearly/assessments), approve/publish (7), voter web UI —
+`MyEvaluations` (8), public publication board at `/results` — `EvaluationBoardController` (9), mobile
+voting + published-results APIs (10), tests (11), this doc (12).
 
-Not yet built: authority web UI (templates/criteria/periods/calculate/approve/publish/dashboard —
-phase 7), voter web UI (phase 8), public publication pages (phase 9), mobile published-results
-endpoints (rest of 10). The managers/APIs they will call already exist.
+Outstanding: automatic open/close/publish scheduling (no Hangfire under multi-tenancy — manual for
+now), and the weekly-off / richer attendance questions in §9.
 
-## 11. New / changed files (through phase 11)
+## 11. New / changed files
 
-New (`SMS.Entities/Evaluation/`, `SMS.DAL/.../Evaluation/`, `SMS.BLL/Managers/Evaluation/`,
-`SMS.BLL/Contracts/Evaluation/`, `Resources/sql/Evaluation*`, `SMS.Tests/Evaluation/`,
-`SMS_App/Areas/API/{Controllers,Models}/Evaluation*`, this doc). Changed:
-`SMS.DB/ApplicationDbContext.cs` (DbSets + `ConfigureEvaluation`), `SMS_App/Configurations/
+New: `SMS.Entities/Evaluation/`, `SMS.DAL/.../Evaluation/`, `SMS.BLL/Managers/Evaluation/` (+
+`Scoring/`), `SMS.BLL/Contracts/Evaluation/`, `Resources/sql/Evaluation*`, `SMS.Tests/Evaluation/`,
+`SMS_App/Areas/API/{Controllers,Models}/Evaluation*`, the web controllers (`EvaluationController`,
+`EvaluationTemplatesController`, `EvaluationPeriodsController`, `EvaluationResultsController`,
+`EvaluationPublicationsController`, `EvaluationBoardController`, `MyEvaluationsController`), their
+`SMS_App/Views/Evaluation*` + `Views/MyEvaluations/`, `SMS_App/ViewModels/Evaluation/`, and this doc.
+Changed: `SMS.DB/ApplicationDbContext.cs` (DbSets + `ConfigureEvaluation`), `SMS_App/Configurations/
 DependencyInjectionConfiguration.cs`, `AuthorizationPolicies.cs`, `SMS_App/SiteMap.Config`,
-`SMS_App/Resources/SharedResource.bn.resx`, `Resources/sql/Seed_AllMenus_SuperAdmin_PostgreSQL.sql`.
+`SMS_App/Utilities/ViewComponents/NavigationViewComponent.cs` (the `EvaluationVoterAccess` virtual
+menu claim), `SMS_App/Resources/SharedResource.bn.resx`,
+`Resources/sql/Seed_AllMenus_SuperAdmin_PostgreSQL.sql`.

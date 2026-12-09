@@ -1,0 +1,35 @@
+@using SMS.Entities.Enums
+@model System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationPublication>
+@{
+    ViewData["Title"] = "Evaluation Publications";
+    GlobalUI.PageTitle = "Evaluation Publications";
+}
+<div class="container-fluid">
+    @if (TempData["success"] != null) { <div class="alert alert-success">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger">@TempData["error"]</div> }
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><i class="fas fa-bullhorn"></i> @L["Evaluation Publications"]</h3>
+        <div>
+            <a asp-action="CreateMonthly" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> @L["Publish monthly"]</a>
+            <a asp-action="CreateYearly" class="btn btn-outline-primary btn-sm"><i class="fas fa-plus"></i> @L["Publish yearly"]</a>
+        </div>
+    </div>
+    <div class="card"><div class="card-body p-0">
+        <table class="table mb-0">
+            <thead><tr><th>@L["Title"]</th><th>@L["Period"]</th><th>@L["Audience"]</th><th>@L["Status"]</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Title</td>
+                    <td>@p.Year@(p.Month.HasValue ? "-" + p.Month.Value.ToString("D2") : " (yearly)")</td>
+                    <td>@((EvaluationPublicationAudience)p.Audience)</td>
+                    <td>@(p.IsPublished ? $"<span class='badge badge-success'>{L["Published"].Value}</span>" : $"<span class='badge badge-secondary'>{L["Draft"].Value}</span>")</td>
+                    <td class="text-right"><a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">@L["Open"]</a></td>
+                </tr>
+            }
+            @if (!Model.Any()) { <tr><td colspan="5" class="text-center text-muted">@L["No publications yet."]</td></tr> }
+            </tbody>
+        </table>
+    </div></div>
+</div>

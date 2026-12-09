@@ -1,0 +1,66 @@
+@using SMS.Entities.Enums
+@using SMS.BLL.Managers.Evaluation
+@model SMS.Entities.Evaluation.EvaluationPeriod
+@{
+    ViewData["Title"] = "Evaluation Period";
+    GlobalUI.PageTitle = "Evaluation Period";
+    var status = (EvaluationPeriodStatus)Model.Status;
+    var targets = ViewBag.Targets as System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationTarget> ?? new();
+    var voters = ViewBag.Voters as System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationEligibleVoter> ?? new();
+    var nextStates = System.Enum.GetValues(typeof(EvaluationPeriodStatus)).Cast<EvaluationPeriodStatus>()
+        .Where(s => EvaluationPeriodRules.CanTransition(status, s)).ToList();
+}
+<div class="container-fluid">
+    @if (TempData["success"] != null) { <div class="alert alert-success">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger">@TempData["error"]</div> }
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h3>@Model.Title <span class="badge badge-info">@status</span> @if (Model.NeedsRecalc) { <span class="badge badge-warning">@L["Needs recalculation"]</span> }</h3>
+        <div>
+            @if (EvaluationPeriodRules.IsEditableConfig(status)) { <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i> @L["Edit"]</a> }
+            <a asp-controller="EvaluationResults" asp-action="Monthly" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary"><i class="fas fa-chart-bar"></i> @L["Results"]</a>
+            <a asp-controller="EvaluationResults" asp-action="Assessments" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary"><i class="fas fa-user-check"></i> @L["Assessments"]</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6"><div class="card mb-3"><div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-5">@L["Session"]</dt><dd class="col-7">@Model.AcademicSession?.Name</dd>
+                <dt class="col-5">@L["Month"]</dt><dd class="col-7">@Model.Year-@Model.Month.ToString("D2")</dd>
+                <dt class="col-5">@L["Voting window"]</dt><dd class="col-7">@Model.VotingOpensAt.ToString("yyyy-MM-dd HH:mm") → @Model.VotingClosesAt.ToString("yyyy-MM-dd HH:mm")</dd>
+                <dt class="col-5">@L["Scoring policy"]</dt><dd class="col-7">@((EvaluationScoringPolicy)Model.ScoringPolicy)</dd>
+                <dt class="col-5">@L["Min valid votes"]</dt><dd class="col-7">@Model.MinParticipationThreshold</dd>
+                <dt class="col-5">@L["Evaluated members"]</dt><dd class="col-7">@targets.Count</dd>
+                <dt class="col-5">@L["Eligible voters"]</dt><dd class="col-7">@voters.Count</dd>
+            </dl>
+        </div></div></div>
+        <div class="col-md-6"><div class="card mb-3"><div class="card-header">@L["Move this evaluation"]</div><div class="card-body">
+            @if (!nextStates.Any()) { <span class="text-muted">@L["No further actions."]</span> }
+            @foreach (var s in nextStates)
+            {
+                <form asp-action="Transition" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="toStatus" value="@((int)s)" />
+                    <button class="btn btn-sm @(s == EvaluationPeriodStatus.Cancelled ? "btn-outline-danger" : "btn-outline-success") mb-1">
+                        @(s == EvaluationPeriodStatus.Open ? L["Open voting"].Value : s == EvaluationPeriodStatus.Closed ? L["Close voting"].Value : s.ToString())
+                    </button>
+                </form>
+            }
+            <p class="text-muted mt-2 mb-0"><small>@L["Opening re-freezes the eligible voters and evaluated members from today's active records."]</small></p>
+        </div></div></div>
+    </div>
+
+    <div class="card"><div class="card-header">@L["Criteria (frozen for this period)"]</div><div class="card-body p-0">
+        <table class="table table-sm mb-0">
+            <thead><tr><th>@L["Criterion Name"]</th><th>@L["Range"]</th><th>@L["Weight %"]</th><th>@L["Required"]</th></tr></thead>
+            <tbody>
+            @foreach (var c in (Model.Criteria ?? new System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationPeriodCriterion>()).OrderBy(c => c.DisplayOrder))
+            {
+                <tr><td>@c.Name</td><td>@c.MinScore–@c.MaxScore</td><td>@c.WeightPercent</td><td>@(c.IsRequired ? "✓" : "")</td></tr>
+            }
+            </tbody>
+        </table>
+    </div></div>
+</div>
