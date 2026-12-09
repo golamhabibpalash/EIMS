@@ -24,7 +24,16 @@
                     <td>@p.Title</td>
                     <td>@p.Year@(p.Month.HasValue ? "-" + p.Month.Value.ToString("D2") : " (yearly)")</td>
                     <td>@((EvaluationPublicationAudience)p.Audience)</td>
-                    <td>@(p.IsPublished ? $"<span class='badge badge-success'>{L["Published"].Value}</span>" : $"<span class='badge badge-secondary'>{L["Draft"].Value}</span>")</td>
+                    <td>
+                        @if (p.IsPublished)
+                        {
+                            <span class="badge badge-success">@L["Published"]</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-secondary">@L["Draft"]</span>
+                        }
+                    </td>
                     <td class="text-right"><a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">@L["Open"]</a></td>
                 </tr>
             }
