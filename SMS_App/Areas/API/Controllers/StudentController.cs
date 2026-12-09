@@ -176,6 +176,8 @@ public class StudentController : ControllerBase
             Months = a.MonthlyAttendances.Select(m => new MonthlyAttendanceDto
             {
                 MonthName = m.MonthName,
+                MonthNumber = m.MonthNumber,
+                IsCurrent = m.IsCurrent,
                 TotalDays = m.TotalDays,
                 DaysPresent = m.DaysPresent,
                 DaysAbsent = m.DaysAbsent,

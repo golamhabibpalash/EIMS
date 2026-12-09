@@ -22,21 +22,35 @@ namespace SMS_App.Utilities.ClassTeachers;
 /// </summary>
 public sealed class AttendanceScope
 {
-    public static readonly AttendanceScope None = new(false, Array.Empty<ClassTeacherAssignmentInfo>());
+    public static readonly AttendanceScope None = new(false, false, Array.Empty<ClassTeacherAssignmentInfo>());
 
-    public AttendanceScope(bool full, IReadOnlyList<ClassTeacherAssignmentInfo> assignments)
+    public AttendanceScope(bool viewAll, bool manageAll, IReadOnlyList<ClassTeacherAssignmentInfo> assignments)
     {
-        Full = full;
+        ViewAll = viewAll;
+        ManageAll = manageAll;
         Assignments = assignments;
     }
 
-    /// <summary>School-wide attendance permission: every class, view and manage.</summary>
-    public bool Full { get; }
+    /// <summary>
+    /// School-wide attendance VIEW ("Create Attendance" permission): may open every class, but may
+    /// only change the classes they are the class teacher of - holding this permission no longer
+    /// grants editing of a class the user does not teach.
+    /// </summary>
+    public bool ViewAll { get; }
 
-    /// <summary>The user's current class teacher periods (empty for full-access staff).</summary>
+    /// <summary>
+    /// School-wide attendance MANAGE: an admin / super-admin while the "admins may edit attendance"
+    /// setting is on. May view and change every class.
+    /// </summary>
+    public bool ManageAll { get; }
+
+    /// <summary>The user's current class teacher periods (empty for manage-all staff).</summary>
     public IReadOnlyList<ClassTeacherAssignmentInfo> Assignments { get; }
 
-    public bool HasAny => Full || Assignments.Count > 0;
+    public bool HasAny => ViewAll || ManageAll || Assignments.Count > 0;
+
+    /// <summary>May open any class in the picker (not just their own class-teacher classes).</summary>
+    public bool SeesAllClasses => ViewAll || ManageAll;
 
     /// <summary>
     /// A whole-class assignment covers the class and every section of it; a section assignment
@@ -45,9 +59,9 @@ public sealed class AttendanceScope
     private ClassTeacherAssignmentInfo Covering(int classId, int? sectionId) =>
         Assignments.FirstOrDefault(a => a.ClassId == classId && (a.SectionId == null || a.SectionId == sectionId));
 
-    public bool CanView(int classId, int? sectionId) => Full || Covering(classId, sectionId) != null;
+    public bool CanView(int classId, int? sectionId) => ViewAll || ManageAll || Covering(classId, sectionId) != null;
 
-    public bool CanManage(int classId, int? sectionId) => Full || Covering(classId, sectionId)?.CanManageAttendance == true;
+    public bool CanManage(int classId, int? sectionId) => ManageAll || Covering(classId, sectionId)?.CanManageAttendance == true;
 }
 
 public interface IClassTeacherAccess
@@ -60,20 +74,30 @@ public interface IClassTeacherAccess
 
 public class ClassTeacherAccess : IClassTeacherAccess
 {
-    /// <summary>The policy that already grants school-wide attendance on the existing screens.</summary>
+    /// <summary>The permission that grants school-wide attendance VIEW on the existing screens.</summary>
     public const string FullAttendancePolicy = "CreateAttendanceMachinesPolicy";
+
+    /// <summary>
+    /// ApplicationSettings row (ShortName) whose IsActive decides whether admins / super-admins may
+    /// edit and assign class attendance. Absent = on, so existing schools behave as before.
+    /// </summary>
+    public const string AdminAttendanceEditSetting = "ADMIN_CLASS_ATTENDANCE_EDIT";
+
+    private static readonly string[] ManageAllRoles = { "SuperAdmin", "Admin" };
 
     private readonly IAuthorizationService _authorization;
     private readonly UserManager<ApplicationUser> _users;
     private readonly IClassTeacherManager _classTeachers;
+    private readonly IApplicationSettingsManager _settings;
     private readonly ILogger<ClassTeacherAccess> _logger;
 
     public ClassTeacherAccess(IAuthorizationService authorization, UserManager<ApplicationUser> users,
-        IClassTeacherManager classTeachers, ILogger<ClassTeacherAccess> logger)
+        IClassTeacherManager classTeachers, IApplicationSettingsManager settings, ILogger<ClassTeacherAccess> logger)
     {
         _authorization = authorization;
         _users = users;
         _classTeachers = classTeachers;
+        _settings = settings;
         _logger = logger;
     }
 
@@ -81,9 +105,35 @@ public class ClassTeacherAccess : IClassTeacherAccess
     {
         if (user?.Identity?.IsAuthenticated != true)
             return AttendanceScope.None;
-        if ((await _authorization.AuthorizeAsync(user, FullAttendancePolicy)).Succeeded)
-            return new AttendanceScope(true, Array.Empty<ClassTeacherAssignmentInfo>());
-        return new AttendanceScope(false, await GetMyAssignmentsAsync(user));
+
+        // "Create Attendance" still lets a user see every class, but no longer lets them change a
+        // class they are not the teacher of.
+        bool viewAll = (await _authorization.AuthorizeAsync(user, FullAttendancePolicy)).Succeeded;
+
+        // Admins / super-admins may edit any class only while the school leaves the setting on.
+        bool manageAll = ManageAllRoles.Any(user.IsInRole) && await AdminAttendanceEditEnabledAsync();
+
+        // Manage-all staff don't need their class-teacher rows; everyone else does, so a class
+        // teacher can still edit their own class even if they also hold the view-all permission.
+        var assignments = manageAll ? Array.Empty<ClassTeacherAssignmentInfo>() : await GetMyAssignmentsAsync(user);
+        return new AttendanceScope(viewAll, manageAll, assignments);
+    }
+
+    /// <summary>Reads the admin attendance-edit setting; defaults to enabled when unset or unreadable.</summary>
+    private async Task<bool> AdminAttendanceEditEnabledAsync()
+    {
+        try
+        {
+            var all = await _settings.GetAllAsync();
+            var row = all.FirstOrDefault(s =>
+                string.Equals(s.ShortName, AdminAttendanceEditSetting, StringComparison.OrdinalIgnoreCase));
+            return row == null || row.IsActive;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Could not read the admin attendance-edit setting; defaulting to enabled.");
+            return true;
+        }
     }
 
     public async Task<IReadOnlyList<ClassTeacherAssignmentInfo>> GetMyAssignmentsAsync(ClaimsPrincipal user)

@@ -1,0 +1,71 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model SMS_App.ViewModels.Evaluation.PeriodFormVM
+@{
+    var sessions = ViewBag.Sessions as System.Collections.Generic.List<SelectListItem> ?? new();
+    var templates = ViewBag.Templates as System.Collections.Generic.List<SelectListItem> ?? new();
+}
+<input type="hidden" asp-for="Id" />
+<div asp-validation-summary="All" class="text-danger"></div>
+<div class="form-row">
+    <div class="form-group col-md-6"><label asp-for="Title"></label><input asp-for="Title" class="form-control" /></div>
+    <div class="form-group col-md-3"><label asp-for="AcademicSessionId">@L["Academic Session"]</label>
+        <select asp-for="AcademicSessionId" asp-items="sessions" class="form-control"><option value="">--</option></select></div>
+    <div class="form-group col-md-3"><label asp-for="EvaluationTemplateId">@L["Template"]</label>
+        <select asp-for="EvaluationTemplateId" asp-items="templates" class="form-control"><option value="">--</option></select></div>
+</div>
+<div class="form-row">
+    <div class="form-group col-md-2"><label asp-for="Year"></label><input asp-for="Year" type="number" class="form-control" /></div>
+    <div class="form-group col-md-2"><label asp-for="Month"></label><input asp-for="Month" type="number" min="1" max="12" class="form-control" /></div>
+    <div class="form-group col-md-4"><label asp-for="VotingOpensAt">@L["Voting opens"]</label><input asp-for="VotingOpensAt" type="datetime-local" class="form-control" /></div>
+    <div class="form-group col-md-4"><label asp-for="VotingClosesAt">@L["Voting closes"]</label><input asp-for="VotingClosesAt" type="datetime-local" class="form-control" /></div>
+</div>
+<div class="form-group"><label asp-for="Description"></label><textarea asp-for="Description" class="form-control" rows="2"></textarea></div>
+
+<fieldset class="border p-2 mb-3">
+    <legend class="w-auto px-2 h6">@L["Who votes"]</legend>
+    <label class="mr-3"><input type="checkbox" asp-for="EligibleStudentVoters" /> @L["Students"]</label>
+    <label class="mr-3"><input type="checkbox" asp-for="EligibleTeacherVoters" /> @L["Teachers"]</label>
+    <label class="mr-3"><input type="checkbox" asp-for="EligibleEmployeeVoters" /> @L["Employees"]</label>
+</fieldset>
+<fieldset class="border p-2 mb-3">
+    <legend class="w-auto px-2 h6">@L["Who is evaluated"]</legend>
+    <label class="mr-3"><input type="checkbox" asp-for="IncludeTeacherTargets" /> @L["Teachers"]</label>
+    <label class="mr-3"><input type="checkbox" asp-for="IncludeEmployeeTargets" /> @L["Employees"]</label>
+</fieldset>
+
+<div class="form-row">
+    <div class="form-group col-md-4"><label asp-for="ScoringPolicy">@L["Scoring policy"]</label>
+        <select asp-for="ScoringPolicy" class="form-control">
+            <option value="1">@L["Equal individual votes"]</option>
+            <option value="2">@L["Voter-group weighted"]</option>
+        </select></div>
+    <div class="form-group col-md-2"><label asp-for="MinParticipationThreshold">@L["Min valid votes"]</label><input asp-for="MinParticipationThreshold" type="number" class="form-control" /></div>
+    <div class="form-group col-md-2"><label asp-for="StudentGroupWeight">@L["Student %"]</label><input asp-for="StudentGroupWeight" type="number" step="0.01" class="form-control" /></div>
+    <div class="form-group col-md-2"><label asp-for="TeacherGroupWeight">@L["Teacher %"]</label><input asp-for="TeacherGroupWeight" type="number" step="0.01" class="form-control" /></div>
+    <div class="form-group col-md-2"><label asp-for="EmployeeGroupWeight">@L["Employee %"]</label><input asp-for="EmployeeGroupWeight" type="number" step="0.01" class="form-control" /></div>
+</div>
+
+<fieldset class="border p-2 mb-3">
+    <legend class="w-auto px-2 h6">@L["Combined performance score (optional)"]</legend>
+    <label class="mr-3"><input type="checkbox" asp-for="AttendanceIntegrationEnabled" /> @L["Include attendance (from machine punches)"]</label>
+    <label class="mr-3"><input type="checkbox" asp-for="CombinedScoringEnabled" /> @L["Produce a combined score"]</label>
+    <div class="form-row mt-2">
+        <div class="form-group col-md-4"><label asp-for="VotingWeightPercent">@L["Voting %"]</label><input asp-for="VotingWeightPercent" type="number" step="0.01" class="form-control" /></div>
+        <div class="form-group col-md-4"><label asp-for="AttendanceWeightPercent">@L["Attendance %"]</label><input asp-for="AttendanceWeightPercent" type="number" step="0.01" class="form-control" /></div>
+        <div class="form-group col-md-4"><label asp-for="ManagementWeightPercent">@L["Management %"]</label><input asp-for="ManagementWeightPercent" type="number" step="0.01" class="form-control" /></div>
+    </div>
+</fieldset>
+
+<div class="form-row">
+    <div class="form-group col-md-6"><label asp-for="YearlyAggregationPolicy">@L["Yearly aggregation"]</label>
+        <select asp-for="YearlyAggregationPolicy" class="form-control">
+            <option value="1">@L["Simple monthly average"]</option>
+            <option value="2">@L["Vote-weighted monthly average"]</option>
+        </select></div>
+    <div class="form-group col-md-6"><label asp-for="TieBreakPolicy">@L["Tie-break"]</label>
+        <select asp-for="TieBreakPolicy" class="form-control">
+            <option value="1">@L["Shared rank"]</option>
+            <option value="2">@L["More valid votes"]</option>
+            <option value="3">@L["Lower id"]</option>
+        </select></div>
+</div>

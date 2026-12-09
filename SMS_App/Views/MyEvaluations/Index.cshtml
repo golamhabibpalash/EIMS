@@ -1,0 +1,67 @@
+@using SMS.Entities.Enums
+@model SMS.Entities.Evaluation.VoterPeriodView
+@{
+    ViewData["Title"] = "My Evaluations";
+    GlobalUI.PageTitle = "My Evaluations";
+}
+<div class="container-fluid">
+    @if (TempData["success"] != null) { <div class="alert alert-success">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger">@TempData["error"]</div> }
+    <h3><i class="fas fa-star"></i> @L["My Evaluations"]</h3>
+
+    @if (Model == null)
+    {
+        <div class="alert alert-info">@L["There is no evaluation open for you right now."]</div>
+    }
+    else
+    {
+        var votable = Model.Targets.Where(t => !t.IsSelf).ToList();
+        <div class="card mb-3"><div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-1">@Model.Title</h5>
+                <small class="text-muted">@L["Voting closes"]: @Model.VotingClosesAt.ToString("yyyy-MM-dd HH:mm")</small>
+            </div>
+            <div class="text-right">
+                <span class="badge badge-success">@votable.Count(t => t.Completed) @L["done"]</span>
+                <span class="badge badge-secondary">@votable.Count(t => !t.Completed) @L["pending"]</span>
+            </div>
+        </div></div>
+
+        @if (!Model.VotingOpenNow)
+        {
+            <div class="alert alert-warning">@L["The voting window is not open right now."]</div>
+        }
+
+        <p class="text-muted"><small>@L["Your responses are anonymous. No one can see who you evaluated or the scores you gave."]</small></p>
+
+        <div class="row">
+            @foreach (var t in Model.Targets.OrderBy(t => t.IsSelf).ThenBy(t => t.Name))
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="card mb-3">
+                        <div class="card-body text-center">
+                            <h6 class="mb-0">@t.Name</h6>
+                            <small class="text-muted d-block mb-2">@t.Designation · @(t.TargetType == (int)EvaluationTargetType.Teacher ? L["Teacher"].Value : L["Employee"].Value)</small>
+                            @if (t.IsSelf)
+                            {
+                                <span class="badge badge-light">@L["You (cannot evaluate yourself)"]</span>
+                            }
+                            else if (t.Completed)
+                            {
+                                <span class="badge badge-success"><i class="fas fa-check"></i> @L["Submitted"]</span>
+                            }
+                            else if (Model.VotingOpenNow)
+                            {
+                                <a asp-action="Vote" asp-route-periodId="@Model.PeriodId" asp-route-targetId="@t.TargetId" class="btn btn-sm btn-primary">@L["Evaluate"]</a>
+                            }
+                            else
+                            {
+                                <span class="badge badge-secondary">@L["Pending"]</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

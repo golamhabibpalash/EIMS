@@ -25,6 +25,10 @@ public class ProfileAttendance
 public class MonthlyAttendance
 {
     public string MonthName { get; set; }
+    /// <summary>1-12, so the client can order months and find the current one without parsing the localized name.</summary>
+    public int MonthNumber { get; set; }
+    /// <summary>True for the running month, so the app can show it first and expanded.</summary>
+    public bool IsCurrent { get; set; }
     public int TotalDays { get; set; }
     public int DaysPresent { get; set; }
     public int DaysAbsent { get; set; }

@@ -1,0 +1,60 @@
+@using SMS.Entities.Enums
+@model SMS.Entities.Evaluation.EvaluationPublication
+@{
+    ViewData["Title"] = "Publication";
+    GlobalUI.PageTitle = "Publication";
+}
+<div class="container-fluid">
+    @if (TempData["success"] != null) { <div class="alert alert-success">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger">@TempData["error"]</div> }
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h3>
+            @Model.Title
+            @if (Model.IsPublished)
+            {
+                <span class="badge badge-success">@L["Published"]</span>
+            }
+            else
+            {
+                <span class="badge badge-secondary">@L["Draft"]</span>
+            }
+        </h3>
+        <div>
+            @if (!Model.IsPublished)
+            {
+                <form asp-action="Publish" method="post" class="d-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@Model.Id" /><button class="btn btn-sm btn-success"><i class="fas fa-bullhorn"></i> @L["Publish"]</button></form>
+            }
+            else
+            {
+                <form asp-action="Unpublish" method="post" class="d-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@Model.Id" /><button class="btn btn-sm btn-outline-danger">@L["Unpublish"]</button></form>
+            }
+        </div>
+    </div>
+    <p class="text-muted">@Model.Description</p>
+    <p><small>@((EvaluationPublicationScoreType)Model.ScoreType) · @((EvaluationPublicationAudience)Model.Audience) · @(Model.ShowScores ? L["Scores shown"].Value : L["Scores hidden"].Value)</small></p>
+
+    <div class="card"><div class="card-body p-0">
+        <table class="table mb-0">
+            <thead><tr><th>@L["Rank"]</th><th>@L["Member"]</th><th>@L["Designation"]</th>@if (Model.ShowScores) { <th>@L["Score"]</th> }</tr></thead>
+            <tbody>
+            @{
+                var pubGroups = (Model.Items ?? new System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationPublicationItem>())
+                    .GroupBy(x => x.TargetType).OrderBy(g => g.Key).ToList();
+                var pubCols = Model.ShowScores ? 4 : 3;
+            }
+            @foreach (var g in pubGroups)
+            {
+                if (pubGroups.Count > 1)
+                {
+                    <tr class="table-light"><td colspan="@pubCols"><strong>@((EvaluationTargetType)g.Key == EvaluationTargetType.Teacher ? L["Teachers"].Value : L["Employees"].Value)</strong></td></tr>
+                }
+                foreach (var i in g.OrderBy(x => x.Rank))
+                {
+                    <tr><td>@i.Rank</td><td>@i.DisplayName</td><td>@i.DesignationSnapshot</td>@if (Model.ShowScores) { <td>@(i.Score?.ToString("0.00") ?? "—")</td> }</tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div></div>
+    <a asp-action="Index" class="btn btn-link mt-2">@L["Back"]</a>
+</div>

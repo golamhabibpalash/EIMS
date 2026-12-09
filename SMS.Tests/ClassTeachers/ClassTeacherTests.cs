@@ -218,7 +218,7 @@ namespace SMS.Tests.ClassTeachers
         [Fact]
         public void A_section_teacher_sees_only_their_section()
         {
-            var scope = new AttendanceScope(false, new[] { Info(Six, SixA, manage: true) });
+            var scope = new AttendanceScope(false, false, new[] { Info(Six, SixA, manage: true) });
 
             Assert.True(scope.CanView(Six, SixA));
             Assert.True(scope.CanManage(Six, SixA));
@@ -230,7 +230,7 @@ namespace SMS.Tests.ClassTeachers
         [Fact]
         public void A_whole_class_teacher_sees_every_section_of_that_class()
         {
-            var scope = new AttendanceScope(false, new[] { Info(Six, null, manage: false) });
+            var scope = new AttendanceScope(false, false, new[] { Info(Six, null, manage: false) });
 
             Assert.True(scope.CanView(Six, null));
             Assert.True(scope.CanView(Six, SixB));
@@ -239,9 +239,20 @@ namespace SMS.Tests.ClassTeachers
         }
 
         [Fact]
-        public void School_wide_attendance_permission_covers_everything()
+        public void View_all_sees_every_class_but_cannot_change_it()
         {
-            var scope = new AttendanceScope(true, Array.Empty<ClassTeacherAssignmentInfo>());
+            // The "Create Attendance" permission grants view-all, not manage-all.
+            var scope = new AttendanceScope(viewAll: true, manageAll: false, Array.Empty<ClassTeacherAssignmentInfo>());
+            Assert.True(scope.CanView(Six, null));
+            Assert.True(scope.CanView(Seven, SevenA));
+            Assert.False(scope.CanManage(Seven, SevenA));
+        }
+
+        [Fact]
+        public void Manage_all_covers_everything()
+        {
+            // Admin / super-admin with the setting on.
+            var scope = new AttendanceScope(viewAll: false, manageAll: true, Array.Empty<ClassTeacherAssignmentInfo>());
             Assert.True(scope.CanManage(Seven, SevenA));
             Assert.True(scope.CanView(Six, null));
         }
@@ -314,7 +325,7 @@ namespace SMS.Tests.ClassTeachers
         [Fact]
         public async Task A_teacher_cannot_load_another_class_through_the_api()
         {
-            var controller = AttendanceController(new AttendanceScope(false, new[] { Info(Six, SixA, true) }));
+            var controller = AttendanceController(new AttendanceScope(false, false, new[] { Info(Six, SixA, true) }));
 
             Assert.Equal(403, Status(await controller.Students(Seven, SevenA, null)));
             Assert.Equal(403, Status(await controller.Students(Six, SixB, null)));
@@ -324,7 +335,7 @@ namespace SMS.Tests.ClassTeachers
         [Fact]
         public async Task A_view_only_teacher_cannot_save_even_with_a_hand_made_request()
         {
-            var controller = AttendanceController(new AttendanceScope(false, new[] { Info(Six, SixA, manage: false) }));
+            var controller = AttendanceController(new AttendanceScope(false, false, new[] { Info(Six, SixA, manage: false) }));
 
             var result = await controller.Save(new ManualAttendanceRequest
             {
@@ -349,7 +360,7 @@ namespace SMS.Tests.ClassTeachers
         [Fact]
         public async Task Earlier_days_are_view_only_and_future_days_are_refused()
         {
-            var controller = AttendanceController(new AttendanceScope(false, new[] { Info(Six, SixA, manage: true) }));
+            var controller = AttendanceController(new AttendanceScope(false, false, new[] { Info(Six, SixA, manage: true) }));
 
             var past = Assert.IsType<JsonResult>(await controller.Students(Six, SixA, "2026-11-30"));
             Assert.False((bool)past.Value.GetType().GetProperty("canManage").GetValue(past.Value));

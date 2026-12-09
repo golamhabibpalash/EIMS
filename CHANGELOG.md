@@ -25,6 +25,86 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 
 ## [Unreleased]
 
+### Added
+
+- **Teacher / Employee Evaluation.** A new module for anonymous, configurable monthly evaluation of
+  teachers and employees by students, teachers and employees. Under **Administration > Evaluation**,
+  staff can build evaluation **Templates** (criteria and versions), open and close **Periods** (with
+  frozen eligibility and targets), **calculate** monthly and yearly results, record authority
+  assessments, **approve** them and **publish** immutable ranked results. A new **Attendance > Manage
+  > My Evaluations** screen lets any eligible student, teacher or employee cast their ballots (1–10
+  per criterion, one ballot per person per target), and published rankings appear on a public results
+  board at `/results` (visibility controlled per publication). Individual votes stay confidential —
+  no one, including administrators, can see who voted or any single person's score. The mobile app
+  can vote and read published results through the API. Needs a schema script per instance
+  (`Resources/sql/Evaluation_*` and `Evaluation_Claims_*`) before it appears.
+
+## [3.3.0] - 2026-12-07
+
+### Changed
+
+- Class Attendance can now only be **changed by the class teacher** of that class/section. A teacher
+  who is not the class teacher can still open and view a class, but can no longer edit or save its
+  attendance just because they hold the "Create Attendance" permission. Taking attendance for your
+  own class is unaffected.
+
+### Added
+
+- New **Attendance > Manage > Attendance Settings** page (Super Admin only) with one switch:
+  "Allow Admin / Super Admin to edit and assign class attendance". It is **on by default**, so
+  nothing changes until a Super Admin turns it off; when off, even admins can only view attendance
+  and only class teachers can record it.
+
+## [3.2.1] - 2026-12-07
+
+### Changed
+
+- The teacher list on Assign Class Teacher (Admin > Academic > Class Teachers) is now searchable:
+  start typing a name to filter instead of scrolling the whole dropdown.
+
+## [3.2.0] - 2026-12-06
+
+### Changed
+
+- Student attendance (the profile page and the mobile app) now measures attendance against the
+  days the school was **actually open so far** this session, instead of every calendar day since
+  January. This fixes the figures seen early in a session - a student is no longer shown as absent
+  for days before classes had even started, the percentage stays between 0 and 100, and present +
+  absent add up to the days held. It also correctly handles sessions named across two years (e.g.
+  "2026-2027") that run in the first year, which previously showed everyone as 0 present / 0 absent.
+
+### Added
+
+- The mobile app's attendance screen now lists every month school has run this session: the current
+  month shows first and opens automatically with today's status, and earlier months can be tapped to
+  expand their present / absent / late breakdown.
+
+## [3.1.2] - 2026-12-06
+
+### Fixed
+
+- Student attendance on the profile / mobile app no longer shows a negative "days absent"
+  (e.g. -25) early in the session, and can no longer error out while loading. The "Overall
+  Attendance" figures and the month-by-month list now count only the holidays that have
+  already happened (a multi-day holiday counts as its number of days), so days absent never
+  drops below zero and the attendance percentage always stays between 0 and 100.
+
+## [3.1.1] - 2026-12-06
+
+### Fixed
+
+- Bulk student upload now creates a login for **every** student in the file. Before, if the
+  school's user roles had not been set up, the upload saved all the students but stopped
+  making logins after the first one, so most students had no way to sign in. New schools now
+  have the Student and Teacher roles from the start, and a single bad row can no longer stop
+  the rest of the logins from being created.
+
+### Changed
+
+- CI Added `platform tenant-backfill-logins --code <school> [--apply]` to create the missing
+  student logins (and restore the Student role) for a school whose earlier bulk uploads were
+  affected; it prints the new usernames and passwords so they can be handed out.
+
 ## [3.1.0] - 2026-12-02
 
 ### Added

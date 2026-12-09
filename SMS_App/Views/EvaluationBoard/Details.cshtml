@@ -1,0 +1,42 @@
+@using SMS.Entities.Enums
+@model SMS.Entities.Evaluation.EvaluationPublication
+@{
+    ViewData["Title"] = Model.Title;
+    GlobalUI.PageTitle = Model.Title;
+    // Teachers and employees are ranked separately, so present them in separate sections.
+    var groups = (Model.Items ?? new System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationPublicationItem>())
+        .GroupBy(i => i.TargetType).OrderBy(g => g.Key).ToList();
+    var cols = Model.ShowScores ? 4 : 3;
+}
+<div class="container py-4">
+    <a asp-action="Index" class="btn btn-link px-0 mb-2">&larr; @L["All results"]</a>
+    <h3 class="mb-1">@Model.Title</h3>
+    <div class="text-muted mb-3">@Model.Year@(Model.Month.HasValue ? "-" + Model.Month.Value.ToString("D2") : " · " + L["Yearly"].Value)</div>
+    @if (!string.IsNullOrWhiteSpace(Model.Description)) { <p>@Model.Description</p> }
+
+    <div class="card shadow-sm"><div class="card-body p-0">
+        <table class="table mb-0">
+            <thead><tr><th style="width:80px">@L["Rank"]</th><th>@L["Member"]</th><th>@L["Designation"]</th>@if (Model.ShowScores) { <th class="text-right">@L["Score"]</th> }</tr></thead>
+            <tbody>
+            @foreach (var g in groups)
+            {
+                if (groups.Count > 1)
+                {
+                    <tr class="table-light"><td colspan="@cols"><strong>@((EvaluationTargetType)g.Key == EvaluationTargetType.Teacher ? L["Teachers"].Value : L["Employees"].Value)</strong></td></tr>
+                }
+                foreach (var i in g.OrderBy(x => x.Rank))
+                {
+                    <tr>
+                        <td><span class="badge @(i.Rank == 1 ? "badge-warning" : "badge-light")">#@i.Rank</span></td>
+                        <td>@i.DisplayName</td>
+                        <td>@i.DesignationSnapshot</td>
+                        @if (Model.ShowScores) { <td class="text-right font-weight-bold">@(i.Score?.ToString("0.00") ?? "—")</td> }
+                    </tr>
+                }
+            }
+            @if (!groups.Any()) { <tr><td colspan="@cols" class="text-center text-muted">@L["No entries."]</td></tr> }
+            </tbody>
+        </table>
+    </div></div>
+    <p class="text-muted mt-2"><small>@L["Individual votes are confidential and are never shown."]</small></p>
+</div>

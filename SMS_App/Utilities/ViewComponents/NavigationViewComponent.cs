@@ -26,6 +26,19 @@ public class NavigationViewComponent : ViewComponent
     /// </summary>
     public const string ClassTeacherMenuClaim = "ClassTeacherAccess";
 
+    /// <summary>
+    /// Not a permission either: the Attendance Settings page is super-admin only, so its menu item
+    /// is shown only to users in the SuperAdmin role (the controller enforces the same).
+    /// </summary>
+    public const string AttendanceSettingsMenuClaim = "AttendanceSettingsAccess";
+
+    /// <summary>
+    /// Not a permission: "My Evaluations" is the voter screen, open to any signed-in student or
+    /// employee. The page itself shows "nothing open for you" when the user is not an eligible voter
+    /// in a currently-open period, so it is safe to surface the link to all authenticated users.
+    /// </summary>
+    public const string EvaluationVoterMenuClaim = "EvaluationVoterAccess";
+
     public NavigationViewComponent(
         SiteMap siteMap,
         IHttpContextAccessor httpContextAccessor,
@@ -65,6 +78,10 @@ public class NavigationViewComponent : ViewComponent
                             .ToList();
         if ((await _classTeacherAccess.GetMyAssignmentsAsync(user)).Count > 0)
             userClaims.Add(ClassTeacherMenuClaim);
+        if (user.IsInRole("SuperAdmin"))
+            userClaims.Add(AttendanceSettingsMenuClaim);
+        // Voter screen: visible to any authenticated user; the page handles the not-a-voter case.
+        userClaims.Add(EvaluationVoterMenuClaim);
 
         // Get current route for active highlighting
         var routeData = _httpContextAccessor.HttpContext?.GetRouteData();

@@ -1,0 +1,34 @@
+@model SMS_App.ViewModels.Evaluation.TemplateCreateVM
+@{
+    ViewData["Title"] = "New Evaluation Template";
+    GlobalUI.PageTitle = "New Evaluation Template";
+}
+<div class="container-fluid">
+    @if (TempData["error"] != null) { <div class="alert alert-danger">@TempData["error"]</div> }
+    <h3><i class="fas fa-plus"></i> @L["New Evaluation Template"]</h3>
+    <div class="card"><div class="card-body">
+        <form asp-action="Create" method="post" style="max-width:640px">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label asp-for="TargetType"></label>
+                <select asp-for="TargetType" class="form-control">
+                    <option value="">@L["Teachers & Employees"]</option>
+                    <option value="1">@L["Teachers"]</option>
+                    <option value="2">@L["Employees"]</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">@L["Create"]</button>
+            <a asp-action="Index" class="btn btn-link">@L["Cancel"]</a>
+        </form>
+    </div></div>
+</div>

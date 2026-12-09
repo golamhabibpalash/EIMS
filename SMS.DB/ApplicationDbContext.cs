@@ -165,6 +165,28 @@ namespace SMS.DB
         public DbSet<Upazila> Upazila { get; set; }
         #endregion
 
+        #region Evaluation (Teacher / Employee Evaluation module)
+        public DbSet<SMS.Entities.Evaluation.EvaluationTemplate> EvaluationTemplates { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationTemplateVersion> EvaluationTemplateVersions { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationCriterion> EvaluationCriteria { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationPeriod> EvaluationPeriods { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationPeriodCriterion> EvaluationPeriodCriteria { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationGroupWeight> EvaluationGroupWeights { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationEligibleVoter> EvaluationEligibleVoters { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationTarget> EvaluationTargets { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationBallotLedger> EvaluationBallotLedger { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationBallot> EvaluationBallots { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationBallotScore> EvaluationBallotScores { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationAttendanceSnapshot> EvaluationAttendanceSnapshots { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationAuthorityAssessment> EvaluationAuthorityAssessments { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationMonthlyResult> EvaluationMonthlyResults { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationMonthlyCriterionScore> EvaluationMonthlyCriterionScores { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationYearlyResult> EvaluationYearlyResults { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationPublication> EvaluationPublications { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationPublicationItem> EvaluationPublicationItems { get; set; }
+        public DbSet<SMS.Entities.Evaluation.EvaluationAuditLog> EvaluationAuditLogs { get; set; }
+        #endregion
+
 
 
         [NotMapped]
@@ -399,6 +421,7 @@ namespace SMS.DB
             });
 
             ConfigureOnlineAdmission(builder);
+            ConfigureEvaluation(builder);
 
             foreach (var entityType in builder.Model.GetEntityTypes())
             {
@@ -495,6 +518,177 @@ namespace SMS.DB
             builder.Entity<AdmissionApplicationHistory>(e =>
             {
                 e.HasOne(x => x.AdmissionApplication).WithMany(a => a.History).HasForeignKey(x => x.AdmissionApplicationId).OnDelete(DeleteBehavior.Restrict);
+            });
+        }
+
+        /// <summary>
+        /// Teacher / Employee Evaluation module. Kept in step with Resources/sql/Evaluation_*.sql,
+        /// which creates the same schema on existing databases (startup only runs EnsureCreated).
+        /// Only provider-neutral unique indexes are declared here (all-integer columns, or integer
+        /// filter predicates) so the single EF model emits valid DDL on both SQL Server and
+        /// PostgreSQL. The one-vote-per-target rule is enforced by the DB (not just app code) via the
+        /// unique index on the ballot ledger; the anonymous ballot is intentionally not joinable to it.
+        /// </summary>
+        private static void ConfigureEvaluation(ModelBuilder builder)
+        {
+            builder.Entity<SMS.Entities.Evaluation.EvaluationTemplateVersion>(e =>
+            {
+                e.HasOne(x => x.EvaluationTemplate).WithMany(t => t.Versions)
+                    .HasForeignKey(x => x.EvaluationTemplateId).OnDelete(DeleteBehavior.Restrict);
+                // One "current" version per template is enforced in the manager's serializable
+                // transaction; a boolean filtered unique index is not provider-neutral.
+                e.HasIndex(x => new { x.EvaluationTemplateId, x.IsCurrent });
+                e.HasIndex(x => new { x.EvaluationTemplateId, x.VersionNumber }).IsUnique();
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationCriterion>(e =>
+            {
+                e.HasOne(x => x.EvaluationTemplateVersion).WithMany(v => v.Criteria)
+                    .HasForeignKey(x => x.EvaluationTemplateVersionId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(x => x.WeightPercent).HasPrecision(5, 2);
+                e.HasIndex(x => new { x.EvaluationTemplateVersionId, x.DisplayOrder });
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationPeriod>(e =>
+            {
+                e.HasOne(x => x.AcademicSession).WithMany().HasForeignKey(x => x.AcademicSessionId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.EvaluationTemplate).WithMany().HasForeignKey(x => x.EvaluationTemplateId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.EvaluationTemplateVersion).WithMany().HasForeignKey(x => x.EvaluationTemplateVersionId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(x => x.VotingWeightPercent).HasPrecision(5, 2);
+                e.Property(x => x.AttendanceWeightPercent).HasPrecision(5, 2);
+                e.Property(x => x.ManagementWeightPercent).HasPrecision(5, 2);
+                e.HasIndex(x => new { x.AcademicSessionId, x.Year, x.Month });
+                e.HasIndex(x => x.Status);
+                // At most one non-cancelled period per (session, year, month). Integer filter is valid
+                // on both providers (double quotes require QUOTED_IDENTIFIER ON, which the app sets).
+                e.HasIndex(x => new { x.AcademicSessionId, x.Year, x.Month }).IsUnique()
+                    .HasDatabaseName("UX_EvaluationPeriods_SessionYearMonth_Active")
+                    .HasFilter("\"Status\" <> 9");
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationPeriodCriterion>(e =>
+            {
+                e.HasOne(x => x.EvaluationPeriod).WithMany(p => p.Criteria)
+                    .HasForeignKey(x => x.EvaluationPeriodId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(x => x.WeightPercent).HasPrecision(5, 2);
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.DisplayOrder });
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationGroupWeight>(e =>
+            {
+                e.HasOne(x => x.EvaluationPeriod).WithMany(p => p.GroupWeights)
+                    .HasForeignKey(x => x.EvaluationPeriodId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(x => x.WeightPercent).HasPrecision(5, 2);
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.VoterType }).IsUnique();
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationEligibleVoter>(e =>
+            {
+                e.HasOne(x => x.EvaluationPeriod).WithMany().HasForeignKey(x => x.EvaluationPeriodId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.VoterType, x.VoterReferenceId }).IsUnique();
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationTarget>(e =>
+            {
+                e.HasOne(x => x.EvaluationPeriod).WithMany().HasForeignKey(x => x.EvaluationPeriodId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.Employee).WithMany().HasForeignKey(x => x.EmployeeId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.EmployeeId }).IsUnique();
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.TargetType });
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationBallotLedger>(e =>
+            {
+                e.HasOne(x => x.EvaluationPeriod).WithMany().HasForeignKey(x => x.EvaluationPeriodId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.EvaluationTarget).WithMany().HasForeignKey(x => x.EvaluationTargetId).OnDelete(DeleteBehavior.Restrict);
+                // THE duplicate-vote / self-enforcement guard, enforced by the database itself.
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.EvaluationTargetId, x.VoterType, x.VoterReferenceId })
+                    .IsUnique().HasDatabaseName("UX_EvaluationBallotLedger_OneVote");
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.VoterType, x.VoterReferenceId });
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationBallot>(e =>
+            {
+                e.HasOne(x => x.EvaluationPeriod).WithMany().HasForeignKey(x => x.EvaluationPeriodId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.EvaluationTarget).WithMany().HasForeignKey(x => x.EvaluationTargetId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.EvaluationTargetId });
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationBallotScore>(e =>
+            {
+                e.HasOne(x => x.EvaluationBallot).WithMany(b => b.Scores)
+                    .HasForeignKey(x => x.EvaluationBallotId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.EvaluationPeriodCriterion).WithMany()
+                    .HasForeignKey(x => x.EvaluationPeriodCriterionId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(x => new { x.EvaluationBallotId, x.EvaluationPeriodCriterionId }).IsUnique();
+                e.HasIndex(x => x.EvaluationPeriodCriterionId);
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationAttendanceSnapshot>(e =>
+            {
+                e.HasOne(x => x.EvaluationPeriod).WithMany().HasForeignKey(x => x.EvaluationPeriodId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.EvaluationTarget).WithMany().HasForeignKey(x => x.EvaluationTargetId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(x => x.AttendancePercent).HasPrecision(5, 2);
+                e.Property(x => x.AttendanceScore).HasPrecision(9, 4);
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.EvaluationTargetId }).IsUnique();
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationAuthorityAssessment>(e =>
+            {
+                e.HasOne(x => x.EvaluationPeriod).WithMany().HasForeignKey(x => x.EvaluationPeriodId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.EvaluationTarget).WithMany().HasForeignKey(x => x.EvaluationTargetId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(x => x.Score).HasPrecision(9, 4);
+                e.Property(x => x.MaxScore).HasPrecision(9, 4);
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.EvaluationTargetId }).IsUnique();
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationMonthlyResult>(e =>
+            {
+                e.HasOne(x => x.EvaluationPeriod).WithMany().HasForeignKey(x => x.EvaluationPeriodId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.EvaluationTarget).WithMany().HasForeignKey(x => x.EvaluationTargetId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(x => x.VotingScore).HasPrecision(9, 4);
+                e.Property(x => x.AttendanceScore).HasPrecision(9, 4);
+                e.Property(x => x.ManagementScore).HasPrecision(9, 4);
+                e.Property(x => x.CombinedScore).HasPrecision(9, 4);
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.EvaluationTargetId }).IsUnique();
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationMonthlyCriterionScore>(e =>
+            {
+                e.HasOne(x => x.EvaluationMonthlyResult).WithMany(r => r.CriterionScores)
+                    .HasForeignKey(x => x.EvaluationMonthlyResultId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.EvaluationPeriodCriterion).WithMany()
+                    .HasForeignKey(x => x.EvaluationPeriodCriterionId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(x => x.AverageScore).HasPrecision(9, 4);
+                e.Property(x => x.WeightPercent).HasPrecision(5, 2);
+                e.HasIndex(x => new { x.EvaluationMonthlyResultId, x.EvaluationPeriodCriterionId }).IsUnique();
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationYearlyResult>(e =>
+            {
+                e.HasOne(x => x.AcademicSession).WithMany().HasForeignKey(x => x.AcademicSessionId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.Employee).WithMany().HasForeignKey(x => x.EmployeeId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(x => x.FinalScore).HasPrecision(9, 4);
+                e.HasIndex(x => new { x.AcademicSessionId, x.Year, x.EmployeeId, x.ScoreType }).IsUnique();
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationPublication>(e =>
+            {
+                e.HasOne(x => x.AcademicSession).WithMany().HasForeignKey(x => x.AcademicSessionId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(x => new { x.IsPublished, x.Audience });
+                e.HasIndex(x => new { x.AcademicSessionId, x.Year, x.Month });
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationPublicationItem>(e =>
+            {
+                e.HasOne(x => x.EvaluationPublication).WithMany(p => p.Items)
+                    .HasForeignKey(x => x.EvaluationPublicationId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(x => x.Score).HasPrecision(9, 4);
+                e.HasIndex(x => new { x.EvaluationPublicationId, x.Rank });
+            });
+
+            builder.Entity<SMS.Entities.Evaluation.EvaluationAuditLog>(e =>
+            {
+                e.HasIndex(x => new { x.EvaluationPeriodId, x.PerformedAt });
             });
         }
     }

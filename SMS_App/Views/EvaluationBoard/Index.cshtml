@@ -1,0 +1,29 @@
+@using SMS.Entities.Enums
+@model System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationPublication>
+@{
+    ViewData["Title"] = "Evaluation Results";
+    GlobalUI.PageTitle = "Evaluation Results";
+}
+<div class="container py-4">
+    <h3 class="mb-3"><i class="fas fa-award"></i> @L["Evaluation Results"]</h3>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">@L["No results have been published yet."]</div>
+    }
+    <div class="row">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-6">
+                <a asp-action="Details" asp-route-id="@p.Id" class="text-decoration-none">
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="mb-1">@p.Title</h5>
+                            <div class="text-muted">@p.Year@(p.Month.HasValue ? "-" + p.Month.Value.ToString("D2") : " · " + L["Yearly"].Value)</div>
+                            @if (!string.IsNullOrWhiteSpace(p.Description)) { <p class="mb-0 mt-2">@p.Description</p> }
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</div>
