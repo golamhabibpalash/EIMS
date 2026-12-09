@@ -3,7 +3,10 @@
 @{
     ViewData["Title"] = Model.Title;
     GlobalUI.PageTitle = Model.Title;
-    var items = (Model.Items ?? new System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationPublicationItem>()).OrderBy(i => i.Rank).ToList();
+    // Teachers and employees are ranked separately, so present them in separate sections.
+    var groups = (Model.Items ?? new System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationPublicationItem>())
+        .GroupBy(i => i.TargetType).OrderBy(g => g.Key).ToList();
+    var cols = Model.ShowScores ? 4 : 3;
 }
 <div class="container py-4">
     <a asp-action="Index" class="btn btn-link px-0 mb-2">&larr; @L["All results"]</a>
@@ -15,16 +18,23 @@
         <table class="table mb-0">
             <thead><tr><th style="width:80px">@L["Rank"]</th><th>@L["Member"]</th><th>@L["Designation"]</th>@if (Model.ShowScores) { <th class="text-right">@L["Score"]</th> }</tr></thead>
             <tbody>
-            @foreach (var i in items)
+            @foreach (var g in groups)
             {
-                <tr>
-                    <td><span class="badge @(i.Rank == 1 ? "badge-warning" : "badge-light")">#@i.Rank</span></td>
-                    <td>@i.DisplayName</td>
-                    <td>@i.DesignationSnapshot</td>
-                    @if (Model.ShowScores) { <td class="text-right font-weight-bold">@(i.Score?.ToString("0.00") ?? "—")</td> }
-                </tr>
+                if (groups.Count > 1)
+                {
+                    <tr class="table-light"><td colspan="@cols"><strong>@((EvaluationTargetType)g.Key == EvaluationTargetType.Teacher ? L["Teachers"].Value : L["Employees"].Value)</strong></td></tr>
+                }
+                foreach (var i in g.OrderBy(x => x.Rank))
+                {
+                    <tr>
+                        <td><span class="badge @(i.Rank == 1 ? "badge-warning" : "badge-light")">#@i.Rank</span></td>
+                        <td>@i.DisplayName</td>
+                        <td>@i.DesignationSnapshot</td>
+                        @if (Model.ShowScores) { <td class="text-right font-weight-bold">@(i.Score?.ToString("0.00") ?? "—")</td> }
+                    </tr>
+                }
             }
-            @if (!items.Any()) { <tr><td colspan="@(Model.ShowScores ? 4 : 3)" class="text-center text-muted">@L["No entries."]</td></tr> }
+            @if (!groups.Any()) { <tr><td colspan="@cols" class="text-center text-muted">@L["No entries."]</td></tr> }
             </tbody>
         </table>
     </div></div>

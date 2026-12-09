@@ -47,7 +47,7 @@ public class EvaluationResultsController : ControllerBase
             Id = pub.Id, Title = pub.Title, Description = pub.Description, Year = pub.Year, Month = pub.Month,
             ScoreType = ScoreTypeName(pub.ScoreType), ShowScores = pub.ShowScores,
             Items = (pub.Items ?? new System.Collections.Generic.List<EvaluationPublicationItem>())
-                .OrderBy(i => i.Rank)
+                .OrderBy(i => i.TargetType).ThenBy(i => i.Rank)
                 .Select(i => new EvaluationPublicationItemDto
                 {
                     Rank = i.Rank,

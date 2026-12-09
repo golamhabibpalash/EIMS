@@ -52,23 +52,32 @@ namespace SMS.BLL.Managers.Evaluation
             bool combined = r.ScoreType == (int)EvaluationPublicationScoreType.CombinedPerformanceScore;
             Func<EvaluationMonthlyResult, decimal?> score = m => combined ? m.CombinedScore : m.VotingScore;
 
-            var ordered = qualifying.Where(m => score(m).HasValue)
-                .OrderByDescending(m => score(m).Value).ThenByDescending(m => m.ValidBallotCount).ThenBy(m => m.EvaluationTargetId)
+            // Rank WITHIN each target type: teachers and employees are judged on different criteria
+            // by different voter pools, so a single mixed 1..N ranking would misrepresent them. TopN,
+            // when set, keeps the best N of each type.
+            var ranked = qualifying.Where(m => score(m).HasValue)
+                .GroupBy(m => m.EvaluationTarget.TargetType)
+                .SelectMany(g =>
+                {
+                    var inOrder = g.OrderByDescending(m => score(m).Value)
+                        .ThenByDescending(m => m.ValidBallotCount).ThenBy(m => m.EvaluationTargetId).ToList();
+                    if (r.TopN.HasValue && r.TopN.Value > 0) inOrder = inOrder.Take(r.TopN.Value).ToList();
+                    return inOrder.Select((m, i) => new { Result = m, Rank = i + 1 });
+                })
                 .ToList();
-            if (r.TopN.HasValue && r.TopN.Value > 0) ordered = ordered.Take(r.TopN.Value).ToList();
-            if (ordered.Count == 0) return EvaluationOperationResult.Fail("There are no qualifying results to publish.");
+            if (ranked.Count == 0) return EvaluationOperationResult.Fail("There are no qualifying results to publish.");
 
             var publication = BuildPublication(r, period.AcademicSessionId, period.Year, period.Month, period.Id, userId, now);
-            publication.Items = ordered.Select((m, i) => new EvaluationPublicationItem
+            publication.Items = ranked.Select(x => new EvaluationPublicationItem
             {
-                Rank = i + 1,
-                TargetType = m.EvaluationTarget.TargetType,
-                EmployeeId = m.EvaluationTarget.EmployeeId,
-                DisplayName = m.EvaluationTarget.EmployeeNameSnapshot,
-                DesignationSnapshot = m.EvaluationTarget.DesignationSnapshot,
-                PhotoSnapshot = m.EvaluationTarget.PhotoSnapshot,
-                Score = r.ShowScores ? score(m) : null,
-                ValidBallotCount = r.ShowScores ? m.ValidBallotCount : (int?)null
+                Rank = x.Rank,
+                TargetType = x.Result.EvaluationTarget.TargetType,
+                EmployeeId = x.Result.EvaluationTarget.EmployeeId,
+                DisplayName = x.Result.EvaluationTarget.EmployeeNameSnapshot,
+                DesignationSnapshot = x.Result.EvaluationTarget.DesignationSnapshot,
+                PhotoSnapshot = x.Result.EvaluationTarget.PhotoSnapshot,
+                Score = r.ShowScores ? score(x.Result) : null,
+                ValidBallotCount = r.ShowScores ? x.Result.ValidBallotCount : (int?)null
             }).ToList();
 
             await _publications.AddWithItemsAsync(publication);
@@ -83,15 +92,23 @@ namespace SMS.BLL.Managers.Evaluation
             if (r.TargetType.HasValue) rows = rows.Where(y => y.TargetType == r.TargetType.Value).ToList();
             if (rows.Count == 0) return EvaluationOperationResult.Fail("No yearly results for that selection. Aggregate the year first.");
 
-            var ordered = rows.OrderByDescending(y => y.FinalScore).ThenBy(y => y.EmployeeId).ToList();
-            if (r.TopN.HasValue && r.TopN.Value > 0) ordered = ordered.Take(r.TopN.Value).ToList();
+            // Rank within each target type (see CreateFromMonthlyAsync).
+            var ranked = rows
+                .GroupBy(y => y.TargetType)
+                .SelectMany(g =>
+                {
+                    var inOrder = g.OrderByDescending(y => y.FinalScore).ThenBy(y => y.EmployeeId).ToList();
+                    if (r.TopN.HasValue && r.TopN.Value > 0) inOrder = inOrder.Take(r.TopN.Value).ToList();
+                    return inOrder.Select((y, i) => new { Row = y, Rank = i + 1 });
+                })
+                .ToList();
 
             var publication = BuildPublication(r, r.AcademicSessionId, r.Year, null, null, userId, now);
-            publication.Items = ordered.Select((y, i) => new EvaluationPublicationItem
+            publication.Items = ranked.Select(x => new EvaluationPublicationItem
             {
-                Rank = i + 1, TargetType = y.TargetType, EmployeeId = y.EmployeeId,
-                DisplayName = y.EmployeeNameSnapshot, DesignationSnapshot = y.DesignationSnapshot,
-                Score = r.ShowScores ? y.FinalScore : (decimal?)null
+                Rank = x.Rank, TargetType = x.Row.TargetType, EmployeeId = x.Row.EmployeeId,
+                DisplayName = x.Row.EmployeeNameSnapshot, DesignationSnapshot = x.Row.DesignationSnapshot,
+                Score = r.ShowScores ? x.Row.FinalScore : (decimal?)null
             }).ToList();
 
             await _publications.AddWithItemsAsync(publication);

@@ -27,9 +27,21 @@
         <table class="table mb-0">
             <thead><tr><th>@L["Rank"]</th><th>@L["Member"]</th><th>@L["Designation"]</th>@if (Model.ShowScores) { <th>@L["Score"]</th> }</tr></thead>
             <tbody>
-            @foreach (var i in (Model.Items ?? new System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationPublicationItem>()).OrderBy(x => x.Rank))
+            @{
+                var pubGroups = (Model.Items ?? new System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationPublicationItem>())
+                    .GroupBy(x => x.TargetType).OrderBy(g => g.Key).ToList();
+                var pubCols = Model.ShowScores ? 4 : 3;
+            }
+            @foreach (var g in pubGroups)
             {
-                <tr><td>@i.Rank</td><td>@i.DisplayName</td><td>@i.DesignationSnapshot</td>@if (Model.ShowScores) { <td>@(i.Score?.ToString("0.00") ?? "—")</td> }</tr>
+                if (pubGroups.Count > 1)
+                {
+                    <tr class="table-light"><td colspan="@pubCols"><strong>@((EvaluationTargetType)g.Key == EvaluationTargetType.Teacher ? L["Teachers"].Value : L["Employees"].Value)</strong></td></tr>
+                }
+                foreach (var i in g.OrderBy(x => x.Rank))
+                {
+                    <tr><td>@i.Rank</td><td>@i.DisplayName</td><td>@i.DesignationSnapshot</td>@if (Model.ShowScores) { <td>@(i.Score?.ToString("0.00") ?? "—")</td> }</tr>
+                }
             }
             </tbody>
         </table>
