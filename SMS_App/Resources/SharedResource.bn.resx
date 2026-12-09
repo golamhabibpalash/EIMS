@@ -2159,4 +2159,143 @@
   <data name="Periods" xml:space="preserve"><value>মেয়াদ</value></data>
   <data name="Publications" xml:space="preserve"><value>প্রকাশনা</value></data>
   <data name="My Evaluations" xml:space="preserve"><value>আমার মূল্যায়ন</value></data>
+  <data name="Activate" xml:space="preserve"><value>সক্রিয় করুন</value></data>
+  <data name="Add criterion" xml:space="preserve"><value>মানদণ্ড যোগ করুন</value></data>
+  <data name="Aggregate results only. Individual ballots and voters are never shown. Members below the minimum vote threshold are listed as insufficient data and are not ranked." xml:space="preserve"><value>শুধুমাত্র সমষ্টিগত ফলাফল। পৃথক ব্যালট বা ভোটার কখনও দেখানো হয় না। ন্যূনতম ভোট সীমার নিচে থাকা সদস্যদের অপর্যাপ্ত তথ্য হিসেবে দেখানো হয় এবং ক্রম করা হয় না।</value></data>
+  <data name="Aggregate the year under Results > Yearly first, then publish it here." xml:space="preserve"><value>প্রথমে ফলাফল &gt; বার্ষিক-এ গিয়ে বছরটি সমষ্টি করুন, তারপর এখানে প্রকাশ করুন।</value></data>
+  <data name="Aggregate year" xml:space="preserve"><value>বছর সমষ্টি করুন</value></data>
+  <data name="All results" xml:space="preserve"><value>সব ফলাফল</value></data>
+  <data name="Approve" xml:space="preserve"><value>অনুমোদন করুন</value></data>
+  <data name="Approved period" xml:space="preserve"><value>অনুমোদিত মেয়াদ</value></data>
+  <data name="Assessments" xml:space="preserve"><value>কর্তৃপক্ষের মূল্যায়ন</value></data>
+  <data name="Audience" xml:space="preserve"><value>দর্শক</value></data>
+  <data name="Authenticated users" xml:space="preserve"><value>লগইনকৃত ব্যবহারকারী</value></data>
+  <data name="Awaiting approval" xml:space="preserve"><value>অনুমোদনের অপেক্ষায়</value></data>
+  <data name="Back to period" xml:space="preserve"><value>মেয়াদে ফিরে যান</value></data>
+  <data name="Calculate" xml:space="preserve"><value>গণনা করুন</value></data>
+  <data name="Close voting" xml:space="preserve"><value>ভোট বন্ধ করুন</value></data>
+  <data name="Combined" xml:space="preserve"><value>সম্মিলিত</value></data>
+  <data name="Combined performance score (optional)" xml:space="preserve"><value>সম্মিলিত পারফরম্যান্স স্কোর (ঐচ্ছিক)</value></data>
+  <data name="Combined score" xml:space="preserve"><value>সম্মিলিত স্কোর</value></data>
+  <data name="Create period" xml:space="preserve"><value>মেয়াদ তৈরি করুন</value></data>
+  <data name="Create publication" xml:space="preserve"><value>প্রকাশনা তৈরি করুন</value></data>
+  <data name="Criteria" xml:space="preserve"><value>মানদণ্ড</value></data>
+  <data name="Criteria (frozen for this period)" xml:space="preserve"><value>মানদণ্ড (এই মেয়াদের জন্য নির্ধারিত)</value></data>
+  <data name="Criteria / version" xml:space="preserve"><value>মানদণ্ড / সংস্করণ</value></data>
+  <data name="Criterion Name" xml:space="preserve"><value>মানদণ্ডের নাম</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>নিষ্ক্রিয় করুন</value></data>
+  <data name="Draft" xml:space="preserve"><value>খসড়া</value></data>
+  <data name="Edit Evaluation Period" xml:space="preserve"><value>মূল্যায়ন মেয়াদ সম্পাদনা</value></data>
+  <data name="Eligible voters" xml:space="preserve"><value>যোগ্য ভোটার</value></data>
+  <data name="Employee %" xml:space="preserve"><value>কর্মচারী %</value></data>
+  <data name="Employee voters" xml:space="preserve"><value>কর্মচারী ভোটার</value></data>
+  <data name="Equal individual votes" xml:space="preserve"><value>সমান পৃথক ভোট</value></data>
+  <data name="Evaluate" xml:space="preserve"><value>মূল্যায়ন করুন</value></data>
+  <data name="Evaluated members" xml:space="preserve"><value>মূল্যায়িত সদস্য</value></data>
+  <data name="Evaluation Periods" xml:space="preserve"><value>মূল্যায়ন মেয়াদ</value></data>
+  <data name="Evaluation Publications" xml:space="preserve"><value>মূল্যায়ন প্রকাশনা</value></data>
+  <data name="Evaluation Results" xml:space="preserve"><value>মূল্যায়ন ফলাফল</value></data>
+  <data name="Evaluation Templates" xml:space="preserve"><value>মূল্যায়ন টেমপ্লেট</value></data>
+  <data name="Final score" xml:space="preserve"><value>চূড়ান্ত স্কোর</value></data>
+  <data name="Include attendance (from machine punches)" xml:space="preserve"><value>উপস্থিতি অন্তর্ভুক্ত করুন (মেশিন পাঞ্চ থেকে)</value></data>
+  <data name="Individual votes are confidential and are never shown." xml:space="preserve"><value>পৃথক ভোট গোপনীয় এবং কখনও দেখানো হয় না।</value></data>
+  <data name="Intended For" xml:space="preserve"><value>যাদের জন্য</value></data>
+  <data name="Internal staff" xml:space="preserve"><value>অভ্যন্তরীণ কর্মী</value></data>
+  <data name="Lower id" xml:space="preserve"><value>কম আইডি</value></data>
+  <data name="Management" xml:space="preserve"><value>ব্যবস্থাপনা</value></data>
+  <data name="Management %" xml:space="preserve"><value>ব্যবস্থাপনা %</value></data>
+  <data name="Management Assessments" xml:space="preserve"><value>ব্যবস্থাপনার মূল্যায়ন</value></data>
+  <data name="Max" xml:space="preserve"><value>সর্বোচ্চ</value></data>
+  <data name="Member" xml:space="preserve"><value>সদস্য</value></data>
+  <data name="Member type" xml:space="preserve"><value>সদস্যের ধরন</value></data>
+  <data name="Min" xml:space="preserve"><value>সর্বনিম্ন</value></data>
+  <data name="Min valid votes" xml:space="preserve"><value>ন্যূনতম বৈধ ভোট</value></data>
+  <data name="Months" xml:space="preserve"><value>মাস</value></data>
+  <data name="More valid votes" xml:space="preserve"><value>বেশি বৈধ ভোট</value></data>
+  <data name="More votes" xml:space="preserve"><value>বেশি ভোট</value></data>
+  <data name="Move this evaluation" xml:space="preserve"><value>এই মূল্যায়নের ধাপ পরিবর্তন করুন</value></data>
+  <data name="Needs recalculation" xml:space="preserve"><value>পুনঃগণনা প্রয়োজন</value></data>
+  <data name="New Evaluation Period" xml:space="preserve"><value>নতুন মূল্যায়ন মেয়াদ</value></data>
+  <data name="New Evaluation Template" xml:space="preserve"><value>নতুন মূল্যায়ন টেমপ্লেট</value></data>
+  <data name="New period" xml:space="preserve"><value>নতুন মেয়াদ</value></data>
+  <data name="New template" xml:space="preserve"><value>নতুন টেমপ্লেট</value></data>
+  <data name="No entries." xml:space="preserve"><value>কোনো এন্ট্রি নেই।</value></data>
+  <data name="No evaluated members." xml:space="preserve"><value>কোনো মূল্যায়িত সদস্য নেই।</value></data>
+  <data name="No evaluation periods yet." xml:space="preserve"><value>এখনো কোনো মূল্যায়ন মেয়াদ নেই।</value></data>
+  <data name="No further actions." xml:space="preserve"><value>আর কোনো পদক্ষেপ নেই।</value></data>
+  <data name="No periods yet." xml:space="preserve"><value>এখনো কোনো মেয়াদ নেই।</value></data>
+  <data name="No publications yet." xml:space="preserve"><value>এখনো কোনো প্রকাশনা নেই।</value></data>
+  <data name="No results have been published yet." xml:space="preserve"><value>এখনো কোনো ফলাফল প্রকাশ করা হয়নি।</value></data>
+  <data name="No results yet. Close voting and calculate." xml:space="preserve"><value>এখনো কোনো ফলাফল নেই। ভোট বন্ধ করে গণনা করুন।</value></data>
+  <data name="No templates yet." xml:space="preserve"><value>এখনো কোনো টেমপ্লেট নেই।</value></data>
+  <data name="No yearly results. Aggregate the year above." xml:space="preserve"><value>কোনো বার্ষিক ফলাফল নেই। উপরে বছরটি সমষ্টি করুন।</value></data>
+  <data name="Open for voting" xml:space="preserve"><value>ভোটের জন্য খোলা</value></data>
+  <data name="Open voting" xml:space="preserve"><value>ভোট চালু করুন</value></data>
+  <data name="Opening re-freezes the eligible voters and evaluated members from today's active records." xml:space="preserve"><value>চালু করলে আজকের সক্রিয় রেকর্ড থেকে যোগ্য ভোটার ও মূল্যায়িত সদস্য পুনরায় নির্ধারিত হয়।</value></data>
+  <data name="Out of" xml:space="preserve"><value>এর মধ্যে</value></data>
+  <data name="Produce a combined score" xml:space="preserve"><value>একটি সম্মিলিত স্কোর তৈরি করুন</value></data>
+  <data name="Public" xml:space="preserve"><value>সর্বজনীন</value></data>
+  <data name="Publish" xml:space="preserve"><value>প্রকাশ করুন</value></data>
+  <data name="Publish Monthly Results" xml:space="preserve"><value>মাসিক ফলাফল প্রকাশ করুন</value></data>
+  <data name="Publish Yearly Results" xml:space="preserve"><value>বার্ষিক ফলাফল প্রকাশ করুন</value></data>
+  <data name="Publish immediately" xml:space="preserve"><value>এখনই প্রকাশ করুন</value></data>
+  <data name="Publish monthly" xml:space="preserve"><value>মাসিক প্রকাশ করুন</value></data>
+  <data name="Publish yearly" xml:space="preserve"><value>বার্ষিক প্রকাশ করুন</value></data>
+  <data name="Range" xml:space="preserve"><value>পরিসর</value></data>
+  <data name="Recalculate" xml:space="preserve"><value>পুনঃগণনা করুন</value></data>
+  <data name="Recent periods" xml:space="preserve"><value>সাম্প্রতিক মেয়াদ</value></data>
+  <data name="Save new version" xml:space="preserve"><value>নতুন সংস্করণ সংরক্ষণ করুন</value></data>
+  <data name="Saving creates a new version. Existing periods keep the version they were created with, so history is never changed." xml:space="preserve"><value>সংরক্ষণ করলে একটি নতুন সংস্করণ তৈরি হয়। বিদ্যমান মেয়াদগুলো তৈরির সময়ের সংস্করণ ধরে রাখে, তাই ইতিহাস কখনো পরিবর্তিত হয় না।</value></data>
+  <data name="Score" xml:space="preserve"><value>স্কোর</value></data>
+  <data name="Score type" xml:space="preserve"><value>স্কোরের ধরন</value></data>
+  <data name="Scores hidden" xml:space="preserve"><value>স্কোর লুকানো</value></data>
+  <data name="Scores range from each criterion's minimum to maximum. Your submission is anonymous and final." xml:space="preserve"><value>প্রতিটি মানদণ্ডের সর্বনিম্ন থেকে সর্বোচ্চের মধ্যে স্কোর দিন। আপনার জমা গোপনীয় ও চূড়ান্ত।</value></data>
+  <data name="Scores shown" xml:space="preserve"><value>স্কোর দেখানো হচ্ছে</value></data>
+  <data name="Scoring policy" xml:space="preserve"><value>স্কোরিং নীতি</value></data>
+  <data name="Select session" xml:space="preserve"><value>সেশন নির্বাচন করুন</value></data>
+  <data name="Shared rank" xml:space="preserve"><value>একই ক্রম</value></data>
+  <data name="Show numeric scores" xml:space="preserve"><value>সংখ্যাসূচক স্কোর দেখান</value></data>
+  <data name="Show scores" xml:space="preserve"><value>স্কোর দেখান</value></data>
+  <data name="Simple average" xml:space="preserve"><value>সাধারণ গড়</value></data>
+  <data name="Simple monthly average" xml:space="preserve"><value>সাধারণ মাসিক গড়</value></data>
+  <data name="Student %" xml:space="preserve"><value>শিক্ষার্থী %</value></data>
+  <data name="Student voters" xml:space="preserve"><value>শিক্ষার্থী ভোটার</value></data>
+  <data name="Submit evaluation" xml:space="preserve"><value>মূল্যায়ন জমা দিন</value></data>
+  <data name="Teacher %" xml:space="preserve"><value>শিক্ষক %</value></data>
+  <data name="Teacher / Employee Evaluation" xml:space="preserve"><value>শিক্ষক / কর্মচারী মূল্যায়ন</value></data>
+  <data name="Teacher voters" xml:space="preserve"><value>শিক্ষক ভোটার</value></data>
+  <data name="Teachers" xml:space="preserve"><value>শিক্ষক</value></data>
+  <data name="Teachers &amp; Employees" xml:space="preserve"><value>শিক্ষক ও কর্মচারী</value></data>
+  <data name="Template Name" xml:space="preserve"><value>টেমপ্লেটের নাম</value></data>
+  <data name="The voting window is not open right now." xml:space="preserve"><value>এখন ভোটের সময়সীমা খোলা নেই।</value></data>
+  <data name="There are no criteria to evaluate." xml:space="preserve"><value>মূল্যায়নের জন্য কোনো মানদণ্ড নেই।</value></data>
+  <data name="There is no evaluation open for you right now." xml:space="preserve"><value>এই মুহূর্তে আপনার জন্য কোনো মূল্যায়ন খোলা নেই।</value></data>
+  <data name="These optional scores feed the combined performance score only; they never change the voting score." xml:space="preserve"><value>এই ঐচ্ছিক স্কোরগুলো শুধুমাত্র সম্মিলিত পারফরম্যান্স স্কোরে যুক্ত হয়; এগুলো ভোটিং স্কোর পরিবর্তন করে না।</value></data>
+  <data name="Tie-break" xml:space="preserve"><value>টাই-ব্রেক</value></data>
+  <data name="Top N (blank = all)" xml:space="preserve"><value>শীর্ষ N (ফাঁকা = সব)</value></data>
+  <data name="Use weighted scoring (criterion weights must total 100%)" xml:space="preserve"><value>ভারযুক্ত স্কোরিং ব্যবহার করুন (মানদণ্ডের ভার মোট ১০০% হতে হবে)</value></data>
+  <data name="Valid votes" xml:space="preserve"><value>বৈধ ভোট</value></data>
+  <data name="Version notes (optional)" xml:space="preserve"><value>সংস্করণ নোট (ঐচ্ছিক)</value></data>
+  <data name="View results" xml:space="preserve"><value>ফলাফল দেখুন</value></data>
+  <data name="Vote-weighted" xml:space="preserve"><value>ভোট-ভারযুক্ত</value></data>
+  <data name="Vote-weighted monthly average" xml:space="preserve"><value>ভোট-ভারযুক্ত মাসিক গড়</value></data>
+  <data name="Voter-group weighted" xml:space="preserve"><value>ভোটার-গ্রুপ ভারযুক্ত</value></data>
+  <data name="Voting %" xml:space="preserve"><value>ভোটিং %</value></data>
+  <data name="Voting closes" xml:space="preserve"><value>ভোট বন্ধ হয়</value></data>
+  <data name="Voting opens" xml:space="preserve"><value>ভোট শুরু হয়</value></data>
+  <data name="Voting score" xml:space="preserve"><value>ভোটিং স্কোর</value></data>
+  <data name="Voting window" xml:space="preserve"><value>ভোটের সময়সীমা</value></data>
+  <data name="Weight %" xml:space="preserve"><value>ভার %</value></data>
+  <data name="Who is evaluated" xml:space="preserve"><value>কাদের মূল্যায়ন করা হয়</value></data>
+  <data name="Who votes" xml:space="preserve"><value>কারা ভোট দেয়</value></data>
+  <data name="Year" xml:space="preserve"><value>বছর</value></data>
+  <data name="Yearly" xml:space="preserve"><value>বার্ষিক</value></data>
+  <data name="Yearly Results" xml:space="preserve"><value>বার্ষিক ফলাফল</value></data>
+  <data name="Yearly aggregation" xml:space="preserve"><value>বার্ষিক সমষ্টি</value></data>
+  <data name="Yearly results" xml:space="preserve"><value>বার্ষিক ফলাফল</value></data>
+  <data name="You (cannot evaluate yourself)" xml:space="preserve"><value>আপনি (নিজেকে মূল্যায়ন করা যায় না)</value></data>
+  <data name="Your responses are anonymous. No one can see who you evaluated or the scores you gave." xml:space="preserve"><value>আপনার উত্তর গোপনীয়। আপনি কাকে মূল্যায়ন করেছেন বা কী স্কোর দিয়েছেন তা কেউ দেখতে পারে না।</value></data>
+  <data name="done" xml:space="preserve"><value>সম্পন্ন</value></data>
+  <data name="excl." xml:space="preserve"><value>বাদে</value></data>
+  <data name="pending" xml:space="preserve"><value>অপেক্ষমাণ</value></data>
 </root>
