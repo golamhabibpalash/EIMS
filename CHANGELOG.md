@@ -23,6 +23,15 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.0.2] - 2026-12-10
+
+### Changed
+
+- CI New feature tables/permissions now roll out to **every school on the shared platform**
+  automatically on deploy (new `platform apply-schema` command, run from `install-platform.sh`), not
+  only single-site installs — so modules like Evaluation appear on multi-tenant schools without any
+  manual database step.
+
 ## [4.0.1] - 2026-12-10
 
 ### Fixed
