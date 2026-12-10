@@ -128,5 +128,27 @@ namespace SMS.DAL.Repositories.Evaluation
             await _context.EvaluationTargets.AddRangeAsync(targets);
             await _context.SaveChangesAsync();
         }
+
+        /// <summary>
+        /// Refreshes only the voter and target snapshots for a period, leaving its frozen criteria
+        /// and group weights untouched. Called on Open (inside the caller's transaction), where the
+        /// criteria are already persisted and re-inserting them would try to write explicit identity
+        /// values (fails under SQL Server's IDENTITY_INSERT OFF).
+        /// </summary>
+        public async Task ReplaceVotersAndTargetsAsync(int periodId,
+            IEnumerable<EvaluationEligibleVoter> voters,
+            IEnumerable<EvaluationTarget> targets)
+        {
+            var oldVoters = await _context.EvaluationEligibleVoters.Where(v => v.EvaluationPeriodId == periodId).ToListAsync();
+            var oldTargets = await _context.EvaluationTargets.Where(t => t.EvaluationPeriodId == periodId).ToListAsync();
+
+            _context.EvaluationEligibleVoters.RemoveRange(oldVoters);
+            _context.EvaluationTargets.RemoveRange(oldTargets);
+            await _context.SaveChangesAsync();
+
+            await _context.EvaluationEligibleVoters.AddRangeAsync(voters);
+            await _context.EvaluationTargets.AddRangeAsync(targets);
+            await _context.SaveChangesAsync();
+        }
     }
 }

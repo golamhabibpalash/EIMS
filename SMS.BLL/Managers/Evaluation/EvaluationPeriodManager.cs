@@ -212,30 +212,6 @@ namespace SMS.BLL.Managers.Evaluation
         private async Task BuildSnapshotsAsync(EvaluationPeriod period, EvaluationTemplateVersion version,
             EvaluationPeriodEditModel model, ISet<int> teacherEmployeeIds, DateTime now, bool criteriaAlreadyFrozen = false)
         {
-            var criteria = criteriaAlreadyFrozen
-                ? await _periods.GetPeriodCriteriaAsync(period.Id)
-                : (version?.Criteria ?? new List<EvaluationCriterion>())
-                    .Where(c => c.Status)
-                    .OrderBy(c => c.DisplayOrder)
-                    .Select(c => new EvaluationPeriodCriterion
-                    {
-                        EvaluationPeriodId = period.Id,
-                        SourceCriterionId = c.Id,
-                        Name = c.Name, Description = c.Description,
-                        MinScore = c.MinScore, MaxScore = c.MaxScore, WeightPercent = c.WeightPercent,
-                        AppliesToTeachers = c.AppliesToTeachers, AppliesToEmployees = c.AppliesToEmployees,
-                        AppliesToStudentVoters = c.AppliesToStudentVoters, AppliesToTeacherVoters = c.AppliesToTeacherVoters,
-                        AppliesToEmployeeVoters = c.AppliesToEmployeeVoters,
-                        IsRequired = c.IsRequired, DisplayOrder = c.DisplayOrder,
-                        CreatedBy = period.CreatedBy, CreatedAt = now, EditedBy = period.EditedBy, EditedAt = now
-                    }).ToList();
-
-            var groupWeights = ApplicableGroupWeights(model).Select(kv => new EvaluationGroupWeight
-            {
-                EvaluationPeriodId = period.Id, VoterType = kv.Key, WeightPercent = kv.Value,
-                CreatedBy = period.CreatedBy, CreatedAt = now, EditedBy = period.EditedBy, EditedAt = now
-            }).ToList();
-
             var voters = new List<EvaluationEligibleVoter>();
             if (period.EligibleStudentVoters)
                 foreach (var s in await _periods.GetActiveStudentsAsync())
@@ -266,6 +242,38 @@ namespace SMS.BLL.Managers.Evaluation
                     PhotoSnapshot = e.Photo, IsActiveSnapshot = true, SnapshotAt = now
                 });
             }
+
+            // On Open the criteria and group weights are already frozen: keep them exactly as they
+            // are and only refresh the voter/target lists against members active at voting time.
+            // Re-inserting the existing criteria would try to write their identity Ids explicitly,
+            // which fails under SQL Server (IDENTITY_INSERT OFF) and breaks the whole transition.
+            if (criteriaAlreadyFrozen)
+            {
+                await _periods.ReplaceVotersAndTargetsAsync(period.Id, voters, targets);
+                return;
+            }
+
+            var criteria = (version?.Criteria ?? new List<EvaluationCriterion>())
+                .Where(c => c.Status)
+                .OrderBy(c => c.DisplayOrder)
+                .Select(c => new EvaluationPeriodCriterion
+                {
+                    EvaluationPeriodId = period.Id,
+                    SourceCriterionId = c.Id,
+                    Name = c.Name, Description = c.Description,
+                    MinScore = c.MinScore, MaxScore = c.MaxScore, WeightPercent = c.WeightPercent,
+                    AppliesToTeachers = c.AppliesToTeachers, AppliesToEmployees = c.AppliesToEmployees,
+                    AppliesToStudentVoters = c.AppliesToStudentVoters, AppliesToTeacherVoters = c.AppliesToTeacherVoters,
+                    AppliesToEmployeeVoters = c.AppliesToEmployeeVoters,
+                    IsRequired = c.IsRequired, DisplayOrder = c.DisplayOrder,
+                    CreatedBy = period.CreatedBy, CreatedAt = now, EditedBy = period.EditedBy, EditedAt = now
+                }).ToList();
+
+            var groupWeights = ApplicableGroupWeights(model).Select(kv => new EvaluationGroupWeight
+            {
+                EvaluationPeriodId = period.Id, VoterType = kv.Key, WeightPercent = kv.Value,
+                CreatedBy = period.CreatedBy, CreatedAt = now, EditedBy = period.EditedBy, EditedAt = now
+            }).ToList();
 
             await _periods.ReplaceSnapshotsAsync(period.Id, criteria, groupWeights, voters, targets);
         }

@@ -23,6 +23,18 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.0.5] - 2026-12-10
+
+### Fixed
+
+- **Evaluation periods can now be opened for voting again.** Opening a monthly evaluation — whether
+  automatically or with the **Open** button on the period's Details page — was failing with a server
+  error, so voting never actually started and the mobile **Evaluation** screen showed nothing. The
+  open step was mistakenly trying to re-save the period's already-frozen scoring criteria, which the
+  database rejects. It now keeps the frozen criteria and group weights as-is and only refreshes the
+  voter and member lists. This also stops the configured group weights from being wiped when a period
+  opens.
+
 ## [4.0.4] - 2026-12-10
 
 ### Fixed

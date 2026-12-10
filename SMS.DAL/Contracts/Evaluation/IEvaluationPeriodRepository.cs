@@ -35,5 +35,14 @@ namespace SMS.DAL.Contracts.Evaluation
             IEnumerable<EvaluationGroupWeight> groupWeights,
             IEnumerable<EvaluationEligibleVoter> voters,
             IEnumerable<EvaluationTarget> targets);
+
+        /// <summary>
+        /// Refreshes only the voter and target snapshots, leaving the frozen criteria and group
+        /// weights exactly as they are. Used when a period is Opened: the config is already frozen
+        /// and must not be re-inserted (which would attempt to write explicit identity values).
+        /// </summary>
+        Task ReplaceVotersAndTargetsAsync(int periodId,
+            IEnumerable<EvaluationEligibleVoter> voters,
+            IEnumerable<EvaluationTarget> targets);
     }
 }
