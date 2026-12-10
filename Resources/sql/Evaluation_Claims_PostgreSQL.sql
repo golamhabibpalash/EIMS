@@ -51,4 +51,16 @@ BEGIN
         ('View Evaluation Analytics', 'ViewEvaluationAnalyticsPolicy')) AS p(claim_type, claim_value)
     WHERE NOT EXISTS (SELECT 1 FROM "AspNetUserClaims" c
                       WHERE c."UserId" = ur."UserId" AND c."ClaimType" = p.claim_type AND c."ClaimValue" = p.claim_value);
+
+    -- Standalone "My Evaluations" voter menu (its own top-level module; voting needs no claim, so
+    -- there are no ClaimStores rows here - the nav just needs the module/submodule to be present).
+    IF NOT EXISTS (SELECT 1 FROM "ProjectModules" WHERE "ModuleName" = 'MyEvaluation') THEN
+        INSERT INTO "ProjectModules" ("ModuleName", "Status", "Remarks", "CreatedBy", "CreatedAt", "EditedBy", "EditedAt", "MACAddress")
+        VALUES ('MyEvaluation', true, 'My Evaluations', 'SiteMapSeed', now() AT TIME ZONE 'utc', 'SiteMapSeed', now() AT TIME ZONE 'utc', '');
+    END IF;
+    SELECT "Id" INTO module_id FROM "ProjectModules" WHERE "ModuleName" = 'MyEvaluation';
+    IF NOT EXISTS (SELECT 1 FROM "ProjectSubModules" WHERE "SubModuleName" = 'MyEvaluationVoting' AND "ProjectModuleId" = module_id) THEN
+        INSERT INTO "ProjectSubModules" ("SubModuleName", "ProjectModuleId", "Status", "Remarks", "CreatedBy", "CreatedAt", "EditedBy", "EditedAt", "MACAddress")
+        VALUES ('MyEvaluationVoting', module_id, true, 'Evaluate', 'SiteMapSeed', now() AT TIME ZONE 'utc', 'SiteMapSeed', now() AT TIME ZONE 'utc', '');
+    END IF;
 END $$;

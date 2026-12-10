@@ -378,6 +378,10 @@ using (var scope = app.Services.CreateScope())
 
         await dbContext.Database.EnsureCreatedAsync();
 
+        // Self-apply curated idempotent scripts that EnsureCreated cannot add to an already-existing
+        // database (new feature tables/permissions). Safe to run on every boot; see SchemaBootstrapper.
+        await SchemaBootstrapper.ApplyAsync(dbContext);
+
         await DbSeeder.SeedAsync(dbContext, scope.ServiceProvider);
     }
     catch (Exception ex)

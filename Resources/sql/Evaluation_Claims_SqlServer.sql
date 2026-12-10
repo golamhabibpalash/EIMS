@@ -51,3 +51,14 @@ CROSS JOIN (VALUES
     (N'View Evaluation Analytics', N'ViewEvaluationAnalyticsPolicy')) p([ClaimType], [ClaimValue])
 WHERE NOT EXISTS (SELECT 1 FROM [AspNetUserClaims] c
                   WHERE c.[UserId] = ur.[UserId] AND c.[ClaimType] = p.[ClaimType] AND c.[ClaimValue] = p.[ClaimValue]);
+
+-- Standalone "My Evaluations" voter menu (its own top-level module; voting needs no claim, so there
+-- are no ClaimStores rows here - the nav just needs the module/submodule to be present).
+IF NOT EXISTS (SELECT 1 FROM [ProjectModules] WHERE [ModuleName] = N'MyEvaluation')
+    INSERT INTO [ProjectModules] ([ModuleName], [Status], [Remarks], [CreatedBy], [CreatedAt], [EditedBy], [EditedAt], [MACAddress])
+    VALUES (N'MyEvaluation', 1, N'My Evaluations', N'SiteMapSeed', SYSUTCDATETIME(), N'SiteMapSeed', SYSUTCDATETIME(), N'');
+DECLARE @Module_MyEvaluation INT = (SELECT [Id] FROM [ProjectModules] WHERE [ModuleName] = N'MyEvaluation');
+
+IF NOT EXISTS (SELECT 1 FROM [ProjectSubModules] WHERE [SubModuleName] = N'MyEvaluationVoting' AND [ProjectModuleId] = @Module_MyEvaluation)
+    INSERT INTO [ProjectSubModules] ([SubModuleName], [ProjectModuleId], [Status], [Remarks], [CreatedBy], [CreatedAt], [EditedBy], [EditedAt], [MACAddress])
+    VALUES (N'MyEvaluationVoting', @Module_MyEvaluation, 1, N'Evaluate', N'SiteMapSeed', SYSUTCDATETIME(), N'SiteMapSeed', SYSUTCDATETIME(), N'');
