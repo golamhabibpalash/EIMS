@@ -23,6 +23,13 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.0.1] - 2026-12-10
+
+### Fixed
+
+- The **Evaluation** menu and screens now appear on every site after an update — including schools on
+  the shared SchoolBD platform whose database already existed before the module was added.
+
 ## [4.0.0] - 2026-12-10
 
 ### Added
