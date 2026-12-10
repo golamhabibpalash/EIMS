@@ -1,0 +1,48 @@
+@using SMS.Entities.Enums
+@model System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationMonthlyResult>
+@{
+    var period = ViewBag.Period as SMS.Entities.Evaluation.EvaluationPeriod;
+    var status = (EvaluationPeriodStatus)period.Status;
+    ViewData["Title"] = "Monthly Results";
+    GlobalUI.PageTitle = "Monthly Results";
+    bool combined = period.CombinedScoringEnabled;
+}
+<div class="container-fluid">
+    @if (TempData["success"] != null) { <div class="alert alert-success">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger">@TempData["error"]</div> }
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h3>@period.Title <span class="badge badge-info">@status</span></h3>
+        <div>
+            <form asp-action="Calculate" method="post" class="d-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@period.Id" />
+                <button class="btn btn-sm btn-primary"><i class="fas fa-calculator"></i> @(status == EvaluationPeriodStatus.Calculated || status == EvaluationPeriodStatus.Approved ? L["Recalculate"] : L["Calculate"])</button></form>
+            @if (status == EvaluationPeriodStatus.Calculated)
+            {
+                <form asp-action="Approve" method="post" class="d-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@period.Id" />
+                    <button class="btn btn-sm btn-success"><i class="fas fa-check"></i> @L["Approve"]</button></form>
+            }
+        </div>
+    </div>
+    <p class="text-muted"><small>@L["Aggregate results only. Individual ballots and voters are never shown. Members below the minimum vote threshold are listed as insufficient data and are not ranked."]</small></p>
+
+    <div class="card"><div class="card-body p-0">
+        <table class="table table-sm mb-0">
+            <thead><tr><th>@L["Rank"]</th><th>@L["Member"]</th><th>@L["Type"]</th><th>@L["Voting score"]</th>@if (combined) { <th>@L["Attendance"]</th><th>@L["Management"]</th><th>@L["Combined"]</th> }<th>@L["Valid votes"]</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var r in Model)
+            {
+                <tr class="@(r.MeetsParticipationThreshold ? "" : "text-muted")">
+                    <td>@(r.Rank?.ToString() ?? "—")</td>
+                    <td>@r.EvaluationTarget?.EmployeeNameSnapshot</td>
+                    <td>@((EvaluationTargetType)r.EvaluationTarget.TargetType)</td>
+                    <td>@r.VotingScore.ToString("0.00")</td>
+                    @if (combined) { <td>@(r.AttendanceScore?.ToString("0.00") ?? "—")</td><td>@(r.ManagementScore?.ToString("0.00") ?? "—")</td><td>@(r.CombinedScore?.ToString("0.00") ?? "—")</td> }
+                    <td>@r.ValidBallotCount @(r.MeetsParticipationThreshold ? "" : "⚠")</td>
+                    <td class="text-right"><a asp-action="Monthly" asp-route-id="@period.Id" class="d-none"></a></td>
+                </tr>
+            }
+            @if (!Model.Any()) { <tr><td colspan="@(combined ? 9 : 6)" class="text-center text-muted">@L["No results yet. Close voting and calculate."]</td></tr> }
+            </tbody>
+        </table>
+    </div></div>
+    <a asp-controller="EvaluationPeriods" asp-action="Details" asp-route-id="@period.Id" class="btn btn-link mt-2">@L["Back to period"]</a>
+</div>

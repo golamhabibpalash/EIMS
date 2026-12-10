@@ -1,0 +1,39 @@
+@using SMS.Entities.Enums
+@model System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationTemplate>
+@{
+    ViewData["Title"] = "Evaluation Templates";
+    GlobalUI.PageTitle = "Evaluation Templates";
+}
+<div class="container-fluid">
+    @if (TempData["success"] != null) { <div class="alert alert-success">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger">@TempData["error"]</div> }
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><i class="fas fa-list-ul"></i> @L["Evaluation Templates"]</h3>
+        <a asp-action="Create" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> @L["New template"]</a>
+    </div>
+    <div class="card"><div class="card-body p-0">
+        <table class="table mb-0">
+            <thead><tr><th>@L["Template Name"]</th><th>@L["Intended For"]</th><th>@L["Status"]</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.Name<br /><small class="text-muted">@t.Description</small></td>
+                    <td>@(t.TargetType == null ? L["Teachers & Employees"].Value : ((EvaluationTargetType)t.TargetType).ToString())</td>
+                    <td>@(t.Status ? L["Active"].Value : L["Inactive"].Value)</td>
+                    <td class="text-right">
+                        <a asp-action="Version" asp-route-id="@t.Id" class="btn btn-sm btn-outline-primary">@L["Criteria / version"]</a>
+                        <form asp-action="SetStatus" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@t.Id" />
+                            <input type="hidden" name="active" value="@((!t.Status).ToString().ToLower())" />
+                            <button class="btn btn-sm btn-outline-secondary">@(t.Status ? L["Deactivate"] : L["Activate"])</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any()) { <tr><td colspan="4" class="text-center text-muted">@L["No templates yet."]</td></tr> }
+            </tbody>
+        </table>
+    </div></div>
+</div>

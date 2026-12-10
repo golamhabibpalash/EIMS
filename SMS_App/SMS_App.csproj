@@ -20,6 +20,14 @@
 		<EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" Link="CHANGELOG.md" />
 	</ItemGroup>
 
+	<!-- Idempotent schema/permission scripts applied automatically on startup (SchemaBootstrapper). -->
+	<ItemGroup>
+		<EmbeddedResource Include="..\Resources\sql\Evaluation_PostgreSQL.sql" LogicalName="SMS_App.sql.Evaluation_PostgreSQL.sql" />
+		<EmbeddedResource Include="..\Resources\sql\Evaluation_SqlServer.sql" LogicalName="SMS_App.sql.Evaluation_SqlServer.sql" />
+		<EmbeddedResource Include="..\Resources\sql\Evaluation_Claims_PostgreSQL.sql" LogicalName="SMS_App.sql.Evaluation_Claims_PostgreSQL.sql" />
+		<EmbeddedResource Include="..\Resources\sql\Evaluation_Claims_SqlServer.sql" LogicalName="SMS_App.sql.Evaluation_Claims_SqlServer.sql" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<Compile Remove="FakesAssemblies\**" />
 		<Compile Remove="ViewModels\Students\NewFolder\**" />

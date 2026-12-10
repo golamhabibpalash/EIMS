@@ -1,0 +1,17 @@
+@model SMS_App.ViewModels.Evaluation.PeriodFormVM
+@{
+    ViewData["Title"] = "New Evaluation Period";
+    GlobalUI.PageTitle = "New Evaluation Period";
+}
+<div class="container-fluid">
+    @if (TempData["error"] != null) { <div class="alert alert-danger">@TempData["error"]</div> }
+    <h3><i class="fas fa-plus"></i> @L["New Evaluation Period"]</h3>
+    <div class="card"><div class="card-body">
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <partial name="_Form" model="Model" />
+            <button type="submit" class="btn btn-primary">@L["Create period"]</button>
+            <a asp-action="Index" class="btn btn-link">@L["Cancel"]</a>
+        </form>
+    </div></div>
+</div>

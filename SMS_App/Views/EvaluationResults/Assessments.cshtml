@@ -1,0 +1,41 @@
+@using SMS.Entities.Enums
+@{
+    var period = ViewBag.Period as SMS.Entities.Evaluation.EvaluationPeriod;
+    var targets = ViewBag.Targets as System.Collections.Generic.List<SMS.Entities.Evaluation.EvaluationTarget> ?? new();
+    var existing = ViewBag.Existing as System.Collections.Generic.Dictionary<int, SMS.Entities.Evaluation.EvaluationAuthorityAssessment> ?? new();
+    ViewData["Title"] = "Management Assessments";
+    GlobalUI.PageTitle = "Management Assessments";
+}
+<div class="container-fluid">
+    @if (TempData["success"] != null) { <div class="alert alert-success">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger">@TempData["error"]</div> }
+    <h3><i class="fas fa-user-check"></i> @period.Title — @L["Management Assessments"]</h3>
+    <p class="text-muted"><small>@L["These optional scores feed the combined performance score only; they never change the voting score."]</small></p>
+
+    <div class="card"><div class="card-body p-0">
+        <table class="table table-sm mb-0">
+            <thead><tr><th>@L["Member"]</th><th>@L["Type"]</th><th>@L["Score"]</th><th>@L["Out of"]</th><th>@L["Note"]</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var t in targets)
+            {
+                existing.TryGetValue(t.Id, out var a);
+                <tr>
+                    <form asp-action="SaveAssessment" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="periodId" value="@period.Id" />
+                        <input type="hidden" name="targetId" value="@t.Id" />
+                        <td>@t.EmployeeNameSnapshot</td>
+                        <td>@((EvaluationTargetType)t.TargetType)</td>
+                        <td><input name="score" type="number" step="0.01" value="@(a?.Score.ToString("0.##") ?? "")" class="form-control form-control-sm" style="width:90px" /></td>
+                        <td><input name="maxScore" type="number" step="0.01" value="@((a?.MaxScore ?? 10m).ToString("0.##"))" class="form-control form-control-sm" style="width:90px" /></td>
+                        <td><input name="note" value="@a?.Note" class="form-control form-control-sm" /></td>
+                        <td><button class="btn btn-sm btn-outline-primary">@L["Save"]</button></td>
+                    </form>
+                </tr>
+            }
+            @if (!targets.Any()) { <tr><td colspan="6" class="text-center text-muted">@L["No evaluated members."]</td></tr> }
+            </tbody>
+        </table>
+    </div></div>
+    <a asp-controller="EvaluationPeriods" asp-action="Details" asp-route-id="@period.Id" class="btn btn-link mt-2">@L["Back to period"]</a>
+</div>

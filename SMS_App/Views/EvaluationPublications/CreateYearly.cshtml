@@ -1,0 +1,31 @@
+@model SMS.Entities.Evaluation.EvaluationPublicationRequest
+@{
+    ViewData["Title"] = "Publish Yearly Results";
+    GlobalUI.PageTitle = "Publish Yearly Results";
+    var sessions = ViewBag.Sessions as System.Collections.Generic.List<SMS.Entities.AcademicSession> ?? new();
+}
+<div class="container-fluid">
+    @if (TempData["error"] != null) { <div class="alert alert-danger">@TempData["error"]</div> }
+    <h3><i class="fas fa-bullhorn"></i> @L["Publish Yearly Results"]</h3>
+    <p class="text-muted"><small>@L["Aggregate the year under Results > Yearly first, then publish it here."]</small></p>
+    <div class="card"><div class="card-body"><form asp-action="CreateYearly" method="post" style="max-width:720px">
+        @Html.AntiForgeryToken()
+        <div class="form-row">
+            <div class="form-group col-md-6"><label>@L["Session"]</label>
+                <select asp-for="AcademicSessionId" class="form-control"><option value="">--</option>@foreach (var s in sessions) { <option value="@s.Id">@s.Name</option> }</select></div>
+            <div class="form-group col-md-3"><label asp-for="Year">@L["Year"]</label><input asp-for="Year" type="number" class="form-control" /></div>
+            <div class="form-group col-md-3"><label>@L["Score"]</label><select asp-for="ScoreType" class="form-control"><option value="1">@L["Voting score"]</option><option value="2">@L["Combined score"]</option></select></div>
+        </div>
+        <div class="form-group"><label asp-for="Title">@L["Title"]</label><input asp-for="Title" class="form-control" /></div>
+        <div class="form-group"><label asp-for="Description">@L["Description"]</label><textarea asp-for="Description" class="form-control" rows="2"></textarea></div>
+        <div class="form-row">
+            <div class="form-group col-md-3"><label>@L["Member type"]</label><select asp-for="TargetType" class="form-control"><option value="">@L["All"]</option><option value="1">@L["Teachers"]</option><option value="2">@L["Employees"]</option></select></div>
+            <div class="form-group col-md-3"><label>@L["Audience"]</label><select asp-for="Audience" class="form-control"><option value="1">@L["Public"]</option><option value="2">@L["Authenticated users"]</option><option value="3">@L["Internal staff"]</option></select></div>
+            <div class="form-group col-md-3"><label>@L["Top N (blank = all)"]</label><input asp-for="TopN" type="number" class="form-control" /></div>
+            <div class="form-group col-md-3 d-flex align-items-end"><div class="form-check"><input class="form-check-input" type="checkbox" asp-for="ShowScores" id="ss2" /><label class="form-check-label" for="ss2">@L["Show scores"]</label></div></div>
+        </div>
+        <div class="form-check mb-3"><input class="form-check-input" type="checkbox" asp-for="PublishNow" id="pn2" /><label class="form-check-label" for="pn2">@L["Publish immediately"]</label></div>
+        <button type="submit" class="btn btn-primary">@L["Create publication"]</button>
+        <a asp-action="Index" class="btn btn-link">@L["Cancel"]</a>
+    </form></div></div>
+</div>
