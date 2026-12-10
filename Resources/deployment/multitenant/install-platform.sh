@@ -120,6 +120,13 @@ systemctl enable "$SERVICE" >/dev/null 2>&1
 log "creating platform tables (if missing)"
 ( cd "$APP_DIR" && set -a && . "$ENV_FILE" && set +a && sudo -E -u "$APP_USER" /usr/bin/dotnet SMS_App.dll platform init )
 
+# Bring every existing school's own database up to date with this release's new feature
+# tables/permissions (EnsureCreated never adds tables to an already-existing tenant DB, so this is
+# how e.g. the Evaluation module reaches current schools). Idempotent. Non-fatal: one unreachable
+# school must not block the platform restart below.
+log "applying feature schema to all schools (apply-schema)"
+( cd "$APP_DIR" && set -a && . "$ENV_FILE" && set +a && sudo -E -u "$APP_USER" /usr/bin/dotnet SMS_App.dll platform apply-schema ) || log "apply-schema reported issues (non-fatal); review output above"
+
 systemctl restart "$SERVICE"
 for i in $(seq 1 20); do
     code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:$PORT/health" || true)"
