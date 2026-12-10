@@ -67,7 +67,18 @@ public class EvaluationController : ControllerBase
         // Lazy, idempotent: open this month / finalize ended months, exactly like the web
         // MyEvaluations screen. There is no background scheduler, so without this a mobile-only
         // voter would never see a period until someone visited the web app that month.
-        await _autoCycle.EnsureCurrentAsync(now);
+        // Best-effort ONLY: this opportunistic maintenance (which may create periods and finalize
+        // ended ones) must never break a voter's read. If it throws, log and still return the
+        // current period below — an already-open period is readable regardless of the auto-cycle.
+        try
+        {
+            await _autoCycle.EnsureCurrentAsync(now);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Evaluation auto-cycle failed on the mobile current endpoint for {User}; serving the current period as-is",
+                User.Identity?.Name);
+        }
 
         var voter = await ResolveVoterAsync();
         if (voter == null) return Unauthorized();

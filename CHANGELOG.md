@@ -23,6 +23,16 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.0.4] - 2026-12-10
+
+### Fixed
+
+- The **Evaluation** screen in the mobile app no longer shows "Something went wrong" when opening
+  it while a monthly evaluation is running. The automatic month-opening step that runs when the app
+  loads the screen is now best-effort: if it can't complete, the app still shows the evaluation that
+  is already open instead of failing. (Any such failure is now logged on the server so it can be
+  investigated.)
+
 ## [4.0.3] - 2026-12-10
 
 ### Fixed
