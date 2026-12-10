@@ -36,6 +36,7 @@ namespace SMS_App.MultiTenancy
   platform tenant-status --code abc --status Active|Suspended|Disabled
   platform tenant-check --code abc                (test the school database connection)
   platform tenant-backfill-logins --code abc [--apply]   (create missing student logins + repair the Student role; previews unless --apply)
+  platform apply-schema [--code abc]              (apply new feature tables/permissions to one school, or ALL schools when --code is omitted; idempotent)
   platform list";
 
         public static async Task<int> RunAsync(IServiceProvider services, string[] args)
@@ -100,6 +101,10 @@ namespace SMS_App.MultiTenancy
 
                     case "tenant-backfill-logins":
                         result = await BackfillStudentLoginsAsync(services, Req(opts, "code"), opts.ContainsKey("apply"));
+                        break;
+
+                    case "apply-schema":
+                        result = await ApplySchemaAsync(services, Opt(opts, "code"));
                         break;
 
                     case "list":
@@ -172,6 +177,55 @@ namespace SMS_App.MultiTenancy
             var permissions = await PermissionSeeder.SeedAsync(db, scope.ServiceProvider.GetRequiredService<ViewModels.ModuleSubModuleVM.SiteMap>(), userManager, admin);
 
             return AdminResult.Success($"{resolution.Tenant}: schema {(created ? "created" : "already present")}, admin {adminEmail} ready; permissions {permissions}.");
+        }
+
+        /// <summary>
+        /// Applies the curated idempotent schema scripts (see <see cref="SMS_App.Configurations.SchemaBootstrapper"/>)
+        /// to one school (<paramref name="code"/>) or every school when it is null — the multi-tenant
+        /// counterpart of the single-tenant startup bootstrap. Brings existing school databases up to
+        /// date with a release's new tables/permissions without touching their data. Idempotent; one
+        /// school failing does not stop the rest.
+        /// </summary>
+        private static async Task<AdminResult> ApplySchemaAsync(IServiceProvider services, string code)
+        {
+            using var lookupScope = services.CreateScope();
+            var admin = lookupScope.ServiceProvider.GetRequiredService<ITenantAdministrationManager>();
+            var catalog = lookupScope.ServiceProvider.GetRequiredService<ITenantCatalog>();
+
+            var codes = string.IsNullOrWhiteSpace(code)
+                ? (await admin.ListTenantsAsync()).Select(t => t.TenantCode).ToList()
+                : new System.Collections.Generic.List<string> { code };
+            if (codes.Count == 0) return AdminResult.Error("No schools found in the registry.");
+
+            int ok = 0, failed = 0;
+            foreach (var c in codes)
+            {
+                var resolution = await catalog.ResolveCodeAsync(c, requireActive: false);
+                if (resolution.Tenant?.ConnectionString == null)
+                {
+                    Console.Error.WriteLine($"  {c}: skipped ({resolution.Reason})");
+                    failed++;
+                    continue;
+                }
+                try
+                {
+                    using var scope = services.CreateScope();
+                    scope.ServiceProvider.GetRequiredService<ITenantContext>().Set(resolution.Tenant);
+                    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                    await SMS_App.Configurations.SchemaBootstrapper.ApplyAsync(db);
+                    Console.WriteLine($"  {c}: schema applied");
+                    ok++;
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine($"  {c}: FAILED - {ex.Message}");
+                    failed++;
+                }
+            }
+
+            return failed == 0
+                ? AdminResult.Success($"apply-schema complete: {ok} school(s) updated.")
+                : AdminResult.Error($"apply-schema finished: {ok} ok, {failed} failed (see messages above).");
         }
 
         /// <summary>
