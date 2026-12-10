@@ -23,21 +23,26 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
-## [Unreleased]
+## [4.0.0] - 2026-12-10
 
 ### Added
 
-- **Teacher / Employee Evaluation.** A new module for anonymous, configurable monthly evaluation of
-  teachers and employees by students, teachers and employees. Under **Administration > Evaluation**,
-  staff can build evaluation **Templates** (criteria and versions), open and close **Periods** (with
-  frozen eligibility and targets), **calculate** monthly and yearly results, record authority
-  assessments, **approve** them and **publish** immutable ranked results. A new **Attendance > Manage
-  > My Evaluations** screen lets any eligible student, teacher or employee cast their ballots (1–10
-  per criterion, one ballot per person per target), and published rankings appear on a public results
-  board at `/results` (visibility controlled per publication). Individual votes stay confidential —
-  no one, including administrators, can see who voted or any single person's score. The mobile app
-  can vote and read published results through the API. Needs a schema script per instance
-  (`Resources/sql/Evaluation_*` and `Evaluation_Claims_*`) before it appears.
+- **Teacher / Employee Evaluation.** A new module for anonymous monthly evaluation of teachers and
+  employees by students, teachers and employees. It runs **automatically every month** — nobody has
+  to start or close anything: each month's evaluation opens on its own, and when a month ends its
+  results are worked out and published automatically. Staff set the **questions once** (Administration
+  → Evaluation → Criteria); that is the only setup. Everyone evaluates from **My Evaluations** (its
+  own menu) — score each person 1–10 with a running total, one anonymous ballot per person, nobody
+  can evaluate themselves. Teachers and employees can open **My History** to see their own
+  month-by-month score and rank, and published rankings appear on a public board at `/results`.
+  **Individual votes are always secret** — no one, including administrators, can see who voted or any
+  single person's score. Available in English and Bangla and through the mobile app.
+
+### Changed
+
+- **Updates now install their own database changes.** New tables, permissions and menus for a release
+  are applied automatically when the app starts, so a feature like the evaluation module appears right
+  after an update with no database script run by hand on each site.
 
 ## [3.3.0] - 2026-12-07
 
