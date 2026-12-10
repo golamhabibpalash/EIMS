@@ -23,6 +23,17 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.0.3] - 2026-12-10
+
+### Fixed
+
+- The **Evaluation** screen in the mobile app no longer says "There is no evaluation open
+  right now" when the current month has not yet been opened. The app now opens the current
+  month and finalizes any ended months on its own — the same automatic behaviour the website's
+  My Evaluations page already had — so staff and students can vote from the phone even if no one
+  has opened the website that month. (A criteria template must still be set up by an admin for a
+  month to open.)
+
 ## [4.0.2] - 2026-12-10
 
 ### Changed

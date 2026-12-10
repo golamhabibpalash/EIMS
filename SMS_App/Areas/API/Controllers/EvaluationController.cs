@@ -38,17 +38,20 @@ public class EvaluationController : ControllerBase
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IEvaluationVotingManager _voting;
     private readonly IStudentManager _students;
+    private readonly SMS_App.Utilities.Evaluation.IEvaluationAutoCycle _autoCycle;
     private readonly ILogger<EvaluationController> _logger;
 
     public EvaluationController(
         UserManager<ApplicationUser> userManager,
         IEvaluationVotingManager voting,
         IStudentManager students,
+        SMS_App.Utilities.Evaluation.IEvaluationAutoCycle autoCycle,
         ILogger<EvaluationController> logger)
     {
         _userManager = userManager;
         _voting = voting;
         _students = students;
+        _autoCycle = autoCycle;
         _logger = logger;
     }
 
@@ -60,10 +63,16 @@ public class EvaluationController : ControllerBase
     [HttpGet("current")]
     public async Task<IActionResult> Current()
     {
+        var now = InstituteClock.Now();
+        // Lazy, idempotent: open this month / finalize ended months, exactly like the web
+        // MyEvaluations screen. There is no background scheduler, so without this a mobile-only
+        // voter would never see a period until someone visited the web app that month.
+        await _autoCycle.EnsureCurrentAsync(now);
+
         var voter = await ResolveVoterAsync();
         if (voter == null) return Unauthorized();
 
-        var view = await _voting.GetCurrentForVoterAsync(voter.Value.userType, voter.Value.referenceId, InstituteClock.Now());
+        var view = await _voting.GetCurrentForVoterAsync(voter.Value.userType, voter.Value.referenceId, now);
         return Ok(view == null ? new EvaluationCurrentDto { HasActivePeriod = false } : MapCurrent(view));
     }
 
