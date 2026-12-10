@@ -43,15 +43,22 @@ database is provisioned from a dump (see `Resources/docker/setup-eims-postgres.p
 code-first migrations. `DesignTimeDbContextFactory` picks the provider and decrypts/loads the
 connection string the same way `Program.cs` does.
 
-At runtime, startup does **not** apply migrations: `Program.cs` runs `CanConnectAsync()` →
-`EnsureCreatedAsync()` → `DbSeeder.SeedAsync()`. On a fresh DB the schema is created from the
-current EF model (not the migration files), so a running app can diverge from the migration
-history. Use `dotnet ef database update` to apply migrations against an existing SqlServer DB.
+At runtime, startup does **not** apply EF migrations: `Program.cs` runs `CanConnectAsync()` →
+`EnsureCreatedAsync()` → `SchemaBootstrapper.ApplyAsync()` → `DbSeeder.SeedAsync()` (single-tenant
+only). On a fresh DB the schema is created from the current EF model (not the migration files), so a
+running app can diverge from the migration history. Use `dotnet ef database update` to apply
+migrations against an existing SqlServer DB.
+
+`SchemaBootstrapper` (`SMS_App/Configurations/SchemaBootstrapper.cs`) self-applies a **curated list
+of idempotent scripts** (embedded from `Resources/sql/`, per provider) on every boot — this is how
+new feature tables/permissions reach an *already-existing* instance's DB automatically on deploy,
+since `EnsureCreatedAsync` only builds a brand-new database. Add a script to its list **only if it is
+re-runnable** (`CREATE … IF NOT EXISTS` / `WHERE NOT EXISTS`); failures are logged, never fatal.
 
 CI never applies schema changes, and `dotnet ef migrations add` can't currently scaffold (the
 migration history was squashed, so the model differ is out of step). New tables therefore ship as
-idempotent per-provider scripts in `Resources/sql/` (e.g. `UserNotifications_*`, `OnlineAdmission_*`)
-that are run by hand on each instance before deploying. To get exact DDL, build a throwaway console
+idempotent per-provider scripts in `Resources/sql/` (e.g. `UserNotifications_*`, `OnlineAdmission_*`);
+either add them to `SchemaBootstrapper` for auto-apply, or run them by hand on each instance before deploying. To get exact DDL, build a throwaway console
 that references `SMS.DB`, constructs `ApplicationDbContext` with `UseSqlServer`/`UseNpgsql` and a
 dummy connection string, and prints `Database.GenerateCreateScript()` (no DB connection needed).
 Keep SQL Server scripts to a single batch with no `GO`, since shared-hosting consoles reject it.

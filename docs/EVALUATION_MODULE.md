@@ -155,12 +155,18 @@ It returns **only** published Public snapshots — never a ballot, voter, or unp
 
 ## 8. Deployment / migration
 
-Run per instance **before** deploying, in order (idempotent, safe to re-run):
+**Automatic (single-tenant instances).** The schema now **self-applies on startup**:
+`SchemaBootstrapper` (wired in `Program.cs`) runs these scripts — embedded in `SMS_App.dll`, picked
+per `DatabaseProvider` — on every boot, idempotently. So a normal deploy (app restart) brings each
+instance's own database up to date with no manual SQL. The two scripts, in order:
 
-1. `Resources/sql/Evaluation_SqlServer.sql` **or** `Evaluation_PostgreSQL.sql` — the 19 tables + indexes.
-2. `Resources/sql/Evaluation_Claims_SqlServer.sql` **or** `Evaluation_Claims_PostgreSQL.sql` — the 7
-   permissions + SuperAdmin grant. (SQL Server sessions need `QUOTED_IDENTIFIER ON`; the app's
-   connections have it, `sqlcmd` needs `-I`.)
+1. `Resources/sql/Evaluation_{SqlServer,PostgreSQL}.sql` — the 19 tables + indexes.
+2. `Resources/sql/Evaluation_Claims_{SqlServer,PostgreSQL}.sql` — the 7 permissions + SuperAdmin
+   grant **and** the standalone `MyEvaluation` voter menu module/submodule. (SQL Server sessions need
+   `QUOTED_IDENTIFIER ON`; the app's connections have it, `sqlcmd` needs `-I`.)
+
+You can still run them by hand (they're idempotent) — e.g. for the multi-tenant platform, where
+schema is applied per school by the `platform` CLI, not at startup.
 
 Users must log out/in (or wait ~15 min) for new permissions to apply. On a brand-new database the EF
 model (`ConfigureEvaluation`) creates the same schema via `EnsureCreated`; the scripts are for
