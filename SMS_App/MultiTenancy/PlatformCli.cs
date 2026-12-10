@@ -150,6 +150,12 @@ namespace SMS_App.MultiTenancy
             var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
             var created = await db.Database.EnsureCreatedAsync();
+
+            // EnsureCreated only builds a brand-new DB, so an existing school never gets tables added
+            // for a new feature. Apply the curated idempotent scripts (same ones the single-tenant
+            // startup runs) so re-running tenant-init brings an existing school fully up to date.
+            await SMS_App.Configurations.SchemaBootstrapper.ApplyAsync(db);
+
             var seed = await DbSeeder.SeedAsync(db, scope.ServiceProvider, adminEmail, adminPassword);
             if (!seed.Succeeded)
             {
