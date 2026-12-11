@@ -35,6 +35,11 @@ namespace SMS.BLL.Managers
             return await _studentRepository.GetCurrentStudentListAsync(AcademicClassId, AcademicSectionId);
         }
 
+        public async Task<List<Student>> GetActiveSessionStudentsSummaryAsync(int sessionId)
+        {
+            return await _studentRepository.GetActiveSessionStudentsSummaryAsync(sessionId);
+        }
+
         public async Task<Student> GetStudentByClassRollAsync(int classRoll)
         {
             return await _studentRepository.GetStudentByClassRollAsync(classRoll);

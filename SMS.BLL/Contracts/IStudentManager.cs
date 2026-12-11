@@ -10,6 +10,8 @@ namespace SMS.BLL.Contracts;
 public interface IStudentManager : IManager<Student>
 {
     Task<Student> GetStudentByClassRollAsync(int classRoll);
+    /// <summary>Active students of a session, dashboard fields only (see the repository method).</summary>
+    Task<List<Student>> GetActiveSessionStudentsSummaryAsync(int sessionId);
     Task<Student> GetStudentByUniqueIdAsync(string uniqueId);
     /// <summary>The student a machine punch belongs to (MachineUserId, then UniqueId; leading-zero tolerant).</summary>
     Task<Student> GetStudentByAttendancePinAsync(string pin);

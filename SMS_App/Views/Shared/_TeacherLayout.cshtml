@@ -35,7 +35,7 @@
         }
         if (user.UserType == 'e')
         {
-            var emp = await _employeeManager.GetByIdAsync(user.ReferenceId);
+            var emp = await _employeeManager.FindAsync(e => e.Id == user.ReferenceId);
             if (emp != null && emp.Image != null)
             {
                 userImage = "/Images/Employee/Photo/" + emp.Image;

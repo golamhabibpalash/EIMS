@@ -67,9 +67,11 @@ public class StudentPaymentRepository : Repository<StudentPayment>, IStudentPaym
         {
             if (DateTime.TryParse(date, out DateTime parsedDate))
             {
+                var dayStart = parsedDate.Date;
+                var dayEnd = dayStart.AddDays(1);
                 payments = await _context.StudentPayment
                     .Include(sp => sp.Student).ThenInclude(s => s.AcademicClass)
-                    .Where(sp => sp.PaidDate.Date == parsedDate.Date)
+                    .Where(sp => sp.PaidDate >= dayStart && sp.PaidDate < dayEnd)
                     .GroupBy(sp => sp.Student.AcademicClass.Name)
                     .Select(g => new StudentPaymentSummeryVM
                     {
@@ -117,24 +119,19 @@ public class StudentPaymentRepository : Repository<StudentPayment>, IStudentPaym
         List<StudentPaymentSummeryVM> payments = new List<StudentPaymentSummeryVM>();
         try
         {
-            if (monthYear.Length == 7 && int.TryParse(monthYear[..4], out int year) && int.TryParse(monthYear[5..7], out int month))
+            // "yyyy-MM" or "yyyyMM". A half-open month range on the raw column (not .Year/.Month)
+            // so IX_StudentPayment_PaidDate can be used; an invalid month still returns nothing.
+            int year = 0, month = 0;
+            bool parsed =
+                (monthYear.Length == 7 && int.TryParse(monthYear[..4], out year) && int.TryParse(monthYear[5..7], out month))
+                || (monthYear.Length == 6 && int.TryParse(monthYear[..4], out year) && int.TryParse(monthYear[4..6], out month));
+            if (parsed && year >= 1 && year <= 9998 && month >= 1 && month <= 12)
             {
+                var monthStart = new DateTime(year, month, 1);
+                var monthEnd = monthStart.AddMonths(1);
                 payments = await _context.StudentPayment
                     .Include(sp => sp.Student).ThenInclude(s => s.AcademicClass)
-                    .Where(sp => sp.PaidDate.Year == year && sp.PaidDate.Month == month)
-                    .GroupBy(sp => sp.Student.AcademicClass.Name)
-                    .Select(g => new StudentPaymentSummeryVM
-                    {
-                        AcademicClassName = g.Key,
-                        Payments = g.Sum(sp => sp.TotalPayment)
-                    })
-                    .ToListAsync();
-            }
-            else if (monthYear.Length == 6 && int.TryParse(monthYear[..4], out int y) && int.TryParse(monthYear[4..6], out int m))
-            {
-                payments = await _context.StudentPayment
-                    .Include(sp => sp.Student).ThenInclude(s => s.AcademicClass)
-                    .Where(sp => sp.PaidDate.Year == y && sp.PaidDate.Month == m)
+                    .Where(sp => sp.PaidDate >= monthStart && sp.PaidDate < monthEnd)
                     .GroupBy(sp => sp.Student.AcademicClass.Name)
                     .Select(g => new StudentPaymentSummeryVM
                     {

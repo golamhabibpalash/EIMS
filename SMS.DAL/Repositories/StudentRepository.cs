@@ -93,6 +93,34 @@ namespace SMS.DAL.Repositories
             return studentListVMs;
         }
 
+        public async Task<List<Student>> GetActiveSessionStudentsSummaryAsync(int sessionId)
+        {
+            // Only the columns the dashboard shows or matches punches with; class / section carry
+            // just their name. Loading whole rows (plus every lookup) for this was the dashboard's
+            // biggest cost.
+            return await _context.Student
+                .Where(s => s.AcademicSessionId == sessionId && s.Status)
+                .Select(s => new Student
+                {
+                    Id = s.Id,
+                    Name = s.Name,
+                    UniqueId = s.UniqueId,
+                    ClassRoll = s.ClassRoll,
+                    MachineUserId = s.MachineUserId,
+                    IsResidential = s.IsResidential,
+                    CreatedAt = s.CreatedAt,
+                    Status = s.Status,
+                    AcademicSessionId = s.AcademicSessionId,
+                    AcademicClassId = s.AcademicClassId,
+                    AcademicSectionId = s.AcademicSectionId,
+                    AcademicClass = new AcademicClass { Id = s.AcademicClass.Id, Name = s.AcademicClass.Name },
+                    AcademicSection = s.AcademicSection == null
+                        ? null
+                        : new AcademicSection { Id = s.AcademicSection.Id, Name = s.AcademicSection.Name }
+                })
+                .ToListAsync();
+        }
+
         public async Task<Student> GetStudentByClassRollAsync(int classRoll)
         {
             var student = await _context.Student

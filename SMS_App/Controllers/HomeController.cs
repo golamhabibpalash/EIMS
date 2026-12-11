@@ -116,42 +116,34 @@ public class HomeController : Controller
             dashboard.CurrentSession = currentSession;
             dashboard.CurrentSessionName = currentSession.Name;
 
-            var allStudents = await _studentManager.GetAllAsync();
-            var sessionStudents = allStudents.Where(s => s.AcademicSessionId == currentSession.Id).ToList();
-            var activeSessionStudents = sessionStudents.Where(s => s.Status).ToList();
-
-            var allEmployees = await _employeeManager.GetAllAsync();
-            var activeEmployees = allEmployees.Where(e => e.Status).ToList();
-
-            var allClasses = await _academicClassManager.GetAllAsync();
-            var activeClasses = allClasses.Where(c => c.Status).ToList();
-
-            var allSections = await _academicSectionManager.GetAllAsync();
-            var activeSections = allSections.Where(s => s.Status).ToList();
+            // Only what the dashboard shows: the current session's active students (summary
+            // fields), and plain rows for the counts. The previous GetAllAsync calls loaded every
+            // student ever enrolled (three times, with their lookups) just to count them.
+            var activeSessionStudents = await _studentManager.GetActiveSessionStudentsSummaryAsync(currentSession.Id);
+            var activeEmployees = await _employeeManager.FindAllAsync(e => e.Status);
+            var activeClasses = await _academicClassManager.FindAllAsync(c => c.Status);
+            var activeSections = await _academicSectionManager.FindAllAsync(s => s.Status);
 
             dashboard.TotalStudents = activeSessionStudents.Count;
             dashboard.TotalEmployees = activeEmployees.Count;
             dashboard.TotalClasses = activeClasses.Count;
             dashboard.TotalSections = activeSections.Count;
             
-            // Attendance data
-            var today = DateTime.Today.ToString("yyyy-MM-dd");
+            // Attendance data. "Today" is the institute's day, not the server's (the Linux VPS runs
+            // on UTC, six hours behind Bangladesh).
+            var todayDate = SMS_App.Utilities.Institutes.InstituteClock.Now().Date;
+            var today = todayDate.ToString("yyyy-MM-dd");
             
             try
             {
-                var todayAbsentStudents = await _attendanceMachineManager.GetTodaysAbsentStudentAsync(today);
-                var todayAbsentEmployees = await _attendanceMachineManager.GetTodaysAbsentEmployeeAsync(today);
-
-                // TotalStudents only counts the current session, so scope the
-                // absent list to it too or Present Today can go negative.
-                var sessionStudentIds = activeSessionStudents.Select(s => s.Id).ToHashSet();
-                var sessionAbsentStudents = (todayAbsentStudents ?? new List<Student>())
-                    .Where(s => sessionStudentIds.Contains(s.Id))
-                    .ToList();
+                // Absentees among the people already loaded above (TotalStudents is the current
+                // session only, so the absent count is too and Present Today can't go negative).
+                var (sessionAbsentStudents, absentEmployeeCount) = await _attendanceMachineManager
+                    .GetAbsenteesAsync(todayDate, activeSessionStudents, activeEmployees);
 
                 dashboard.TodayAbsentStudents = sessionAbsentStudents.Count;
                 dashboard.TodayPresentStudents = dashboard.TotalStudents - dashboard.TodayAbsentStudents;
-                dashboard.TodayAbsentEmployees = todayAbsentEmployees?.Count ?? 0;
+                dashboard.TodayAbsentEmployees = absentEmployeeCount;
                 dashboard.TodayPresentEmployees = dashboard.TotalEmployees - dashboard.TodayAbsentEmployees;
                 dashboard.TodayAbsentStudentList = sessionAbsentStudents.Take(10).ToList();
             }
@@ -182,7 +174,7 @@ public class HomeController : Controller
             // Monthly Collection
             try
             {
-                var monthYear = DateTime.Today.ToString("yyyy-MM");
+                var monthYear = todayDate.ToString("yyyy-MM");
                 var monthlyCollections = await _studentPaymentManager.GetPaymentSummeryByMonthYear(monthYear);
                 dashboard.MonthlyCollection = monthlyCollections != null ? (decimal)monthlyCollections.Sum(c => c.Payments) : 0;
             }

@@ -17,6 +17,13 @@ namespace SMS.BLL.Contracts
         Task<List<Tran_MachineRawPunch>> GetEmpCheckinDataByDateAsync(string date);
         Task<List<Tran_MachineRawPunch>> GetCheckOutDataByDateAsync(string date);
         Task<List<Student>> GetTodaysAbsentStudentAsync(string date);
+        /// <summary>
+        /// Who among <paramref name="students"/> / <paramref name="employees"/> has no punch on
+        /// <paramref name="day"/>, matched the same way as GetTodaysAbsent*Async but without
+        /// reloading the people. One punch query for both.
+        /// </summary>
+        Task<(List<Student> AbsentStudents, int AbsentEmployees)> GetAbsenteesAsync(
+            DateTime day, IEnumerable<Student> students, IEnumerable<Employee> employees);
         Task<List<Tran_MachineRawPunch>> GetAttendanceByDateRangeAsync(string StartDate, string EndDate);
         Task<List<Employee>> GetTodaysAbsentEmployeeAsync(string date);
         Task<List<Tran_MachineRawPunch>> GetAttendanceByMonthSingleStudent(int studentId, string monthYear);

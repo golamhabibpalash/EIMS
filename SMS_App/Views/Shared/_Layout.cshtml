@@ -18,6 +18,8 @@
     var headerVM = new LayoutHeaderVM();
 
     var info = await _instituteManager.GetAllAsync();
+    // Rendered in two places in the header; one query.
+    var unreadNotifications = await Component.InvokeAsync("NotificationCount");
     var user = await _userManager.GetUserAsync(User);
 
     if (info.Any())
@@ -42,7 +44,7 @@
         if (user.UserType == 's')
         {
             var stu = await _studentManager.GetStudentByUniqueIdAsync(user.ReferenceId.ToString())
-                ?? await _studentManager.GetByIdAsync(user.ReferenceId);
+                ?? await _studentManager.FindAsync(s => s.Id == user.ReferenceId);
             if (!string.IsNullOrEmpty(stu?.Photo))
                 userImage = $"/Images/Student/{stu.Photo}";
         }
@@ -50,7 +52,7 @@
 
         else if (user.UserType == 'e')
         {
-            var emp = await _employeeManager.GetByIdAsync(user.ReferenceId);
+            var emp = await _employeeManager.FindAsync(e => e.Id == user.ReferenceId);
             if (!string.IsNullOrEmpty(emp?.Image))
                 userImage = $"/Images/Employee/photo/{emp.Image}";
         }
@@ -153,12 +155,12 @@
                                 <a class="dropdown-toggle" data-bs-toggle="dropdown" data-hover="dropdown"
                                    data-close-others="true">
                                     <i data-feather="bell"></i>
-                                    <span class="badge headerBadgeColor1" id="notif-badge"> @(await Component.InvokeAsync("NotificationCount")) </span>
+                                    <span class="badge headerBadgeColor1" id="notif-badge"> @unreadNotifications </span>
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="external d-flex justify-content-between align-items-center">
                                         <h3 class="mb-0"><span class="bold">@L["Notifications"]</span>
-                                            <span class="notification-label purple-bgcolor" id="notif-count-label">@(await Component.InvokeAsync("NotificationCount"))</span>
+                                            <span class="notification-label purple-bgcolor" id="notif-count-label">@unreadNotifications</span>
                                         </h3>
                                         <a href="javascript:void(0)" id="notif-mark-all" class="small">@L["Mark all read"]</a>
                                     </li>

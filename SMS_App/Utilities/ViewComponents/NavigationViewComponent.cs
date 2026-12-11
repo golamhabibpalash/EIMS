@@ -63,13 +63,15 @@ public class NavigationViewComponent : ViewComponent
         if (user == null)
             return View(new SiteMap { Modules = new List<Module>() });
 
-        // Get all active modules from DB
-        var modules = await _projectModuleManager.GetAllAsync();
-        var allActiveModules = modules.Where(m => m.Status).ToList();
+        // Active module names only. GetAllAsync also loaded every sub-module and claim on
+        // every page view, none of which is used here.
+        var activeModuleNames = (await _projectModuleManager.FindAllAsync(m => m.Status))
+            .Select(m => m.ModuleName)
+            .ToHashSet();
 
         // Filter sitemap modules by active DB modules
         var activeModulesFromSiteMap = _siteMap.Modules
-            .Where(m => allActiveModules.Any(am => am.ModuleName == m.SystemName))
+            .Where(m => activeModuleNames.Contains(m.SystemName))
             .ToList();
 
         // Collect user claims (values only)

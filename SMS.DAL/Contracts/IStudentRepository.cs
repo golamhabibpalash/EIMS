@@ -12,6 +12,11 @@ namespace SMS.DAL.Contracts
     public interface IStudentRepository : IRepository<Student>
     {
         Task<Student> GetStudentByClassRollAsync(int classRoll);
+        /// <summary>
+        /// Active students of a session with only the fields the dashboard needs (name, ids, roll,
+        /// machine PIN, residential, created date, class / section name). Not for editing.
+        /// </summary>
+        Task<List<Student>> GetActiveSessionStudentsSummaryAsync(int sessionId);
         Task<Student> GetStudentByUniqueIdAsync(string uniqueId);
         /// <summary>
         /// The student a machine punch belongs to: by MachineUserId (the PIN set on the Machine

@@ -36,7 +36,7 @@ dotnet run --project SMS_App/SMS_App.csproj
 dotnet ef database update
 ```
 
-**Tests**: `SMS.Tests/` (xUnit, in the solution) holds the multi-tenancy isolation tests; run `dotnet test SMS.Tests/SMS.Tests.csproj`, or a single class/test with `--filter "FullyQualifiedName~TenantIsolationTests"`. They need no database: `SMS.Tests/MultiTenancy/TestPlatform.cs` provides an in-memory `FakePlatformRepository` (e.g. `TwoSchools()`), and the project references `SMS_App` directly. CI publishes only `SMS_App.csproj`, so tests are never deployed. Most features still have no tests: verify them by building and running the app.
+**Tests**: `SMS.Tests/` (xUnit, in the solution, references `SMS_App` directly) is organised by feature folder (MultiTenancy, Attendance, ClassTeachers, Holidays, StudentPayments, Students, Reports, Localization, Accounts, …). Run `dotnet test SMS.Tests/SMS.Tests.csproj`, or a single class/test with `--filter "FullyQualifiedName~TenantIsolationTests"`. They need no real database: rule/manager tests build `ApplicationDbContext` on EF `UseInMemoryDatabase` (InMemory 7.0.11, matching the EF skew), and `SMS.Tests/MultiTenancy/TestPlatform.cs` provides an in-memory `FakePlatformRepository` (e.g. `TwoSchools()`). InMemory doesn't enforce filtered unique indexes or real transactions, so those guarantees still need checking against a real DB. CI neither runs nor publishes the tests (it publishes only `SMS_App.csproj`), so run them locally before pushing. Features outside those folders have no tests: verify them by building and running the app.
 
 The SQL Server migration history lives in `SMS.DB/Migrations_SqlServer/`. The PostgreSQL
 database is provisioned from a dump (see `Resources/docker/setup-eims-postgres.ps1`), not from

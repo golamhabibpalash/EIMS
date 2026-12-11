@@ -23,6 +23,19 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.0.6] - 2026-12-11
+
+### Fixed
+
+- The **Dashboard**, the attendance screens and the attendance reports open faster: looking up
+  who punched on a day, and today's / this month's fee collection, no longer reads through every
+  attendance punch and payment ever recorded.
+- The **Dashboard** no longer loads every student ever enrolled just to count this session's
+  students, and every page loads faster because the menu, your profile picture and the
+  notification bell fetch only what they show.
+- The Dashboard's **Present / Absent today** figures now follow the school's own date, so between
+  midnight and 6 am they no longer show the previous day on the hosted (cloud) server.
+
 ## [4.0.5] - 2026-12-10
 
 ### Fixed

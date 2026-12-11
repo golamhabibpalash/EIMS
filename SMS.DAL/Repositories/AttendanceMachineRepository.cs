@@ -297,6 +297,23 @@ namespace SMS.DAL.Repositories
                 .ToHashSet();
         }
 
+        public async Task<HashSet<string>> GetPunchedPinsOnAsync(DateTime day)
+        {
+            // A half-open range on the raw column (not PunchDatetime.Date) so both providers can
+            // seek IX_Tran_MachineRawPunch_PunchDatetime instead of reading the whole table.
+            var start = day.Date;
+            var end = start.AddDays(1);
+            var cardNos = await _context.Tran_MachineRawPunch
+                .Where(t => t.PunchDatetime >= start && t.PunchDatetime < end)
+                .Select(t => t.CardNo)
+                .ToListAsync();
+
+            return cardNos
+                .Select(AttendancePinMatcher.Normalize)
+                .Where(c => c != null)
+                .ToHashSet();
+        }
+
         private static bool HasPunch(HashSet<string> punchedPins, params string[] candidatePins)
         {
             foreach (var pin in candidatePins)

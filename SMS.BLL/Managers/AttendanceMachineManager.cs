@@ -100,6 +100,27 @@ namespace SMS.BLL.Managers
             return students;
         }
 
+        public async Task<(List<Student> AbsentStudents, int AbsentEmployees)> GetAbsenteesAsync(
+            DateTime day, IEnumerable<Student> students, IEnumerable<Employee> employees)
+        {
+            var punched = await _attendanceMachineRepository.GetPunchedPinsOnAsync(day);
+
+            // Same matching as the repository's GetTodaysAbsent*Async: a student by MachineUserId,
+            // UniqueId or roll; an employee by MachineUserId or (legacy) employee id.
+            var absentStudents = students
+                .Where(s => !HasPunch(punched, AttendancePinMatcher.StudentPins(s.MachineUserId, s.UniqueId, s.ClassRoll)))
+                .ToList();
+            var absentEmployees = employees
+                .Count(e => !HasPunch(punched, e.MachineUserId, e.Id.ToString()));
+
+            return (absentStudents, absentEmployees);
+        }
+
+        private static bool HasPunch(HashSet<string> punched, params string[] candidatePins) =>
+            candidatePins
+                .Select(AttendancePinMatcher.Normalize)
+                .Any(pin => pin != null && punched.Contains(pin));
+
         public async Task<Tran_MachineRawPunch> GetTodaysAttendanceByUserIdAsync(int attendanceId)
         {
             return await _attendanceMachineRepository.GetTodaysAttendanceByUserIdAsync(attendanceId);

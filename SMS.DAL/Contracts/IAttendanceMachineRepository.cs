@@ -18,6 +18,8 @@ namespace SMS.DAL.Contracts
         Task<List<Tran_MachineRawPunch>> GetEmpCheckinDataByDateAsync(string date);
         Task<List<Tran_MachineRawPunch>> GetCheckOutDataByDateAsync(string date);
         Task<List<Student>> GetTodaysAbsentStudentAsync(string date);
+        /// <summary>Normalized PINs (CardNo) punched on the given day; see AttendancePinMatcher.</summary>
+        Task<HashSet<string>> GetPunchedPinsOnAsync(DateTime day);
         Task<List<Tran_MachineRawPunch>> GetAttendanceByDateRangeAsync(string StartDate, string EndDate);
         Task<List<Employee>> GetTodaysAbsentEmployeeAsync(string date);
         Task<List<Tran_MachineRawPunch>> GetAttendanceByMonthSingleStudent(int studentId, string monthYear);

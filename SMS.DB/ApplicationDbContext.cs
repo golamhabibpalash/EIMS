@@ -271,6 +271,17 @@ namespace SMS.DB
                 .HasIndex(s => new { s.ShortName })
                 .IsUnique(true);
 
+            // Attendance and collection lookups by date; existing databases get these from
+            // Resources/sql/PerformanceIndexes_*.sql (same names).
+            builder.Entity<Tran_MachineRawPunch>()
+                .HasIndex(p => p.PunchDatetime);
+
+            builder.Entity<Tran_MachineRawPunch>()
+                .HasIndex(p => new { p.CardNo, p.PunchDatetime });
+
+            builder.Entity<StudentPayment>()
+                .HasIndex(p => p.PaidDate);
+
             builder.Entity<MobileDeviceToken>()
                 .HasIndex(t => t.Token)
                 .IsUnique();

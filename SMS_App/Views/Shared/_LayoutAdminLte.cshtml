@@ -32,13 +32,13 @@
         var user = await _userManager.GetUserAsync(User);
         if (user.UserType == 's')
         {
-            var stu = await _studentManager.GetByIdAsync(user.ReferenceId);
+            var stu = await _studentManager.FindAsync(s => s.Id == user.ReferenceId);
             if (!string.IsNullOrEmpty(stu?.Photo))
                 userImage = $"/Images/Student/Photo/{stu.Photo}";
         }
         else if (user.UserType == 'e')
         {
-            var emp = await _employeeManager.GetByIdAsync(user.ReferenceId);
+            var emp = await _employeeManager.FindAsync(e => e.Id == user.ReferenceId);
             if (!string.IsNullOrEmpty(emp?.Image))
                 userImage = $"/Images/Employee/Photo/{emp.Image}";
         }
