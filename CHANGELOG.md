@@ -23,6 +23,28 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.2.0] - 2026-12-12
+
+### Changed
+
+- Students > Bulk Upload: the template is now an Excel file whose columns follow the Student
+  Information Form box by box (01 Academic, 02 Personal, 03 Parents & Guardian, 04 Address), so
+  each form can be typed in from top to bottom. Headers are coloured by form section, required
+  ones are red, and hovering a header shows its box on the form. Class, Section, Session, Gender,
+  Religion, Blood Group and Student Type are drop-downs from the school's own setup. A Guide sheet
+  lists every column with an example. Files made with the old template still upload.
+- Students > Bulk Upload: the name is entered as First Name and Last Name, as on the form; dates
+  as DD-MM-YYYY; Student Type as Residential or Non-Residential; and "Same as Present" in the
+  permanent address copies the present address.
+
+### Fixed
+
+- Students > Bulk Upload: phone numbers whose leading 0 Excel removed (e.g. 1712345678) are
+  accepted and saved as 11 digits (01712345678). Numbers written with dashes or spaces, or with
+  +88, are saved the same way.
+- Students > Bulk Upload: a Student Type other than Residential / Non-Residential (or Yes / No)
+  is now flagged instead of being saved as non-residential without warning.
+
 ## [4.1.1] - 2026-12-12
 
 ### Fixed

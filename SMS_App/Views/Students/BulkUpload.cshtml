@@ -1,4 +1,4 @@
-@model SMS_App.ViewModels.Students.StudentBulkUploadVM
+﻿@model SMS_App.ViewModels.Students.StudentBulkUploadVM
 @using SMS.Entities.AdditionalModels.StudentImport
 
 @{
@@ -121,21 +121,29 @@ else
                 Gender, Nationality, Blood Group, Division, District and Upazila &mdash;
                 for example <code>Six</code>, <code>Islam</code>, <code>Male</code>, <code>Dhaka</code>.
             </p>
-            <p class="mb-1">@L["Dates are best written as"] <code>yyyy-MM-dd</code>, e.g. <code>2012-03-14</code>.</p>
+            <p class="mb-1">@L["The template's columns follow the Student Information Form, section by section (01 to 04), so each form can be typed in from top to bottom. Hover a column header in Excel to see its box on the form."]</p>
+            <p class="mb-1">@L["Dates are written as on the form,"] <code>DD-MM-YYYY</code>, e.g. <code>14-03-2012</code>. @L["Write \"Same as Present\" in the permanent address to copy the present address."]</p>
             <p class="mb-0">
                 @L["Each imported student gets a login automatically."]
                 <strong>@L["No SMS is sent"]</strong> &mdash; download the password list at the end instead.
             </p>
 
-            @if (Model.TemplateColumns != null && Model.TemplateColumns.Any())
+            @if (Model.TemplateLayout != null && Model.TemplateLayout.Any())
             {
                 <details class="mt-3">
-                    <summary>Expected columns (@Model.TemplateColumns.Count)</summary>
+                    <summary>@L["Expected columns"] (@Model.TemplateLayout.Count)</summary>
                     <div class="mt-2">
-                        @foreach (var col in Model.TemplateColumns)
+                        @foreach (var formSection in Model.TemplateLayout.GroupBy(c => c.Section))
                         {
-                            <span class="badge bg-light text-dark border me-1 mb-1">@col</span>
+                            <div class="mb-2">
+                                <div class="small fw-semibold text-muted">@formSection.Key</div>
+                                @foreach (var col in formSection)
+                                {
+                                    <span class="badge @(col.Required ? "bg-danger-subtle text-danger-emphasis border-danger-subtle" : "bg-light text-dark") border me-1 mb-1" title="@col.FormLabel@(string.IsNullOrEmpty(col.Hint) ? "" : " - " + col.Hint)">@col.Key@(col.Required ? " *" : "")</span>
+                                }
+                            </div>
                         }
+                        <div class="small text-muted">@L["* required"]</div>
                     </div>
                 </details>
             }

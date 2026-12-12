@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using SMS.Entities.AdditionalModels.StudentImport;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -24,5 +24,6 @@ public class StudentBulkUploadVM
     /// <summary>Populated after a confirmed import.</summary>
     public StudentImportCommitResult CommitResult { get; set; }
 
-    public List<string> TemplateColumns { get; set; } = new();
+    /// <summary>Template columns in Student Information Form order, with the form box each comes from.</summary>
+    public List<StudentImportTemplateColumn> TemplateLayout { get; set; } = new();
 }

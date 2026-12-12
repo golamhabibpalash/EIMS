@@ -1,4 +1,4 @@
-using ClosedXML.Excel;
+﻿using ClosedXML.Excel;
 using SMS.BLL.Contracts;
 using SMS.Entities;
 using SMS.Entities.AdditionalModels.StudentImport;
@@ -64,40 +64,207 @@ namespace SMS.BLL.Managers
 
         #region Template
 
-        // Required columns come first so a hand-filled sheet reads naturally.
-        private static readonly string[] TemplateColumns =
+        private const string FormAcademic = "01. Academic & Enrollment Details";
+        private const string FormPersonal = "02. Student Personal Information";
+        private const string FormGuardian = "03. Parents & Guardian Information";
+        private const string FormAddress = "04. Address & Previous Academic Record";
+        private const string FormOffice = "Office use (not on the form)";
+
+        /// <summary>
+        /// Template columns in the order of the paper Student Information Form (sections 01-04), so a
+        /// clerk can copy a form into the sheet box by box. Columns are matched by header, never by
+        /// position, so files filled in an older column order still upload.
+        /// </summary>
+        private static readonly StudentImportTemplateColumn[] TemplateLayout =
         {
-            "Name", "NameBangla", "ClassRoll", "Class", "Section", "Session",
-            "FatherName", "MotherName", "AdmissionDate", "DOB",
-            "PhoneNo", "GuardianPhone", "Email",
-            "Religion", "Gender", "Nationality", "BloodGroup", "BirthCertificateNo",
-            "PresentDivision", "PresentDistrict", "PresentUpazila", "PresentArea", "PresentPO",
-            "PermanentDivision", "PermanentDistrict", "PermanentUpazila", "PermanentArea", "PermanentPO",
-            "PreviousSchool", "AddressInfo", "IsResidential", "SMSService"
+            Col("Session", FormAcademic, "Academic Session / Year", true, "2026", "As named in Academic Session setup.", text: true),
+            Col("AdmissionDate", FormAcademic, "Admission Date (DD-MM-YYYY)", true, "05-01-2026", "Day-month-year, as on the form.", text: true),
+            Col("Class", FormAcademic, "Class", true, "Six", "Class name, e.g. Six, Nine."),
+            Col("Section", FormAcademic, "Section", false, "A", "Leave empty if the class has no sections."),
+            Col("ClassRoll", FormAcademic, "Class Roll Number", true, "1", "Whole number, 1-999."),
+            Col("IsResidential", FormAcademic, "Student Type", false, "Residential", "Residential or Non-Residential (empty = Non-Residential)."),
+
+            Col("FirstName", FormPersonal, "First Name", true, "MD. RAHIM", "First name plus last name: at most 30 characters."),
+            Col("LastName", FormPersonal, "Last Name (Surname)", false, "UDDIN", ""),
+            Col("NameBangla", FormPersonal, "Student Full Name in Bangla", false, "মোঃ রহিম উদ্দিন", ""),
+            Col("DOB", FormPersonal, "Date of Birth (DD-MM-YYYY)", true, "14-03-2012", "Day-month-year, as on the form.", text: true),
+            Col("Gender", FormPersonal, "Gender", true, "Male", "Male, Female or Other."),
+            Col("BloodGroup", FormPersonal, "Blood Group", false, "B+", "e.g. A+, B+, O-."),
+            Col("Religion", FormPersonal, "Religion", true, "Islam", "e.g. Islam, Hindu."),
+            Col("Nationality", FormPersonal, "Nationality", true, "Bangladeshi", ""),
+            Col("PhoneNo", FormPersonal, "Student Mobile", true, "01712345678",
+                "11 digits (10 without the leading 0 is fine). Required: it is the student's login phone. If the student has no mobile, write the guardian's.", text: true),
+            Col("BirthCertificateNo", FormPersonal, "Birth Registration Number (17 digits)", false, "20121234567890123", "Exactly 17 digits.", text: true),
+            Col("Email", FormPersonal, "Student Email", false, "", "Optional."),
+
+            Col("FatherName", FormGuardian, "Father's Full Name", false, "ABDUL KARIM", ""),
+            Col("MotherName", FormGuardian, "Mother's Full Name", false, "AMENA BEGUM", ""),
+            Col("GuardianPhone", FormGuardian, "Guardian Primary Phone / SMS Number", false, "01812345678",
+                "11 digits (10 without the leading 0 is fine). Attendance and notice SMS go to this number.", text: true),
+
+            Col("PresentArea", FormAddress, "Present Address: Village / Road", false, "Borodorgahat", ""),
+            Col("PresentPO", FormAddress, "Present Address: Post Office", false, "Borodorgahat", ""),
+            Col("PresentUpazila", FormAddress, "Present Address: Upazila", true, "Pirgacha", ""),
+            Col("PresentDistrict", FormAddress, "Present Address: District", true, "Rangpur", ""),
+            Col("PresentDivision", FormAddress, "Present Address: Division", false, "Rangpur", "Optional; found from the district."),
+            Col("PermanentArea", FormAddress, "Permanent Address: Village / Road", false, "Same as Present",
+                "Write \"Same as Present\" (as on the form) to copy the whole present address."),
+            Col("PermanentPO", FormAddress, "Permanent Address: Post Office", false, "", ""),
+            Col("PermanentUpazila", FormAddress, "Permanent Address: Upazila", true, "", "Not needed when \"Same as Present\"."),
+            Col("PermanentDistrict", FormAddress, "Permanent Address: District", true, "", "Not needed when \"Same as Present\"."),
+            Col("PermanentDivision", FormAddress, "Permanent Address: Division", false, "", ""),
+            Col("PreviousSchool", FormAddress, "Previous School Name", false, "", "If transferred."),
+
+            Col("AddressInfo", FormOffice, "Address note", false, "", "Any extra address detail."),
+            Col("SMSService", FormOffice, "Send SMS", false, "Yes", "Yes or No (empty = Yes)."),
         };
 
-        private static readonly string[] TemplateSampleRow =
+        private static StudentImportTemplateColumn Col(string key, string section, string label, bool required,
+            string example, string hint, bool text = false) => new()
         {
-            "Md. Rahim Uddin", "মোঃ রহিম উদ্দিন", "1", "Six", "A", "2025-2026",
-            "Abdul Karim", "Amena Begum", "2026-01-05", "2012-03-14",
-            "01712345678", "01812345678", "rahim@example.com",
-            "Islam", "Male", "Bangladeshi", "B+", "19998812345678901",
-            "Dhaka", "Dhaka", "Savar", "Bank Colony", "Savar",
-            "Dhaka", "Dhaka", "Savar", "Bank Colony", "Savar",
-            "Green Model School", "", "No", "Yes"
+            Key = key, Section = section, FormLabel = label, Required = required, Example = example, Hint = hint, IsText = text
         };
 
-        // Required columns must carry a value on every row.
+        private static readonly string[] TemplateColumns = TemplateLayout.Select(c => c.Key).ToArray();
+
+        /// <summary>Older single-column name; still read so earlier templates keep working.</summary>
+        private const string LegacyNameColumn = "Name";
+
+        private static readonly string[] KnownColumns = TemplateColumns.Append(LegacyNameColumn).ToArray();
+
+        // The header must have these columns; the name needs FirstName or the older Name column.
         private static readonly string[] RequiredColumns =
         {
-            "Name", "ClassRoll", "Class", "Session", "AdmissionDate", "DOB",
+            "ClassRoll", "Class", "Session", "AdmissionDate", "DOB",
             "PhoneNo", "Religion", "Gender", "Nationality",
             "PresentDistrict", "PresentUpazila", "PermanentDistrict", "PermanentUpazila"
         };
 
+        private static readonly string[] TemplateSampleRow = TemplateLayout.Select(c => c.Example).ToArray();
+
+        public IReadOnlyList<StudentImportTemplateColumn> GetTemplateLayout() => TemplateLayout;
+
         public IReadOnlyList<string> GetTemplateColumns() => TemplateColumns;
 
         public IReadOnlyList<string> GetTemplateSampleRow() => TemplateSampleRow;
+
+        // Header colour per form section, so the sheet reads like the form's numbered blocks.
+        private static readonly Dictionary<string, XLColor> SectionColours = new()
+        {
+            [FormAcademic] = XLColor.FromHtml("#DCE6F1"),
+            [FormPersonal] = XLColor.FromHtml("#E2EFDA"),
+            [FormGuardian] = XLColor.FromHtml("#FFF2CC"),
+            [FormAddress] = XLColor.FromHtml("#FCE4D6"),
+            [FormOffice] = XLColor.FromHtml("#EDEDED"),
+        };
+
+        private const int TemplateDataRows = 500;
+
+        public async Task<byte[]> BuildTemplateWorkbookAsync()
+        {
+            var lookups = await LoadLookupsAsync();
+
+            using var workbook = new XLWorkbook();
+
+            // Sheet 1 (read by the importer): header only, so no sample student is imported by mistake.
+            var sheet = workbook.Worksheets.Add("Students");
+            var lists = workbook.Worksheets.Add("Lists");
+            var guide = workbook.Worksheets.Add("Guide");
+
+            // Drop-down lists, from this school's own setup where there is one.
+            var listColumns = new Dictionary<string, IEnumerable<string>>
+            {
+                ["Session"] = lookups.Sessions.Values.Where(x => x.Status).Select(x => x.Name),
+                ["Class"] = lookups.Classes.Values.Where(x => x.Status).Select(x => x.Name),
+                ["Section"] = lookups.Sections.Where(x => x.Status).Select(x => x.Name),
+                ["IsResidential"] = new[] { "Residential", "Non-Residential" },
+                ["Gender"] = lookups.Genders.Keys,
+                ["BloodGroup"] = lookups.BloodGroups.Keys,
+                ["Religion"] = lookups.Religions.Keys,
+                ["Nationality"] = lookups.Nationalities.Keys,
+                ["SMSService"] = new[] { "Yes", "No" },
+            };
+            var listRanges = new Dictionary<string, IXLRange>();
+            int listColumn = 1;
+            foreach (var (key, values) in listColumns)
+            {
+                var items = values.Where(v => !string.IsNullOrWhiteSpace(v))
+                    .Select(v => v.Trim()).Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(v => v, StringComparer.OrdinalIgnoreCase).ToList();
+                if (items.Count == 0) continue;
+                lists.Cell(1, listColumn).Value = key;
+                for (int i = 0; i < items.Count; i++)
+                    lists.Cell(i + 2, listColumn).Value = items[i];
+                listRanges[key] = lists.Range(2, listColumn, items.Count + 1, listColumn);
+                listColumn++;
+            }
+            lists.Visibility = XLWorksheetVisibility.Hidden;
+
+            for (int i = 0; i < TemplateLayout.Length; i++)
+            {
+                var column = TemplateLayout[i];
+                int col = i + 1;
+                var header = sheet.Cell(1, col);
+                header.Value = column.Key;
+                header.Style.Font.Bold = true;
+                header.Style.Font.FontColor = column.Required ? XLColor.FromHtml("#C00000") : XLColor.Black;
+                header.Style.Fill.BackgroundColor = SectionColours[column.Section];
+                header.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                header.GetComment().AddText(column.Section + "\n" + column.FormLabel
+                    + (column.Required ? " (required)" : "")
+                    + (string.IsNullOrEmpty(column.Hint) ? "" : "\n" + column.Hint));
+
+                var body = sheet.Range(2, col, TemplateDataRows + 1, col);
+                if (column.IsText)
+                    body.Style.NumberFormat.Format = "@";
+                if (listRanges.TryGetValue(column.Key, out var range))
+                {
+                    var validation = body.CreateDataValidation();
+                    validation.List(range, true);
+                    validation.IgnoreBlanks = true;
+                    validation.ErrorTitle = column.FormLabel;
+                    validation.ErrorMessage = "Choose a value from the list.";
+                }
+                sheet.Column(col).Width = Math.Max(14, Math.Min(32, column.FormLabel.Length + 2));
+            }
+            sheet.SheetView.FreezeRows(1);
+            sheet.Row(1).Height = 22;
+
+            // Guide: every column, where it is on the form, and what to write.
+            string[] guideHeader = { "Form section", "Box on the form", "Column", "Required", "Example", "How to fill" };
+            for (int c = 0; c < guideHeader.Length; c++)
+            {
+                var cell = guide.Cell(1, c + 1);
+                cell.Value = guideHeader[c];
+                cell.Style.Font.Bold = true;
+                cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#1F3864");
+                cell.Style.Font.FontColor = XLColor.White;
+            }
+            for (int i = 0; i < TemplateLayout.Length; i++)
+            {
+                var column = TemplateLayout[i];
+                int r = i + 2;
+                guide.Cell(r, 1).Value = column.Section;
+                guide.Cell(r, 2).Value = column.FormLabel;
+                guide.Cell(r, 3).Value = column.Key;
+                guide.Cell(r, 4).Value = column.Required ? "Yes" : "";
+                guide.Cell(r, 5).SetValue(column.Example ?? "");
+                guide.Cell(r, 6).Value = column.Hint ?? "";
+                guide.Range(r, 1, r, 6).Style.Fill.BackgroundColor = SectionColours[column.Section];
+            }
+            int note = TemplateLayout.Length + 3;
+            guide.Cell(note, 1).Value = "Fill the Students sheet, one row per form. Red headers are required. "
+                + "Hover a header to see its box on the form. Dates: DD-MM-YYYY. Nothing is saved until you confirm the preview after uploading.";
+            guide.Cell(note, 1).Style.Font.Italic = true;
+            guide.Columns(1, 6).AdjustToContents();
+            guide.Column(6).Width = 70;
+            guide.Column(6).Style.Alignment.WrapText = true;
+
+            sheet.SetTabActive();
+            using var output = new MemoryStream();
+            workbook.SaveAs(output);
+            return output.ToArray();
+        }
 
         #endregion Template
 
@@ -151,7 +318,7 @@ namespace SMS.BLL.Managers
                 string key = NormaliseHeader(header[i]);
                 if (string.IsNullOrEmpty(key)) continue;
 
-                var known = TemplateColumns.FirstOrDefault(c => NormaliseHeader(c) == key);
+                var known = KnownColumns.FirstOrDefault(c => NormaliseHeader(c) == key);
                 if (known != null)
                 {
                     if (!columnIndex.ContainsKey(known)) columnIndex[known] = i;
@@ -163,6 +330,8 @@ namespace SMS.BLL.Managers
             }
 
             var missingRequired = RequiredColumns.Where(c => !columnIndex.ContainsKey(c)).ToList();
+            if (!columnIndex.ContainsKey("FirstName") && !columnIndex.ContainsKey(LegacyNameColumn))
+                missingRequired.Insert(0, "FirstName");
             if (missingRequired.Count > 0)
             {
                 result.FileIssues.Add(new StudentImportIssue
@@ -245,11 +414,15 @@ namespace SMS.BLL.Managers
             }
 
             // ---- required text ----
-            row.Name = Get("Name");
+            // The form asks for first and last name separately; older files have one Name column.
+            string nameColumn = columnIndex.ContainsKey("FirstName") ? "FirstName" : LegacyNameColumn;
+            row.Name = nameColumn == "FirstName"
+                ? string.Join(" ", new[] { Get("FirstName"), Get("LastName") }.Where(p => !string.IsNullOrWhiteSpace(p)))
+                : Get(LegacyNameColumn);
             if (string.IsNullOrWhiteSpace(row.Name))
-                Error("Name", "", "Student name is required.");
+                Error(nameColumn, "", "Student name is required.");
             else if (row.Name.Length > 30)
-                Error("Name", row.Name, "Student name must be 30 characters or fewer.");
+                Error(nameColumn, row.Name, "First name and last name together must be 30 characters or fewer.");
 
             // ---- session, class, section ----
             string sessionName = Get("Session");
@@ -303,14 +476,17 @@ namespace SMS.BLL.Managers
                 Error("DOB", Get("DOB"), "Date of birth cannot be in the future.");
 
             // ---- phones ----
-            string phone = Get("PhoneNo");
+            // Excel drops a number's leading 0, so 1712345678 is accepted and stored as 01712345678.
+            string phoneText = Get("PhoneNo");
+            string phone = NormaliseBdMobile(phoneText);
             if (!IsValidBdMobile(phone))
-                Error("PhoneNo", phone, "Phone must be 11 digits starting 013-019 (e.g. 01712345678).");
+                Error("PhoneNo", phoneText, "Phone must be 11 digits starting 013-019 (e.g. 01712345678), or the same 10 digits without the leading 0.");
             row.PhoneNo = phone;
 
-            string guardianPhone = Get("GuardianPhone");
+            string guardianPhoneText = Get("GuardianPhone");
+            string guardianPhone = NormaliseBdMobile(guardianPhoneText);
             if (!string.IsNullOrWhiteSpace(guardianPhone) && !IsValidBdMobile(guardianPhone))
-                Error("GuardianPhone", guardianPhone, "Guardian phone must be 11 digits starting 013-019.");
+                Error("GuardianPhone", guardianPhoneText, "Guardian phone must be 11 digits starting 013-019, or the same 10 digits without the leading 0.");
 
             string email = Get("Email");
             if (!string.IsNullOrWhiteSpace(email) && !email.Contains('@'))
@@ -347,8 +523,19 @@ namespace SMS.BLL.Managers
             // ---- addresses ----
             var presentAddress = ResolveAddress("Present", Get("PresentDivision"), Get("PresentDistrict"), Get("PresentUpazila"),
                                                 lookups, Error);
-            var permanentAddress = ResolveAddress("Permanent", Get("PermanentDivision"), Get("PermanentDistrict"), Get("PermanentUpazila"),
-                                                  lookups, Error);
+            // The form lets the permanent address say "Same as Present": copy the present one.
+            bool sameAsPresent = new[] { "PermanentArea", "PermanentPO", "PermanentUpazila", "PermanentDistrict", "PermanentDivision" }
+                .Any(c => NormaliseHeader(Get(c)) == "sameaspresent");
+            string Permanent(string part) => sameAsPresent ? Get("Present" + part) : Get("Permanent" + part);
+            var permanentAddress = sameAsPresent
+                ? presentAddress
+                : ResolveAddress("Permanent", Get("PermanentDivision"), Get("PermanentDistrict"), Get("PermanentUpazila"),
+                                 lookups, Error);
+
+            string studentType = Get("IsResidential");
+            bool? isResidential = ParseStudentType(studentType);
+            if (isResidential == null)
+                Error("IsResidential", studentType, "Student type must be Residential or Non-Residential (or Yes / No).");
 
             // Everything below needs the roll/session/class to be sound.
             if (row.Issues.Any(i => i.Level == ImportIssueLevel.Error))
@@ -424,11 +611,11 @@ namespace SMS.BLL.Managers
                 PermanentDivisionId = permanentAddress.DivisionId,
                 PermanentDistrictId = permanentAddress.DistrictId ?? 0,
                 PermanentUpazilaId = permanentAddress.UpazilaId ?? 0,
-                PermanentAddressArea = Get("PermanentArea"),
-                PermanentAddressPO = Get("PermanentPO"),
+                PermanentAddressArea = Permanent("Area"),
+                PermanentAddressPO = Permanent("PO"),
                 PreviousSchool = Get("PreviousSchool"),
                 AddressInfo = Get("AddressInfo") ?? string.Empty,
-                IsResidential = ParseBool(Get("IsResidential"), false),
+                IsResidential = isResidential ?? false,
                 SMSService = ParseBool(Get("SMSService"), true),
                 Status = true
             };
@@ -740,6 +927,24 @@ namespace SMS.BLL.Managers
             return default;
         }
 
+        /// <summary>
+        /// Student Type as the form words it (Residential / Non-Residential), or Yes / No as older
+        /// templates did. Empty means non-residential; anything else is null (an error), never a
+        /// silent "no".
+        /// </summary>
+        private static bool? ParseStudentType(string value)
+        {
+            switch (NormaliseHeader(value))
+            {
+                case "": case "nonresidential": case "nonresident": case "no": case "n": case "false": case "0":
+                    return false;
+                case "residential": case "resident": case "yes": case "y": case "true": case "1":
+                    return true;
+                default:
+                    return null;
+            }
+        }
+
         private static bool ParseBool(string value, bool fallback)
         {
             if (string.IsNullOrWhiteSpace(value)) return fallback;
@@ -749,6 +954,24 @@ namespace SMS.BLL.Managers
                 case "no": case "n": case "false": case "0": return false;
                 default: return fallback;
             }
+        }
+
+        /// <summary>
+        /// Puts a Bangladeshi mobile number in the stored 11-digit form (01XXXXXXXXX): drops spaces,
+        /// dashes and dots, a +88 / 88 country code, and restores the leading 0 Excel removes from a
+        /// number (1712345678 -> 01712345678). Anything else is returned as typed, for validation.
+        /// </summary>
+        public static string NormaliseBdMobile(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+            string trimmed = value.Trim();
+            string digits = new string(trimmed.Where(char.IsDigit).ToArray());
+            bool onlySeparators = trimmed.All(c => char.IsDigit(c) || c is ' ' or '-' or '.' or '+' or '(' or ')');
+            if (!onlySeparators || digits.Length == 0) return trimmed;
+
+            if (digits.Length == 13 && digits.StartsWith("880")) digits = digits[2..];
+            if (digits.Length == 10 && digits[0] == '1') digits = "0" + digits;
+            return digits;
         }
 
         private static bool IsValidBdMobile(string phone)

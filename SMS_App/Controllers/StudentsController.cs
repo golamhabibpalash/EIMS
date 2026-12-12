@@ -736,7 +736,7 @@ public class StudentsController : Controller
         PurgeStaleUploads();
         return View(new StudentBulkUploadVM
         {
-            TemplateColumns = _studentBulkImportManager.GetTemplateColumns().ToList()
+            TemplateLayout = _studentBulkImportManager.GetTemplateLayout().ToList()
         });
     }
 
@@ -776,7 +776,7 @@ public class StudentsController : Controller
 
         var model = new StudentBulkUploadVM
         {
-            TemplateColumns = _studentBulkImportManager.GetTemplateColumns().ToList()
+            TemplateLayout = _studentBulkImportManager.GetTemplateLayout().ToList()
         };
 
         if (uploadFile == null || uploadFile.Length == 0)
@@ -838,7 +838,7 @@ public class StudentsController : Controller
 
         var model = new StudentBulkUploadVM
         {
-            TemplateColumns = _studentBulkImportManager.GetTemplateColumns().ToList()
+            TemplateLayout = _studentBulkImportManager.GetTemplateLayout().ToList()
         };
 
         if (HttpContext.Session.GetString("UserId") == null)
@@ -1006,25 +1006,17 @@ public class StudentsController : Controller
         return File(bytes, "text/csv", $"student-logins-{DateTime.Now:yyyyMMdd-HHmm}.csv");
     }
 
-    /// <summary>Downloads an empty roster template with the expected header and one sample row.</summary>
+    /// <summary>
+    /// Downloads the roster template as .xlsx: columns in the order of the Student Information
+    /// Form, with this school's classes, sections and sessions as drop-downs.
+    /// </summary>
     [HttpGet]
     [Authorize(Roles = "SuperAdmin, Admin")]
     [Authorize(Policy = "BulkUploadStudentsPolicy")]
-    public IActionResult DownloadTemplate()
+    public async Task<IActionResult> DownloadTemplate()
     {
-        var columns = _studentBulkImportManager.GetTemplateColumns();
-        var sample = _studentBulkImportManager.GetTemplateSampleRow();
-
-        var builder = new StringBuilder();
-        builder.AppendLine(string.Join(",", columns.Select(CsvEscape)));
-        builder.AppendLine(string.Join(",", sample.Select(CsvEscape)));
-
-        // The BOM makes Excel open the Bangla sample text correctly.
-        var bytes = Encoding.UTF8.GetPreamble()
-            .Concat(Encoding.UTF8.GetBytes(builder.ToString()))
-            .ToArray();
-
-        return File(bytes, "text/csv", "student-import-template.csv");
+        var bytes = await _studentBulkImportManager.BuildTemplateWorkbookAsync();
+        return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "student-import-template.xlsx");
     }
 
     private static string BuildCredentialsCsv(List<StudentImportCredential> credentials)

@@ -2327,4 +2327,9 @@
   <data name="granted through a role" xml:space="preserve"><value>রোলের মাধ্যমে প্রাপ্ত</value></data>
   <data name="granted to this user" xml:space="preserve"><value>এই ব্যবহারকারীকে দেওয়া</value></data>
   <data name="since the last successful sign-in" xml:space="preserve"><value>শেষ সফল সাইন-ইনের পর থেকে</value></data>
+  <data name="The template's columns follow the Student Information Form, section by section (01 to 04), so each form can be typed in from top to bottom. Hover a column header in Excel to see its box on the form." xml:space="preserve"><value>টেমপ্লেটের কলামগুলো শিক্ষার্থী তথ্য ফর্মের ক্রম অনুযায়ী সাজানো (সেকশন ০১ থেকে ০৪), তাই প্রতিটি ফর্ম উপর থেকে নিচে টাইপ করা যায়। ফর্মের কোন ঘর, তা দেখতে Excel-এ কলামের শিরোনামের উপর মাউস রাখুন।</value></data>
+  <data name="Dates are written as on the form," xml:space="preserve"><value>তারিখ ফর্মের মতো করে লিখুন,</value></data>
+  <data name="Write &quot;Same as Present&quot; in the permanent address to copy the present address." xml:space="preserve"><value>বর্তমান ঠিকানা স্থায়ী ঠিকানায় নিতে স্থায়ী ঠিকানায় "Same as Present" লিখুন।</value></data>
+  <data name="Expected columns" xml:space="preserve"><value>প্রয়োজনীয় কলাম</value></data>
+  <data name="* required" xml:space="preserve"><value>* আবশ্যক</value></data>
 </root>

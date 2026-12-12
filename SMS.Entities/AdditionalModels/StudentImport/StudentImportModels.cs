@@ -103,3 +103,29 @@ namespace SMS.Entities.AdditionalModels.StudentImport
         public List<StudentImportIssue> Failures { get; set; } = new();
     }
 }
+
+namespace SMS.Entities.AdditionalModels.StudentImport
+{
+    /// <summary>
+    /// One column of the bulk-upload template, described the way the paper Student Information
+    /// Form shows it, so the sheet can be filled straight from the form, box by box.
+    /// </summary>
+    public class StudentImportTemplateColumn
+    {
+        /// <summary>Header the importer matches (spaces, case and punctuation are ignored).</summary>
+        public string Key { get; init; }
+
+        /// <summary>Form section, e.g. "01. Academic &amp; Enrollment Details".</summary>
+        public string Section { get; init; }
+
+        /// <summary>The box's caption on the form.</summary>
+        public string FormLabel { get; init; }
+
+        public bool Required { get; init; }
+        public string Example { get; init; }
+        public string Hint { get; init; }
+
+        /// <summary>Kept as text in Excel so leading zeros, long numbers and DD-MM-YYYY survive.</summary>
+        public bool IsText { get; init; }
+    }
+}
