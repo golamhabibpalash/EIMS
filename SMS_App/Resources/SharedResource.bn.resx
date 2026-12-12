@@ -2301,4 +2301,30 @@
   <data name="My History" xml:space="preserve"><value>আমার ইতিহাস</value></data>
   <data name="My score history" xml:space="preserve"><value>আমার স্কোরের ইতিহাস</value></data>
   <data name="No evaluation history yet." xml:space="preserve"><value>এখনো কোনো মূল্যায়ন ইতিহাস নেই।</value></data>
+  <data name="Account status" xml:space="preserve"><value>অ্যাকাউন্টের অবস্থা</value></data>
+  <data name="Account type" xml:space="preserve"><value>অ্যাকাউন্টের ধরন</value></data>
+  <data name="Changes on the Page Permission tab apply on the user's next click; no sign-out is needed." xml:space="preserve"><value>পেজ পারমিশন ট্যাবে করা পরিবর্তন ব্যবহারকারীর পরের ক্লিকেই কার্যকর হয়; সাইন আউট করতে হয় না।</value></data>
+  <data name="Direct" xml:space="preserve"><value>সরাসরি</value></data>
+  <data name="Failed sign-in attempts" xml:space="preserve"><value>ব্যর্থ সাইন-ইন চেষ্টা</value></data>
+  <data name="Granted through roles" xml:space="preserve"><value>রোলের মাধ্যমে প্রাপ্ত</value></data>
+  <data name="Granted to this user" xml:space="preserve"><value>এই ব্যবহারকারীকে দেওয়া</value></data>
+  <data name="Lock after failed attempts" xml:space="preserve"><value>ব্যর্থ চেষ্টার পর লক</value></data>
+  <data name="No permission matches your search." xml:space="preserve"><value>আপনার খোঁজার সাথে কোনো পারমিশন মেলেনি।</value></data>
+  <data name="No role assigned" xml:space="preserve"><value>কোনো রোল দেওয়া হয়নি</value></data>
+  <data name="Not verified" xml:space="preserve"><value>যাচাই করা হয়নি</value></data>
+  <data name="Off" xml:space="preserve"><value>বন্ধ</value></data>
+  <data name="On" xml:space="preserve"><value>চালু</value></data>
+  <data name="Permissions in effect" xml:space="preserve"><value>কার্যকর পারমিশন</value></data>
+  <data name="Role" xml:space="preserve"><value>রোল</value></data>
+  <data name="Search permissions..." xml:space="preserve"><value>পারমিশন খুঁজুন...</value></data>
+  <data name="Select a user to see the account details." xml:space="preserve"><value>অ্যাকাউন্টের বিবরণ দেখতে একজন ব্যবহারকারী নির্বাচন করুন।</value></data>
+  <data name="Sign-in &amp; contact" xml:space="preserve"><value>সাইন-ইন ও যোগাযোগ</value></data>
+  <data name="This user has no permissions yet. Grant them on the Page Permission tab or through a role." xml:space="preserve"><value>এই ব্যবহারকারীর এখনো কোনো পারমিশন নেই। পেজ পারমিশন ট্যাবে বা রোলের মাধ্যমে দিন।</value></data>
+  <data name="Two-factor sign-in" xml:space="preserve"><value>টু-ফ্যাক্টর সাইন-ইন</value></data>
+  <data name="Locked until {0}" xml:space="preserve"><value>{0} পর্যন্ত লক করা</value></data>
+  <data name="User name" xml:space="preserve"><value>ইউজার নাম</value></data>
+  <data name="Verified" xml:space="preserve"><value>যাচাইকৃত</value></data>
+  <data name="granted through a role" xml:space="preserve"><value>রোলের মাধ্যমে প্রাপ্ত</value></data>
+  <data name="granted to this user" xml:space="preserve"><value>এই ব্যবহারকারীকে দেওয়া</value></data>
+  <data name="since the last successful sign-in" xml:space="preserve"><value>শেষ সফল সাইন-ইনের পর থেকে</value></data>
 </root>

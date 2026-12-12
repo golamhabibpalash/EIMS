@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using SchoolManagementSystem;
 using SMS_App.Configurations;
+using SMS_App.Utilities.Administration;
 using SMS_App.ViewModels.AdministrationVM;
 using SMS_App.ViewModels.ClaimContext;
 using SMS.BLL.Contracts;
@@ -86,6 +87,7 @@ namespace SMS_App.Controllers
 
                     userProfileVM.UserRoleClaimsVM = userRoleClaimsVM;
                     userProfileVM.ClaimStore = (List<ClaimStores>)claimStore;
+                    userProfileVM.Account = await BuildAccountSummaryAsync(aUser, userInClaims, userIsInRole, modules, claimStore);
                 }
             }
             userProfileVM.Modules = modules;
@@ -109,7 +111,7 @@ namespace SMS_App.Controllers
             if (aUser == null)
             {
                 TempData["failed"] = "User not found.";
-                return View(model);
+                return RedirectToAction(nameof(UserProfile));
             }
 
             ViewBag.UserList = model.UserList = new SelectList(allUsers, "Id", "UserName", aUser.Id);
@@ -163,7 +165,7 @@ namespace SMS_App.Controllers
                     {
                         Text = role.Name,
                         Value = role.Id,
-                        Selected = userRoles.Contains(role.Id)
+                        Selected = userRoles.Contains(role.Name)
                     }).ToListAsync();
 
                 var userClaims = await _userManager.GetClaimsAsync(aUser);
@@ -182,6 +184,7 @@ namespace SMS_App.Controllers
 
                 // Modules
                 model.Modules = (List<ProjectModule>)await _projectModuleManager.GetAllAsync();
+                model.Account = await BuildAccountSummaryAsync(aUser, userClaims, userRoles, model.Modules, claimStore);
 
                 model.UserRoleClaimsVM.ApplicationUser = aUser;
                 TempData["created"] = "User Profile updated";
@@ -194,5 +197,25 @@ namespace SMS_App.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// Loads what the Profile tab needs (the claims of every role the user is in) and hands it to
+        /// <see cref="UserAccountSummaryBuilder"/>.
+        /// </summary>
+        private async Task<UserAccountSummaryVM> BuildAccountSummaryAsync(
+            ApplicationUser user,
+            IEnumerable<Claim> userClaims,
+            IEnumerable<string> roleNames,
+            IEnumerable<ProjectModule> modules,
+            IEnumerable<ClaimStores> claimStore)
+        {
+            var roleClaims = new Dictionary<string, IList<Claim>>();
+            foreach (var roleName in roleNames)
+            {
+                var role = await _roleManager.FindByNameAsync(roleName);
+                roleClaims[roleName] = role == null ? new List<Claim>() : await _roleManager.GetClaimsAsync(role);
+            }
+
+            return UserAccountSummaryBuilder.Build(user, userClaims, roleClaims, modules, claimStore);
+        }
     }
 }

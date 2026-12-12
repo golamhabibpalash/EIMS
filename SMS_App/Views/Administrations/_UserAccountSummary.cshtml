@@ -1,0 +1,214 @@
+@model SMS_App.ViewModels.AdministrationVM.UserAccountSummaryVM
+@*
+    Profile tab of Administrations/UserProfile: read-only account overview.
+    Permissions listed here are the user's effective ones (own + every role's), named by the
+    permission (claim type) the pages check, so it answers "why can / can't this user see X".
+*@
+@if (Model == null)
+{
+    <div class="p-4 text-center text-muted">@L["Select a user to see the account details."]</div>
+    return;
+}
+@{
+    string lockoutUntil = Model.IsLockedOut
+        ? TimeZoneInfo.ConvertTime(Model.LockoutEnd.Value, SMS_App.Utilities.Institutes.InstituteClock.Zone).ToString("dd MMM yyyy, hh:mm tt")
+        : null;
+}
+
+<div class="p-3">
+    @* Summary tiles *@
+    <div class="row g-3 mb-3">
+        <div class="col-sm-6 col-xl-3">
+            <div class="border rounded p-3 h-100 d-flex align-items-center">
+                <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center me-3" style="width:42px;height:42px"><i class="fas fa-user-tag"></i></span>
+                <div>
+                    <div class="h4 mb-0">@Model.Roles.Count</div>
+                    <div class="text-muted small">@L["Roles"]</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="border rounded p-3 h-100 d-flex align-items-center">
+                <span class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center me-3" style="width:42px;height:42px"><i class="fas fa-key"></i></span>
+                <div>
+                    <div class="h4 mb-0">@Model.PermissionCount</div>
+                    <div class="text-muted small">@L["Permissions in effect"]</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="border rounded p-3 h-100 d-flex align-items-center">
+                <span class="rounded-circle bg-info text-white d-inline-flex align-items-center justify-content-center me-3" style="width:42px;height:42px"><i class="fas fa-user-check"></i></span>
+                <div>
+                    <div class="h4 mb-0">@Model.DirectPermissionCount</div>
+                    <div class="text-muted small">@L["Granted to this user"]</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="border rounded p-3 h-100 d-flex align-items-center">
+                <span class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center me-3" style="width:42px;height:42px"><i class="fas fa-users"></i></span>
+                <div>
+                    <div class="h4 mb-0">@Model.RolePermissionCount</div>
+                    <div class="text-muted small">@L["Granted through roles"]</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        @* Sign-in & contact *@
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-light fw-semibold"><i class="fas fa-id-card me-2 text-primary"></i>@L["Sign-in & contact"]</div>
+                <div class="card-body p-0">
+                    <table class="table table-sm mb-0 align-middle">
+                        <tbody>
+                            <tr>
+                                <th class="ps-3 text-muted fw-normal" style="width:40%">@L["User name"]</th>
+                                <td class="fw-semibold">@Model.UserName</td>
+                            </tr>
+                            <tr>
+                                <th class="ps-3 text-muted fw-normal">@L["Account type"]</th>
+                                <td>@L[Model.AccountType]</td>
+                            </tr>
+                            <tr>
+                                <th class="ps-3 text-muted fw-normal">@L["Email"]</th>
+                                <td>
+                                    @if (string.IsNullOrEmpty(Model.Email))
+                                    {
+                                        <span class="text-muted">@L["N/A"]</span>
+                                    }
+                                    else
+                                    {
+                                        @Model.Email
+                                        <span class="badge @(Model.EmailConfirmed ? "bg-success" : "bg-warning text-dark") ms-1">@(Model.EmailConfirmed ? L["Verified"] : L["Not verified"])</span>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="ps-3 text-muted fw-normal">@L["Phone"]</th>
+                                <td>
+                                    @if (string.IsNullOrEmpty(Model.PhoneNumber))
+                                    {
+                                        <span class="text-muted">@L["N/A"]</span>
+                                    }
+                                    else
+                                    {
+                                        @Model.PhoneNumber
+                                        <span class="badge @(Model.PhoneNumberConfirmed ? "bg-success" : "bg-warning text-dark") ms-1">@(Model.PhoneNumberConfirmed ? L["Verified"] : L["Not verified"])</span>
+                                    }
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        @* Security *@
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-light fw-semibold"><i class="fas fa-shield-alt me-2 text-primary"></i>@L["Security"]</div>
+                <div class="card-body p-0">
+                    <table class="table table-sm mb-0 align-middle">
+                        <tbody>
+                            <tr>
+                                <th class="ps-3 text-muted fw-normal" style="width:40%">@L["Account status"]</th>
+                                <td>
+                                    @if (Model.IsLockedOut)
+                                    {
+                                        <span class="badge bg-danger">@L["Locked"]</span>
+                                        <div class="small text-muted">@L["Locked until {0}", lockoutUntil]</div>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">@L["Active"]</span>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="ps-3 text-muted fw-normal">@L["Failed sign-in attempts"]</th>
+                                <td>
+                                    <span class="@(Model.AccessFailedCount > 0 ? "text-danger fw-semibold" : "")">@Model.AccessFailedCount</span>
+                                    <span class="text-muted small">@L["since the last successful sign-in"]</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="ps-3 text-muted fw-normal">@L["Lock after failed attempts"]</th>
+                                <td>@(Model.LockoutEnabled ? L["On"] : L["Off"])</td>
+                            </tr>
+                            <tr>
+                                <th class="ps-3 text-muted fw-normal">@L["Two-factor sign-in"]</th>
+                                <td>
+                                    <span class="badge @(Model.TwoFactorEnabled ? "bg-success" : "bg-secondary")">@(Model.TwoFactorEnabled ? L["On"] : L["Off"])</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Effective permissions *@
+    <div class="card shadow-sm">
+        <div class="card-header bg-light d-flex flex-wrap align-items-center gap-2">
+            <span class="fw-semibold me-auto"><i class="fas fa-key me-2 text-primary"></i>@L["Permissions in effect"]</span>
+            <span class="small text-muted">
+                <span class="badge bg-info me-1">@L["Direct"]</span>@L["granted to this user"]
+                <span class="badge bg-secondary ms-2 me-1">@L["Role"]</span>@L["granted through a role"]
+            </span>
+            <input type="search" id="permissionFilter" class="form-control form-control-sm" style="max-width:240px" placeholder="@L["Search permissions..."]" aria-label="@L["Search permissions..."]" />
+        </div>
+        <div class="card-body">
+            @if (Model.PermissionGroups.Count == 0)
+            {
+                <div class="text-center text-muted py-4">
+                    <i class="fas fa-lock fa-2x mb-2 d-block"></i>
+                    @L["This user has no permissions yet. Grant them on the Page Permission tab or through a role."]
+                </div>
+            }
+            else
+            {
+                <p class="small text-muted">@L["Changes on the Page Permission tab apply on the user's next click; no sign-out is needed."]</p>
+                @foreach (var module in Model.PermissionGroups.GroupBy(g => g.ModuleName))
+                {
+                    <div class="perm-module mb-3">
+                        <h6 class="text-primary border-bottom pb-1 mb-2">@L.T(module.Key)</h6>
+                        <div class="row g-2">
+                            @foreach (var sub in module)
+                            {
+                                <div class="col-md-6 col-xl-4 perm-group">
+                                    <div class="border rounded h-100">
+                                        <div class="px-2 py-1 bg-light border-bottom small fw-semibold">@L.T(sub.SubModuleName)</div>
+                                        <ul class="list-unstyled mb-0 px-2 py-1 small">
+                                            @foreach (var permission in sub.Permissions)
+                                            {
+                                                <li class="perm-item d-flex justify-content-between align-items-start py-1 border-bottom border-light"
+                                                    data-search="@($"{module.Key} {sub.SubModuleName} {permission.Name} {string.Join(" ", permission.Roles)}".ToLowerInvariant())">
+                                                    <span><i class="fas fa-check text-success me-1"></i>@permission.Name</span>
+                                                    <span class="text-nowrap ms-2">
+                                                        @if (permission.IsDirect)
+                                                        {
+                                                            <span class="badge bg-info">@L["Direct"]</span>
+                                                        }
+                                                        @foreach (var role in permission.Roles)
+                                                        {
+                                                            <span class="badge bg-secondary" title="@L["Role"]">@role</span>
+                                                        }
+                                                    </span>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+                <div id="permissionFilterEmpty" class="text-center text-muted py-3 d-none">@L["No permission matches your search."]</div>
+            }
+        </div>
+    </div>
+</div>

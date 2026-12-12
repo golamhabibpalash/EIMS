@@ -156,13 +156,17 @@
                 </div>
                 <div class="card-footer">
                     <div class="card-title text-center">@L["Roles"]</div>
-                    <div class="card-body">
-                        @for (int j = 0; j < Model.UserRoleClaimsVM.ApplicationRoles.Count; j++)
+                    <div class="card-body text-center">
+                        @if (Model.Account?.Roles.Count > 0)
                         {
-                            <div>
-                                <input type="hidden" asp-for="@Model.UserRoleClaimsVM.ApplicationRoles[j].Value" />
-                                <input asp-for="@Model.UserRoleClaimsVM.ApplicationRoles[j].Selected" /> <label asp-for="@Model.UserRoleClaimsVM.ApplicationRoles[j].Selected"> @Model.UserRoleClaimsVM.ApplicationRoles[j].Text</label>
-                            </div>
+                            @foreach (var role in Model.Account.Roles)
+                            {
+                                <span class="badge bg-primary me-1 mb-1">@role</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted small">@L["No role assigned"]</span>
                         }
                     </div>
                     <div class="card-footer">@L["To update user role go to"] <a class="btn-sm" asp-action="Rolelist" asp-controller="Accounts">@L["here"]</a></div>
@@ -172,19 +176,23 @@
         <div class="col-md-9">
             <div class="">
                 <div class="card">
-                    <ul class="nav nav-tabs">
-                        <li class="nav-item active">
-                            <a class="nav-link active" data-toggle="tab" href="#claimPermission">@L["Page Permission"]</a>
+                    <ul class="nav nav-tabs" id="userProfileTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="claimPermission-tab" data-bs-toggle="tab" data-bs-target="#claimPermission" type="button" role="tab" aria-controls="claimPermission" aria-selected="true">
+                                <i class="fas fa-key me-1"></i>@L["Page Permission"]
+                            </button>
                         </li>
-                        <li class="nav-item ">
-                            <a class="nav-link" data-toggle="tab" href="#profile">@L["Profile"]</a>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false">
+                                <i class="fas fa-user-shield me-1"></i>@L["Profile"]
+                            </button>
                         </li>
                     </ul>
 
 
                     <div class="overflow-scroll" style="max-height:750px">
                         <div class="tab-content">
-                            <div class="tab-pane fade in active show" id="claimPermission">
+                            <div class="tab-pane fade show active" id="claimPermission" role="tabpanel" aria-labelledby="claimPermission-tab">
                                 <div class="row">
                                     @if (groupedData != null)
                                     {
@@ -240,11 +248,7 @@
 
                             </div>
                             <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
-                                <div class="">
-                                    <div class="jumbotron text-center">
-                                        <h2>@L["This portion is under construction"]</h2>
-                                    </div>
-                                </div>
+                                <partial name="_UserAccountSummary" model="Model.Account" />
                             </div>
                         </div>
                     </div>
@@ -259,7 +263,40 @@
         $(document).on('select2:select', '#ddUserId', function (e) {
             var userId = e.params.data.id;
             $('#UserIdInput').val(userId);
-            $('#frmSearchByUserId').submit();
+            // Stay on the open tab (e.g. #profile) when switching to another user.
+            var form = $('#frmSearchByUserId');
+            form.attr('action', form.attr('action').split('#')[0] + window.location.hash);
+            form.submit();
+        });
+
+        // Open the tab named in the URL (e.g. /Administrations/UserProfile?userId=...#profile)
+        // and keep the URL in step, so a reload or a shared link lands on the same tab.
+        (function () {
+            var hash = window.location.hash;
+            if (hash) {
+                var trigger = document.querySelector('#userProfileTabs [data-bs-target="' + hash + '"]');
+                if (trigger) bootstrap.Tab.getOrCreateInstance(trigger).show();
+            }
+            document.querySelectorAll('#userProfileTabs [data-bs-toggle="tab"]').forEach(function (btn) {
+                btn.addEventListener('shown.bs.tab', function (e) {
+                    history.replaceState(null, '', e.target.getAttribute('data-bs-target'));
+                });
+            });
+        })();
+
+        // Filter the effective-permission list on the Profile tab.
+        $('#permissionFilter').on('input', function () {
+            var term = $(this).val().toLowerCase().trim();
+            $('.perm-group, .perm-module').each(function () {
+                var anyVisible = false;
+                $(this).find('.perm-item').each(function () {
+                    var match = !term || $(this).data('search').indexOf(term) !== -1;
+                    $(this).toggleClass('d-none', !match);
+                    anyVisible = anyVisible || match;
+                });
+                $(this).toggleClass('d-none', !anyVisible);
+            });
+            $('#permissionFilterEmpty').toggleClass('d-none', $('.perm-module:not(.d-none)').length > 0);
         });
 
         $('.checkAll').change(function () {

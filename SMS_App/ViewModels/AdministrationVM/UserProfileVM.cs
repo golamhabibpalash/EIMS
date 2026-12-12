@@ -11,5 +11,6 @@ namespace SMS_App.ViewModels.AdministrationVM
         public SelectList UserList { get; set; }
         public List<ClaimStores> ClaimStore { get; set; }
         public List<ProjectModule> Modules { get; set; }
+        public UserAccountSummaryVM Account { get; set; }
     }
 }

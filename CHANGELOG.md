@@ -23,6 +23,21 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.1.0] - 2026-12-12
+
+### Added
+
+- Administration > User Profile: the Profile tab now shows the selected user's account at a
+  glance: sign-in name, email and phone (with verified status), whether the account is locked,
+  failed sign-in attempts, two-factor sign-in and roles. It also lists every permission the
+  user has, grouped by module, marked "Direct" or with the role it comes from, with a search box.
+
+### Fixed
+
+- Administration > User Profile: the Profile tab can be opened again, and a link ending in
+  #profile opens it directly. The Roles box shows the user's roles as labels instead of tick
+  boxes that were never saved.
+
 ## [4.0.7] - 2026-12-12
 
 ### Fixed
