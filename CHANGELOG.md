@@ -31,6 +31,8 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
   in the mobile app, and is shown "Your account is inactive. Please contact the school office."
   Anyone already signed in is signed out on their next click, and the app stops working for
   them. Activating the student or employee again lets them sign in with the same password.
+- Exams: changing an exam's subject no longer adds inactive students to its mark entry list;
+  only active students are listed, as when the exam is first created.
 
 ## [4.2.0] - 2026-12-12
 

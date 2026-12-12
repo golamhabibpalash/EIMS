@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -657,7 +657,9 @@ public class AcademicExamsController : Controller
                     }
                     AcademicExamGroup academicExamGroup = await _examGroupManager.GetByIdAsync(academicExam.AcademicExamGroupId);
                     var students = await _studentManager.GetStudentsByClassIdAndSessionIdAsync(academicExamGroup.AcademicSessionId, academicExam.AcademicClassId);
-                    foreach (Student student in students.Where(s => s.Status = true))
+                    // Only active students get a mark row, as when the exam is created. (This read
+                    // "s.Status = true", an assignment, which let inactive students through.)
+                    foreach (Student student in students.Where(s => s.Status))
                     {
                         if (academicExam.AcademicSectionId != null || academicExam.AcademicSectionId > 0)
                         {
