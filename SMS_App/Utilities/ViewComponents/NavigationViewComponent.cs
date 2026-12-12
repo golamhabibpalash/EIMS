@@ -39,6 +39,16 @@ public class NavigationViewComponent : ViewComponent
     /// </summary>
     public const string EvaluationVoterMenuClaim = "EvaluationVoterAccess";
 
+    /// <summary>
+    /// The "Fee Allocations" menu item asks for ViewStudentFeeAllocationsPolicy, but the page itself
+    /// is guarded by IndexStudentFeeAllocationsPolicy, and newer schools (the PostgreSQL seed) grant
+    /// only that value. Either value shows the item, so older schools keep it and newer ones get it.
+    /// </summary>
+    private static readonly (string Held, string MenuClaim)[] MenuClaimAliases =
+    {
+        ("IndexStudentFeeAllocationsPolicy", "ViewStudentFeeAllocationsPolicy"),
+    };
+
     public NavigationViewComponent(
         SiteMap siteMap,
         IHttpContextAccessor httpContextAccessor,
@@ -82,6 +92,9 @@ public class NavigationViewComponent : ViewComponent
             userClaims.Add(ClassTeacherMenuClaim);
         if (user.IsInRole("SuperAdmin"))
             userClaims.Add(AttendanceSettingsMenuClaim);
+        foreach (var (held, menuClaim) in MenuClaimAliases)
+            if (userClaims.Contains(held))
+                userClaims.Add(menuClaim);
         // Voter screen: visible to any authenticated user; the page handles the not-a-voter case.
         userClaims.Add(EvaluationVoterMenuClaim);
 
