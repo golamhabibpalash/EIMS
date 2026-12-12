@@ -23,6 +23,15 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.1.1] - 2026-12-12
+
+### Fixed
+
+- Administration > User Profile > Page Permission: on SchoolBD schools, every permission can now
+  be ticked for any user. 93 were missing from the list (for example "View Payment Receipt
+  Report", needed to print a money receipt), so only the school's first admin had them. New
+  schools get the full list from the start.
+
 ## [4.1.0] - 2026-12-12
 
 ### Added

@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SMS.DB;
 using SMS.Entities;
@@ -24,6 +24,45 @@ namespace SMS_App.Configurations;
 public static class PermissionSeeder
 {
     private const string SeedUser = "SiteMapSeed";
+
+    /// <summary>
+    /// Where the permissions of pages with no menu item of their own are listed (matched by the end
+    /// of the policy name, longest first). Without a ClaimStores row a permission cannot be ticked on
+    /// User Profile > Page Permission, so only the first admin would ever hold it.
+    /// </summary>
+    private static readonly (string Suffix, string Module, string SubModule)[] NoMenuPagePlacement =
+    {
+        ("QuestionBanksPolicy", "Academics", "Classroom"),
+        ("QuestionFormationPolicy", "Academics", "Classroom"),
+        ("ChaptersPolicy", "Administration", "AcademicSetup"),
+        ("SubjectEnrollmentPolicy", "Administration", "AcademicSetup"),
+        ("EvaluationResultsPolicy", "Administration", "Evaluation"),
+        ("EvaluationPeriodsPolicy", "Administration", "Evaluation"),
+        ("BloodGroupsPolicy", "Administration", "InstituteSetup"),
+        ("DistrictsPolicy", "Administration", "InstituteSetup"),
+        ("DivisionsPolicy", "Administration", "InstituteSetup"),
+        ("GendersPolicy", "Administration", "InstituteSetup"),
+        ("NationalitiesPolicy", "Administration", "InstituteSetup"),
+        ("ReligionsPolicy", "Administration", "InstituteSetup"),
+        ("UpazilasPolicy", "Administration", "InstituteSetup"),
+        ("AccountsPolicy", "Administration", "SecuritySetup"),
+        ("RolesPolicy", "Administration", "SecuritySetup"),
+        ("ProjectSubModulesPolicy", "ApplicationSetup", "ModuleHierarchy"),
+        ("StudentWiseSMSServiceSetupPolicy", "Communication", "Setup"),
+        ("AdmitCardReportsPolicy", "Exam_Result", "ExamReports"),
+        ("SubjectWiseMarkSheetReportsPolicy", "Exam_Result", "ExamReports"),
+        ("ExpensTypesPolicy", "Finance", "Accounts"),
+        ("ReceiptPaymentReportsPolicy", "Finance", "FinanceReports"),
+        ("StudentPaymentDetailsPolicy", "Finance", "StudentFinance"),
+        ("StudentPaymentsPolicy", "Finance", "StudentFinance"),
+        ("DesignationTypesPolicy", "HR", "Setup"),
+        ("EmpTypesPolicy", "HR", "Setup"),
+        ("StudentsReportsPolicy", "StudentManagement", "StudentReports"),
+    };
+
+    /// <summary>Catch-all for a new policy nobody has placed yet, so it is still grantable.</summary>
+    public const string OtherPermissionsModule = "Administration";
+    public const string OtherPermissionsSubModule = "OtherPermissions";
 
     public sealed record Result(int Modules, int SubModules, int ClaimStores, int AdminClaims)
     {
@@ -102,8 +141,46 @@ public static class PermissionSeeder
             }
         }
 
-        // Page-action policies (Create/Edit/Delete/Details...): file each under the sub-module of the
-        // longest matching Index page. Ones with no menu page are still granted to the admin below.
+        ProjectSubModule SubModule(string moduleName, string subName)
+        {
+            var dbModule = modules.FirstOrDefault(m => m.ModuleName == moduleName);
+            if (dbModule == null)
+            {
+                dbModule = new ProjectModule
+                {
+                    ModuleName = moduleName,
+                    Status = true,
+                    Remarks = moduleName,
+                    SubModuleList = new List<ProjectSubModule>(),
+                    CreatedBy = SeedUser, CreatedAt = now, EditedBy = SeedUser, EditedAt = now
+                };
+                db.ProjectModules.Add(dbModule);
+                modules.Add(dbModule);
+                addedModules++;
+            }
+            dbModule.SubModuleList ??= new List<ProjectSubModule>();
+            var dbSub = dbModule.SubModuleList.FirstOrDefault(s => s.SubModuleName == subName);
+            if (dbSub == null)
+            {
+                dbSub = new ProjectSubModule
+                {
+                    SubModuleName = subName,
+                    ProjectModule = dbModule,
+                    Status = true,
+                    Remarks = subName,
+                    ClaimStoresList = new List<ClaimStores>(),
+                    CreatedBy = SeedUser, CreatedAt = now, EditedBy = SeedUser, EditedAt = now
+                };
+                dbModule.SubModuleList.Add(dbSub);
+                addedSubs++;
+            }
+            return dbSub;
+        }
+
+        // Every other policy gets a ClaimStores row too, or nobody but the first admin could ever be
+        // given it. Page actions (Create/Edit/Delete/Details...) go under the sub-module of the longest
+        // matching Index page; pages with no menu item under NoMenuPagePlacement; anything still
+        // unplaced under Administration > OtherPermissions.
         foreach (var (policy, claimType) in policies)
         {
             if (knownClaimValues.Contains(policy))
@@ -113,7 +190,18 @@ public static class PermissionSeeder
                 .OrderByDescending(e => e.Suffix.Length)
                 .Select(e => e.Sub)
                 .FirstOrDefault();
-            if (owner != null && knownClaimValues.Add(policy))
+            if (owner == null)
+            {
+                var placed = NoMenuPagePlacement
+                    .Where(p => policy.EndsWith(p.Suffix, StringComparison.Ordinal))
+                    .OrderByDescending(p => p.Suffix.Length)
+                    .Select(p => (p.Module, p.SubModule))
+                    .FirstOrDefault();
+                owner = placed.Module != null
+                    ? SubModule(placed.Module, placed.SubModule)
+                    : SubModule(OtherPermissionsModule, OtherPermissionsSubModule);
+            }
+            if (knownClaimValues.Add(policy))
             {
                 db.ClaimStores.Add(NewClaim(claimType, policy, owner, now));
                 addedClaims++;

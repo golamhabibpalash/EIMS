@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -91,6 +91,32 @@ namespace SMS.Tests.MultiTenancy
             Assert.Equal(expected, result.AdminClaims);
             Assert.Equal(expected, (await users.GetClaimsAsync(admin)).Count);
         }
+        [Fact]
+        public async Task Every_policy_is_listed_so_it_can_be_granted_on_the_permission_screen()
+        {
+            using var db = NewDb();
+            var users = Users(db);
+            var admin = new ApplicationUser { UserName = "admin@spcs", Email = "admin@spcs", UserType = 'e' };
+            Assert.True((await users.CreateAsync(admin)).Succeeded);
+
+            await PermissionSeeder.SeedAsync(db, LoadSiteMap(), users, admin);
+
+            // Without a ClaimStores row, User Profile > Page Permission has no box for the policy, so
+            // only the first admin could ever hold it (e.g. the money receipt: ReceiptPaymentReportsPolicy).
+            var listed = (await db.ClaimStores.Select(c => c.ClaimValue).ToListAsync()).ToHashSet();
+            var unlisted = AuthorizationPolicies.PolicyClaims.Select(p => p.Policy).Distinct()
+                .Where(p => !listed.Contains(p)).ToList();
+            Assert.Empty(unlisted);
+
+            var receipt = await db.ClaimStores.Include(c => c.SubModule).ThenInclude(s => s.ProjectModule)
+                .SingleAsync(c => c.ClaimValue == "ReceiptPaymentReportsPolicy");
+            Assert.Equal("View Payment Receipt Report", receipt.ClaimType);
+            Assert.Equal(("Finance", "FinanceReports"), (receipt.SubModule.ProjectModule.ModuleName, receipt.SubModule.SubModuleName));
+
+            // Everything has a proper home; the catch-all stays empty today.
+            Assert.False(await db.ProjectSubModules.AnyAsync(s => s.SubModuleName == PermissionSeeder.OtherPermissionsSubModule));
+        }
+
         [Fact]
         public async Task Subject_types_get_a_menu_item_and_all_five_assignable_permissions()
         {
