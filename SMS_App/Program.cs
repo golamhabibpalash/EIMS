@@ -137,6 +137,8 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.Password.RequiredLength = 5;
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
+// Inactive students / employees cannot sign in (AccountAccessGate).
+.AddSignInManager<SMS_App.Utilities.Accounts.AppSignInManager>()
 .AddDefaultUI()
 .AddDefaultTokenProviders();
 
@@ -228,6 +230,10 @@ builder.Services.AddAuthentication().AddJwtBearer(JwtBearerDefaults.Authenticati
             var transformer = context.HttpContext.RequestServices
                 .GetRequiredService<Microsoft.AspNetCore.Authentication.IClaimsTransformation>();
             context.Principal = await transformer.TransformAsync(context.Principal);
+
+            // A student / employee made inactive loses API access on the next call.
+            if (!await SMS_App.Utilities.Accounts.AccountAccessEvents.IsActiveAsync(context.HttpContext, context.Principal))
+                context.Fail("This account is inactive.");
         }
     };
 });
@@ -313,6 +319,14 @@ builder.Services.ConfigureApplicationCookie(options =>
         if (await SMS_App.MultiTenancy.TenantClaims.ValidateCookieAsync(context))
         {
             await SecurityStampValidator.ValidatePrincipalAsync(context);
+
+            // A student / employee made inactive is signed out on their next click.
+            if (context.Principal != null
+                && !await SMS_App.Utilities.Accounts.AccountAccessEvents.IsActiveAsync(context.HttpContext, context.Principal))
+            {
+                context.RejectPrincipal();
+                await Microsoft.AspNetCore.Authentication.AuthenticationHttpContextExtensions.SignOutAsync(context.HttpContext, IdentityConstants.ApplicationScheme);
+            }
         }
     };
 

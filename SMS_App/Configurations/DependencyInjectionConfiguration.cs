@@ -123,6 +123,7 @@ public static class DependencyInjectionConfiguration
         services.AddScoped<IUserNotificationRepository, UserNotificationRepository>();
         services.AddScoped<IUserNotificationManager, UserNotificationManager>();
         services.AddScoped<SMS_App.Utilities.Notifications.INotificationService, SMS_App.Utilities.Notifications.NotificationService>();
+        services.AddScoped<SMS_App.Utilities.Accounts.IAccountAccessGate, SMS_App.Utilities.Accounts.AccountAccessGate>();
 
         services.AddScoped<IMobileNoticeRepository, MobileNoticeRepository>();
         services.AddScoped<IMobileNoticeManager, MobileNoticeManager>();

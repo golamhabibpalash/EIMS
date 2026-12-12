@@ -23,6 +23,15 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.2.1] - 2026-12-12
+
+### Fixed
+
+- Sign-in: a student or employee who is made inactive can no longer sign in, on the website or
+  in the mobile app, and is shown "Your account is inactive. Please contact the school office."
+  Anyone already signed in is signed out on their next click, and the app stops working for
+  them. Activating the student or employee again lets them sign in with the same password.
+
 ## [4.2.0] - 2026-12-12
 
 ### Changed

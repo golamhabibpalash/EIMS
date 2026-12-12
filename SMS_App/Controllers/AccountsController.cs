@@ -27,6 +27,7 @@ public class AccountsController : Controller
     private readonly RoleManager<IdentityRole> _roleManager;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly SMS_App.Utilities.Accounts.IAccountAccessGate _accessGate;
     private readonly IStudentManager _studentManager;
     private readonly IEmployeeManager _employeeManager;
     private readonly IPhoneSMSManager _phoneSMSManager;
@@ -38,8 +39,9 @@ public class AccountsController : Controller
     private readonly SMS.BLL.MultiTenancy.ITenantContext _tenant;
     //private readonly ApplicationDbContext _context;
 
-    public AccountsController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, IStudentManager studentManager, IEmployeeManager employeeManager, RoleManager<IdentityRole> roleManager, IPhoneSMSManager phoneSMSManager, IInstituteManager instituteManager, ILogger<AccountsController> logger, ILogManager logManager, IMemoryCache cache, SMS.BLL.MultiTenancy.ITenantContext tenant, IAppLogger appLogger = null)
+    public AccountsController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, IStudentManager studentManager, IEmployeeManager employeeManager, RoleManager<IdentityRole> roleManager, IPhoneSMSManager phoneSMSManager, IInstituteManager instituteManager, ILogger<AccountsController> logger, ILogManager logManager, IMemoryCache cache, SMS.BLL.MultiTenancy.ITenantContext tenant, SMS_App.Utilities.Accounts.IAccountAccessGate accessGate, IAppLogger appLogger = null)
     {
+        _accessGate = accessGate;
         _signInManager = signInManager;
         _userManager = userManager;
         _studentManager = studentManager;
@@ -194,6 +196,11 @@ public class AccountsController : Controller
         {
             return NotFound();
         }
+        if (!await _accessGate.IsActiveAsync(target))
+        {
+            TempData["msg"] = "This user's student / employee record is inactive, so they cannot sign in.";
+            return RedirectToAction("UserList");
+        }
         var admin = await _userManager.GetUserAsync(User);
         HttpContext.Session.SetString("ImpersonatorId", admin.Id);
         HttpContext.Session.SetString("UserId", target.Id);
@@ -316,7 +323,10 @@ public class AccountsController : Controller
                         return RedirectToAction("index", "home");
                     }
                 }
-                ModelState.AddModelError(string.Empty, "Invalid Login Attempt");
+                // Right password, but the linked student / employee is inactive (AppSignInManager).
+                ModelState.AddModelError(string.Empty, result.IsNotAllowed
+                    ? "Your account is inactive. Please contact the school office."
+                    : "Invalid Login Attempt");
             }
             catch (Exception e)
             {
@@ -361,6 +371,12 @@ public class AccountsController : Controller
             if (user == null)
             {
                 return Json(new { success = false, message = "Session expired. Please login again." });
+            }
+
+            if (!await _accessGate.IsActiveAsync(user))
+            {
+                await _signInManager.SignOutAsync();
+                return Json(new { success = false, message = "Your account is inactive. Please contact the school office." });
             }
 
             var isValidPassword = await _userManager.CheckPasswordAsync(user, password);

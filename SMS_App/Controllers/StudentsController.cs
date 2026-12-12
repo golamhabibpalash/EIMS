@@ -69,12 +69,13 @@ public class StudentsController : Controller
     private readonly IAcademicExamManager _academicExamManager;
     private readonly IAttachDocManager _attachDocManager;
     private readonly IStudentBulkImportManager _studentBulkImportManager;
+    private readonly SMS_App.Utilities.Accounts.IAccountAccessGate _accessGate;
     #endregion
 
     #region Constructor
     private readonly SMS_App.MultiTenancy.ITenantFileStorage _tenantFiles;
 
-    public StudentsController(IStudentManager studentManager, IAcademicClassManager academicClassManager, IWebHostEnvironment host, IMapper mapper, IAcademicSessionManager academicSessionManager, IStudentPaymentManager studentPaymentManager, IDistrictManager districtManager, IUpazilaManager upazilaManager, IAcademicSectionManager academicSectionManager, IBloodGroupManager bloodGroupManager, IDivisionManager divisionManager, INationalityManager nationalityManager, IGenderManager genderManager, IReligionManager religionManager, IStudentFeeHeadManager studentFeeHeadManager, IClassFeeListManager classFeeListManager, UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, IPhoneSMSManager phoneSMSManager, IAttendanceMachineManager attendanceMachineManager, IInstituteManager instituteManager, IStudentActivateHistManager studentActivateHistManager, IOffDayManager offDayManager, IStudentFeeAllocationManager studentFeeAllocationManager, IAppLogger appLogger, IStudentBulkImportManager studentBulkImportManager, SMS_App.MultiTenancy.ITenantFileStorage tenantFiles, IAcademicExamManager academicExamManager = null, IAttachDocManager attachDocManager = null, StudentNidFileStore nidFiles = null)
+    public StudentsController(IStudentManager studentManager, IAcademicClassManager academicClassManager, IWebHostEnvironment host, IMapper mapper, IAcademicSessionManager academicSessionManager, IStudentPaymentManager studentPaymentManager, IDistrictManager districtManager, IUpazilaManager upazilaManager, IAcademicSectionManager academicSectionManager, IBloodGroupManager bloodGroupManager, IDivisionManager divisionManager, INationalityManager nationalityManager, IGenderManager genderManager, IReligionManager religionManager, IStudentFeeHeadManager studentFeeHeadManager, IClassFeeListManager classFeeListManager, UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, IPhoneSMSManager phoneSMSManager, IAttendanceMachineManager attendanceMachineManager, IInstituteManager instituteManager, IStudentActivateHistManager studentActivateHistManager, IOffDayManager offDayManager, IStudentFeeAllocationManager studentFeeAllocationManager, IAppLogger appLogger, IStudentBulkImportManager studentBulkImportManager, SMS_App.MultiTenancy.ITenantFileStorage tenantFiles, SMS_App.Utilities.Accounts.IAccountAccessGate accessGate, IAcademicExamManager academicExamManager = null, IAttachDocManager attachDocManager = null, StudentNidFileStore nidFiles = null)
     {
         _tenantFiles = tenantFiles;
         _roleManager = roleManager;
@@ -105,6 +106,7 @@ public class StudentsController : Controller
         _academicExamManager = academicExamManager;
         _attachDocManager = attachDocManager;
         _studentBulkImportManager = studentBulkImportManager;
+        _accessGate = accessGate;
         _nidFiles = nidFiles;
     }
 
@@ -1684,6 +1686,9 @@ public class StudentsController : Controller
                 TempData["statusError"] = "Status updated but history record failed. Please contact support.";
                 return RedirectToAction("Edit", new { id = studentId, returnUrl });
             }
+
+            // The student's login follows the status: blocked (and signed out) when inactive.
+            await _accessGate.ForgetAsync('s', studentId);
 
             string statusLabel = studentStatus ? "activated" : "deactivated";
             TempData["statusSuccess"] = $"{existingStudent.Name} {statusLabel} successfully.";

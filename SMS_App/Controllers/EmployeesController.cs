@@ -44,10 +44,12 @@ public class EmployeesController : Controller
     private readonly IAppLogger _appLogger;
 
     private readonly SMS_App.MultiTenancy.ITenantFileStorage _tenantFiles;
+    private readonly SMS_App.Utilities.Accounts.IAccountAccessGate _accessGate;
 
-    public EmployeesController(IWebHostEnvironment host, IEmployeeManager employeeManager, IGenderManager genderManager, IReligionManager religionManager, IMapper mapper, INationalityManager nationalityManager, IEmpTypeManager empTypeManager, IDesignationManager designationManager, IDivisionManager divisionManager, IDistrictManager districtManager, IUpazilaManager upazilaManager, IBloodGroupManager bloodGroupManager, UserManager<ApplicationUser> userManager, IPhoneSMSManager phoneSMSManager, IInstituteManager instituteManager, ILogManager logManager, IAppLogger appLogger, SMS_App.MultiTenancy.ITenantFileStorage tenantFiles)
+    public EmployeesController(IWebHostEnvironment host, IEmployeeManager employeeManager, IGenderManager genderManager, IReligionManager religionManager, IMapper mapper, INationalityManager nationalityManager, IEmpTypeManager empTypeManager, IDesignationManager designationManager, IDivisionManager divisionManager, IDistrictManager districtManager, IUpazilaManager upazilaManager, IBloodGroupManager bloodGroupManager, UserManager<ApplicationUser> userManager, IPhoneSMSManager phoneSMSManager, IInstituteManager instituteManager, ILogManager logManager, IAppLogger appLogger, SMS_App.MultiTenancy.ITenantFileStorage tenantFiles, SMS_App.Utilities.Accounts.IAccountAccessGate accessGate)
     {
         _tenantFiles = tenantFiles;
+        _accessGate = accessGate;
         _host = host;
         _employeeManager = employeeManager;
         _genderManager = genderManager;
@@ -537,6 +539,8 @@ public class EmployeesController : Controller
 
         try
         {
+            bool wasActive = existingEmployee.Status;
+
             // MAP updated fields from VM to entity
             _mapper.Map(employeeVM, existingEmployee);
 
@@ -551,6 +555,9 @@ public class EmployeesController : Controller
                 TempData["edited"] = "Update Successfully";
                 // Keep the Identity login in step with the new email/phone.
                 await SyncIdentityContactAsync('e', existingEmployee.Id, existingEmployee.Email, existingEmployee.Phone);
+                // The employee's login follows the status: blocked (and signed out) when inactive.
+                if (wasActive != existingEmployee.Status)
+                    await _accessGate.ForgetAsync('e', existingEmployee.Id);
             }
 
             return RedirectToAction(nameof(Index));

@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authentication;
+﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -36,6 +36,7 @@ public class AuthController : ControllerBase
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly SMS_App.Utilities.Accounts.IAccountAccessGate _accessGate;
     private readonly IJwtTokenService _jwt;
     private readonly IClaimsTransformation _claimsTransformation;
     private readonly IStudentManager _studentManager;
@@ -53,8 +54,10 @@ public class AuthController : ControllerBase
         IEmployeeManager employeeManager,
         IInstituteManager instituteManager,
         IMemoryCache cache,
-        ILogger<AuthController> logger)
+        ILogger<AuthController> logger,
+        SMS_App.Utilities.Accounts.IAccountAccessGate accessGate)
     {
+        _accessGate = accessGate;
         _userManager = userManager;
         _signInManager = signInManager;
         _jwt = jwt;
@@ -86,9 +89,12 @@ public class AuthController : ControllerBase
         var check = await _signInManager.CheckPasswordSignInAsync(user, dto.Password, lockoutOnFailure: true);
         if (!check.Succeeded)
         {
+            // IsNotAllowed: right password, but the linked student / employee is inactive.
             var message = check.IsLockedOut
                 ? "This account is locked. Please try again later."
-                : "Invalid username or password.";
+                : check.IsNotAllowed
+                    ? "Your account is inactive. Please contact the school office."
+                    : "Invalid username or password.";
             return Unauthorized(new { message });
         }
 
@@ -118,6 +124,9 @@ public class AuthController : ControllerBase
         var currentStamp = await _userManager.GetSecurityStampAsync(user);
         if (!string.Equals(tokenStamp, currentStamp, StringComparison.Ordinal))
             return Unauthorized(new { message = "Session is no longer valid. Please sign in again." });
+
+        if (!await _accessGate.IsActiveAsync(user))
+            return Unauthorized(new { message = "Your account is inactive. Please contact the school office." });
 
         return Ok(await BuildAuthResultAsync(user));
     }
