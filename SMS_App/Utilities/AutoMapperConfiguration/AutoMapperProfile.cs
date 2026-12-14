@@ -25,7 +25,9 @@ namespace SMS_App.Utilities.AutoMapperConfiguration
             CreateMap<Student, StudentCreateVM>();
 
             CreateMap<StudentEditVM, Student>();
-            CreateMap<Student, StudentEditVM>();
+            CreateMap<Student, StudentEditVM>()
+                .ForMember(d => d.PhoneNo, o => o.MapFrom(s => SMS.BLL.Managers.StudentBulkImportManager.NormaliseBdMobile(s.PhoneNo)))
+                .ForMember(d => d.GuardianPhone, o => o.MapFrom(s => SMS.BLL.Managers.StudentBulkImportManager.NormaliseBdMobile(s.GuardianPhone)));
 
             CreateMap<StudentListVM, Student>();
             CreateMap<Student, StudentListVM>();

@@ -53,13 +53,14 @@ namespace SMS_App.ViewModels.Students
         [Display(Name = "Email Address"), EmailAddress]
         public string Email { get; set; }
 
-        [Display(Name = "Phone")]
-        [Range(01300000000, 01999999999)]
-        public long PhoneNo { get; set; }
+        // Text, not a number: a number drops the leading 0 (01712345678 -> 1712345678).
+        [Display(Name = "Phone"), StringLength(11, MinimumLength = 11, ErrorMessage = "Phone Number allow only 11 digit")]
+        [Range(01300000000, 01999999999, ErrorMessage = "Please Insert a valid phone number")]
+        public string PhoneNo { get; set; }
 
-        [Display(Name = "Guardian Phone")]
-        [Range(01300000000, 01999999999)]
-        public long GuardianPhone { get; set; }
+        [Display(Name = "Guardian Phone"), StringLength(11, MinimumLength = 11, ErrorMessage = "Phone Number allow only 11 digit")]
+        [Range(01300000000, 01999999999, ErrorMessage = "Please Insert a valid phone number")]
+        public string GuardianPhone { get; set; }
 
         [Display(Name = "Student Image")]
         public string Photo { get; set; }

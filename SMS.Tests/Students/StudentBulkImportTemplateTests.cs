@@ -186,6 +186,17 @@ namespace SMS.Tests.Students
             Assert.Equal(stored, row.Student.GuardianPhone);
         }
 
+        [Fact]
+        public async Task A_blank_guardian_phone_is_stored_as_no_phone_not_an_empty_text()
+        {
+            // An empty string broke the student Edit page (it could not be read as a phone number).
+            var result = await _manager.ParseAndValidateAsync(Csv(ValidRow(("GuardianPhone", ""))), "brs.csv");
+
+            var row = Assert.Single(result.Rows);
+            Assert.True(row.IsValid, string.Join("; ", row.Issues.Select(i => $"{i.Column}: {i.Message}")));
+            Assert.Null(row.Student.GuardianPhone);
+        }
+
         [Theory]
         [InlineData("712345678")]       // 9 digits
         [InlineData("2712345678")]      // 10 digits not starting with 1

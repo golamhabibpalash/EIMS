@@ -1130,6 +1130,10 @@ public class StudentsController : Controller
         }
         student.FatherNidImage = existing.FatherNidImage;
         student.MotherNidImage = existing.MotherNidImage;
+        // Phones are stored as 11 digits (restores a 0 dropped by Excel/number inputs); no guardian phone is NULL.
+        student.PhoneNo = SMS.BLL.Managers.StudentBulkImportManager.NormaliseBdMobile(student.PhoneNo);
+        var guardianPhone = SMS.BLL.Managers.StudentBulkImportManager.NormaliseBdMobile(student.GuardianPhone);
+        student.GuardianPhone = string.IsNullOrEmpty(guardianPhone) ? null : guardianPhone;
         // The form has no field for the birth certificate image, so keep the stored one unless replaced.
         student.BirthCertificateImage = existing.BirthCertificateImage;
         var rollIsExist = await _studentManager.GetStudentByClassRollAsync(id, student.ClassRoll);
@@ -2028,11 +2032,11 @@ public class StudentsController : Controller
         var personalDetails = new PersonalDetails()
         {
             StudentName = student.Name,
-            Gender = student.Gender.Name,
+            Gender = student.Gender?.Name,
             DateOfBirth = student.DOB,
-            Nationality = student.Nationality.Name,
-            Religion = student.Religion.Name,
-            BloodGroup = student.BloodGroup.Name,
+            Nationality = student.Nationality?.Name,
+            Religion = student.Religion?.Name,
+            BloodGroup = student.BloodGroup?.Name,
             Phone = student.PhoneNo,
             Email = student.Email,
             FatherName = student.FatherName,
@@ -2043,11 +2047,15 @@ public class StudentsController : Controller
             HasFatherNid = !string.IsNullOrEmpty(student.FatherNidImage),
             HasMotherNid = !string.IsNullOrEmpty(student.MotherNidImage),
             GuardianPhone = student.GuardianPhone,
-            PresentAddress = $"{student.PresentAddressArea}, {student.PresentUpazila.Name}, {student.PresentDistrict.Name}, {student.PresentDivision.Name}",
-            PermanentAddress = $"{student.PermanentAddressArea}, {student.PermanentUpazila.Name}, {student.PermanentDistrict.Name}, {student.PermanentDivision.Name}"
+            PresentAddress = JoinAddress(student.PresentAddressArea, student.PresentUpazila?.Name, student.PresentDistrict?.Name, student.PresentDivision?.Name),
+            PermanentAddress = JoinAddress(student.PermanentAddressArea, student.PermanentUpazila?.Name, student.PermanentDistrict?.Name, student.PermanentDivision?.Name)
         };
         return personalDetails;
     }
+
+    // "Area, Upazila, District, Division" without gaps for parts a student record leaves empty.
+    private static string JoinAddress(params string[] parts) =>
+        string.Join(", ", parts.Where(p => !string.IsNullOrWhiteSpace(p)));
     #endregion Other's
 
     #region Parent NID

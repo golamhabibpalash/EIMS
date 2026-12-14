@@ -23,6 +23,15 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.2.4] - 2026-12-14
+
+### Fixed
+
+- Students: the Edit page no longer fails ("This page is not working") for a student uploaded
+  in bulk without a guardian phone, and the Details page no longer fails for a student with no
+  blood group, religion, nationality or address area. Phone numbers on the Edit page keep their
+  leading 0 and are saved as 11 digits.
+
 ## [4.2.3] - 2026-12-14
 
 ### Changed

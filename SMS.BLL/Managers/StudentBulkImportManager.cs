@@ -597,7 +597,7 @@ namespace SMS.BLL.Managers
                 DOB = dob,
                 Email = email,
                 PhoneNo = phone,
-                GuardianPhone = guardianPhone,
+                GuardianPhone = string.IsNullOrEmpty(guardianPhone) ? null : guardianPhone,
                 BirthCertificateNo = birthCertificate,
                 ReligionId = religion.Id,
                 GenderId = gender.Id,

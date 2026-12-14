@@ -276,7 +276,7 @@
                                     <tr>
                                         <td class="text-end">@L["Blood Group"]</td>
                                         <td>:</td>
-                                        <td class="text-start">@Model.Student.BloodGroup.Name</td>
+                                        <td class="text-start">@Model.Student.BloodGroup?.Name</td>
                                     </tr>
                                     <tr>
                                         <td class="text-end">@L["Gender"]</td>
@@ -286,12 +286,12 @@
                                     <tr>
                                         <td class="text-end">@L["Nationality"]</td>
                                         <td>:</td>
-                                        <td class="text-start">@Model.Student.Nationality.Name</td>
+                                        <td class="text-start">@Model.Student.Nationality?.Name</td>
                                     </tr>
                                     <tr>
                                         <td class="text-end">@L["Religion"]</td>
                                         <td>:</td>
-                                        <td class="text-start">@Model.Student.Religion.Name</td>
+                                        <td class="text-start">@Model.Student.Religion?.Name</td>
                                     </tr>
                                     <tr>
                                         <td class="text-end">@L["Birth Certificate"]</td>
