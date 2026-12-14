@@ -20,6 +20,10 @@ public class InstituteCreateVM : IValidatableObject
     [Display(Name = "Short Name")]
     public string ShortName { get; set; }
 
+    [StringLength(100)]
+    [Display(Name = "Mobile App Name")]
+    public string AppName { get; set; }
+
     [StringLength(20)]
     [RegularExpression(@"^\d+$", ErrorMessage = "EIIN must contain digits only.")]
     [Display(Name = "EIIN")]

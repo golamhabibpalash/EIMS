@@ -50,6 +50,8 @@ public class InstituteController : ControllerBase
         {
             name = institute.Name,
             shortName = institute.ShortName,
+            // The mobile app's display name for this school; null = use name.
+            appName = string.IsNullOrWhiteSpace(institute.AppName) ? null : institute.AppName.Trim(),
             eiin = institute.EIIN,
             address = institute.Address,
             phone = institute.Phone1,

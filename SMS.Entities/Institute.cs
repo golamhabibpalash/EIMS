@@ -14,6 +14,13 @@ namespace SMS.Entities
         public string Name { get; set; }
         [Display(Name ="Short Name")]
         public string ShortName { get; set; }
+        /// <summary>
+        /// The name the SchoolBD mobile app shows for this school (login header, app bar).
+        /// Optional: when blank the app uses <see cref="Name"/>, then its own "SchoolBD".
+        /// Column added by Resources/sql/Institute_AppName_*.sql (SchemaBootstrapper).
+        /// </summary>
+        [StringLength(100), Display(Name ="Mobile App Name")]
+        public string AppName { get; set; }
         public string EIIN { get; set; }
         [Display(Name ="Branch Name")]
         public string BranchName { get; set; }

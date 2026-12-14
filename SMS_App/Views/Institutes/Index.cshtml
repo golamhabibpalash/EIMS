@@ -44,6 +44,12 @@
                 </tr>
 
                 <tr>
+                    <td>@Html.DisplayNameFor(model => model.AppName)</td>
+                    <td>:</td>
+                    <td>@Html.DisplayFor(modelItem => modelItem.AppName)</td>
+                </tr>
+
+                <tr>
                     <td>@Html.DisplayNameFor(model => model.EIIN)</td>
                     <td>:</td>
                     <td>@Html.DisplayFor(modelItem => modelItem.EIIN)</td>
@@ -343,6 +349,11 @@
                                 <label asp-for="ShortName" class="col-md-2 col-form-label text-md-end"></label>
                                 <div class="col-md-4">
                                     <input spellcheck="true" asp-for="ShortName" class="form-control" />
+                                </div>
+
+                                <label asp-for="AppName" class="col-md-2 col-form-label text-md-end"></label>
+                                <div class="col-md-4">
+                                    <input asp-for="AppName" class="form-control" placeholder="@L["Leave blank to use the institute name"]" />
                                 </div>
                             </div>
                             <div class="row mb-2">

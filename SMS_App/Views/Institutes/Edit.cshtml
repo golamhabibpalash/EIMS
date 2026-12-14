@@ -65,6 +65,12 @@
                             <input asp-for="ShortName" class="form-control" />
                             <span asp-validation-for="ShortName" class="text-danger small"></span>
                         </div>
+                        <div class="col-12">
+                            <label asp-for="AppName" class="form-label"></label>
+                            <input asp-for="AppName" class="form-control" />
+                            <small class="form-text text-muted">@L["Shown as the app name in the SchoolBD mobile app. Leave blank to use the institute name."]</small>
+                            <span asp-validation-for="AppName" class="text-danger small"></span>
+                        </div>
                         <div class="col-md-4">
                             <label asp-for="EIIN" class="form-label"></label>
                             <input asp-for="EIIN" class="form-control" />

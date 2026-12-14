@@ -228,7 +228,7 @@ public class InstitutesController : Controller
             try
             {
                 // The Edit modal on Index posts every scalar field below
-                // (Name, ShortName, EIIN, phones, Email, Slogan, Address,
+                // (Name, ShortName, AppName, EIIN, phones, Email, Slogan, Address,
                 // BranchName, the three times). Binding straight into a fresh
                 // entity and saving that used to wipe them; load the stored
                 // row and copy the edited fields onto it instead, the same
@@ -243,6 +243,9 @@ public class InstitutesController : Controller
 
                 institute.Name = existingInstitute.Name;
                 institute.ShortName = existingInstitute.ShortName;
+                institute.AppName = string.IsNullOrWhiteSpace(existingInstitute.AppName)
+                    ? null
+                    : existingInstitute.AppName.Trim();
                 institute.EIIN = existingInstitute.EIIN;
                 institute.Phone1 = existingInstitute.Phone1;
                 institute.Phone2 = existingInstitute.Phone2;

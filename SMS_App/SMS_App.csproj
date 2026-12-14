@@ -26,6 +26,8 @@
 		<EmbeddedResource Include="..\Resources\sql\Evaluation_SqlServer.sql" LogicalName="SMS_App.sql.Evaluation_SqlServer.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Evaluation_Claims_PostgreSQL.sql" LogicalName="SMS_App.sql.Evaluation_Claims_PostgreSQL.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Evaluation_Claims_SqlServer.sql" LogicalName="SMS_App.sql.Evaluation_Claims_SqlServer.sql" />
+		<EmbeddedResource Include="..\Resources\sql\Institute_AppName_PostgreSQL.sql" LogicalName="SMS_App.sql.Institute_AppName_PostgreSQL.sql" />
+		<EmbeddedResource Include="..\Resources\sql\Institute_AppName_SqlServer.sql" LogicalName="SMS_App.sql.Institute_AppName_SqlServer.sql" />
 	</ItemGroup>
 
 	<ItemGroup>

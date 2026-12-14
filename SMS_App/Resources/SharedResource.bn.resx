@@ -1561,6 +1561,10 @@
   <data name="Setup" xml:space="preserve"><value>সেটআপ</value></data>
   <data name="Setup Report" xml:space="preserve"><value>সেটআপ রিপোর্ট</value></data>
   <data name="Short Name" xml:space="preserve"><value>সংক্ষিপ্ত নাম</value></data>
+  <data name="Mobile App Name" xml:space="preserve"><value>মোবাইল অ্যাপের নাম</value></data>
+  <data name="Shown as the app name in the SchoolBD mobile app. Leave blank to use the institute name." xml:space="preserve"><value>SchoolBD মোবাইল অ্যাপে অ্যাপের নাম হিসেবে দেখানো হয়। প্রতিষ্ঠানের নাম ব্যবহার করতে ফাঁকা রাখুন।</value></data>
+  <data name="Leave blank to use the institute name" xml:space="preserve"><value>প্রতিষ্ঠানের নাম ব্যবহার করতে ফাঁকা রাখুন</value></data>
+  <data name="e.g. DMCPS Connect" xml:space="preserve"><value>যেমন DMCPS Connect</value></data>
   <data name="Short summary (shown on the notice board)" xml:space="preserve"><value>সংক্ষিপ্ত সারাংশ (নোটিশ বোর্ডে দেখানো হয়)</value></data>
   <data name="Short summary of the request" xml:space="preserve"><value>অনুরোধের সংক্ষিপ্ত সারাংশ</value></data>
   <data name="ShortName" xml:space="preserve"><value>সংক্ষিপ্ত নাম</value></data>

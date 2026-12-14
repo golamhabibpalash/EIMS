@@ -10,6 +10,9 @@ public class InstituteProfileDto
     public string Name { get; set; }
     public string ShortName { get; set; }
 
+    /// <summary>The name the mobile app shows for this school; null = use <see cref="Name"/>.</summary>
+    public string AppName { get; set; }
+
     /// <summary>
     /// Relative path (e.g. "/Images/Institute/x.png"); the client prefixes the
     /// instance base URL. Null when the institute has no logo.

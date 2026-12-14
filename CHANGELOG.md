@@ -23,6 +23,14 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.3.0] - 2026-12-14
+
+### Added
+
+- Institute Profile: a new **Mobile App Name** field. The SchoolBD mobile app shows this name for
+  your school on its login screen, header and menu. Leave it blank and the app uses the institute
+  name. No manual database step is needed: the new column is added automatically on deploy.
+
 ## [4.2.4] - 2026-12-14
 
 ### Fixed
