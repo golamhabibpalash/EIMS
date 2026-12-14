@@ -469,19 +469,31 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
         run: bash Resources/deployment/verify-build.sh "$SITE_URL" "${{ github.sha }}"
 
-      # Same VPS, same build: the multi-tenant platform (schoolbd-platform, *.schoolbd.net,
-      # e.g. brs.schoolbd.net) is updated from the publish eims-deploy.sh just left behind.
+      # The multi-tenant platform (schoolbd-platform, *.schoolbd.net, e.g. brs.schoolbd.net) is
+      # updated from the publish eims-deploy.sh just left in /var/www/eims-deploy/publish.
+      # By default it lives on the same VPS. When the environment sets PLATFORM_SSH_HOST (plus
+      # PLATFORM_SSH_USER / PLATFORM_SSH_KEY) the platform runs on its own server: the runner,
+      # which sits on the build VPS, copies that publish there first.
       # install-platform.sh is additive/idempotent - it keeps the platform's env, appsettings
       # and tenant data, re-runs `platform init`, restarts and health-checks the service.
       - name: Update the multi-tenant platform (*.schoolbd.net)
         shell: bash
         env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_HOST: ${{ secrets.PLATFORM_SSH_HOST || secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.PLATFORM_SSH_HOST && secrets.PLATFORM_SSH_USER || secrets.SSH_USER }}
+          SSH_KEY: ${{ secrets.PLATFORM_SSH_HOST && secrets.PLATFORM_SSH_KEY || secrets.SSH_KEY }}
+          REMOTE_PLATFORM: ${{ secrets.PLATFORM_SSH_HOST != '' }}
         run: |
           key="$(mktemp)"; trap 'rm -f "$key"' EXIT
           printf '%s\n' "$SSH_KEY" > "$key"; chmod 600 "$key"
+          pub=/var/www/eims-deploy/publish
+          if [ "$REMOTE_PLATFORM" = "true" ]; then
+            [ -f "$pub/SMS_App.dll" ] || { echo "::error::No build at $pub on the runner"; exit 1; }
+            echo "Copying the build to the platform server $SSH_HOST"
+            ssh -i "$key" -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST" "mkdir -p $pub" </dev/null
+            rsync -a --delete -e "ssh -i $key -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30" \
+              "$pub"/ "$SSH_USER@$SSH_HOST:$pub"/
+          fi
           ssh -i "$key" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 \
             "$SSH_USER@$SSH_HOST" \
             'f=$(mktemp /tmp/install-platform.XXXXXX) && cat > "$f" && sudo -n bash "$f" </dev/null; rc=$?; rm -f "$f"; exit $rc' \
@@ -490,9 +502,9 @@ jobs:
       - name: Verify the platform build is live
         shell: bash
         env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_HOST: ${{ secrets.PLATFORM_SSH_HOST || secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.PLATFORM_SSH_HOST && secrets.PLATFORM_SSH_USER || secrets.SSH_USER }}
+          SSH_KEY: ${{ secrets.PLATFORM_SSH_HOST && secrets.PLATFORM_SSH_KEY || secrets.SSH_KEY }}
           EXPECTED: ${{ github.sha }}
         run: |
           key="$(mktemp)"; trap 'rm -f "$key"' EXIT

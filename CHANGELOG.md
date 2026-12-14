@@ -23,6 +23,15 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.2.2] - 2026-12-14
+
+### Changed
+
+- CI: the multi-tenant platform (*.schoolbd.net) can now run on its own server. When the
+  SchoolBD environment sets PLATFORM_SSH_HOST / PLATFORM_SSH_USER / PLATFORM_SSH_KEY, the deploy
+  copies the build there and installs and verifies the platform on that server; without them it
+  stays on the build VPS as before.
+
 ## [4.2.1] - 2026-12-12
 
 ### Fixed
