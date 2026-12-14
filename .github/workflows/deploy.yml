@@ -463,12 +463,6 @@ jobs:
             'f=$(mktemp /tmp/eims-deploy.XXXXXX) && cat > "$f" && sudo -n bash "$f" '"${{ github.sha }} ${{ github.run_number }}"' </dev/null; rc=$?; rm -f "$f"; exit $rc' \
             < Resources/deployment/eims-deploy.sh
 
-      - name: Verify the new build is live
-        shell: bash
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-        run: bash Resources/deployment/verify-build.sh "$SITE_URL" "${{ github.sha }}"
-
       # The multi-tenant platform (schoolbd-platform, *.schoolbd.net, e.g. brs.schoolbd.net) is
       # updated from the publish eims-deploy.sh just left in /var/www/eims-deploy/publish.
       # By default it lives on the same VPS. When the environment sets PLATFORM_SSH_HOST (plus
@@ -521,6 +515,14 @@ jobs:
             echo "::error::Platform is not running $EXPECTED (build-info: '${live:-<none>}')"
             exit 1
           fi
+
+      # Checked last: SITE_URL may be served by the platform once the single-school app on the
+      # build VPS is retired (its unit disabled; eims-deploy.sh then only builds).
+      - name: Verify the new build is live
+        shell: bash
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: bash Resources/deployment/verify-build.sh "$SITE_URL" "${{ github.sha }}"
 
   # 4. One summary table for the whole release ------------------------------
   summary:

@@ -65,6 +65,13 @@ nice -n 10 ionice -c 3 "$DOTNET" publish SMS_App/SMS_App.csproj -c Release -o "$
 rm -f "$PUB_DIR"/appsettings*.json "$PUB_DIR"/*.pdb
 log "publish complete"
 
+# The single-school app on this box can be retired (its unit disabled) while the box keeps
+# building for the multi-tenant platform, which deploy.yml installs from $PUB_DIR afterwards.
+if ! systemctl is-enabled --quiet "$SERVICE" 2>/dev/null; then
+    log "DONE - built $COMMIT in $PUB_DIR; $SERVICE is disabled (retired), so nothing is swapped or restarted here."
+    exit 0
+fi
+
 # ---- 3. Back up the current live release (app only, not images) ----
 mkdir -p "$BACKUP_DIR"
 STAMP="$(date '+%Y%m%d-%H%M%S')"

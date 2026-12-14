@@ -23,6 +23,14 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.2.3] - 2026-12-14
+
+### Changed
+
+- CI: the single-school app on the build VPS (schoolbd.hekzor.com) can be retired by disabling
+  its service; the deploy then only builds there for the multi-tenant platform, and the site
+  check runs after the platform update, since the platform now serves that address.
+
 ## [4.2.2] - 2026-12-14
 
 ### Changed
