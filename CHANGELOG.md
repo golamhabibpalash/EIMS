@@ -31,14 +31,6 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
   your school on its login screen, header and menu. Leave it blank and the app uses the institute
   name. No manual database step is needed: the new column is added automatically on deploy.
 
-## [4.3.0] - 2026-12-14
-
-### Added
-
-- Institute: a new "Mobile App Name" setting (Institute › Edit) sets the name the SchoolBD
-  mobile app shows for your school. Leave it blank to keep using the institute name. The
-  database column is added automatically when the update is installed.
-
 ## [4.2.4] - 2026-12-14
 
 ### Fixed
