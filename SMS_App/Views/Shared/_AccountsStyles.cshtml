@@ -1,0 +1,51 @@
+@* Shared look of Finance > Accounts / Expenses (same card style as Class Teachers). *@
+<style>
+    .acc-page .card { border: 0; border-radius: 12px; box-shadow: 0 1px 4px rgba(15, 23, 42, .08); margin-bottom: 16px; }
+    .acc-page .card-header { background: #fff; border-bottom: 1px solid #eef2f7; padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .acc-page .card-header h2 { font-size: 1.05rem !important; font-weight: 600; margin: 0; }
+    .acc-page .card-body { padding: 16px 18px; }
+    .acc-page .badge-soft { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 9px; font-size: .72rem; font-weight: 600; white-space: nowrap; }
+    .acc-page .b-green { background: #dcfce7; color: #166534; }
+    .acc-page .b-blue { background: #dbeafe; color: #1e40af; }
+    .acc-page .b-amber { background: #fef3c7; color: #92400e; }
+    .acc-page .b-red { background: #fee2e2; color: #991b1b; }
+    .acc-page .b-grey { background: #f1f5f9; color: #475569; }
+    .acc-page .b-purple { background: #ede9fe; color: #5b21b6; }
+    .acc-page table { margin: 0; }
+    .acc-page th { font-size: .76rem; text-transform: uppercase; letter-spacing: .02em; color: #64748b; border-top: 0; white-space: nowrap; }
+    .acc-page td { vertical-align: middle; }
+    .acc-page .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .acc-page .muted { color: #64748b; font-size: .82rem; }
+    .acc-page .strong { font-weight: 600; color: #0f172a; }
+    .acc-page .cancelled td { color: #94a3b8; text-decoration: line-through; }
+    .acc-page .cancelled td.keep { text-decoration: none; }
+    .acc-page tr.group-row td { background: #f8fafc; font-weight: 700; color: #334155; font-size: .82rem; text-transform: uppercase; letter-spacing: .03em; }
+    .acc-page tr.total-row td { border-top: 2px solid #cbd5e1; font-weight: 700; }
+    .acc-page .form-control, .acc-page .form-select { border-radius: 6px !important; height: auto; padding: 7px 10px; }
+    .acc-page .form-label { font-weight: 600; color: #334155; margin-bottom: 4px; display: block; font-size: .85rem; }
+    .acc-page .is-required::after { content: " *"; color: #dc2626; }
+    .acc-page .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+    .acc-page .filters > div { min-width: 150px; }
+    .acc-page .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .acc-page .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; min-width: 160px; }
+    .acc-page .stat .label { color: #64748b; font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; }
+    .acc-page .stat .value { font-size: 1.15rem; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .acc-page .subnav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .acc-page .subnav a { padding: 6px 14px; border-radius: 999px; background: #fff; color: #334155; font-weight: 600; font-size: .85rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); text-decoration: none; }
+    .acc-page .subnav a.active { background: #1e40af; color: #fff; }
+    @@media (max-width: 767.98px) {
+        .acc-page .table-stack thead { display: none; }
+        .acc-page .table-stack tr { display: block; border-bottom: 1px solid #eef2f7; padding: 8px 0; }
+        .acc-page .table-stack td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 4px 0; text-align: right; }
+        .acc-page .table-stack td::before { content: attr(data-label); color: #64748b; font-size: .78rem; font-weight: 600; text-align: left; }
+    }
+    .acc-print-only { display: none; }
+    @@media print {
+        body * { visibility: hidden; }
+        .acc-print, .acc-print * { visibility: visible; }
+        .acc-print { position: absolute; left: 0; top: 0; width: 100%; }
+        .acc-print .no-print { display: none !important; }
+        .acc-print .acc-print-only { display: block; }
+        .acc-page .card { box-shadow: none; }
+    }
+</style>

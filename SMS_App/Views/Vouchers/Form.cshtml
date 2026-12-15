@@ -1,0 +1,180 @@
+@model SMS_App.ViewModels.Accounting.VoucherFormVM
+@using SMS.Entities.Accounting
+@using SMS_App.ViewModels.Accounting
+@{
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "New Voucher" : "Edit Voucher";
+    var typeHelp = new Dictionary<VoucherType, string>
+    {
+        [VoucherType.Receipt] = "Money received: debit the cash or bank account it came into, credit where it came from (e.g. an income account).",
+        [VoucherType.Payment] = "Money paid out: debit what it was spent on (e.g. an expense account), credit the cash or bank account it left from.",
+        [VoucherType.Journal] = "Any other entry, such as an adjustment or a correction. Total debit must equal total credit.",
+        [VoucherType.Contra] = "Money moved between cash and bank, e.g. cash deposited into the bank."
+    };
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("Vouchers")" />
+    <form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.Id)" method="post" id="voucherForm">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fa fa-file-invoice" aria-hidden="true"></i> @(isNew ? L["New voucher"] : L["Edit voucher"]) @Model.VoucherNo</h2>
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@L["Back to vouchers"]</a>
+            </div>
+            <div class="card-body">
+                <div asp-validation-summary="All" class="text-danger mb-2"></div>
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label asp-for="VoucherType" class="form-label is-required"></label>
+                        @if (isNew)
+                        {
+                            <select asp-for="VoucherType" class="form-select" id="vType">
+                                @foreach (var t in Enum.GetValues<VoucherType>())
+                                {
+                                    <option value="@t" selected="@(t == Model.VoucherType)">@L[Money.VoucherLabel(t)]</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="VoucherType" />
+                            <input class="form-control" value="@L[Money.VoucherLabel(Model.VoucherType)]" readonly />
+                        }
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="VoucherDate" class="form-label is-required"></label>
+                        <input asp-for="VoucherDate" type="date" class="form-control" value="@Money.Input(Model.VoucherDate == default ? null : Model.VoucherDate)" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Reference" class="form-label"></label>
+                        <input asp-for="Reference" class="form-control" maxlength="100" placeholder="@L["Cheque no, bill no, ..."]" />
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Narration" class="form-label"></label>
+                        <input asp-for="Narration" class="form-control" maxlength="500" placeholder="@L["What is this entry for?"]" />
+                    </div>
+                </div>
+                @foreach (var (t, help) in typeHelp)
+                {
+                    <p class="muted mt-3 mb-0 type-help" data-type="@t" style="@(t == Model.VoucherType ? "" : "display:none")">
+                        <i class="fa fa-info-circle" aria-hidden="true"></i> @L[help]
+                    </p>
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>@L["Entries"]</h2>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="addLine"><i class="fa fa-plus" aria-hidden="true"></i> @L["Add line"]</button>
+            </div>
+            <div class="card-body pt-0">
+                <table class="table table-sm" id="lines">
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">@L["Account"]</th>
+                            <th class="num" style="width: 16%;">@L["Debit"]</th>
+                            <th class="num" style="width: 16%;">@L["Credit"]</th>
+                            <th>@L["Note"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < Model.Lines.Count; i++)
+                        {
+                            var line = Model.Lines[i];
+                            <tr class="line">
+                                <td>
+                                    <select name="Lines[@i].AccountHeadId" class="form-select acc" aria-label="@L["Account"]">
+                                        <option value="0">@L["-- choose account --"]</option>
+                                        @foreach (var g in Model.Accounts.GroupBy(a => a.AccountType).OrderBy(g => g.Key))
+                                        {
+                                            <optgroup label="@L[Money.TypeLabel(g.Key)]">
+                                                @foreach (var a in g)
+                                                {
+                                                    <option value="@a.Id" selected="@(a.Id == line.AccountHeadId)">@a.Code - @a.Name</option>
+                                                }
+                                            </optgroup>
+                                        }
+                                    </select>
+                                </td>
+                                <td><input name="Lines[@i].Debit" type="number" step="0.01" min="0" class="form-control text-end dr" value="@(line.Debit == 0 ? "" : line.Debit.ToString(System.Globalization.CultureInfo.InvariantCulture))" aria-label="@L["Debit"]" /></td>
+                                <td><input name="Lines[@i].Credit" type="number" step="0.01" min="0" class="form-control text-end cr" value="@(line.Credit == 0 ? "" : line.Credit.ToString(System.Globalization.CultureInfo.InvariantCulture))" aria-label="@L["Credit"]" /></td>
+                                <td><input name="Lines[@i].Note" class="form-control" maxlength="300" value="@line.Note" aria-label="@L["Note"]" /></td>
+                                <td class="text-end"><button type="button" class="btn btn-sm btn-link text-danger remove" title="@L["Remove line"]"><i class="fa fa-times" aria-hidden="true"></i><span class="visually-hidden">@L["Remove line"]</span></button></td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td class="text-end">@L["Total"]</td>
+                            <td class="num" id="totDr">0.00</td>
+                            <td class="num" id="totCr">0.00</td>
+                            <td colspan="2"><span id="diff" class="badge-soft"></span></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="actions mt-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary">@L["Cancel"]</a>
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save voucher"]</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var txt = {
+                balanced: @Json.Serialize(L["Balanced"].Value),
+                difference: @Json.Serialize(L["Difference"].Value)
+            };
+            var $body = $('#lines tbody');
+            function fmt(n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+            function renumber() {
+                $body.find('tr.line').each(function (i) {
+                    $(this).find('select, input').each(function () {
+                        this.name = this.name.replace(/Lines\[\d+\]/, 'Lines[' + i + ']');
+                    });
+                });
+            }
+            function totals() {
+                var dr = 0, cr = 0;
+                $body.find('.dr').each(function () { dr += parseFloat(this.value) || 0; });
+                $body.find('.cr').each(function () { cr += parseFloat(this.value) || 0; });
+                $('#totDr').text(fmt(dr));
+                $('#totCr').text(fmt(cr));
+                var d = Math.round((dr - cr) * 100) / 100;
+                $('#diff').removeClass('b-green b-red')
+                    .addClass(d === 0 && dr > 0 ? 'b-green' : 'b-red')
+                    .text(d === 0 && dr > 0 ? txt.balanced : txt.difference + ': ' + fmt(Math.abs(d)));
+            }
+            $('#addLine').on('click', function () {
+                var $row = $body.find('tr.line').first().clone();
+                $row.find('input').val('');
+                $row.find('select').val('0');
+                $body.append($row);
+                renumber();
+                $row.find('select').trigger('focus');
+            });
+            $body.on('click', '.remove', function () {
+                if ($body.find('tr.line').length <= 2) {
+                    var $r = $(this).closest('tr'); $r.find('input').val(''); $r.find('select').val('0');
+                } else {
+                    $(this).closest('tr').remove();
+                    renumber();
+                }
+                totals();
+            });
+            // A line is either a debit or a credit: typing one clears the other.
+            $body.on('input', '.dr', function () { if (this.value) $(this).closest('tr').find('.cr').val(''); totals(); });
+            $body.on('input', '.cr', function () { if (this.value) $(this).closest('tr').find('.dr').val(''); totals(); });
+            $('#vType').on('change', function () {
+                $('.type-help').hide().filter('[data-type="' + this.value + '"]').show();
+            });
+            totals();
+        })();
+    </script>
+}

@@ -165,6 +165,15 @@ namespace SMS.DB
         public DbSet<Upazila> Upazila { get; set; }
         #endregion
 
+        #region Accounting (Finance > Accounts / Expenses)
+        public DbSet<SMS.Entities.Accounting.AccountHead> AccountHeads { get; set; }
+        public DbSet<SMS.Entities.Accounting.Voucher> Vouchers { get; set; }
+        public DbSet<SMS.Entities.Accounting.VoucherLine> VoucherLines { get; set; }
+        public DbSet<SMS.Entities.Accounting.AccountingSetting> AccountingSettings { get; set; }
+        public DbSet<ExpenseType> ExpenseTypes { get; set; }
+        public DbSet<Expense> Expenses { get; set; }
+        #endregion
+
         #region Evaluation (Teacher / Employee Evaluation module)
         public DbSet<SMS.Entities.Evaluation.EvaluationTemplate> EvaluationTemplates { get; set; }
         public DbSet<SMS.Entities.Evaluation.EvaluationTemplateVersion> EvaluationTemplateVersions { get; set; }
@@ -257,6 +266,48 @@ namespace SMS.DB
                 e.HasIndex(a => a.AcademicSectionId).IsUnique()
                     .HasDatabaseName("UX_ClassTeacherAssignments_CurrentSection")
                     .HasFilter("\"EndDate\" IS NULL AND \"AcademicSectionId\" IS NOT NULL");
+            });
+
+            // Accounting. Schema for existing databases: Resources/sql/Accounting_*.sql (same names).
+            builder.Entity<SMS.Entities.Accounting.AccountHead>(e =>
+            {
+                e.HasIndex(a => a.Code).IsUnique().HasDatabaseName("UX_AccountHeads_Code");
+                e.Property(a => a.OpeningBalance).HasPrecision(18, 2);
+            });
+            builder.Entity<SMS.Entities.Accounting.Voucher>(e =>
+            {
+                e.HasIndex(v => v.VoucherNo).IsUnique().HasDatabaseName("UX_Vouchers_VoucherNo");
+                e.HasIndex(v => v.VoucherDate);
+                // One voucher per source record (fee payment / expense), so automatic posting can never double-book.
+                e.HasIndex(v => new { v.Source, v.SourceId }).IsUnique()
+                    .HasDatabaseName("UX_Vouchers_Source")
+                    .HasFilter("\"SourceId\" IS NOT NULL");
+                e.Property(v => v.Amount).HasPrecision(18, 2);
+                e.HasMany(v => v.Lines).WithOne(l => l.Voucher).HasForeignKey(l => l.VoucherId).OnDelete(DeleteBehavior.Cascade);
+            });
+            builder.Entity<SMS.Entities.Accounting.VoucherLine>(e =>
+            {
+                e.HasOne(l => l.AccountHead).WithMany().HasForeignKey(l => l.AccountHeadId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(l => l.Debit).HasPrecision(18, 2);
+                e.Property(l => l.Credit).HasPrecision(18, 2);
+            });
+            builder.Entity<SMS.Entities.Accounting.AccountingSetting>(e =>
+            {
+                e.HasOne<SMS.Entities.Accounting.AccountHead>().WithMany().HasForeignKey(a => a.FeeCashAccountId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne<SMS.Entities.Accounting.AccountHead>().WithMany().HasForeignKey(a => a.FeeIncomeAccountId).OnDelete(DeleteBehavior.Restrict);
+            });
+            builder.Entity<ExpenseType>(e =>
+            {
+                e.HasOne(t => t.AccountHead).WithMany().HasForeignKey(t => t.AccountHeadId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(t => t.ExpenseTypeName).IsUnique().HasDatabaseName("UX_ExpenseTypes_Name");
+            });
+            builder.Entity<Expense>(e =>
+            {
+                e.HasOne(x => x.ExpenseType).WithMany(t => t.Expenses).HasForeignKey(x => x.ExpenseTypeId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.PaidFromAccount).WithMany().HasForeignKey(x => x.PaidFromAccountId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.Voucher).WithMany().HasForeignKey(x => x.VoucherId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(x => x.ExpenseDate);
+                e.Property(x => x.Amount).HasPrecision(18, 2);
             });
 
             builder.Entity<ProjectModule>()

@@ -1,0 +1,108 @@
+@model SMS_App.ViewModels.Accounting.VoucherDetailsVM
+@using SMS.Entities.Accounting
+@using SMS_App.ViewModels.Accounting
+@{
+    var v = Model.Voucher;
+    ViewData["Title"] = "Voucher " + v.VoucherNo;
+    var lines = v.Lines.OrderByDescending(l => l.Debit > 0).ThenBy(l => l.Id).ToList();
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("Vouchers")" />
+    @if (TempData["success"] != null) { <div class="alert alert-success" role="status">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger" role="alert">@TempData["error"]</div> }
+
+    <div class="card acc-print">
+        <div class="card-header">
+            <h2><i class="fa fa-file-invoice no-print" aria-hidden="true"></i> @L[Money.VoucherLabel(v.VoucherType) + " Voucher"] — @v.VoucherNo</h2>
+            <div class="actions no-print">
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@L["Back to vouchers"]</a>
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+                @if (Model.CanEdit)
+                {
+                    <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-primary"><i class="fa fa-pen" aria-hidden="true"></i> @L["Edit"]</a>
+                }
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="acc-print-only text-center mb-3">
+                <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+            </div>
+            @if (v.IsCancelled)
+            {
+                <div class="alert alert-danger py-2">
+                    <strong>@L["Cancelled"]</strong> — @v.CancelReason
+                    <span class="muted">(@v.CancelledBy, @(v.CancelledAt.HasValue ? Money.Date(v.CancelledAt.Value) : ""))</span>
+                </div>
+            }
+            <div class="row g-3 mb-3">
+                <div class="col-sm-3"><div class="muted">@L["Voucher No"]</div><div class="strong">@v.VoucherNo</div></div>
+                <div class="col-sm-3"><div class="muted">@L["Date"]</div><div class="strong">@Money.Date(v.VoucherDate)</div></div>
+                <div class="col-sm-3"><div class="muted">@L["Source"]</div><div class="strong">@L[Money.SourceLabel(v.Source)]</div></div>
+                <div class="col-sm-3"><div class="muted">@L["Reference"]</div><div class="strong">@(string.IsNullOrEmpty(v.Reference) ? "—" : v.Reference)</div></div>
+                <div class="col-12"><div class="muted">@L["Narration"]</div><div>@(string.IsNullOrEmpty(v.Narration) ? "—" : v.Narration)</div></div>
+            </div>
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>@L["Account"]</th>
+                        <th>@L["Note"]</th>
+                        <th class="num">@L["Debit"]</th>
+                        <th class="num">@L["Credit"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var l in lines)
+                    {
+                        <tr>
+                            <td><span class="muted">@l.AccountHead?.Code</span> @l.AccountHead?.Name</td>
+                            <td class="muted">@l.Note</td>
+                            <td class="num">@(l.Debit == 0 ? "" : Money.Format(l.Debit))</td>
+                            <td class="num">@(l.Credit == 0 ? "" : Money.Format(l.Credit))</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="2" class="text-end">@L["Total"]</td>
+                        <td class="num">@Money.Format(lines.Sum(l => l.Debit))</td>
+                        <td class="num">@Money.Format(lines.Sum(l => l.Credit))</td>
+                    </tr>
+                </tfoot>
+            </table>
+            <p class="muted mt-3 mb-0">@string.Format(L["Entered by {0} on {1}."].Value, v.CreatedBy, Money.Date(v.CreatedAt))</p>
+            <div class="acc-print-only">
+                <div class="d-flex justify-content-between" style="margin-top: 70px;">
+                    <div style="border-top: 1px solid #000; width: 28%; text-align: center;">@L["Prepared by"]</div>
+                    <div style="border-top: 1px solid #000; width: 28%; text-align: center;">@L["Checked by"]</div>
+                    <div style="border-top: 1px solid #000; width: 28%; text-align: center;">@L["Approved by"]</div>
+                </div>
+            </div>
+            @if (v.Source == VoucherSource.FeeCollection && !v.IsCancelled)
+            {
+                <p class="muted mt-2 mb-0 no-print"><i class="fa fa-info-circle" aria-hidden="true"></i> @L["Posted automatically from a fee payment. To change it, edit or delete the payment; the voucher follows."]</p>
+            }
+            @if (Model.ExpenseId.HasValue && !v.IsCancelled)
+            {
+                <p class="muted mt-2 mb-0 no-print"><i class="fa fa-info-circle" aria-hidden="true"></i> @L["Posted automatically from an expense."] <a asp-controller="Expenses" asp-action="Edit" asp-route-id="@Model.ExpenseId">@L["Open the expense"]</a></p>
+            }
+        </div>
+    </div>
+
+    @if (Model.CanCancel)
+    {
+        <div class="card no-print">
+            <div class="card-header"><h2 class="text-danger">@L["Cancel this voucher"]</h2></div>
+            <div class="card-body">
+                <form asp-action="Cancel" asp-route-id="@v.Id" method="post" class="filters" onsubmit="return confirm('@L["Cancel this voucher? It will no longer count in the books."]');">
+                    <div style="flex: 1 1 300px;">
+                        <label class="form-label is-required" for="reason">@L["Reason"]</label>
+                        <input id="reason" name="reason" class="form-control" maxlength="300" required />
+                    </div>
+                    <div style="min-width: auto;"><button type="submit" class="btn btn-outline-danger">@L["Cancel voucher"]</button></div>
+                </form>
+            </div>
+        </div>
+    }
+</div>

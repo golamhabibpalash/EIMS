@@ -1,0 +1,42 @@
+@model SMS_App.ViewModels.Accounting.AccountingSettingsVM
+@using SMS_App.ViewModels.Accounting
+@{
+    ViewData["Title"] = "Accounts Settings";
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("AccountHeads")" />
+    <div class="card" style="max-width: 760px;">
+        <div class="card-header">
+            <h2><i class="fa fa-sliders-h" aria-hidden="true"></i> @L["Accounts settings"]</h2>
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@L["Back to the chart"]</a>
+        </div>
+        <div class="card-body">
+            <p class="muted">@L["Fee payments collected on or after the start date are posted to the books automatically as receipt vouchers, and kept in step when a payment is changed or deleted. Fee collection itself works exactly as before."]</p>
+            <form asp-action="Settings" method="post">
+                <div asp-validation-summary="All" class="text-danger mb-2"></div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label asp-for="StartDate" class="form-label"></label>
+                        <input asp-for="StartDate" type="date" class="form-control" value="@Money.Input(Model.StartDate)" />
+                        <small class="muted">@L["Leave empty to keep fee payments out of the books."]</small>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="FeeCashAccountId" class="form-label"></label>
+                        <select asp-for="FeeCashAccountId" asp-items="Model.CashAccounts" class="form-select"></select>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="FeeIncomeAccountId" class="form-label"></label>
+                        <select asp-for="FeeIncomeAccountId" asp-items="Model.IncomeAccounts" class="form-select"></select>
+                    </div>
+                </div>
+                <p class="muted mt-3 mb-0">@L["Tip: put the cash and bank balances you had on the start date as the accounts' opening balances, with the same total on Capital Fund, so the trial balance agrees."]</p>
+                <div class="actions mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">@L["Cancel"]</a>
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

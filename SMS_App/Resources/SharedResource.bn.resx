@@ -510,7 +510,7 @@
   <data name="Details Academic Subject Type (" xml:space="preserve"><value>বিষয়ের ধরনের বিস্তারিত (</value></data>
   <data name="Details of Districts" xml:space="preserve"><value>জেলার বিস্তারিত</value></data>
   <data name="Details of Division" xml:space="preserve"><value>বিভাগের বিস্তারিত</value></data>
-  <data name="Deu (Fees)" xml:space="preserve"><value>বকেয়া (ফি)</value></data>
+  <data name="Due (Fees)" xml:space="preserve"><value>বকেয়া (ফি)</value></data>
   <data name="Developer Action" xml:space="preserve"><value>ডেভেলপার অ্যাকশন</value></data>
   <data name="Device uploads to /iclock on its own; no IP is dialled" xml:space="preserve"><value>ডিভাইস নিজেই /iclock-এ তথ্য পাঠায়; কোনো আইপিতে সংযোগ করা হয় না</value></data>
   <data name="Devices" xml:space="preserve"><value>ডিভাইস</value></data>
@@ -2336,4 +2336,188 @@
   <data name="Write &quot;Same as Present&quot; in the permanent address to copy the present address." xml:space="preserve"><value>বর্তমান ঠিকানা স্থায়ী ঠিকানায় নিতে স্থায়ী ঠিকানায় "Same as Present" লিখুন।</value></data>
   <data name="Expected columns" xml:space="preserve"><value>প্রয়োজনীয় কলাম</value></data>
   <data name="* required" xml:space="preserve"><value>* আবশ্যক</value></data>
+  <data name="-- choose account --" xml:space="preserve"><value>-- হিসাব বাছাই করুন --</value></data>
+  <data name="-- choose type --" xml:space="preserve"><value>-- ধরন বাছাই করুন --</value></data>
+  <data name="A cancelled voucher cannot be changed." xml:space="preserve"><value>বাতিল ভাউচার পরিবর্তন করা যায় না।</value></data>
+  <data name="A contra voucher moves money between cash and bank accounts only." xml:space="preserve"><value>কন্ট্রা ভাউচারে শুধু নগদ ও ব্যাংক হিসাবের মধ্যে টাকা স্থানান্তর হয়।</value></data>
+  <data name="A line can have a debit or a credit, not both." xml:space="preserve"><value>এক লাইনে ডেবিট অথবা ক্রেডিট থাকবে, দুটো একসাথে নয়।</value></data>
+  <data name="A payment voucher must credit a cash or bank account (where the money went out from)." xml:space="preserve"><value>প্রদান ভাউচারে একটি নগদ বা ব্যাংক হিসাব ক্রেডিট করতে হবে (যেখান থেকে টাকা গেছে)।</value></data>
+  <data name="A receipt voucher must debit a cash or bank account (where the money came in)." xml:space="preserve"><value>প্রাপ্তি ভাউচারে একটি নগদ বা ব্যাংক হিসাব ডেবিট করতে হবে (যেখানে টাকা এসেছে)।</value></data>
+  <data name="A voucher needs at least two lines: one debit and one credit." xml:space="preserve"><value>ভাউচারে অন্তত দুটি লাইন লাগবে: একটি ডেবিট ও একটি ক্রেডিট।</value></data>
+  <data name="Account" xml:space="preserve"><value>হিসাব</value></data>
+  <data name="Account Name" xml:space="preserve"><value>হিসাবের নাম</value></data>
+  <data name="Account Type" xml:space="preserve"><value>হিসাবের ধরন</value></data>
+  <data name="Accounts Start Date" xml:space="preserve"><value>হিসাব শুরুর তারিখ</value></data>
+  <data name="Accounts settings" xml:space="preserve"><value>হিসাব সেটিংস</value></data>
+  <data name="Accounts Settings" xml:space="preserve"><value>হিসাব সেটিংস</value></data>
+  <data name="Add an expense type first." xml:space="preserve"><value>আগে একটি খরচের ধরন যোগ করুন।</value></data>
+  <data name="Add line" xml:space="preserve"><value>লাইন যোগ করুন</value></data>
+  <data name="Amounts cannot be negative." xml:space="preserve"><value>টাকার পরিমাণ ঋণাত্মক হতে পারে না।</value></data>
+  <data name="An account on the voucher is inactive." xml:space="preserve"><value>ভাউচারের একটি হিসাব নিষ্ক্রিয়।</value></data>
+  <data name="An account on the voucher no longer exists." xml:space="preserve"><value>ভাউচারের একটি হিসাব আর নেই।</value></data>
+  <data name="An expense type with this name already exists." xml:space="preserve"><value>এই নামে একটি খরচের ধরন আগেই আছে।</value></data>
+  <data name="Another account already uses this code." xml:space="preserve"><value>এই কোড অন্য একটি হিসাবে ব্যবহৃত হচ্ছে।</value></data>
+  <data name="Any other entry, such as an adjustment or a correction. Total debit must equal total credit." xml:space="preserve"><value>অন্য যেকোনো এন্ট্রি, যেমন সমন্বয় বা সংশোধন। মোট ডেবিট ও মোট ক্রেডিট সমান হতে হবে।</value></data>
+  <data name="Approved by" xml:space="preserve"><value>অনুমোদনকারী</value></data>
+  <data name="As of" xml:space="preserve"><value>তারিখ পর্যন্ত</value></data>
+  <data name="Assets" xml:space="preserve"><value>সম্পদ</value></data>
+  <data name="Back to expenses" xml:space="preserve"><value>খরচের তালিকায় ফিরুন</value></data>
+  <data name="Back to the chart" xml:space="preserve"><value>হিসাবের তালিকায় ফিরুন</value></data>
+  <data name="Back to vouchers" xml:space="preserve"><value>ভাউচারে ফিরুন</value></data>
+  <data name="Balanced" xml:space="preserve"><value>সমান হয়েছে</value></data>
+  <data name="Balances are as of today ({0}). Opening balances count on each account&#x27;s usual side: debit for assets and expenses, credit for the rest." xml:space="preserve"><value>ব্যালেন্স আজকের ({0}) হিসাবে। প্রারম্ভিক ব্যালেন্স প্রতিটি হিসাবের স্বাভাবিক দিকে ধরা হয়: সম্পদ ও খরচে ডেবিট, বাকিগুলোতে ক্রেডিট।</value></data>
+  <data name="Built-in" xml:space="preserve"><value>সিস্টেমের</value></data>
+  <data name="Cancel this voucher" xml:space="preserve"><value>এই ভাউচার বাতিল করুন</value></data>
+  <data name="Cancel this voucher? It will no longer count in the books." xml:space="preserve"><value>এই ভাউচার বাতিল করবেন? এটি আর হিসাবে গণনা হবে না।</value></data>
+  <data name="Cancel voucher" xml:space="preserve"><value>ভাউচার বাতিল</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>বাতিল</value></data>
+  <data name="Capital / Equity" xml:space="preserve"><value>মূলধন</value></data>
+  <data name="Cash / Bank" xml:space="preserve"><value>নগদ / ব্যাংক</value></data>
+  <data name="Cash / Bank Account" xml:space="preserve"><value>নগদ / ব্যাংক হিসাব</value></data>
+  <data name="Chart of Accounts" xml:space="preserve"><value>হিসাবের তালিকা</value></data>
+  <data name="Check the expense details." xml:space="preserve"><value>খরচের তথ্য যাচাই করুন।</value></data>
+  <data name="Checked by" xml:space="preserve"><value>যাচাইকারী</value></data>
+  <data name="Cheque no, bill no, ..." xml:space="preserve"><value>চেক নং, বিল নং, ...</value></data>
+  <data name="Choose an account on every line that has an amount." xml:space="preserve"><value>টাকা লেখা প্রতিটি লাইনে একটি হিসাব বাছাই করুন।</value></data>
+  <data name="Choose an account to see its ledger." xml:space="preserve"><value>খতিয়ান দেখতে একটি হিসাব বাছাই করুন।</value></data>
+  <data name="Choose an expense account." xml:space="preserve"><value>একটি খরচের হিসাব বাছাই করুন।</value></data>
+  <data name="Choose the account type." xml:space="preserve"><value>হিসাবের ধরন বাছাই করুন।</value></data>
+  <data name="Choose the active cash or bank account fees are received into." xml:space="preserve"><value>যে সক্রিয় নগদ বা ব্যাংক হিসাবে ফি জমা হয় তা বাছাই করুন।</value></data>
+  <data name="Choose the active income account for fee collections." xml:space="preserve"><value>ফি আদায়ের জন্য সক্রিয় আয়ের হিসাব বাছাই করুন।</value></data>
+  <data name="Choose the cash or bank account the money was paid from." xml:space="preserve"><value>যে নগদ বা ব্যাংক হিসাব থেকে টাকা দেওয়া হয়েছে তা বাছাই করুন।</value></data>
+  <data name="Choose the expense type." xml:space="preserve"><value>খরচের ধরন বাছাই করুন।</value></data>
+  <data name="Choose the voucher type." xml:space="preserve"><value>ভাউচারের ধরন বাছাই করুন।</value></data>
+  <data name="Closing Balance" xml:space="preserve"><value>সমাপনী ব্যালেন্স</value></data>
+  <data name="Contra" xml:space="preserve"><value>কন্ট্রা</value></data>
+  <data name="Contra Voucher" xml:space="preserve"><value>কন্ট্রা ভাউচার</value></data>
+  <data name="Create a new account with the same name" xml:space="preserve"><value>একই নামে নতুন হিসাব তৈরি করুন</value></data>
+  <data name="Credit" xml:space="preserve"><value>ক্রেডিট</value></data>
+  <data name="Credit balance (money the school owes or has earned)." xml:space="preserve"><value>ক্রেডিট ব্যালেন্স (প্রতিষ্ঠানের দেনা বা আয়)।</value></data>
+  <data name="Debit" xml:space="preserve"><value>ডেবিট</value></data>
+  <data name="Debit and credit differ by {0}. Vouchers always balance, so the difference comes from the opening balances in the chart of accounts." xml:space="preserve"><value>ডেবিট ও ক্রেডিটে {0} পার্থক্য। ভাউচার সবসময় সমান থাকে, তাই পার্থক্যটি হিসাবের তালিকার প্রারম্ভিক ব্যালেন্স থেকে এসেছে।</value></data>
+  <data name="Debit balance (money the school has or has spent)." xml:space="preserve"><value>ডেবিট ব্যালেন্স (প্রতিষ্ঠানের কাছে থাকা বা খরচ করা টাকা)।</value></data>
+  <data name="Delete this account?" xml:space="preserve"><value>এই হিসাব মুছবেন?</value></data>
+  <data name="Delete this expense type?" xml:space="preserve"><value>এই খরচের ধরন মুছবেন?</value></data>
+  <data name="Delete this expense? Its voucher will be cancelled." xml:space="preserve"><value>এই খরচ মুছবেন? এর ভাউচার বাতিল হবে।</value></data>
+  <data name="Difference" xml:space="preserve"><value>পার্থক্য</value></data>
+  <data name="Edit account" xml:space="preserve"><value>হিসাব সম্পাদনা</value></data>
+  <data name="Edit Account" xml:space="preserve"><value>হিসাব সম্পাদনা</value></data>
+  <data name="Edit expense" xml:space="preserve"><value>খরচ সম্পাদনা</value></data>
+  <data name="Edit Expense" xml:space="preserve"><value>খরচ সম্পাদনা</value></data>
+  <data name="Edit expense type" xml:space="preserve"><value>খরচের ধরন সম্পাদনা</value></data>
+  <data name="Edit voucher" xml:space="preserve"><value>ভাউচার সম্পাদনা</value></data>
+  <data name="Edit Voucher" xml:space="preserve"><value>ভাউচার সম্পাদনা</value></data>
+  <data name="Enter a debit or credit amount on every line." xml:space="preserve"><value>প্রতিটি লাইনে ডেবিট বা ক্রেডিট পরিমাণ লিখুন।</value></data>
+  <data name="Enter an amount greater than zero." xml:space="preserve"><value>শূন্যের বেশি পরিমাণ লিখুন।</value></data>
+  <data name="Enter the account code." xml:space="preserve"><value>হিসাবের কোড লিখুন।</value></data>
+  <data name="Enter the account name." xml:space="preserve"><value>হিসাবের নাম লিখুন।</value></data>
+  <data name="Enter the expense date." xml:space="preserve"><value>খরচের তারিখ লিখুন।</value></data>
+  <data name="Enter the expense type name." xml:space="preserve"><value>খরচের ধরনের নাম লিখুন।</value></data>
+  <data name="Enter the opening balance as a positive amount on the account&#x27;s usual side." xml:space="preserve"><value>প্রারম্ভিক ব্যালেন্স হিসাবের স্বাভাবিক দিকে ধনাত্মক পরিমাণে লিখুন।</value></data>
+  <data name="Enter the voucher date." xml:space="preserve"><value>ভাউচারের তারিখ লিখুন।</value></data>
+  <data name="Entered by {0} on {1}." xml:space="preserve"><value>{1} তারিখে {0} এন্ট্রি করেছেন।</value></data>
+  <data name="Entries" xml:space="preserve"><value>এন্ট্রি</value></data>
+  <data name="Every fee payment from {0} is posted automatically: received into {1}, credited to {2}." xml:space="preserve"><value>{0} থেকে প্রতিটি ফি আদায় স্বয়ংক্রিয়ভাবে হিসাবে যায়: জমা {1}-এ, ক্রেডিট {2}-এ।</value></data>
+  <data name="Expense Account" xml:space="preserve"><value>খরচের হিসাব</value></data>
+  <data name="Expense Types" xml:space="preserve"><value>খরচের ধরন</value></data>
+  <data name="Expenses" xml:space="preserve"><value>খরচ</value></data>
+  <data name="Expenses are recorded under this type, so it cannot be deleted. Mark it inactive instead." xml:space="preserve"><value>এই ধরনে খরচ লেখা আছে, তাই মোছা যাবে না। বরং নিষ্ক্রিয় করুন।</value></data>
+  <data name="Expenses of this type are booked to this account in the chart of accounts." xml:space="preserve"><value>এই ধরনের খরচ হিসাবের তালিকার এই হিসাবে লেখা হয়।</value></data>
+  <data name="Fee Income Account" xml:space="preserve"><value>ফি আয়ের হিসাব</value></data>
+  <data name="Fee collection" xml:space="preserve"><value>ফি আদায়</value></data>
+  <data name="Fee collections are posted to this account. Choose another account in the accounts settings first." xml:space="preserve"><value>ফি আদায় এই হিসাবে লেখা হয়। আগে হিসাব সেটিংসে অন্য হিসাব বাছাই করুন।</value></data>
+  <data name="Fee collections in the books" xml:space="preserve"><value>হিসাবে ফি আদায়</value></data>
+  <data name="Fee payments are not in the books yet. Set the accounts start date in the settings to post them automatically." xml:space="preserve"><value>ফি আদায় এখনো হিসাবে নেই। স্বয়ংক্রিয়ভাবে লিখতে সেটিংসে হিসাব শুরুর তারিখ দিন।</value></data>
+  <data name="Fee payments collected on or after the start date are posted to the books automatically as receipt vouchers, and kept in step when a payment is changed or deleted. Fee collection itself works exactly as before." xml:space="preserve"><value>শুরুর তারিখ বা তার পরে আদায় করা ফি স্বয়ংক্রিয়ভাবে প্রাপ্তি ভাউচার হিসেবে লেখা হয়, এবং আদায় পরিবর্তন বা মুছলে তা মিলিয়ে নেওয়া হয়। ফি আদায় আগের মতোই কাজ করে।</value></data>
+  <data name="Fees Received Into" xml:space="preserve"><value>ফি জমা হয়</value></data>
+  <data name="From {0} to {1}" xml:space="preserve"><value>{0} থেকে {1}</value></data>
+  <data name="Inactive accounts keep their history but cannot be used on new entries." xml:space="preserve"><value>নিষ্ক্রিয় হিসাবের পুরনো তথ্য থাকে, কিন্তু নতুন এন্ট্রিতে ব্যবহার করা যায় না।</value></data>
+  <data name="Journal" xml:space="preserve"><value>জার্নাল</value></data>
+  <data name="Journal Voucher" xml:space="preserve"><value>জার্নাল ভাউচার</value></data>
+  <data name="Leave empty to keep fee payments out of the books." xml:space="preserve"><value>ফি আদায় হিসাবে না নিতে খালি রাখুন।</value></data>
+  <data name="Liabilities" xml:space="preserve"><value>দায়</value></data>
+  <data name="Money moved between cash and bank, e.g. cash deposited into the bank." xml:space="preserve"><value>নগদ ও ব্যাংকের মধ্যে টাকা স্থানান্তর, যেমন নগদ টাকা ব্যাংকে জমা।</value></data>
+  <data name="Money paid out: debit what it was spent on (e.g. an expense account), credit the cash or bank account it left from." xml:space="preserve"><value>টাকা প্রদান: যে খাতে খরচ হয়েছে তা ডেবিট করুন (যেমন খরচের হিসাব), যে নগদ বা ব্যাংক হিসাব থেকে গেছে তা ক্রেডিট করুন।</value></data>
+  <data name="Money received: debit the cash or bank account it came into, credit where it came from (e.g. an income account)." xml:space="preserve"><value>টাকা প্রাপ্তি: যে নগদ বা ব্যাংক হিসাবে এসেছে তা ডেবিট করুন, যেখান থেকে এসেছে তা ক্রেডিট করুন (যেমন আয়ের হিসাব)।</value></data>
+  <data name="Narration" xml:space="preserve"><value>বিবরণ</value></data>
+  <data name="New account" xml:space="preserve"><value>নতুন হিসাব</value></data>
+  <data name="New Account" xml:space="preserve"><value>নতুন হিসাব</value></data>
+  <data name="New voucher" xml:space="preserve"><value>নতুন ভাউচার</value></data>
+  <data name="New Voucher" xml:space="preserve"><value>নতুন ভাউচার</value></data>
+  <data name="No entries in this period." xml:space="preserve"><value>এই সময়ে কোনো এন্ট্রি নেই।</value></data>
+  <data name="No expense types yet." xml:space="preserve"><value>এখনো কোনো খরচের ধরন নেই।</value></data>
+  <data name="No expenses in this period." xml:space="preserve"><value>এই সময়ে কোনো খরচ নেই।</value></data>
+  <data name="No vouchers in this period." xml:space="preserve"><value>এই সময়ে কোনো ভাউচার নেই।</value></data>
+  <data name="Nothing has been posted to the books yet." xml:space="preserve"><value>এখনো হিসাবে কিছু লেখা হয়নি।</value></data>
+  <data name="Only an asset account can be a cash or bank account." xml:space="preserve"><value>শুধু সম্পদ হিসাবই নগদ বা ব্যাংক হিসাব হতে পারে।</value></data>
+  <data name="Open the expense" xml:space="preserve"><value>খরচটি খুলুন</value></data>
+  <data name="Opening Balance" xml:space="preserve"><value>প্রারম্ভিক ব্যালেন্স</value></data>
+  <data name="Paid From" xml:space="preserve"><value>যেখান থেকে দেওয়া</value></data>
+  <data name="Paid To" xml:space="preserve"><value>যাকে দেওয়া</value></data>
+  <data name="Paid to, description or bill no" xml:space="preserve"><value>প্রাপক, বিবরণ বা বিল নং</value></data>
+  <data name="Payment Voucher" xml:space="preserve"><value>প্রদান ভাউচার</value></data>
+  <data name="Person or shop" xml:space="preserve"><value>ব্যক্তি বা দোকান</value></data>
+  <data name="Posted automatically from a fee payment. To change it, edit or delete the payment; the voucher follows." xml:space="preserve"><value>ফি আদায় থেকে স্বয়ংক্রিয়ভাবে লেখা। পরিবর্তন করতে আদায়টি সম্পাদনা বা মুছুন; ভাউচার সেই অনুযায়ী বদলাবে।</value></data>
+  <data name="Posted automatically from an expense." xml:space="preserve"><value>খরচ থেকে স্বয়ংক্রিয়ভাবে লেখা।</value></data>
+  <data name="Prepared by" xml:space="preserve"><value>প্রস্তুতকারী</value></data>
+  <data name="Reason" xml:space="preserve"><value>কারণ</value></data>
+  <data name="Receipt Voucher" xml:space="preserve"><value>প্রাপ্তি ভাউচার</value></data>
+  <data name="Receipts" xml:space="preserve"><value>প্রাপ্তি</value></data>
+  <data name="Record an expense" xml:space="preserve"><value>খরচ লিখুন</value></data>
+  <data name="Reference / Bill No" xml:space="preserve"><value>রেফারেন্স / বিল নং</value></data>
+  <data name="Remove line" xml:space="preserve"><value>লাইন সরান</value></data>
+  <data name="Save expense" xml:space="preserve"><value>খরচ সংরক্ষণ</value></data>
+  <data name="Save voucher" xml:space="preserve"><value>ভাউচার সংরক্ষণ</value></data>
+  <data name="Saving updates its voucher" xml:space="preserve"><value>সংরক্ষণ করলে এর ভাউচারও হালনাগাদ হবে</value></data>
+  <data name="Settings saved, but posting fee collections failed. Open Vouchers to try again." xml:space="preserve"><value>সেটিংস সংরক্ষিত হয়েছে, কিন্তু ফি আদায় হিসাবে লেখা যায়নি। আবার চেষ্টা করতে ভাউচার খুলুন।</value></data>
+  <data name="Settings saved. Fee collections are not posted to the books until a start date is set." xml:space="preserve"><value>সেটিংস সংরক্ষিত হয়েছে। শুরুর তারিখ না দেওয়া পর্যন্ত ফি আদায় হিসাবে লেখা হবে না।</value></data>
+  <data name="Settings saved. {0} fee collection(s) were posted to the books." xml:space="preserve"><value>সেটিংস সংরক্ষিত হয়েছে। {0}টি ফি আদায় হিসাবে লেখা হয়েছে।</value></data>
+  <data name="Show accounts with no balance" xml:space="preserve"><value>ব্যালেন্সহীন হিসাবও দেখান</value></data>
+  <data name="Showing the latest 500 vouchers. Narrow the dates to see the rest." xml:space="preserve"><value>সর্বশেষ ৫০০টি ভাউচার দেখানো হচ্ছে। বাকিগুলো দেখতে তারিখ কমিয়ে দিন।</value></data>
+  <data name="Something went wrong." xml:space="preserve"><value>কিছু একটা ভুল হয়েছে।</value></data>
+  <data name="Source" xml:space="preserve"><value>উৎস</value></data>
+  <data name="The account code can be at most 20 characters." xml:space="preserve"><value>হিসাবের কোড সর্বোচ্চ ২০ অক্ষর হতে পারে।</value></data>
+  <data name="The account is empty." xml:space="preserve"><value>হিসাবের তথ্য খালি।</value></data>
+  <data name="The account was added." xml:space="preserve"><value>হিসাব যোগ হয়েছে।</value></data>
+  <data name="The account was deleted." xml:space="preserve"><value>হিসাব মোছা হয়েছে।</value></data>
+  <data name="The account was not found." xml:space="preserve"><value>হিসাব পাওয়া যায়নি।</value></data>
+  <data name="The account was saved." xml:space="preserve"><value>হিসাব সংরক্ষিত হয়েছে।</value></data>
+  <data name="The amount is too large." xml:space="preserve"><value>পরিমাণ অনেক বড়।</value></data>
+  <data name="The expense account of this type is inactive. Choose another account for the type first." xml:space="preserve"><value>এই ধরনের খরচের হিসাব নিষ্ক্রিয়। আগে ধরনটির জন্য অন্য হিসাব বাছাই করুন।</value></data>
+  <data name="The expense is empty." xml:space="preserve"><value>খরচের তথ্য খালি।</value></data>
+  <data name="The expense type name can be at most 100 characters." xml:space="preserve"><value>খরচের ধরনের নাম সর্বোচ্চ ১০০ অক্ষর হতে পারে।</value></data>
+  <data name="The expense type was deleted." xml:space="preserve"><value>খরচের ধরন মোছা হয়েছে।</value></data>
+  <data name="The expense type was not found." xml:space="preserve"><value>খরচের ধরন পাওয়া যায়নি।</value></data>
+  <data name="The expense type was saved." xml:space="preserve"><value>খরচের ধরন সংরক্ষিত হয়েছে।</value></data>
+  <data name="The expense was deleted. Its voucher is kept as cancelled." xml:space="preserve"><value>খরচ মোছা হয়েছে। এর ভাউচার বাতিল অবস্থায় রাখা হয়েছে।</value></data>
+  <data name="The expense was not found." xml:space="preserve"><value>খরচ পাওয়া যায়নি।</value></data>
+  <data name="The expense was saved and posted to the books." xml:space="preserve"><value>খরচ সংরক্ষিত হয়েছে এবং হিসাবে লেখা হয়েছে।</value></data>
+  <data name="The trial balance agrees: total debit equals total credit." xml:space="preserve"><value>রেওয়ামিল মিলেছে: মোট ডেবিট ও মোট ক্রেডিট সমান।</value></data>
+  <data name="The voucher is already cancelled." xml:space="preserve"><value>ভাউচারটি আগেই বাতিল হয়েছে।</value></data>
+  <data name="The voucher is empty." xml:space="preserve"><value>ভাউচার খালি।</value></data>
+  <data name="The voucher type cannot be changed. Cancel this voucher and make a new one." xml:space="preserve"><value>ভাউচারের ধরন বদলানো যায় না। এটি বাতিল করে নতুন ভাউচার করুন।</value></data>
+  <data name="The voucher was cancelled. It stays in the list, but no longer counts in the books." xml:space="preserve"><value>ভাউচার বাতিল হয়েছে। এটি তালিকায় থাকবে, কিন্তু হিসাবে গণনা হবে না।</value></data>
+  <data name="The voucher was not found." xml:space="preserve"><value>ভাউচার পাওয়া যায়নি।</value></data>
+  <data name="The voucher was saved." xml:space="preserve"><value>ভাউচার সংরক্ষিত হয়েছে।</value></data>
+  <data name="This account already has entries, so its type cannot be changed." xml:space="preserve"><value>এই হিসাবে এন্ট্রি আছে, তাই এর ধরন বদলানো যায় না।</value></data>
+  <data name="This account has an opening balance. Set it to zero before deleting the account." xml:space="preserve"><value>এই হিসাবে প্রারম্ভিক ব্যালেন্স আছে। মোছার আগে এটি শূন্য করুন।</value></data>
+  <data name="This account is in use, so it cannot be deleted. Mark it inactive instead." xml:space="preserve"><value>এই হিসাব ব্যবহৃত হচ্ছে, তাই মোছা যাবে না। বরং নিষ্ক্রিয় করুন।</value></data>
+  <data name="This expense type is inactive." xml:space="preserve"><value>এই খরচের ধরন নিষ্ক্রিয়।</value></data>
+  <data name="This is a built-in account and cannot be deleted. You can rename it." xml:space="preserve"><value>এটি সিস্টেমের হিসাব, মোছা যাবে না। নাম বদলাতে পারবেন।</value></data>
+  <data name="This voucher was posted automatically. Change the fee payment or expense it came from instead." xml:space="preserve"><value>এই ভাউচার স্বয়ংক্রিয়ভাবে লেখা। বরং যে ফি আদায় বা খরচ থেকে এসেছে সেটি পরিবর্তন করুন।</value></data>
+  <data name="This voucher was posted automatically. Delete or change the fee payment or expense it came from instead." xml:space="preserve"><value>এই ভাউচার স্বয়ংক্রিয়ভাবে লেখা। বরং যে ফি আদায় বা খরচ থেকে এসেছে সেটি মুছুন বা পরিবর্তন করুন।</value></data>
+  <data name="Tick for cash in hand and bank accounts: money is received into and paid from them." xml:space="preserve"><value>হাতে নগদ ও ব্যাংক হিসাবের জন্য টিক দিন: এগুলোতে টাকা জমা হয় ও এগুলো থেকে দেওয়া হয়।</value></data>
+  <data name="Tip: put the cash and bank balances you had on the start date as the accounts&#x27; opening balances, with the same total on Capital Fund, so the trial balance agrees." xml:space="preserve"><value>পরামর্শ: শুরুর তারিখের নগদ ও ব্যাংক ব্যালেন্স হিসাবগুলোর প্রারম্ভিক ব্যালেন্স হিসেবে দিন, এবং একই মোট মূলধন তহবিলে দিন, তাহলে রেওয়ামিল মিলবে।</value></data>
+  <data name="Total Credit" xml:space="preserve"><value>মোট ক্রেডিট</value></data>
+  <data name="Total Debit" xml:space="preserve"><value>মোট ডেবিট</value></data>
+  <data name="Total debit and total credit must be equal." xml:space="preserve"><value>মোট ডেবিট ও মোট ক্রেডিট সমান হতে হবে।</value></data>
+  <data name="Total expenses" xml:space="preserve"><value>মোট খরচ</value></data>
+  <data name="Trial Balance as of {0}" xml:space="preserve"><value>{0} তারিখের রেওয়ামিল</value></data>
+  <data name="Used by the system; cannot be deleted" xml:space="preserve"><value>সিস্টেম ব্যবহার করে; মোছা যাবে না</value></data>
+  <data name="Voucher No" xml:space="preserve"><value>ভাউচার নং</value></data>
+  <data name="Voucher Type" xml:space="preserve"><value>ভাউচারের ধরন</value></data>
+  <data name="Voucher no, narration or reference" xml:space="preserve"><value>ভাউচার নং, বিবরণ বা রেফারেন্স</value></data>
+  <data name="What is this entry for?" xml:space="preserve"><value>এই এন্ট্রি কিসের জন্য?</value></data>
+  <data name="Write why the voucher is being cancelled." xml:space="preserve"><value>ভাউচার কেন বাতিল করা হচ্ছে লিখুন।</value></data>
+  <data name="e.g. Electricity, Sports day" xml:space="preserve"><value>যেমন বিদ্যুৎ, ক্রীড়া দিবস</value></data>
 </root>

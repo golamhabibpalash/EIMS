@@ -235,6 +235,19 @@ public class AuthorizationPolicies
         options.AddPolicy("DeleteResultExamResultsPolicy", policy => policy.RequireClaim("Delete Results"));
         options.AddPolicy("LiveResultExamResultsPolicy", policy => policy.RequireClaim("Live Results"));
 
+        //Accounts (Finance > Accounts) and Expenses (Finance > Expenses)
+        options.AddPolicy("IndexAccountHeadsPolicy", policy => policy.RequireClaim("View Chart of Accounts"));
+        options.AddPolicy("ManageAccountHeadsPolicy", policy => policy.RequireClaim("Manage Chart of Accounts"));
+        options.AddPolicy("IndexVouchersPolicy", policy => policy.RequireClaim("View Vouchers"));
+        options.AddPolicy("CreateVouchersPolicy", policy => policy.RequireClaim("Create Vouchers"));
+        options.AddPolicy("CancelVouchersPolicy", policy => policy.RequireClaim("Cancel Vouchers"));
+        options.AddPolicy("IndexLedgerPolicy", policy => policy.RequireClaim("View Ledger"));
+        options.AddPolicy("IndexTrialBalancePolicy", policy => policy.RequireClaim("View Trial Balance"));
+        options.AddPolicy("IndexExpensesPolicy", policy => policy.RequireClaim("View Expenses"));
+        options.AddPolicy("CreateExpensesPolicy", policy => policy.RequireClaim("Create Expenses"));
+        options.AddPolicy("EditExpensesPolicy", policy => policy.RequireClaim("Edit Expenses"));
+        options.AddPolicy("DeleteExpensesPolicy", policy => policy.RequireClaim("Delete Expenses"));
+
         //Expense Types
         options.AddPolicy("IndexExpensTypesPolicy", policy => policy.RequireClaim("View Expense Types"));
         options.AddPolicy("DetailsExpensTypesPolicy", policy => policy.RequireClaim("Details Expense Types"));

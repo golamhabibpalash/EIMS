@@ -1,0 +1,109 @@
+@model SMS_App.ViewModels.Accounting.VoucherIndexVM
+@using SMS.Entities.Accounting
+@using SMS_App.ViewModels.Accounting
+@{
+    ViewData["Title"] = "Vouchers";
+    var posted = Model.Vouchers.Where(v => !v.IsCancelled).ToList();
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("Vouchers")" />
+    @if (TempData["success"] != null) { <div class="alert alert-success" role="status">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger" role="alert">@TempData["error"]</div> }
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-file-invoice" aria-hidden="true"></i> @L["Vouchers"]</h2>
+            @if (Model.CanCreate)
+            {
+                <div class="actions">
+                    <a asp-action="Create" asp-route-type="Receipt" class="btn btn-sm btn-outline-success"><i class="fa fa-arrow-down" aria-hidden="true"></i> @L["Receipt"]</a>
+                    <a asp-action="Create" asp-route-type="Payment" class="btn btn-sm btn-outline-danger"><i class="fa fa-arrow-up" aria-hidden="true"></i> @L["Payment"]</a>
+                    <a asp-action="Create" asp-route-type="Journal" class="btn btn-sm btn-outline-primary"><i class="fa fa-exchange-alt" aria-hidden="true"></i> @L["Journal"]</a>
+                    <a asp-action="Create" asp-route-type="Contra" class="btn btn-sm btn-outline-secondary"><i class="fa fa-university" aria-hidden="true"></i> @L["Contra"]</a>
+                </div>
+            }
+        </div>
+        <div class="card-body">
+            @if (!Model.BooksStarted)
+            {
+                <div class="alert alert-info py-2">@L["Fee payments are not in the books yet. Set the accounts start date in the settings to post them automatically."]</div>
+            }
+            <form method="get" class="filters mb-3">
+                <div><label class="form-label" for="from">@L["From"]</label><input type="date" id="from" name="from" class="form-control" value="@Money.Input(Model.From)" /></div>
+                <div><label class="form-label" for="to">@L["To"]</label><input type="date" id="to" name="to" class="form-control" value="@Money.Input(Model.To)" /></div>
+                <div>
+                    <label class="form-label" for="type">@L["Voucher Type"]</label>
+                    <select id="type" name="type" class="form-select">
+                        <option value="">@L["All"]</option>
+                        @foreach (var t in Enum.GetValues<VoucherType>())
+                        {
+                            <option value="@t" selected="@(Model.Type == t)">@L[Money.VoucherLabel(t)]</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="source">@L["Source"]</label>
+                    <select id="source" name="source" class="form-select">
+                        <option value="">@L["All"]</option>
+                        @foreach (var s in Enum.GetValues<VoucherSource>())
+                        {
+                            <option value="@s" selected="@(Model.Source == s)">@L[Money.SourceLabel(s)]</option>
+                        }
+                    </select>
+                </div>
+                <div style="flex: 1 1 200px;"><label class="form-label" for="search">@L["Search"]</label><input type="search" id="search" name="search" class="form-control" value="@Model.Search" placeholder="@L["Voucher no, narration or reference"]" /></div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="stat"><div class="label">@L["Vouchers"]</div><div class="value">@posted.Count</div></div>
+                <div class="stat"><div class="label">@L["Receipts"]</div><div class="value">@Money.Format(posted.Where(v => v.VoucherType == VoucherType.Receipt).Sum(v => v.Amount))</div></div>
+                <div class="stat"><div class="label">@L["Payments"]</div><div class="value">@Money.Format(posted.Where(v => v.VoucherType == VoucherType.Payment).Sum(v => v.Amount))</div></div>
+            </div>
+
+            @if (!Model.Vouchers.Any())
+            {
+                <div class="alert alert-light border mb-0">@L["No vouchers in this period."]</div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Date"]</th>
+                            <th>@L["Voucher No"]</th>
+                            <th>@L["Type"]</th>
+                            <th>@L["Narration"]</th>
+                            <th>@L["Source"]</th>
+                            <th class="num">@L["Amount"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var v in Model.Vouchers)
+                        {
+                            <tr class="@(v.IsCancelled ? "cancelled" : "")">
+                                <td data-label="@L["Date"]" class="text-nowrap">@Money.Date(v.VoucherDate)</td>
+                                <td data-label="@L["Voucher No"]" class="keep"><a asp-action="Details" asp-route-id="@v.Id" class="strong">@v.VoucherNo</a></td>
+                                <td data-label="@L["Type"]">@L[Money.VoucherLabel(v.VoucherType)]</td>
+                                <td data-label="@L["Narration"]">@v.Narration @if (!string.IsNullOrEmpty(v.Reference)) { <span class="muted">(@v.Reference)</span> }</td>
+                                <td data-label="@L["Source"]" class="keep">
+                                    @if (v.IsCancelled) { <span class="badge-soft b-red">@L["Cancelled"]</span> }
+                                    else if (v.Source == VoucherSource.FeeCollection) { <span class="badge-soft b-green">@L["Fee collection"]</span> }
+                                    else if (v.Source == VoucherSource.Expense) { <span class="badge-soft b-amber">@L["Expense"]</span> }
+                                    else { <span class="badge-soft b-grey">@L["Manual"]</span> }
+                                </td>
+                                <td data-label="@L["Amount"]" class="num">@Money.Format(v.Amount)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                @if (Model.Vouchers.Count >= 500)
+                {
+                    <p class="muted mt-2 mb-0">@L["Showing the latest 500 vouchers. Narrow the dates to see the rest."]</p>
+                }
+            }
+        </div>
+    </div>
+</div>

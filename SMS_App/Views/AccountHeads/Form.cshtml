@@ -1,0 +1,96 @@
+@model SMS_App.ViewModels.Accounting.AccountFormVM
+@using SMS.Entities.Accounting
+@using SMS_App.ViewModels.Accounting
+@{
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "New Account" : "Edit Account";
+    var types = Enum.GetValues<AccountType>();
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("AccountHeads")" />
+    <div class="card" style="max-width: 760px;">
+        <div class="card-header">
+            <h2><i class="fa fa-sitemap" aria-hidden="true"></i> @L[isNew ? "New account" : "Edit account"]</h2>
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@L["Back to the chart"]</a>
+        </div>
+        <div class="card-body">
+            <form asp-action="Save" method="post">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="IsSystem" />
+                <div asp-validation-summary="All" class="text-danger mb-2"></div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label asp-for="AccountType" class="form-label is-required"></label>
+                        <select asp-for="AccountType" class="form-select" id="accType">
+                            @foreach (var t in types)
+                            {
+                                <option value="@t" selected="@(t == Model.AccountType)">@L[Money.TypeLabel(t)]</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="Code" class="form-label is-required"></label>
+                        <input asp-for="Code" class="form-control" id="accCode" maxlength="20" />
+                    </div>
+                    <div class="col-md-5">
+                        <label asp-for="Name" class="form-label is-required"></label>
+                        <input asp-for="Name" class="form-control" maxlength="120" autofocus />
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="OpeningBalance" class="form-label"></label>
+                        <input asp-for="OpeningBalance" class="form-control text-end" type="number" step="0.01" min="0" />
+                        <small class="muted" id="sideHint"></small>
+                    </div>
+                    <div class="col-md-8">
+                        <label asp-for="Description" class="form-label"></label>
+                        <input asp-for="Description" class="form-control" maxlength="300" />
+                    </div>
+                    <div class="col-md-6" id="cashRow">
+                        <div class="form-check">
+                            <input asp-for="IsCashOrBank" class="form-check-input" />
+                            <label asp-for="IsCashOrBank" class="form-check-label"></label>
+                        </div>
+                        <small class="muted">@L["Tick for cash in hand and bank accounts: money is received into and paid from them."]</small>
+                    </div>
+                    @if (!isNew)
+                    {
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input asp-for="IsActive" class="form-check-input" />
+                                <label asp-for="IsActive" class="form-check-label"></label>
+                            </div>
+                            <small class="muted">@L["Inactive accounts keep their history but cannot be used on new entries."]</small>
+                        </div>
+                    }
+                </div>
+                <div class="actions mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">@L["Cancel"]</a>
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var isNew = @Json.Serialize(isNew);
+            var debitSide = ['Asset', 'Expense'];
+            var hints = { debit: @Json.Serialize(L["Debit balance (money the school has or has spent)."].Value), credit: @Json.Serialize(L["Credit balance (money the school owes or has earned)."].Value) };
+            function refresh(changed) {
+                var t = $('#accType').val();
+                $('#sideHint').text(debitSide.indexOf(t) >= 0 ? hints.debit : hints.credit);
+                $('#cashRow').toggle(t === 'Asset');
+                if (t !== 'Asset') $('#IsCashOrBank').prop('checked', false);
+                if (changed && isNew) {
+                    $.get('@Url.Action("SuggestCode")', { type: t }, function (code) { $('#accCode').val(code); });
+                }
+            }
+            $('#accType').on('change', function () { refresh(true); });
+            refresh(false);
+        })();
+    </script>
+}

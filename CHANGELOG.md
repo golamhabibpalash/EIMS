@@ -23,6 +23,27 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.4.0] - 2026-12-15
+
+### Added
+
+- **Finance › Accounts** now works: **Chart** (the school's chart of accounts, ready-made with
+  cash, bank, fee income and common expense accounts, with opening balances), **Vouchers**
+  (receipt, payment, journal and contra vouchers with a printable voucher; wrong vouchers are
+  cancelled, never lost), **Ledger** (any account's entries for a period with a running balance)
+  and **Trial Balance** (every balance on a date, with a check that debit equals credit).
+- Fee collection now feeds the books by itself once a school sets the **accounts start date**
+  (Chart › Accounts settings): each fee payment becomes a receipt voucher, and changing or
+  deleting a payment updates the voucher. Collecting fees works exactly as before.
+- New **Finance › Expenses** menu: record what the school spends (date, type, amount, paid
+  from cash or bank, paid to, bill no) and see totals by period and type; each expense is posted
+  to the books automatically. **Expense Types** now works too, and a new type gets its own expense
+  account without visiting the chart.
+
+### Fixed
+
+- The Finance menu item **Deu (Fees)** is now spelled **Due (Fees)**.
+
 ## [4.3.0] - 2026-12-14
 
 ### Added

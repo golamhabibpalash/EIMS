@@ -1036,10 +1036,10 @@ IF NOT EXISTS (SELECT 1 FROM [ClaimStores] WHERE [ClaimValue] = N'EditStudentPay
 IF NOT EXISTS (SELECT 1 FROM [ClaimStores] WHERE [ClaimValue] = N'DeleteStudentPaymentsPolicy' AND [ClaimType] = N'Delete Student Payment')
     INSERT INTO [ClaimStores] ([ClaimType], [ClaimValue], [SubModuleId], [CreatedBy], [CreatedAt], [EditedBy], [EditedAt], [MACAddress])
     VALUES (N'Delete Student Payment', N'DeleteStudentPaymentsPolicy', @Sub_StudentFinance_Finance, N'SiteMapSeed', SYSUTCDATETIME(), N'SiteMapSeed', SYSUTCDATETIME(), N'');
--- Submodule: DueAmount (Deu (Fees))
+-- Submodule: DueAmount (Due (Fees))
 IF NOT EXISTS (SELECT 1 FROM [ProjectSubModules] WHERE [SubModuleName] = N'DueAmount' AND [ProjectModuleId] = @Module_Finance)
     INSERT INTO [ProjectSubModules] ([SubModuleName], [ProjectModuleId], [Status], [Remarks], [CreatedBy], [CreatedAt], [EditedBy], [EditedAt], [MACAddress])
-    VALUES (N'DueAmount', @Module_Finance, 1, N'Deu (Fees)', N'SiteMapSeed', SYSUTCDATETIME(), N'SiteMapSeed', SYSUTCDATETIME(), N'');
+    VALUES (N'DueAmount', @Module_Finance, 1, N'Due (Fees)', N'SiteMapSeed', SYSUTCDATETIME(), N'SiteMapSeed', SYSUTCDATETIME(), N'');
 DECLARE @Sub_DueAmount_Finance INT = (SELECT [Id] FROM [ProjectSubModules] WHERE [SubModuleName] = N'DueAmount' AND [ProjectModuleId] = @Module_Finance);
 -- Permission: DuePaymentStudentPaymentsPolicy (from SiteMap.Config menu item)
 IF NOT EXISTS (SELECT 1 FROM [ClaimStores] WHERE [ClaimValue] = N'DuePaymentStudentPaymentsPolicy' AND [ClaimType] = N'Student Due Payment')

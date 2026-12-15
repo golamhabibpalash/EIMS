@@ -1,0 +1,112 @@
+@model SMS_App.ViewModels.Accounting.LedgerVM
+@using SMS_App.ViewModels.Accounting
+@{
+    ViewData["Title"] = "Ledger";
+    var r = Model.Report;
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("Ledger")" />
+    <div class="card acc-print">
+        <div class="card-header">
+            <h2><i class="fa fa-book no-print" aria-hidden="true"></i> @L["Ledger"]@(r != null ? " — " + r.Account.Name : "")</h2>
+            @if (r != null)
+            {
+                <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+            }
+        </div>
+        <div class="card-body">
+            <form method="get" class="filters mb-3 no-print">
+                <div style="flex: 1 1 260px;">
+                    <label class="form-label" for="accountId">@L["Account"]</label>
+                    <select id="accountId" name="accountId" class="form-select">
+                        @foreach (var g in Model.Accounts.GroupBy(a => a.AccountType).OrderBy(g => g.Key))
+                        {
+                            <optgroup label="@L[Money.TypeLabel(g.Key)]">
+                                @foreach (var a in g)
+                                {
+                                    <option value="@a.Id" selected="@(a.Id == Model.AccountId)">@a.Code - @a.Name@(a.IsActive ? "" : " (" + L["Inactive"].Value + ")")</option>
+                                }
+                            </optgroup>
+                        }
+                    </select>
+                </div>
+                <div><label class="form-label" for="from">@L["From"]</label><input type="date" id="from" name="from" class="form-control" value="@Money.Input(Model.From)" /></div>
+                <div><label class="form-label" for="to">@L["To"]</label><input type="date" id="to" name="to" class="form-control" value="@Money.Input(Model.To)" /></div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            @if (r == null)
+            {
+                <div class="alert alert-light border mb-0">@L["Choose an account to see its ledger."]</div>
+            }
+            else
+            {
+                <div class="acc-print-only text-center mb-2">
+                    <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+                    <div>@L["Ledger"]: @r.Account.Code - @r.Account.Name</div>
+                </div>
+                <p class="muted">@string.Format(L["From {0} to {1}"].Value, Money.Date(r.From), Money.Date(r.To))</p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <div class="stat"><div class="label">@L["Opening Balance"]</div><div class="value">@Money.DrCr(r.Opening)</div></div>
+                    <div class="stat"><div class="label">@L["Total Debit"]</div><div class="value">@Money.Format(r.TotalDebit)</div></div>
+                    <div class="stat"><div class="label">@L["Total Credit"]</div><div class="value">@Money.Format(r.TotalCredit)</div></div>
+                    <div class="stat"><div class="label">@L["Closing Balance"]</div><div class="value">@Money.DrCr(r.Closing)</div></div>
+                </div>
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Date"]</th>
+                            <th>@L["Voucher No"]</th>
+                            <th>@L["Narration"]</th>
+                            <th class="num">@L["Debit"]</th>
+                            <th class="num">@L["Credit"]</th>
+                            <th class="num">@L["Balance"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="@L["Date"]">@Money.Date(r.From)</td>
+                            <td></td>
+                            <td data-label="@L["Narration"]" class="strong">@L["Opening Balance"]</td>
+                            <td></td>
+                            <td></td>
+                            <td data-label="@L["Balance"]" class="num strong">@Money.DrCr(r.Opening)</td>
+                        </tr>
+                        @foreach (var row in r.Rows)
+                        {
+                            var m = row.Movement;
+                            <tr>
+                                <td data-label="@L["Date"]" class="text-nowrap">@Money.Date(m.VoucherDate)</td>
+                                <td data-label="@L["Voucher No"]"><a asp-controller="Vouchers" asp-action="Details" asp-route-id="@m.VoucherId">@m.VoucherNo</a></td>
+                                <td data-label="@L["Narration"]">@m.Narration @if (!string.IsNullOrEmpty(m.Note)) { <span class="muted">— @m.Note</span> }</td>
+                                <td data-label="@L["Debit"]" class="num">@(m.Debit == 0 ? "" : Money.Format(m.Debit))</td>
+                                <td data-label="@L["Credit"]" class="num">@(m.Credit == 0 ? "" : Money.Format(m.Credit))</td>
+                                <td data-label="@L["Balance"]" class="num">@Money.DrCr(row.Balance)</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="3" class="text-end">@L["Closing Balance"]</td>
+                            <td class="num">@Money.Format(r.TotalDebit)</td>
+                            <td class="num">@Money.Format(r.TotalCredit)</td>
+                            <td class="num">@Money.DrCr(r.Closing)</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                @if (!r.Rows.Any())
+                {
+                    <p class="muted mt-2 mb-0">@L["No entries in this period."]</p>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        if ($.fn.select2) { $('#accountId').select2({ theme: 'bootstrap-5', width: '100%' }); }
+    </script>
+}

@@ -1,0 +1,98 @@
+@model SMS_App.ViewModels.Accounting.ChartVM
+@using SMS.Entities.Accounting
+@using SMS_App.ViewModels.Accounting
+@{
+    ViewData["Title"] = "Chart of Accounts";
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("AccountHeads")" />
+    @if (TempData["success"] != null) { <div class="alert alert-success" role="status">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger" role="alert">@TempData["error"]</div> }
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-cog" aria-hidden="true"></i> @L["Fee collections in the books"]</h2>
+            @if (Model.CanManage)
+            {
+                <a asp-action="Settings" class="btn btn-sm btn-outline-primary"><i class="fa fa-sliders-h" aria-hidden="true"></i> @L["Accounts settings"]</a>
+            }
+        </div>
+        <div class="card-body">
+            @if (Model.Settings?.StartDate != null)
+            {
+                <p class="mb-0">
+                    <span class="badge-soft b-green"><i class="fa fa-check" aria-hidden="true"></i> @L["On"]</span>
+                    @string.Format(L["Every fee payment from {0} is posted automatically: received into {1}, credited to {2}."].Value,
+                        Money.Date(Model.Settings.StartDate.Value), Model.FeeCashName, Model.FeeIncomeName)
+                </p>
+            }
+            else
+            {
+                <p class="mb-0">
+                    <span class="badge-soft b-amber">@L["Off"]</span>
+                    @L["Fee payments are not in the books yet. Set the accounts start date in the settings to post them automatically."]
+                </p>
+            }
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-sitemap" aria-hidden="true"></i> @L["Chart of Accounts"]</h2>
+            @if (Model.CanManage)
+            {
+                <a asp-action="Create" class="btn btn-sm btn-primary"><i class="fa fa-plus" aria-hidden="true"></i> @L["New account"]</a>
+            }
+        </div>
+        <div class="card-body pt-0">
+            <p class="muted mt-3">@string.Format(L["Balances are as of today ({0}). Opening balances count on each account's usual side: debit for assets and expenses, credit for the rest."].Value, Money.Date(Model.Today))</p>
+            <table class="table table-sm table-hover table-stack">
+                <thead>
+                    <tr>
+                        <th>@L["Code"]</th>
+                        <th>@L["Account Name"]</th>
+                        <th class="num">@L["Opening Balance"]</th>
+                        <th class="num">@L["Balance"]</th>
+                        <th class="text-end">@L["Action"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var group in Model.Accounts.GroupBy(a => a.AccountType).OrderBy(g => g.Key))
+                    {
+                        <tr class="group-row"><td colspan="5">@L[Money.TypeLabel(group.Key)]</td></tr>
+                        @foreach (var a in group)
+                        {
+                            var balance = Model.Balances.TryGetValue(a.Id, out var b) ? b : 0;
+                            <tr>
+                                <td data-label="@L["Code"]" class="muted">@a.Code</td>
+                                <td data-label="@L["Account Name"]">
+                                    <span class="strong">@a.Name</span>
+                                    @if (a.IsCashOrBank) { <span class="badge-soft b-blue">@L["Cash / Bank"]</span> }
+                                    @if (!string.IsNullOrEmpty(a.SystemKey)) { <span class="badge-soft b-grey" title="@L["Used by the system; cannot be deleted"]">@L["Built-in"]</span> }
+                                    @if (!a.IsActive) { <span class="badge-soft b-red">@L["Inactive"]</span> }
+                                </td>
+                                <td data-label="@L["Opening Balance"]" class="num muted">@(a.OpeningBalance == 0 ? "" : Money.Format(a.OpeningBalance))</td>
+                                <td data-label="@L["Balance"]" class="num">@Money.DrCr(balance)</td>
+                                <td data-label="@L["Action"]" class="text-end text-nowrap">
+                                    <a asp-controller="Ledger" asp-action="Index" asp-route-accountId="@a.Id" class="btn btn-sm btn-link" title="@L["Ledger"]"><i class="fa fa-book" aria-hidden="true"></i><span class="visually-hidden">@L["Ledger"]</span></a>
+                                    @if (Model.CanManage)
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-link" title="@L["Edit"]"><i class="fa fa-pen" aria-hidden="true"></i><span class="visually-hidden">@L["Edit"]</span></a>
+                                        @if (string.IsNullOrEmpty(a.SystemKey))
+                                        {
+                                            <form asp-action="Delete" asp-route-id="@a.Id" method="post" class="d-inline" onsubmit="return confirm('@L["Delete this account?"]');">
+                                                <button type="submit" class="btn btn-sm btn-link text-danger" title="@L["Delete"]"><i class="fa fa-trash" aria-hidden="true"></i><span class="visually-hidden">@L["Delete"]</span></button>
+                                            </form>
+                                        }
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

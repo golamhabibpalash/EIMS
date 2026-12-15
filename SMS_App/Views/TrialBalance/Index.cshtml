@@ -1,0 +1,85 @@
+@model SMS_App.ViewModels.Accounting.TrialBalanceVM
+@using SMS_App.ViewModels.Accounting
+@{
+    ViewData["Title"] = "Trial Balance";
+    var r = Model.Report;
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("TrialBalance")" />
+    <div class="card acc-print">
+        <div class="card-header">
+            <h2><i class="fa fa-balance-scale no-print" aria-hidden="true"></i> @string.Format(L["Trial Balance as of {0}"].Value, Money.Date(r.AsOf))</h2>
+            <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+        </div>
+        <div class="card-body">
+            <form method="get" class="filters mb-3 no-print">
+                <div><label class="form-label" for="asOf">@L["As of"]</label><input type="date" id="asOf" name="asOf" class="form-control" value="@Money.Input(Model.AsOf)" /></div>
+                <div class="form-check" style="min-width: auto; padding-bottom: 8px; padding-left: 1.6em;">
+                    <input class="form-check-input" type="checkbox" id="includeZero" name="includeZero" value="true" @(Model.IncludeZero ? "checked" : "") />
+                    <label class="form-check-label" for="includeZero">@L["Show accounts with no balance"]</label>
+                </div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            <div class="acc-print-only text-center mb-2">
+                <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+            </div>
+
+            @if (r.Difference == 0)
+            {
+                <div class="alert alert-success py-2"><i class="fa fa-check-circle" aria-hidden="true"></i> @L["The trial balance agrees: total debit equals total credit."]</div>
+            }
+            else
+            {
+                <div class="alert alert-warning py-2">
+                    <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                    @string.Format(L["Debit and credit differ by {0}. Vouchers always balance, so the difference comes from the opening balances in the chart of accounts."].Value, Money.Format(Math.Abs(r.Difference)))
+                </div>
+            }
+
+            @if (!r.Rows.Any())
+            {
+                <div class="alert alert-light border mb-0">@L["Nothing has been posted to the books yet."]</div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Code"]</th>
+                            <th>@L["Account Name"]</th>
+                            <th class="num">@L["Debit"]</th>
+                            <th class="num">@L["Credit"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var group in r.Rows.GroupBy(x => x.Account.AccountType).OrderBy(g => g.Key))
+                        {
+                            <tr class="group-row"><td colspan="4">@L[Money.TypeLabel(group.Key)]</td></tr>
+                            @foreach (var row in group)
+                            {
+                                <tr>
+                                    <td data-label="@L["Code"]" class="muted">@row.Account.Code</td>
+                                    <td data-label="@L["Account Name"]">
+                                        <a asp-controller="Ledger" asp-action="Index" asp-route-accountId="@row.Account.Id" asp-route-to="@Money.Input(r.AsOf)">@row.Account.Name</a>
+                                    </td>
+                                    <td data-label="@L["Debit"]" class="num">@(row.Debit == 0 ? "" : Money.Format(row.Debit))</td>
+                                    <td data-label="@L["Credit"]" class="num">@(row.Credit == 0 ? "" : Money.Format(row.Credit))</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="2" class="text-end">@L["Total"]</td>
+                            <td class="num">@Money.Format(r.TotalDebit)</td>
+                            <td class="num">@Money.Format(r.TotalCredit)</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            }
+        </div>
+    </div>
+</div>

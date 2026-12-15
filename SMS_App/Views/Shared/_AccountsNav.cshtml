@@ -1,0 +1,25 @@
+@* Quick links between the Finance > Accounts screens. Model: the active screen's controller name. *@
+@model string
+@{
+    var links = new[]
+    {
+        ("AccountHeads", "Chart", "IndexAccountHeadsPolicy", "fa fa-sitemap"),
+        ("Vouchers", "Vouchers", "IndexVouchersPolicy", "fa fa-file-invoice"),
+        ("Ledger", "Ledger", "IndexLedgerPolicy", "fa fa-book"),
+        ("TrialBalance", "Trial Balance", "IndexTrialBalancePolicy", "fa fa-balance-scale"),
+        ("Expenses", "Expenses", "IndexExpensesPolicy", "fa fa-receipt"),
+    };
+}
+@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+<nav class="subnav no-print" aria-label="@L["Accounts"]">
+    @foreach (var (controller, label, policy, icon) in links)
+    {
+        if ((await AuthorizationService.AuthorizeAsync(User, policy)).Succeeded)
+        {
+            <a asp-controller="@controller" asp-action="Index" class="@(controller == Model ? "active" : "")" aria-current="@(controller == Model ? "page" : null)">
+                <i class="@icon" aria-hidden="true"></i> @L[label]
+            </a>
+        }
+    }
+</nav>

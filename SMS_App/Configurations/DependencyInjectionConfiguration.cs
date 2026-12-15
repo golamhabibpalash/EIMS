@@ -235,6 +235,8 @@ public static class DependencyInjectionConfiguration
         services.AddScoped<IAttachDocRepository, AttachDocRepository>();
 
         services.AddScoped<IExpenseTypeRepository, ExpenseTypeRepository>();
+        services.AddScoped<IAccountingRepository, AccountingRepository>();
+        services.AddScoped<IAccountingManager, SMS.BLL.Managers.Accounting.AccountingManager>();
 
 
         //Reporing part start here===================================

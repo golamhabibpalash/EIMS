@@ -1,0 +1,48 @@
+@* The expense fields, shared by the quick-add form on the list and the edit page. Model: the form; ViewData["Prefix"] = "Form." on the list. *@
+@model SMS_App.ViewModels.Accounting.ExpenseFormVM
+@using SMS_App.ViewModels.Accounting
+@{
+    var p = ViewData["Prefix"] as string ?? "";
+    string Id(string name) => (p + name).Replace(".", "_");
+}
+<div class="row g-3">
+    <div class="col-md-2">
+        <label class="form-label is-required" for="@Id("ExpenseDate")">@L["Date"]</label>
+        <input type="date" class="form-control" id="@Id("ExpenseDate")" name="@(p)ExpenseDate" value="@Money.Input(Model.ExpenseDate == default ? null : Model.ExpenseDate)" required />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label is-required" for="@Id("ExpenseTypeId")">@L["Expense Type"]</label>
+        <select class="form-select" id="@Id("ExpenseTypeId")" name="@(p)ExpenseTypeId" required>
+            <option value="">@L["-- choose type --"]</option>
+            @foreach (var item in Model.ExpenseTypes)
+            {
+                <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label is-required" for="@Id("Amount")">@L["Amount"]</label>
+        <input type="number" step="0.01" min="0.01" class="form-control text-end" id="@Id("Amount")" name="@(p)Amount" value="@(Model.Amount == 0 ? "" : Model.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture))" required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label is-required" for="@Id("PaidFromAccountId")">@L["Paid From"]</label>
+        <select class="form-select" id="@Id("PaidFromAccountId")" name="@(p)PaidFromAccountId" required>
+            @foreach (var item in Model.PaidFromAccounts)
+            {
+                <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="@Id("PaidTo")">@L["Paid To"]</label>
+        <input class="form-control" id="@Id("PaidTo")" name="@(p)PaidTo" maxlength="150" value="@Model.PaidTo" placeholder="@L["Person or shop"]" />
+    </div>
+    <div class="col-md-7">
+        <label class="form-label" for="@Id("Description")">@L["Description"]</label>
+        <input class="form-control" id="@Id("Description")" name="@(p)Description" maxlength="500" value="@Model.Description" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="@Id("ReferenceNo")">@L["Reference / Bill No"]</label>
+        <input class="form-control" id="@Id("ReferenceNo")" name="@(p)ReferenceNo" maxlength="100" value="@Model.ReferenceNo" />
+    </div>
+</div>

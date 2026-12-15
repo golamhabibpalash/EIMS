@@ -47,11 +47,12 @@ public class StudentPaymentsController : Controller
     private readonly IStudentFeeAllocationManager _studentFeeAllocationManager;
     private readonly HttpClient _httpClient;
     private readonly ILogger<StudentPaymentsController> _logger;
+    private readonly IAccountingManager _accounting;
 
     #endregion Fields
 
     #region ctor
-    public StudentPaymentsController(IStudentPaymentManager studentPaymentManager, IStudentManager studentManager, IClassFeeListManager classFeeListManager, IAcademicClassManager academicClassManager, IStudentFeeHeadManager studentFeeHeadManager, IStudentPaymentDetailsManager studentPaymentDetailsManager, ISetupMobileSMSManager setupMobileSMSManager, IPhoneSMSManager phoneSMSManager, IInstituteManager instituteManager, IAcademicSessionManager academicSessionManager, IAcademicSectionManager academicSectionManager, IStudentFeeAllocationManager studentFeeAllocationManager, HttpClient httpClient, ILogger<StudentPaymentsController> logger)
+    public StudentPaymentsController(IStudentPaymentManager studentPaymentManager, IStudentManager studentManager, IClassFeeListManager classFeeListManager, IAcademicClassManager academicClassManager, IStudentFeeHeadManager studentFeeHeadManager, IStudentPaymentDetailsManager studentPaymentDetailsManager, ISetupMobileSMSManager setupMobileSMSManager, IPhoneSMSManager phoneSMSManager, IInstituteManager instituteManager, IAcademicSessionManager academicSessionManager, IAcademicSectionManager academicSectionManager, IStudentFeeAllocationManager studentFeeAllocationManager, HttpClient httpClient, ILogger<StudentPaymentsController> logger, IAccountingManager accounting)
     {
         _studentPaymentManager = studentPaymentManager;
         _studentManager = studentManager;
@@ -67,6 +68,7 @@ public class StudentPaymentsController : Controller
         _studentFeeAllocationManager = studentFeeAllocationManager;
         _httpClient = httpClient;
         _logger = logger;
+        _accounting = accounting;
     }
 
     #endregion ctor
@@ -204,6 +206,7 @@ public class StudentPaymentsController : Controller
                 bool isSaved = await _studentPaymentManager.AddAsync(sPayment);
                 if (isSaved)
                 {
+                    await PostToBooksAsync(sPayment.Id);
                     TempData["Saved"] = "Successfully Saved";
                     return RedirectToAction("Payment", "StudentPayments", new { stRoll = student.ClassRoll });
                 }
@@ -284,6 +287,7 @@ public class StudentPaymentsController : Controller
                         existingDetails.StudentPayment = studentPayment;
                         await _studentPaymentDetailsManager.UpdateAsync(existingDetails);
                     }
+                    await PostToBooksAsync(id);
                     TempData["updated"] = "Payment updated successfull";
                 }
             }
@@ -332,7 +336,10 @@ public class StudentPaymentsController : Controller
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var studentPayment = await _studentPaymentManager.GetByIdAsync((int)id);
-        await _studentPaymentManager.RemoveAsync(studentPayment);
+        if (await _studentPaymentManager.RemoveAsync(studentPayment))
+        {
+            await PostToBooksAsync(id);
+        }
         return RedirectToAction(nameof(Index));
     }
 
@@ -673,6 +680,7 @@ public class StudentPaymentsController : Controller
             bool isSaved = await _studentPaymentManager.AddAsync(studentPaymentObject);
             if (isSaved)
             {
+                await PostToBooksAsync(studentPaymentObject.Id);
                 TempData["success"] = ViewBag.msg = "New payment added successfully!";
                 if (paymentObject.IsSMSSend)
                 {
@@ -683,6 +691,23 @@ public class StudentPaymentsController : Controller
             {
                 TempData["fail"] = ViewBag.msg = "Failed to payment";
             }
+        }
+    }
+
+    /// <summary>
+    /// Keeps Finance › Accounts in step with this payment (a receipt voucher). Best-effort: the payment is
+    /// already saved and the receipt must never fail over the books; any gap is filled by the next sync
+    /// (opening Vouchers / Ledger / Trial Balance re-syncs all fee collections).
+    /// </summary>
+    private async Task PostToBooksAsync(int paymentId)
+    {
+        try
+        {
+            await _accounting.SyncFeeCollectionsAsync(User?.Identity?.Name, paymentId);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Posting fee payment {PaymentId} to the accounts failed; the next sync will retry.", paymentId);
         }
     }
 

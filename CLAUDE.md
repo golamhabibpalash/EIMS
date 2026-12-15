@@ -76,7 +76,7 @@ SMS.Entities     → Domain models, enums, ViewModels (no logic)
 SMS.Frameworks   → Shared utilities, tag helpers, encryption
 ```
 
-**Strict rule**: Dependencies flow downward only. Controllers → Managers → Repositories. Never skip layers; controllers must never call repositories directly. (`ExpensTypesController` is an existing violation — it injects `IExpenseTypeRepository`; don't copy it.)
+**Strict rule**: Dependencies flow downward only. Controllers → Managers → Repositories. Never skip layers; controllers must never call repositories directly.
 
 ## Key Architectural Patterns
 
@@ -158,6 +158,12 @@ SignalR covers the web; the Flutter app is reached via Firebase Cloud Messaging.
 - Uploads are private under `App_Data/AdmissionFiles/{applicationId}/` (`AdmissionFileStore`) and only streamed by actions that check ownership/permission. Never move them under `wwwroot`.
 - Workflow changes go through `IAdmissionRepository.ExecuteInTransactionAsync` (EF retry-on-failure is on, so bare `BeginTransaction` throws). Every state change writes an `AdmissionApplicationHistory` row.
 - Schema ships as `Resources/sql/OnlineAdmission_{SqlServer,PostgreSQL}.sql` (generated from the EF model); permissions as `OnlineAdmission_Claims_*.sql`. Change the entity config and regenerate both scripts together.
+
+### Accounts & Expenses (Finance)
+- Finance › Accounts (`AccountHeadsController` chart + settings, `VouchersController`, `LedgerController`, `TrialBalanceController`) and Finance › Expenses (`ExpensesController`, `ExpensTypesController` — the misspelt route/policy names are historical) all go through `IAccountingManager` (`SMS.BLL/Managers/Accounting/`); `AccountingRules` holds the pure rules (balanced vouchers, numbering `RV/PV/JV/CV-yyyy-00001`, normal sides). Tests: `SMS.Tests/Accounting/`.
+- Double-entry, cash basis. Balances are signed debit-positive; an account's `OpeningBalance` is typed on its normal side. Vouchers are never deleted, only cancelled (`IsCancelled`, ignored by ledger/trial balance).
+- Non-manual vouchers belong to their source (`Source` + `SourceId`, unique via `UX_Vouchers_Source`): an expense saves together with its payment voucher; **fee payments** are posted by `SyncFeeCollectionsAsync` — idempotent, a no-op until `AccountingSettings.StartDate` is set, called best-effort after each `StudentPayments` save/edit/delete and in full when Vouchers/Ledger/Trial Balance/Chart open. Never let posting fail a payment.
+- Schema + starter chart/expense types: `Resources/sql/Accounting_*.sql`, permissions `Accounting_Claims_*.sql`, both auto-applied by `SchemaBootstrapper`.
 
 ### AutoMapper
 - Profiles configured in `SMS_App/Utilities/AutoMapperConfiguration/AutoMapperProfile.cs`

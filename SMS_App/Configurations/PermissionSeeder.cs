@@ -51,7 +51,6 @@ public static class PermissionSeeder
         ("StudentWiseSMSServiceSetupPolicy", "Communication", "Setup"),
         ("AdmitCardReportsPolicy", "Exam_Result", "ExamReports"),
         ("SubjectWiseMarkSheetReportsPolicy", "Exam_Result", "ExamReports"),
-        ("ExpensTypesPolicy", "Finance", "Accounts"),
         ("ReceiptPaymentReportsPolicy", "Finance", "FinanceReports"),
         ("StudentPaymentDetailsPolicy", "Finance", "StudentFinance"),
         ("StudentPaymentsPolicy", "Finance", "StudentFinance"),

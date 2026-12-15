@@ -1,0 +1,29 @@
+@model SMS_App.ViewModels.Accounting.ExpenseFormVM
+@{
+    ViewData["Title"] = "Edit Expense";
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("Expenses")" />
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-receipt" aria-hidden="true"></i> @L["Edit expense"]</h2>
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@L["Back to expenses"]</a>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                <div asp-validation-summary="All" class="text-danger mb-2"></div>
+                <partial name="_ExpenseFields" model="Model" />
+                @if (Model.VoucherId.HasValue)
+                {
+                    <p class="muted mt-3 mb-0"><i class="fa fa-info-circle" aria-hidden="true"></i> @L["Saving updates its voucher"] <a asp-controller="Vouchers" asp-action="Details" asp-route-id="@Model.VoucherId">@Model.VoucherNo</a>.</p>
+                }
+                <div class="actions mt-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary">@L["Cancel"]</a>
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save expense"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
