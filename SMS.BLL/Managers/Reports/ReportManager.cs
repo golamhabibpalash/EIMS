@@ -52,9 +52,9 @@ namespace SMS.BLL.Managers.Reports
             return await _reportRepository.GetDailyAttendanceReportCheckOut(fromDate, academicClassId, academicSectionId, attendanceType, aSessionId, attendanceFor);
         }
 
-        public async Task<List<RptStudentsPaymentVM>> GetStudentPayment(string fromDate, string ToDate, string AcademicClassId, string AcademicSectionId)
+        public async Task<List<RptStudentsPaymentVM>> GetStudentPayment(string fromDate, string ToDate, string AcademicClassId, string AcademicSectionId, int? studentFeeHeadId = null)
         {
-            return await _reportRepository.GetStudentPayment(fromDate,ToDate,AcademicClassId, AcademicSectionId);
+            return await _reportRepository.GetStudentPayment(fromDate, ToDate, AcademicClassId, AcademicSectionId, studentFeeHeadId);
         }
 
         public async Task<List<rptStudentPaymentsVM>> GetStudentPaymentsByRoll(int classRoll, string fromDate, string toDate)

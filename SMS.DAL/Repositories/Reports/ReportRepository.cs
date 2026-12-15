@@ -164,47 +164,72 @@ namespace SMS.DAL.Repositories.Reports
 
             return rptStudentVMs;
         }
-        public async Task<List<RptStudentsPaymentVM>> GetStudentPayment(string fromDate, string ToDate, string AcademicClassId, string AcademicSectionId)
+        /// <summary>
+        /// One row per fee paid (a receipt paying three fee heads gives three rows), so the report
+        /// can show and filter by Payment Type (the fee head) and its amounts add up to what was paid.
+        /// </summary>
+        public async Task<List<RptStudentsPaymentVM>> GetStudentPayment(string fromDate, string ToDate, string AcademicClassId, string AcademicSectionId, int? studentFeeHeadId = null)
         {
             DateTime from = DateTime.Parse(fromDate);
             DateTime to = DateTime.Parse(ToDate);
 
-            var query = _context.StudentPayment
-                .Include(sp => sp.Student).ThenInclude(s => s.AcademicClass)
-                .Include(sp => sp.Student).ThenInclude(s => s.AcademicSection)
-                .Include(sp => sp.StudentPaymentDetails)
-                .Where(sp => sp.PaidDate >= from && sp.PaidDate <= to)
-                .AsQueryable();
+            var query = _context.StudentPaymentDetails
+                .Where(d => d.StudentPayment.PaidDate >= from && d.StudentPayment.PaidDate <= to);
 
             if (!string.IsNullOrEmpty(AcademicClassId) && AcademicClassId != "null" && int.TryParse(AcademicClassId, out int classId))
             {
-                query = query.Where(sp => sp.Student.AcademicClassId == classId);
+                query = query.Where(d => d.StudentPayment.Student.AcademicClassId == classId);
             }
 
             if (!string.IsNullOrEmpty(AcademicSectionId) && AcademicSectionId != "null" && int.TryParse(AcademicSectionId, out int sectionId))
             {
-                query = query.Where(sp => sp.Student.AcademicSectionId == sectionId);
+                query = query.Where(d => d.StudentPayment.Student.AcademicSectionId == sectionId);
             }
 
-            var rptStudentsPayments = await query
-                .Select(sp => new RptStudentsPaymentVM
+            if (studentFeeHeadId != null)
+            {
+                query = query.Where(d => d.StudentFeeHeadId == studentFeeHeadId);
+            }
+
+            var rows = await query
+                .Select(d => new
                 {
-                    ClassRoll = sp.Student.ClassRoll.ToString(),
-                    StudentName = sp.Student.Name,
-                    AcademicSection = sp.Student.AcademicSection.Name,
-                    PaymentType = "",
-                    ReceiptNo = sp.ReceiptNo,
-                    Remarks = sp.Remarks,
-                    PaidDate = sp.PaidDate.ToString("yyyy-MM-dd"),
-                    TotalPayment = sp.TotalPayment,
-                    AcademicClassId = sp.Student.AcademicClassId.ToString(),
-                    AcademicSectionId = sp.Student.AcademicSectionId.ToString(),
-                    AcademicClassName = sp.Student.AcademicClass.Name,
-                    IsResidential = sp.Student.IsResidential
+                    d.StudentPayment.Student.ClassRoll,
+                    StudentName = d.StudentPayment.Student.Name,
+                    AcademicSection = d.StudentPayment.Student.AcademicSection.Name,
+                    PaymentType = d.StudentFeeHead.Name,
+                    FeeHeadSL = d.StudentFeeHead.SL,
+                    d.StudentPayment.ReceiptNo,
+                    d.StudentPayment.Remarks,
+                    d.StudentPayment.PaidDate,
+                    d.PaidAmount,
+                    d.StudentPayment.Student.AcademicClassId,
+                    d.StudentPayment.Student.AcademicSectionId,
+                    AcademicClassName = d.StudentPayment.Student.AcademicClass.Name,
+                    d.StudentPayment.Student.IsResidential
                 })
                 .ToListAsync();
 
-            return rptStudentsPayments;
+            return rows
+                .OrderBy(r => r.PaidDate)
+                .ThenBy(r => r.ReceiptNo)
+                .ThenBy(r => r.FeeHeadSL ?? int.MaxValue)
+                .Select(r => new RptStudentsPaymentVM
+                {
+                    ClassRoll = r.ClassRoll.ToString(),
+                    StudentName = r.StudentName,
+                    AcademicSection = r.AcademicSection,
+                    PaymentType = r.PaymentType ?? "",
+                    ReceiptNo = r.ReceiptNo,
+                    Remarks = r.Remarks,
+                    PaidDate = r.PaidDate.ToString("yyyy-MM-dd"),
+                    TotalPayment = r.PaidAmount,
+                    AcademicClassId = r.AcademicClassId.ToString(),
+                    AcademicSectionId = r.AcademicSectionId.ToString(),
+                    AcademicClassName = r.AcademicClassName,
+                    IsResidential = r.IsResidential
+                })
+                .ToList();
         }
 
         public async Task<List<RptDailyAttendaceVM>> GetDailyAttendanceReport(string fromDate, string AcademicClassId, string AcademicSectionId, string attendanceType, string aSessionId, string attendanceFor)

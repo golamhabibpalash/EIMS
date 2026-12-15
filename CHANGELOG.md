@@ -23,6 +23,18 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.4.1] - 2026-12-15
+
+### Fixed
+
+- **Exams › Exam Group** details: a result processed before all of a class's exams were added
+  no longer stays incomplete. **Process Result** now becomes **Re-process Result** once a result
+  exists, and replaces it using the current exams and marks; a **Result out of date** badge
+  shows when exams or marks were changed after the result was processed.
+- **Reports › Student Payment Report** shows the **Payment Type** (the fee paid, e.g. "January
+  Monthly Fee") again, one line per fee with its own amount, and choosing a Payment Type now
+  lists those payments instead of "Sorry! Data Not Found".
+
 ## [4.4.0] - 2026-12-15
 
 ### Added

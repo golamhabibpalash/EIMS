@@ -1001,15 +1001,7 @@ public class ReportsController : Controller
     public async Task<IActionResult> StudentPaymentReportExport(string reportType, string fileName, string fromDate, string toDate, string academicClassId, string academicSectionId, string paymentCategory, int? paymentType)
     {
         string reportName = "Payments Report";
-        var sPayment = await _reportManager.GetStudentPayment(fromDate, toDate, academicClassId, academicSectionId);
-        if (paymentType != null)
-        {
-            var feeHead = await _studentFeeHeadManager.GetByIdAsync((int)paymentType);
-            if (feeHead != null)
-            {
-                sPayment = sPayment.Where(s => s.PaymentType == feeHead.Name).ToList();
-            }
-        }
+        var sPayment = await _reportManager.GetStudentPayment(fromDate, toDate, academicClassId, academicSectionId, paymentType);
         if (paymentCategory == "residential")
         {
             sPayment = sPayment.Where(s => s.IsResidential).ToList();
