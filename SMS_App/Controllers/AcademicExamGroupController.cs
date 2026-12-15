@@ -96,6 +96,7 @@ public class AcademicExamGroupController : Controller
 
         AcademicExamGroup academicExamGroup = await _examGroupManager.GetByIdAsync(id);
         AcademicExamGroupIndexVM academicExamGroupIndexVM = _mapper.Map<AcademicExamGroupIndexVM>(academicExamGroup);
+        academicExamGroupIndexVM.ProcessedResults = await _examResultManager.GetProcessedResultStatusAsync(id);
         return View(academicExamGroupIndexVM);
     }
 

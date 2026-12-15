@@ -62,6 +62,11 @@ public class ExamResultManager : Manager<ExamResult>, IExamResultManager
         return await _examResultRepository.DeleteByGroupAndClassAsync(groupId, classId);
     }
 
+    public async Task<Dictionary<int, bool>> GetProcessedResultStatusAsync(int examGroupId)
+    {
+        return await _examResultRepository.GetProcessedResultStatusAsync(examGroupId);
+    }
+
     public async Task<Dictionary<int, int>> GetPreviousRanksByStudentIdsAsync(int examGroupId, List<int> studentIds)
     {
         var currentExamGroup = await _examResultRepository.Table

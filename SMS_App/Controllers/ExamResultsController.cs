@@ -434,13 +434,13 @@ public class ExamResultsController : Controller
         //var scrollPosition = HttpContext.Session.GetInt32("ScrollPosition");
         if (classId > 0 && groupId > 0)
         {
-            bool isExamExist = _examResultManager.IsResultProcessedAsync(groupId, classId);
-            if (isExamExist)
+            // Processing again replaces the stored result, so exams or marks added after the
+            // first run (e.g. a subject added later) are included instead of being ignored.
+            if (_examResultManager.IsResultProcessedAsync(groupId, classId))
             {
-                TempData[""] = TempData["failed"] = "This Result is already processed";
-                return RedirectToAction("Details", "AcademicExamGroup", new { id = groupId });
+                await _examResultManager.DeleteByGroupAndClassAsync(groupId, classId);
             }
-        var exams = await _academicExamManager.GetAllByClassIdExamGroupIdAsync(groupId, classId);
+            var exams = await _academicExamManager.GetAllByClassIdExamGroupIdAsync(groupId, classId);
         var session = await _sessionManager.GetCurrentAcademicSessionAsync();
             var examGroup = await _academicExamGroupManager.GetByIdAsync(groupId);
 

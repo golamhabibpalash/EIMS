@@ -53,24 +53,48 @@
                                 <tr class="bg-info">
                                     <td colspan="7">
                                         <div class="d-flex justify-content-between text-dark">
+                                            @{
+                                                var blockClassId = item.Select(s => s.AcademicClassId).FirstOrDefault();
+                                                var blockGroupId = item.Select(s => s.AcademicExamGroupId).FirstOrDefault();
+                                                bool isProcessed = Model.ProcessedResults.TryGetValue(blockClassId, out bool isOutOfDate);
+                                            }
                                             <div>
-                                                <h5> @item.Key (Total Exam/s - @item.Count())</h5>
+                                                <h5> @item.Key (Total Exam/s - @item.Count())
+                                                    @if (isProcessed && isOutOfDate)
+                                                    {
+                                                        <span class="badge badge-warning" title="@L["Exams or marks were changed after this result was processed. Re-process it to update what students see."]">@L["Result out of date"]</span>
+                                                    }
+                                                    else if (isProcessed)
+                                                    {
+                                                        <span class="badge badge-success">@L["Result processed"]</span>
+                                                    }
+                                                </h5>
                                             </div>
                                             <div>
                                                 <form asp-controller="ExamResults" asp-action="ProcessResult" method="post">
-                                                    <input type="hidden" name="classId" value="@item.Select(s => s.AcademicClassId).FirstOrDefault()" />
-                                                    <input type="hidden" name="groupId" value="@item.Select(s => s.AcademicExamGroupId).FirstOrDefault()" />
+                                                    <input type="hidden" name="classId" value="@blockClassId" />
+                                                    <input type="hidden" name="groupId" value="@blockGroupId" />
                                                     <input class="scrollPosition" type="hidden" name="scrollPosition" value="0" />
-                                                    <button class="btn-sm btn-round btn-group-sm btn-success processResultBtn" data-classId="@item.Select(s => s.AcademicClassId).FirstOrDefault()" data-groupId="@item.Select(s => s.AcademicExamGroupId).FirstOrDefault()" onclick="reloadData()">Process Result</button>
+                                                    @if (isProcessed)
+                                                    {
+                                                        <button class="btn-sm btn-round btn-group-sm @(isOutOfDate ? "btn-warning" : "btn-secondary") processResultBtn" onclick="if (!confirm('@L["Re-process this result? The stored result is replaced using the current exams and marks."]')) return false; reloadData();">@L["Re-process Result"]</button>
+                                                    }
+                                                    else
+                                                    {
+                                                        <button class="btn-sm btn-round btn-group-sm btn-success processResultBtn" onclick="reloadData()">Process Result</button>
+                                                    }
                                                 </form>
 
-                                                <form asp-controller="ExamResults" asp-action="DeleteResult" method="post">
-                                                    <input type="hidden" name="classId" value="@item.Select(s => s.AcademicClassId).FirstOrDefault()" />
-                                                    <input type="hidden" name="groupId" value="@item.Select(s => s.AcademicExamGroupId).FirstOrDefault()" />
-                                                    <input class="scrollPosition" type="hidden" name="scrollPosition" value="0" />
+                                                @if (isProcessed)
+                                                {
+                                                    <form asp-controller="ExamResults" asp-action="DeleteResult" method="post">
+                                                        <input type="hidden" name="classId" value="@blockClassId" />
+                                                        <input type="hidden" name="groupId" value="@blockGroupId" />
+                                                        <input class="scrollPosition" type="hidden" name="scrollPosition" value="0" />
 
-                                                    <button class="btn-sm btn-round btn-group-sm btn-danger deleteResultBtn" onclick="return confirm('Are you sure you want to submit this form?')">@L["Delete Result"]</button>
-                                                </form>
+                                                        <button class="btn-sm btn-round btn-group-sm btn-danger deleteResultBtn" onclick="return confirm('Are you sure you want to submit this form?')">@L["Delete Result"]</button>
+                                                    </form>
+                                                }
                                             </div>
                                         </div>
                                     </td>
@@ -176,62 +200,5 @@
         var scrollPosition = @ViewBag.ScrollPosition!=null?  @ViewBag.ScrollPosition:0; // Default to 0 if not set
         window.scrollTo(0, scrollPosition);
 
-        // Call the functions based on your conditions
-        window.onload = function () {
-            var processButtons = document.querySelectorAll('.processResultBtn');
-            processButtons.forEach(function (button) {
-                var classId = button.getAttribute('data-classId');
-                var groupId = button.getAttribute('data-groupId');
-
-                $.ajax({
-                    url: '/ExamResults/IsResultProcessed',
-                    data: { groupId: groupId, classId: classId },
-                    cache: false,
-                    type: 'POST',
-                    dataType: 'json',
-                    success: function (d) {
-                        if (d) {
-                            button.style.display = 'none';
-
-                            var formElement = button.closest('form');
-
-                            var nextForm = formElement.nextElementSibling;
-
-                            if (nextForm) {
-                                // Find the "Delete Result" button within the next form
-                                var deleteResultBtn = nextForm.querySelector('.deleteResultBtn');
-
-                                if (deleteResultBtn) {
-                                    // Set the display property of the 'deleteResultBtn' to 'none'
-                                    deleteResultBtn.style.display = 'block';
-                                }
-                            }
-
-                        }
-                        else {
-                            button.style.display = 'block';
-
-                            var formElement = button.closest('form');
-
-                            var nextForm = formElement.nextElementSibling;
-
-                            if (nextForm) {
-                                // Find the "Delete Result" button within the next form
-                                var deleteResultBtn = nextForm.querySelector('.deleteResultBtn');
-
-                                if (deleteResultBtn) {
-                                    // Set the display property of the 'deleteResultBtn' to 'none'
-                                    deleteResultBtn.style.display = 'none';
-                                }
-                            }
-                           }
-                     },
-                    error: function (err) {
-                        console.log(err);
-                    }
-                    });
-        });
-
-            };
     </script>
 }

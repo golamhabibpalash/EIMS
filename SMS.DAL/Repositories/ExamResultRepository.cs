@@ -67,6 +67,42 @@ namespace SMS.DAL.Repositories
             return await _dbContext.SaveChangesAsync() > 0;
         }
 
+        public async Task<Dictionary<int, bool>> GetProcessedResultStatusAsync(int examGroupId)
+        {
+            // When each class's result was processed (all rows of one run share roughly that time).
+            var processedAt = await _dbContext.ExamResults
+                .Where(r => r.AcademicExamGroupId == examGroupId)
+                .GroupBy(r => r.AcademicClassId)
+                .Select(g => new { ClassId = g.Key, At = g.Min(r => r.CreatedAt) })
+                .ToDictionaryAsync(x => x.ClassId, x => x.At);
+            if (processedAt.Count == 0) return new Dictionary<int, bool>();
+
+            // Latest change to the class's exams (added, edited, students added) ...
+            var examChanges = await _dbContext.AcademicExams
+                .Where(e => e.AcademicExamGroupId == examGroupId)
+                .GroupBy(e => e.AcademicClassId)
+                .Select(g => new { ClassId = g.Key, Created = g.Max(e => e.CreatedAt), Edited = g.Max(e => e.EditedAt) })
+                .ToListAsync();
+            // ... and to their marks.
+            var markChanges = await _dbContext.AcademicExamDetails
+                .Where(d => d.AcademicExam.AcademicExamGroupId == examGroupId)
+                .GroupBy(d => d.AcademicExam.AcademicClassId)
+                .Select(g => new { ClassId = g.Key, Created = g.Max(d => d.CreatedAt), Edited = g.Max(d => d.EditedAt) })
+                .ToListAsync();
+
+            var lastChange = new Dictionary<int, DateTime>();
+            void Note(int classId, DateTime at)
+            {
+                if (!lastChange.TryGetValue(classId, out var current) || at > current) lastChange[classId] = at;
+            }
+            foreach (var c in examChanges) { Note(c.ClassId, c.Created); Note(c.ClassId, c.Edited); }
+            foreach (var c in markChanges) { Note(c.ClassId, c.Created); Note(c.ClassId, c.Edited); }
+
+            return processedAt.ToDictionary(
+                p => p.Key,
+                p => lastChange.TryGetValue(p.Key, out var changed) && changed > p.Value);
+        }
+
         public async Task<Dictionary<(int ExamGroupId, int ClassId), bool>> GetResultProcessedStatusBulkAsync(IEnumerable<(int ExamGroupId, int ClassId)> examGroupAndClassPairs)
         {
             var pairs = examGroupAndClassPairs.ToList();

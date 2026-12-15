@@ -17,5 +17,7 @@ namespace SMS.BLL.Contracts
         Task<string> GetHighestMarksOfTheClassAsync(int examGroupId, int classId);
         Task<Dictionary<int, int>> GetPreviousRanksByStudentIdsAsync(int examGroupId, List<int> studentIds);
         Task<bool> DeleteByGroupAndClassAsync(int groupId, int classId);
+        /// <summary>Processed classes of an exam group → true when that result is out of date.</summary>
+        Task<Dictionary<int, bool>> GetProcessedResultStatusAsync(int examGroupId);
     }
 }

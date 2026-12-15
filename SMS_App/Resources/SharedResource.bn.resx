@@ -490,6 +490,11 @@
   <data name="Delete Exam Group" xml:space="preserve"><value>পরীক্ষার গ্রুপ মুছুন</value></data>
   <data name="Delete From this exam list" xml:space="preserve"><value>এই পরীক্ষার তালিকা থেকে মুছুন</value></data>
   <data name="Delete Grading Point" xml:space="preserve"><value>গ্রেডিং পয়েন্ট মুছুন</value></data>
+  <data name="Result out of date" xml:space="preserve"><value>ফলাফল হালনাগাদ নয়</value></data>
+  <data name="Result processed" xml:space="preserve"><value>ফলাফল প্রস্তুত</value></data>
+  <data name="Re-process Result" xml:space="preserve"><value>পুনরায় ফলাফল প্রস্তুত করুন</value></data>
+  <data name="Exams or marks were changed after this result was processed. Re-process it to update what students see." xml:space="preserve"><value>ফলাফল প্রস্তুতের পরে পরীক্ষা বা নম্বর পরিবর্তন হয়েছে। শিক্ষার্থীরা যেন হালনাগাদ ফলাফল দেখে, সেজন্য পুনরায় প্রস্তুত করুন।</value></data>
+  <data name="Re-process this result? The stored result is replaced using the current exams and marks." xml:space="preserve"><value>এই ফলাফল পুনরায় প্রস্তুত করবেন? বর্তমান পরীক্ষা ও নম্বর দিয়ে সংরক্ষিত ফলাফলটি প্রতিস্থাপিত হবে।</value></data>
   <data name="Delete Result" xml:space="preserve"><value>ফলাফল মুছুন</value></data>
   <data name="Delete Ticket" xml:space="preserve"><value>টিকেট মুছুন</value></data>
   <data name="Delete User" xml:space="preserve"><value>ব্যবহারকারী মুছুন</value></data>
