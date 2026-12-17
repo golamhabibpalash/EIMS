@@ -1,0 +1,109 @@
+@model SMS_App.ViewModels.Inventory.InventoryLedgerVM
+@using SMS_App.ViewModels.Accounting
+@using SMS_App.ViewModels.Inventory
+@{
+    ViewData["Title"] = "Item Ledger";
+    var r = Model.Report;
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@("Ledger")" />
+
+    <div class="page-head no-print">
+        <div>
+            <h1><span class="icon"><i class="fa fa-book" aria-hidden="true"></i></span> @L["Item Ledger"]</h1>
+            <div class="sub">@L["Every movement of an item, with the running balance."]</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-book" aria-hidden="true"></i> @(r == null ? L["Item Ledger"].Value : r.Item.Name)</h2>
+            @if (r != null) { <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button> }
+        </div>
+        <div class="card-body acc-print">
+            <form method="get" class="filters mb-3 no-print">
+                <div style="flex: 1 1 260px;">
+                    <label class="form-label is-required" for="itemId">@L["Item"]</label>
+                    <select id="itemId" name="itemId" class="form-select" required>
+                        <option value="">@L["-- choose item --"]</option>
+                        @foreach (var i in Model.Items) { <option value="@i.Value" selected="@i.Selected">@i.Text</option> }
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="storeId">@L["Store"]</label>
+                    <select id="storeId" name="storeId" class="form-select">
+                        <option value="">@L["All stores"]</option>
+                        @foreach (var s in Model.Stores) { <option value="@s.Value" selected="@s.Selected">@s.Text</option> }
+                    </select>
+                </div>
+                <div><label class="form-label" for="from">@L["From"]</label><input type="date" id="from" name="from" class="form-control" value="@Money.Input(Model.From)" /></div>
+                <div><label class="form-label" for="to">@L["To"]</label><input type="date" id="to" name="to" class="form-control" value="@Money.Input(Model.To)" /></div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            @if (r == null)
+            {
+                <div class="empty"><i class="fa fa-search" aria-hidden="true"></i><div class="title">@L["Choose an item to see its ledger."]</div></div>
+            }
+            else
+            {
+                var unit = r.Item.Unit?.Name;
+                <div class="acc-print-only text-center mb-2">
+                    <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+                    <div>@L["Item Ledger"]: <strong>@r.Item.Name (@r.Item.Code)</strong></div>
+                    <div>@string.Format(L["From {0} to {1}"].Value, Money.Date(r.From), Money.Date(r.To))</div>
+                </div>
+                <div class="stats">
+                    <div class="stat"><div class="label">@L["Opening"]</div><div class="value">@InventoryLabels.Qty(r.OpeningQuantity) <small>@unit</small></div></div>
+                    <div class="stat"><div class="label">@L["In"]</div><div class="value text-in">@InventoryLabels.Qty(r.Rows.Sum(x => x.In)) <small>@unit</small></div></div>
+                    <div class="stat"><div class="label">@L["Out"]</div><div class="value text-out">@InventoryLabels.Qty(r.Rows.Sum(x => x.Out)) <small>@unit</small></div></div>
+                    <div class="stat"><div class="label">@L["Closing"]</div><div class="value">@InventoryLabels.Qty(r.ClosingQuantity) <small>@unit</small></div></div>
+                </div>
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Date"]</th>
+                            <th>@L["No"]</th>
+                            <th>@L["Type"]</th>
+                            <th>@L["Store"]</th>
+                            <th>@L["Party"]</th>
+                            <th class="num">@L["In"]</th>
+                            <th class="num">@L["Out"]</th>
+                            <th class="num">@L["Balance"]</th>
+                            <th class="num">@L["Value"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="group-row"><td colspan="7">@L["Opening balance"]</td><td class="num">@InventoryLabels.Qty(r.OpeningQuantity)</td><td></td></tr>
+                        @foreach (var x in r.Rows)
+                        {
+                            <tr>
+                                <td data-label="@L["Date"]" class="text-nowrap">@Money.Date(x.Date)</td>
+                                <td data-label="@L["No"]"><a asp-controller="InventoryEntries" asp-action="Details" asp-route-id="@x.DocumentId" class="strong">@x.DocNo</a></td>
+                                <td data-label="@L["Type"]">@L[InventoryLabels.DocType(x.DocType)] @if (x.IsReversal) { <span class="badge-soft b-grey">@L["Cancelled"]</span> }</td>
+                                <td data-label="@L["Store"]">@x.StoreName</td>
+                                <td data-label="@L["Party"]">@x.Party</td>
+                                <td data-label="@L["In"]" class="num text-in">@(x.In != 0 ? InventoryLabels.Qty(x.In) : "")</td>
+                                <td data-label="@L["Out"]" class="num text-out">@(x.Out != 0 ? InventoryLabels.Qty(x.Out) : "")</td>
+                                <td data-label="@L["Balance"]" class="num strong">@InventoryLabels.Qty(x.Balance)</td>
+                                <td data-label="@L["Value"]" class="num muted">@Money.Format(x.Value)</td>
+                            </tr>
+                        }
+                        @if (!r.Rows.Any()) { <tr><td colspan="9" class="text-center muted py-3">@L["No movements in this period."]</td></tr> }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="5" class="text-end">@L["Closing balance"]</td>
+                            <td class="num">@InventoryLabels.Qty(r.Rows.Sum(x => x.In))</td>
+                            <td class="num">@InventoryLabels.Qty(r.Rows.Sum(x => x.Out))</td>
+                            <td class="num">@InventoryLabels.Qty(r.ClosingQuantity)</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            }
+        </div>
+    </div>
+</div>

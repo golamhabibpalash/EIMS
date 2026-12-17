@@ -19,6 +19,7 @@ public class NavigationViewComponent : ViewComponent
     private readonly IProjectModuleManager _projectModuleManager;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SMS_App.Utilities.ClassTeachers.IClassTeacherAccess _classTeacherAccess;
+    private readonly SMS_App.Utilities.Inventory.InventoryMenuClaims _inventoryMenuClaims;
 
     /// <summary>
     /// Not a permission: shown to anyone who is currently a class teacher, so "My Classes"
@@ -54,8 +55,10 @@ public class NavigationViewComponent : ViewComponent
         IHttpContextAccessor httpContextAccessor,
         IProjectModuleManager projectModuleManager,
         UserManager<ApplicationUser> userManager,
-        SMS_App.Utilities.ClassTeachers.IClassTeacherAccess classTeacherAccess)
+        SMS_App.Utilities.ClassTeachers.IClassTeacherAccess classTeacherAccess,
+        SMS_App.Utilities.Inventory.InventoryMenuClaims inventoryMenuClaims)
     {
+        _inventoryMenuClaims = inventoryMenuClaims;
         _classTeacherAccess = classTeacherAccess;
         _siteMap = siteMap;
         _httpContextAccessor = httpContextAccessor;
@@ -95,6 +98,8 @@ public class NavigationViewComponent : ViewComponent
         foreach (var (held, menuClaim) in MenuClaimAliases)
             if (userClaims.Contains(held))
                 userClaims.Add(menuClaim);
+        if (activeModuleNames.Contains("Inventory"))
+            userClaims.AddRange(await _inventoryMenuClaims.GetAsync(userClaims));
         // Voter screen: visible to any authenticated user; the page handles the not-a-voter case.
         userClaims.Add(EvaluationVoterMenuClaim);
 

@@ -42,6 +42,8 @@ namespace SMS_App.ViewModels.Accounting
         {
             VoucherSource.FeeCollection => "Fee collection",
             VoucherSource.Expense => "Expense",
+            VoucherSource.InventoryPurchase => "Inventory purchase",
+            VoucherSource.InventorySupplierPayment => "Supplier payment",
             _ => "Manual"
         };
     }
@@ -145,6 +147,8 @@ namespace SMS_App.ViewModels.Accounting
         public bool CanCancel { get; set; }
         /// <summary>The expense the voucher belongs to, for the "open expense" link.</summary>
         public int? ExpenseId { get; set; }
+        /// <summary>The inventory purchase / supplier payment this voucher was posted from.</summary>
+        public int? InventoryDocumentId { get; set; }
     }
 
     // ---- Reports ----------------------------------------------------------------------------

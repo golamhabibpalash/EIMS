@@ -1,0 +1,184 @@
+@model SMS_App.ViewModels.Inventory.InventoryEntryIndexVM
+@using SMS.Entities.Inventory
+@using SMS_App.ViewModels.Accounting
+@using SMS_App.ViewModels.Inventory
+@{
+    var type = Model.DocType;
+    var title = InventoryLabels.ListTitle(type);
+    ViewData["Title"] = title;
+    var navKey = type == InventoryDocType.SupplierPayment ? "Suppliers" : InventoryLabels.ListAction(type);
+    var hasMoney = type is InventoryDocType.Purchase or InventoryDocType.SupplierPayment;
+    var hasQty = type != InventoryDocType.SupplierPayment;
+    var counted = Model.Entries.Where(e => e.Status == InventoryDocStatus.Posted).ToList();
+    string Party(InventoryDocumentListItem e) => type switch
+    {
+        InventoryDocType.Purchase or InventoryDocType.SupplierPayment => e.SupplierName,
+        InventoryDocType.Issue => e.EmployeeName,
+        InventoryDocType.Transfer => e.StoreName + " → " + e.ToStoreName,
+        _ => e.StoreName
+    };
+    var partyLabel = type switch
+    {
+        InventoryDocType.Purchase or InventoryDocType.SupplierPayment => "Supplier",
+        InventoryDocType.Issue => "Issued To",
+        InventoryDocType.Transfer => "From → To",
+        _ => "Store"
+    };
+    var subtitle = type switch
+    {
+        InventoryDocType.Purchase => "Stock bought from suppliers. Unpaid amounts are owed to the supplier.",
+        InventoryDocType.Issue => "Items handed out to employees. Stock goes down when an issue is saved.",
+        InventoryDocType.Transfer => "Stock moved from one store to another.",
+        InventoryDocType.Damage => "Damaged, expired, lost, broken or wasted stock written off.",
+        InventoryDocType.Adjustment => "Opening stock and corrections after a stock count.",
+        _ => "Money paid to suppliers against what is owed."
+    };
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@navKey" />
+
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="@InventoryLabels.Icon(type)" aria-hidden="true"></i></span> @L[title]</h1>
+            <div class="sub">@L[subtitle]</div>
+        </div>
+        @if (Model.CanCreate)
+        {
+            <a asp-action="Create" asp-route-type="@type" class="btn btn-primary"><i class="fa fa-plus" aria-hidden="true"></i> @L[InventoryLabels.NewTitle(type)]</a>
+        }
+    </div>
+
+    <partial name="_InventoryAlerts" />
+
+    @if (Model.FeatureOff)
+    {
+        <div class="notice warn mb-3"><i class="fa fa-toggle-off" aria-hidden="true"></i><div>@L["This feature is switched off in the inventory settings. Earlier entries are still shown here."]</div></div>
+    }
+    @if (Model.NeedsSecondStore)
+    {
+        <div class="notice info mb-3"><i class="fa fa-info-circle" aria-hidden="true"></i><div>@L["Transfers need at least two active stores."] <a asp-controller="InventorySetup" asp-action="Index" asp-route-tab="stores">@L["Add a store"]</a></div></div>
+    }
+    @if (type == InventoryDocType.Damage && Model.PendingCount > 0 && Model.Status != InventoryDocStatus.Pending)
+    {
+        <div class="notice warn mb-3">
+            <i class="fa fa-hourglass-half" aria-hidden="true"></i>
+            <div>
+                @string.Format(L["Damage entries waiting for approval: {0}"].Value, Model.PendingCount)
+                <a asp-action="Damage" asp-route-status="@InventoryDocStatus.Pending" class="fw-semibold">@L[Model.CanApprove ? "Review them" : "Show them"]</a>
+            </div>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-list" aria-hidden="true"></i> @L[title]</h2>
+            <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+        </div>
+        <div class="card-body acc-print">
+            <form method="get" class="filters mb-3 no-print">
+                <div><label class="form-label" for="from">@L["From"]</label><input type="date" id="from" name="from" class="form-control" value="@Money.Input(Model.From)" /></div>
+                <div><label class="form-label" for="to">@L["To"]</label><input type="date" id="to" name="to" class="form-control" value="@Money.Input(Model.To)" /></div>
+                @if (type != InventoryDocType.SupplierPayment)
+                {
+                    <div>
+                        <label class="form-label" for="storeId">@L["Store"]</label>
+                        <select id="storeId" name="storeId" class="form-select">
+                            <option value="">@L["All"]</option>
+                            @foreach (var s in Model.Stores) { <option value="@s.Value" selected="@s.Selected">@s.Text</option> }
+                        </select>
+                    </div>
+                }
+                <div>
+                    <label class="form-label" for="status">@L["Status"]</label>
+                    <select id="status" name="status" class="form-select">
+                        <option value="">@L["All"]</option>
+                        @foreach (var st in Enum.GetValues<InventoryDocStatus>())
+                        {
+                            if (type != InventoryDocType.Damage && (st == InventoryDocStatus.Pending || st == InventoryDocStatus.Rejected)) { continue; }
+                            <option value="@st" selected="@(Model.Status == st)">@L[InventoryLabels.Status(st)]</option>
+                        }
+                    </select>
+                </div>
+                <div style="flex: 1 1 200px;"><label class="form-label" for="search">@L["Search"]</label><input type="search" id="search" name="search" class="form-control" value="@Model.Search" placeholder="@L["No, reference or remarks"]" /></div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            <div class="acc-print-only text-center mb-2">
+                <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+                <div>@L[title]: @string.Format(L["From {0} to {1}"].Value, Money.Date(Model.From), Money.Date(Model.To))</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><div class="label">@L["Entries"]</div><div class="value">@counted.Count</div></div>
+                @if (hasMoney)
+                {
+                    <div class="stat"><div class="label">@L[type == InventoryDocType.Purchase ? "Purchased" : "Paid"]</div><div class="value">@Money.Format(counted.Sum(e => e.TotalAmount))</div></div>
+                    @if (type == InventoryDocType.Purchase)
+                    {
+                        var unpaid = counted.Sum(e => e.TotalAmount - e.PaidAmount);
+                        <div class="stat"><div class="label">@L["Paid"]</div><div class="value">@Money.Format(counted.Sum(e => e.PaidAmount))</div></div>
+                        <div class="stat @(unpaid > 0 ? "warn" : "")"><div class="label">@L["Unpaid"]</div><div class="value">@Money.Format(unpaid)</div></div>
+                    }
+                }
+                @if (type == InventoryDocType.Damage)
+                {
+                    <div class="stat @(Model.PendingCount > 0 ? "warn" : "")"><div class="label">@L["Pending approval"]</div><div class="value">@Model.PendingCount</div></div>
+                }
+            </div>
+
+            @if (!Model.Entries.Any())
+            {
+                <div class="empty"><i class="@InventoryLabels.Icon(type)" aria-hidden="true"></i><div class="title">@L["No entries in this period."]</div></div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Date"]</th>
+                            <th>@L["No"]</th>
+                            <th>@L[partyLabel]</th>
+                            <th>@L["Bill / Reference No"]</th>
+                            @if (hasQty) { <th class="num">@L["Items"]</th> }
+                            @if (hasMoney) { <th class="num">@L["Amount"]</th> }
+                            @if (type == InventoryDocType.Purchase) { <th class="num">@L["Paid"]</th> }
+                            <th>@L["Status"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var e in Model.Entries)
+                        {
+                            var off = e.Status == InventoryDocStatus.Cancelled || e.Status == InventoryDocStatus.Rejected;
+                            <tr class="@(off ? "cancelled" : "")">
+                                <td data-label="@L["Date"]" class="text-nowrap">@Money.Date(e.DocDate)</td>
+                                <td data-label="@L["No"]" class="keep"><a asp-action="Details" asp-route-id="@e.Id" class="strong">@e.DocNo</a></td>
+                                <td data-label="@L[partyLabel]">@Party(e) @if (!string.IsNullOrEmpty(e.Remarks)) { <div class="muted text-truncate" style="max-width: 320px;">@e.Remarks</div> }</td>
+                                <td data-label="@L["Bill / Reference No"]">@e.Reference</td>
+                                @if (hasQty) { <td data-label="@L["Items"]" class="num">@e.LineCount</td> }
+                                @if (hasMoney) { <td data-label="@L["Amount"]" class="num">@Money.Format(e.TotalAmount)</td> }
+                                @if (type == InventoryDocType.Purchase)
+                                {
+                                    <td data-label="@L["Paid"]" class="num">@Money.Format(e.PaidAmount) @if (!off && e.PaidAmount < e.TotalAmount) { <span class="badge-soft b-amber">@L["Due"]</span> }</td>
+                                }
+                                <td data-label="@L["Status"]" class="keep"><span class="badge-soft @InventoryLabels.StatusBadge(e.Status)">@L[InventoryLabels.Status(e.Status)]</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                    @if (hasMoney)
+                    {
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="@(hasQty ? 5 : 4)" class="text-end">@L["Total"] <span class="muted">(@L["cancelled entries not counted"])</span></td>
+                                <td class="num">@Money.Format(counted.Sum(e => e.TotalAmount))</td>
+                                @if (type == InventoryDocType.Purchase) { <td class="num">@Money.Format(counted.Sum(e => e.PaidAmount))</td> }
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    }
+                </table>
+            }
+        </div>
+    </div>
+</div>

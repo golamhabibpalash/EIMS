@@ -87,6 +87,10 @@
             {
                 <p class="muted mt-2 mb-0 no-print"><i class="fa fa-info-circle" aria-hidden="true"></i> @L["Posted automatically from an expense."] <a asp-controller="Expenses" asp-action="Edit" asp-route-id="@Model.ExpenseId">@L["Open the expense"]</a></p>
             }
+            @if (Model.InventoryDocumentId.HasValue && !v.IsCancelled)
+            {
+                <p class="muted mt-2 mb-0 no-print"><i class="fa fa-info-circle" aria-hidden="true"></i> @L["Posted automatically from inventory. To undo it, cancel the inventory entry; the voucher follows."] <a asp-controller="InventoryEntries" asp-action="Details" asp-route-id="@Model.InventoryDocumentId">@L["Open the inventory entry"]</a></p>
+            }
         </div>
     </div>
 

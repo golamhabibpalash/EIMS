@@ -32,6 +32,10 @@
 		<EmbeddedResource Include="..\Resources\sql\Accounting_SqlServer.sql" LogicalName="SMS_App.sql.Accounting_SqlServer.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Accounting_Claims_PostgreSQL.sql" LogicalName="SMS_App.sql.Accounting_Claims_PostgreSQL.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Accounting_Claims_SqlServer.sql" LogicalName="SMS_App.sql.Accounting_Claims_SqlServer.sql" />
+		<EmbeddedResource Include="..\Resources\sql\Inventory_PostgreSQL.sql" LogicalName="SMS_App.sql.Inventory_PostgreSQL.sql" />
+		<EmbeddedResource Include="..\Resources\sql\Inventory_SqlServer.sql" LogicalName="SMS_App.sql.Inventory_SqlServer.sql" />
+		<EmbeddedResource Include="..\Resources\sql\Inventory_Claims_PostgreSQL.sql" LogicalName="SMS_App.sql.Inventory_Claims_PostgreSQL.sql" />
+		<EmbeddedResource Include="..\Resources\sql\Inventory_Claims_SqlServer.sql" LogicalName="SMS_App.sql.Inventory_Claims_SqlServer.sql" />
 	</ItemGroup>
 
 	<ItemGroup>

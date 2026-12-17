@@ -1,0 +1,92 @@
+@model SMS_App.ViewModels.Inventory.InventoryDamageReportVM
+@using SMS_App.ViewModels.Accounting
+@using SMS_App.ViewModels.Inventory
+@{
+    ViewData["Title"] = "Damage Report";
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@("Damage")" />
+
+    <div class="page-head no-print">
+        <div>
+            <h1><span class="icon"><i class="fa fa-heart-broken" aria-hidden="true"></i></span> @L["Damage Report"]</h1>
+            <div class="sub">@L["Approved write-offs: what was lost, why, and what it cost."]</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-chart-bar" aria-hidden="true"></i> @L["Damage Report"]</h2>
+            <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+        </div>
+        <div class="card-body acc-print">
+            <form method="get" class="filters mb-3 no-print">
+                <div><label class="form-label" for="from">@L["From"]</label><input type="date" id="from" name="from" class="form-control" value="@Money.Input(Model.From)" /></div>
+                <div><label class="form-label" for="to">@L["To"]</label><input type="date" id="to" name="to" class="form-control" value="@Money.Input(Model.To)" /></div>
+                <div>
+                    <label class="form-label" for="storeId">@L["Store"]</label>
+                    <select id="storeId" name="storeId" class="form-select">
+                        <option value="">@L["All stores"]</option>
+                        @foreach (var s in Model.Stores) { <option value="@s.Value" selected="@s.Selected">@s.Text</option> }
+                    </select>
+                </div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            <div class="acc-print-only text-center mb-2">
+                <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+                <div>@L["Damage Report"]: @string.Format(L["From {0} to {1}"].Value, Money.Date(Model.From), Money.Date(Model.To))</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat danger"><div class="label">@L["Total loss"]</div><div class="value">@Money.Format(Model.Rows.Sum(r => r.Value))</div></div>
+                @foreach (var g in Model.Rows.GroupBy(r => r.Reason).OrderByDescending(g => g.Sum(r => r.Value)))
+                {
+                    <div class="stat"><div class="label">@L[InventoryLabels.Reason(g.Key)]</div><div class="value">@Money.Format(g.Sum(r => r.Value))</div></div>
+                }
+            </div>
+
+            @if (!Model.Rows.Any())
+            {
+                <div class="empty"><i class="fa fa-check-circle" aria-hidden="true"></i><div class="title">@L["Nothing was written off in this period."]</div></div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Date"]</th>
+                            <th>@L["No"]</th>
+                            <th>@L["Store"]</th>
+                            <th>@L["Item"]</th>
+                            <th>@L["Reason"]</th>
+                            <th class="num">@L["Quantity"]</th>
+                            <th class="num">@L["Value"]</th>
+                            <th>@L["Note"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.Rows)
+                        {
+                            <tr>
+                                <td data-label="@L["Date"]" class="text-nowrap">@Money.Date(r.Date)</td>
+                                <td data-label="@L["No"]"><a asp-controller="InventoryEntries" asp-action="Details" asp-route-id="@r.DocumentId" class="strong">@r.DocNo</a></td>
+                                <td data-label="@L["Store"]">@r.StoreName</td>
+                                <td data-label="@L["Item"]">@r.ItemName</td>
+                                <td data-label="@L["Reason"]"><span class="badge-soft b-red">@L[InventoryLabels.Reason(r.Reason)]</span></td>
+                                <td data-label="@L["Quantity"]" class="num">@InventoryLabels.Qty(r.Quantity) <span class="muted">@r.UnitName</span></td>
+                                <td data-label="@L["Value"]" class="num">@Money.Format(r.Value)</td>
+                                <td data-label="@L["Note"]">@r.Note</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row"><td colspan="6" class="text-end">@L["Total"]</td><td class="num">@Money.Format(Model.Rows.Sum(r => r.Value))</td><td></td></tr>
+                    </tfoot>
+                </table>
+            }
+        </div>
+    </div>
+</div>

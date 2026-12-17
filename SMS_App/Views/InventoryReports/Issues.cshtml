@@ -1,0 +1,88 @@
+@model SMS_App.ViewModels.Inventory.InventoryIssueReportVM
+@using SMS_App.ViewModels.Accounting
+@using SMS_App.ViewModels.Inventory
+@{
+    ViewData["Title"] = "Issue Report";
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@("Issues")" />
+
+    <div class="page-head no-print">
+        <div>
+            <h1><span class="icon"><i class="fa fa-hand-holding" aria-hidden="true"></i></span> @L["Issue Report"]</h1>
+            <div class="sub">@L["What was issued to whom, and its cost."]</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-chart-bar" aria-hidden="true"></i> @L["Issue Report"]</h2>
+            <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+        </div>
+        <div class="card-body acc-print">
+            <form method="get" class="filters mb-3 no-print">
+                <div><label class="form-label" for="from">@L["From"]</label><input type="date" id="from" name="from" class="form-control" value="@Money.Input(Model.From)" /></div>
+                <div><label class="form-label" for="to">@L["To"]</label><input type="date" id="to" name="to" class="form-control" value="@Money.Input(Model.To)" /></div>
+                <div style="flex: 1 1 240px;">
+                    <label class="form-label" for="employeeId">@L["Employee"]</label>
+                    <select id="employeeId" name="employeeId" class="form-select">
+                        <option value="">@L["All"]</option>
+                        @foreach (var e in Model.Employees) { <option value="@e.Value" selected="@e.Selected">@e.Text</option> }
+                    </select>
+                </div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            <div class="acc-print-only text-center mb-2">
+                <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+                <div>@L["Issue Report"]: @string.Format(L["From {0} to {1}"].Value, Money.Date(Model.From), Money.Date(Model.To))</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><div class="label">@L["Employees"]</div><div class="value">@Model.Rows.Select(r => r.EmployeeName).Distinct().Count()</div></div>
+                <div class="stat"><div class="label">@L["Lines issued"]</div><div class="value">@Model.Rows.Count</div></div>
+                <div class="stat"><div class="label">@L["Total value"]</div><div class="value">@Money.Format(Model.Rows.Sum(r => r.Value))</div></div>
+            </div>
+
+            @if (!Model.Rows.Any())
+            {
+                <div class="empty"><i class="fa fa-hand-holding" aria-hidden="true"></i><div class="title">@L["Nothing was issued in this period."]</div></div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Date"]</th>
+                            <th>@L["No"]</th>
+                            <th>@L["Item"]</th>
+                            <th class="num">@L["Quantity"]</th>
+                            <th class="num">@L["Value"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var g in Model.Rows.GroupBy(r => r.EmployeeName).OrderBy(g => g.Key))
+                        {
+                            <tr class="group-row"><td colspan="4">@g.Key</td><td class="num">@Money.Format(g.Sum(r => r.Value))</td></tr>
+                            foreach (var r in g)
+                            {
+                                <tr>
+                                    <td data-label="@L["Date"]" class="text-nowrap">@Money.Date(r.Date)</td>
+                                    <td data-label="@L["No"]"><a asp-controller="InventoryEntries" asp-action="Details" asp-route-id="@r.DocumentId" class="strong">@r.DocNo</a></td>
+                                    <td data-label="@L["Item"]">@r.ItemName</td>
+                                    <td data-label="@L["Quantity"]" class="num">@InventoryLabels.Qty(r.Quantity) <span class="muted">@r.UnitName</span></td>
+                                    <td data-label="@L["Value"]" class="num">@Money.Format(r.Value)</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row"><td colspan="4" class="text-end">@L["Total"]</td><td class="num">@Money.Format(Model.Rows.Sum(r => r.Value))</td></tr>
+                    </tfoot>
+                </table>
+            }
+        </div>
+    </div>
+</div>

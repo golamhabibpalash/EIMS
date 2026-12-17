@@ -58,5 +58,16 @@ namespace SMS.BLL.Contracts
         Task<AccountingResult> SaveExpenseAsync(Expense input, string user);
         /// <summary>Deletes an expense; its voucher is kept, cancelled.</summary>
         Task<AccountingResult> DeleteExpenseAsync(int id, string user);
+
+        // Vouchers owned by another module's record (e.g. an inventory purchase)
+        /// <summary>
+        /// Posts or updates the payment voucher owned by <paramref name="source"/> / <paramref name="sourceId"/>:
+        /// debit <paramref name="debitAccountId"/>, credit the cash / bank it was paid from. A no-op
+        /// (Success with Id 0) until the accounts start date is set or for a date before it.
+        /// </summary>
+        Task<AccountingResult> PostSourcePaymentAsync(VoucherSource source, int sourceId, DateTime date, decimal amount,
+            int debitAccountId, int paidFromAccountId, string narration, string reference, string user);
+        /// <summary>Cancels the voucher owned by the record, if there is one.</summary>
+        Task<AccountingResult> CancelSourceVoucherAsync(VoucherSource source, int sourceId, string reason, string user);
     }
 }

@@ -138,7 +138,8 @@ public class VouchersController : AccountingControllerBase
             Voucher = voucher,
             CanEdit = manual && await CanAsync("CreateVouchersPolicy"),
             CanCancel = manual && await CanAsync("CancelVouchersPolicy"),
-            ExpenseId = voucher.Source == VoucherSource.Expense ? voucher.SourceId : null
+            ExpenseId = voucher.Source == VoucherSource.Expense ? voucher.SourceId : null,
+            InventoryDocumentId = voucher.Source is VoucherSource.InventoryPurchase or VoucherSource.InventorySupplierPayment ? voucher.SourceId : null
         });
     }
 

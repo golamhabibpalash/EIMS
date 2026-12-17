@@ -1,0 +1,249 @@
+@model SMS_App.ViewModels.Inventory.InventorySetupVM
+@using SMS_App.ViewModels.Accounting
+@using SMS_App.ViewModels.Inventory
+@{
+    ViewData["Title"] = "Inventory Setup";
+    var s = Model.Settings;
+    string Tab(string key) => Model.Tab == key ? "active" : "";
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@("Setup")" />
+
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="fa fa-cog" aria-hidden="true"></i></span> @L["Inventory Setup"]</h1>
+            <div class="sub">@L["Choose which inventory features the school uses, and set up its stores, categories and units."]</div>
+        </div>
+    </div>
+
+    <partial name="_InventoryAlerts" />
+
+    <nav class="tabs" aria-label="@L["Inventory Setup"]">
+        <a asp-route-tab="settings" class="@Tab("settings")"><i class="fa fa-toggle-on" aria-hidden="true"></i> @L["Features"]</a>
+        <a asp-route-tab="stores" class="@Tab("stores")"><i class="fa fa-warehouse" aria-hidden="true"></i> @L["Stores"] <span class="badge-soft b-grey">@Model.Stores.Count</span></a>
+        <a asp-route-tab="categories" class="@Tab("categories")"><i class="fa fa-tags" aria-hidden="true"></i> @L["Categories"] <span class="badge-soft b-grey">@Model.Categories.Count</span></a>
+        <a asp-route-tab="units" class="@Tab("units")"><i class="fa fa-ruler" aria-hidden="true"></i> @L["Units"] <span class="badge-soft b-grey">@Model.Units.Count</span></a>
+    </nav>
+
+    @if (Model.Tab == "settings")
+    {
+        <form asp-action="SaveSettings" method="post">
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header"><h2><i class="fa fa-toggle-on" aria-hidden="true"></i> @L["Features"]</h2></div>
+                        <div class="card-body">
+                            <p class="muted mb-2">@L["Stock on hand, transfers between stores and stock adjustments are always available. Turn the rest on or off at any time; switching a feature off hides it but keeps its history."]</p>
+                            <div class="switch-row form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="EnablePurchases" name="Settings.EnablePurchases" value="true" checked="@s.EnablePurchases" />
+                                <div><label for="EnablePurchases">@L["Suppliers & Purchases"]</label><div class="hint">@L["Buy stock from suppliers, pay now or later, and keep track of what is owed."]</div></div>
+                            </div>
+                            <div class="switch-row form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="EnableIssues" name="Settings.EnableIssues" value="true" checked="@s.EnableIssues" />
+                                <div><label for="EnableIssues">@L["Issue to Employees"]</label><div class="hint">@L["Hand items out to teachers and staff; stock goes down and the issue report shows who received what."]</div></div>
+                            </div>
+                            <div class="switch-row form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="EnableDamage" name="Settings.EnableDamage" value="true" checked="@s.EnableDamage" data-controls="approval-row" />
+                                <div><label for="EnableDamage">@L["Damage & Wastage"]</label><div class="hint">@L["Write off damaged, expired, lost, broken or wasted stock, with the reason and supporting files."]</div></div>
+                            </div>
+                            <div class="switch-row form-switch child" id="approval-row">
+                                <input class="form-check-input" type="checkbox" role="switch" id="DamageRequiresApproval" name="Settings.DamageRequiresApproval" value="true" checked="@s.DamageRequiresApproval" />
+                                <div><label for="DamageRequiresApproval">@L["Damage needs approval"]</label><div class="hint">@L["A damage entry waits for someone with the approval permission before the stock is deducted."]</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-header"><h2><i class="fa fa-calculator" aria-hidden="true"></i> @L["Accounts"]</h2></div>
+                        <div class="card-body">
+                            <div class="switch-row form-switch pt-0">
+                                <input class="form-check-input" type="checkbox" role="switch" id="PostToAccounts" name="Settings.PostToAccounts" value="true" checked="@s.PostToAccounts" data-controls="accounts-fields" />
+                                <div><label for="PostToAccounts">@L["Post to Accounts"]</label><div class="hint">@L["Money paid for purchases and to suppliers is posted to Finance › Accounts as a payment voucher."]</div></div>
+                            </div>
+                            <div id="accounts-fields" class="mt-2">
+                                <div class="mb-3">
+                                    <label class="form-label is-required" for="PurchaseAccountId">@L["Purchases Account"]</label>
+                                    <select class="form-select" id="PurchaseAccountId" name="Settings.PurchaseAccountId">
+                                        <option value="">@L["-- choose account --"]</option>
+                                        @foreach (var item in Model.PurchaseAccounts)
+                                        {
+                                            <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+                                        }
+                                    </select>
+                                    <div class="muted mt-1">@L["The account charged when inventory is paid for, e.g. Stationery & Printing."]</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="DefaultPaidFromAccountId">@L["Usually Paid From"]</label>
+                                    <select class="form-select" id="DefaultPaidFromAccountId" name="Settings.DefaultPaidFromAccountId">
+                                        <option value="">@L["-- none --"]</option>
+                                        @foreach (var item in Model.CashAccounts)
+                                        {
+                                            <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+                                        }
+                                    </select>
+                                </div>
+                                @if (Model.AccountsStartDate == null)
+                                {
+                                    <div class="notice warn"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><div>@L["The accounts start date is not set yet, so nothing is posted until it is."] <a asp-controller="AccountHeads" asp-action="Index">@L["Finance › Accounts"]</a></div></div>
+                                }
+                                else
+                                {
+                                    <div class="notice info"><i class="fa fa-info-circle" aria-hidden="true"></i><div>@string.Format(L["Payments dated on or after {0} are posted."].Value, Money.Date(Model.AccountsStartDate.Value))</div></div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="actions mt-3">
+                <button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save settings"]</button>
+            </div>
+        </form>
+    }
+
+    @if (Model.Tab == "stores")
+    {
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fa fa-warehouse" aria-hidden="true"></i> @L["Stores"]</h2>
+                <button type="button" class="btn btn-sm btn-primary" data-open="store-dialog" data-reset="true"><i class="fa fa-plus" aria-hidden="true"></i> @L["Add store"]</button>
+            </div>
+            <div class="card-body">
+                <p class="muted">@L["Where stock is kept. Most schools need only one; add more (e.g. Lab Store) to move stock between them."]</p>
+                <table class="table table-sm table-hover table-stack">
+                    <thead><tr><th>@L["Store Name"]</th><th>@L["Location"]</th><th class="num">@L["Quantity on hand"]</th><th>@L["Status"]</th><th class="text-end no-print">@L["Action"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var store in Model.Stores)
+                        {
+                            var qty = Model.StoreQuantities.GetValueOrDefault(store.Id);
+                            <tr>
+                                <td data-label="@L["Store Name"]" class="strong">@store.Name</td>
+                                <td data-label="@L["Location"]">@store.Location</td>
+                                <td data-label="@L["Quantity on hand"]" class="num">@InventoryLabels.Qty(qty)</td>
+                                <td data-label="@L["Status"]">@if (store.IsActive) { <span class="badge-soft b-green">@L["Active"]</span> } else { <span class="badge-soft b-grey">@L["Inactive"]</span> }</td>
+                                <td data-label="@L["Action"]" class="text-end text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-link" data-open="store-dialog" title="@L["Edit"]"
+                                            data-f-id="@store.Id" data-f-name="@store.Name" data-f-location="@store.Location" data-f-active="@store.IsActive.ToString().ToLowerInvariant()">
+                                        <i class="fa fa-pen" aria-hidden="true"></i><span class="visually-hidden">@L["Edit"]</span>
+                                    </button>
+                                    <form asp-action="DeleteStore" asp-route-id="@store.Id" method="post" class="d-inline" data-confirm="@L["Delete this store?"]">
+                                        <button type="submit" class="btn btn-sm btn-link text-danger" title="@L["Delete"]"><i class="fa fa-trash" aria-hidden="true"></i><span class="visually-hidden">@L["Delete"]</span></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <dialog id="store-dialog" aria-labelledby="store-dialog-title">
+            <form asp-action="SaveStore" method="post">
+                <div class="dlg-head"><h3 id="store-dialog-title">@L["Store"]</h3><button type="button" class="btn-close" data-close aria-label="@L["Close"]"></button></div>
+                <div class="dlg-body">
+                    <input type="hidden" name="Id" data-field="id" value="0" />
+                    <div class="mb-3"><label class="form-label is-required" for="store-name">@L["Store Name"]</label><input class="form-control" id="store-name" name="Name" data-field="name" maxlength="100" required /></div>
+                    <div class="mb-3"><label class="form-label" for="store-location">@L["Location"]</label><input class="form-control" id="store-location" name="Location" data-field="location" maxlength="200" placeholder="@L["e.g. Ground floor, Room 3"]" /></div>
+                    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="store-active" name="IsActive" value="true" data-field="active" checked /><label class="form-check-label" for="store-active">@L["Active"]</label></div>
+                </div>
+                <div class="dlg-foot"><button type="button" class="btn btn-light" data-close>@L["Cancel"]</button><button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save"]</button></div>
+            </form>
+        </dialog>
+    }
+
+    @if (Model.Tab == "categories")
+    {
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fa fa-tags" aria-hidden="true"></i> @L["Categories"]</h2>
+                <button type="button" class="btn btn-sm btn-primary" data-open="category-dialog" data-reset="true"><i class="fa fa-plus" aria-hidden="true"></i> @L["Add category"]</button>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm table-hover table-stack">
+                    <thead><tr><th>@L["Category Name"]</th><th>@L["Description"]</th><th class="num">@L["Items"]</th><th>@L["Status"]</th><th class="text-end no-print">@L["Action"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var c in Model.Categories)
+                        {
+                            <tr>
+                                <td data-label="@L["Category Name"]" class="strong">@c.Name</td>
+                                <td data-label="@L["Description"]">@c.Description</td>
+                                <td data-label="@L["Items"]" class="num">@Model.CategoryItems.GetValueOrDefault(c.Id)</td>
+                                <td data-label="@L["Status"]">@if (c.IsActive) { <span class="badge-soft b-green">@L["Active"]</span> } else { <span class="badge-soft b-grey">@L["Inactive"]</span> }</td>
+                                <td data-label="@L["Action"]" class="text-end text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-link" data-open="category-dialog" title="@L["Edit"]"
+                                            data-f-id="@c.Id" data-f-name="@c.Name" data-f-description="@c.Description" data-f-active="@c.IsActive.ToString().ToLowerInvariant()">
+                                        <i class="fa fa-pen" aria-hidden="true"></i><span class="visually-hidden">@L["Edit"]</span>
+                                    </button>
+                                    <form asp-action="DeleteCategory" asp-route-id="@c.Id" method="post" class="d-inline" data-confirm="@L["Delete this category?"]">
+                                        <button type="submit" class="btn btn-sm btn-link text-danger" title="@L["Delete"]"><i class="fa fa-trash" aria-hidden="true"></i><span class="visually-hidden">@L["Delete"]</span></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <dialog id="category-dialog" aria-labelledby="category-dialog-title">
+            <form asp-action="SaveCategory" method="post">
+                <div class="dlg-head"><h3 id="category-dialog-title">@L["Category"]</h3><button type="button" class="btn-close" data-close aria-label="@L["Close"]"></button></div>
+                <div class="dlg-body">
+                    <input type="hidden" name="Id" data-field="id" value="0" />
+                    <div class="mb-3"><label class="form-label is-required" for="category-name">@L["Category Name"]</label><input class="form-control" id="category-name" name="Name" data-field="name" maxlength="100" required /></div>
+                    <div class="mb-3"><label class="form-label" for="category-description">@L["Description"]</label><textarea class="form-control" id="category-description" name="Description" data-field="description" maxlength="300" rows="2"></textarea></div>
+                    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="category-active" name="IsActive" value="true" data-field="active" checked /><label class="form-check-label" for="category-active">@L["Active"]</label></div>
+                </div>
+                <div class="dlg-foot"><button type="button" class="btn btn-light" data-close>@L["Cancel"]</button><button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save"]</button></div>
+            </form>
+        </dialog>
+    }
+
+    @if (Model.Tab == "units")
+    {
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fa fa-ruler" aria-hidden="true"></i> @L["Units"]</h2>
+                <button type="button" class="btn btn-sm btn-primary" data-open="unit-dialog" data-reset="true"><i class="fa fa-plus" aria-hidden="true"></i> @L["Add unit"]</button>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm table-hover table-stack">
+                    <thead><tr><th>@L["Unit Name"]</th><th class="num">@L["Items"]</th><th>@L["Status"]</th><th class="text-end no-print">@L["Action"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var u in Model.Units)
+                        {
+                            <tr>
+                                <td data-label="@L["Unit Name"]" class="strong">@u.Name</td>
+                                <td data-label="@L["Items"]" class="num">@Model.UnitItems.GetValueOrDefault(u.Id)</td>
+                                <td data-label="@L["Status"]">@if (u.IsActive) { <span class="badge-soft b-green">@L["Active"]</span> } else { <span class="badge-soft b-grey">@L["Inactive"]</span> }</td>
+                                <td data-label="@L["Action"]" class="text-end text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-link" data-open="unit-dialog" title="@L["Edit"]"
+                                            data-f-id="@u.Id" data-f-name="@u.Name" data-f-active="@u.IsActive.ToString().ToLowerInvariant()">
+                                        <i class="fa fa-pen" aria-hidden="true"></i><span class="visually-hidden">@L["Edit"]</span>
+                                    </button>
+                                    <form asp-action="DeleteUnit" asp-route-id="@u.Id" method="post" class="d-inline" data-confirm="@L["Delete this unit?"]">
+                                        <button type="submit" class="btn btn-sm btn-link text-danger" title="@L["Delete"]"><i class="fa fa-trash" aria-hidden="true"></i><span class="visually-hidden">@L["Delete"]</span></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <dialog id="unit-dialog" aria-labelledby="unit-dialog-title">
+            <form asp-action="SaveUnit" method="post">
+                <div class="dlg-head"><h3 id="unit-dialog-title">@L["Unit"]</h3><button type="button" class="btn-close" data-close aria-label="@L["Close"]"></button></div>
+                <div class="dlg-body">
+                    <input type="hidden" name="Id" data-field="id" value="0" />
+                    <div class="mb-3"><label class="form-label is-required" for="unit-name">@L["Unit Name"]</label><input class="form-control" id="unit-name" name="Name" data-field="name" maxlength="30" required placeholder="@L["e.g. pcs, box, ream"]" /></div>
+                    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="unit-active" name="IsActive" value="true" data-field="active" checked /><label class="form-check-label" for="unit-active">@L["Active"]</label></div>
+                </div>
+                <div class="dlg-foot"><button type="button" class="btn btn-light" data-close>@L["Cancel"]</button><button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save"]</button></div>
+            </form>
+        </dialog>
+    }
+</div>
+
+<partial name="_InventoryScripts" />

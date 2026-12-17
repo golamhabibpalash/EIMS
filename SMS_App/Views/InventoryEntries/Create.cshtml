@@ -1,0 +1,432 @@
+@model SMS_App.ViewModels.Inventory.InventoryEntryFormVM
+@using SMS.Entities.Inventory
+@using SMS_App.Utilities.Inventory
+@using SMS_App.ViewModels.Accounting
+@using SMS_App.ViewModels.Inventory
+@using System.Globalization
+@{
+    var type = Model.DocType;
+    var title = InventoryLabels.NewTitle(type);
+    ViewData["Title"] = title;
+    var navKey = type == InventoryDocType.SupplierPayment ? "Suppliers" : InventoryLabels.ListAction(type);
+    var hasLines = type != InventoryDocType.SupplierPayment;
+    var priced = type is InventoryDocType.Purchase or InventoryDocType.Adjustment;
+    var outgoing = type is InventoryDocType.Issue or InventoryDocType.Transfer or InventoryDocType.Damage;
+    var reasons = Enum.GetValues<InventoryDamageReason>();
+    string Num(decimal v) => v == 0 ? "" : v.ToString("0.###", CultureInfo.InvariantCulture);
+    string MoneyInput(decimal v) => v == 0 ? "" : v.ToString("0.00", CultureInfo.InvariantCulture);
+    var groups = Model.Items.GroupBy(i => i.Category ?? "").ToList();
+    var subtitle = type switch
+    {
+        InventoryDocType.Purchase => "Stock is added to the store as soon as the purchase is saved.",
+        InventoryDocType.Issue => "Stock leaves the store as soon as the issue is saved.",
+        InventoryDocType.Transfer => "Stock moves from one store to the other at its current cost.",
+        InventoryDocType.Damage => Model.RequiresApproval
+            ? "The entry waits for approval; stock is deducted only once it is approved."
+            : "Stock is deducted as soon as the entry is saved.",
+        InventoryDocType.Adjustment => "Use a positive quantity to add stock (opening stock, items found) and a negative one to remove it (stock count shortfall).",
+        _ => "Record money paid to a supplier against what the school owes them."
+    };
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@navKey" />
+
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="@InventoryLabels.Icon(type)" aria-hidden="true"></i></span> @L[title]</h1>
+            <div class="sub">@L[subtitle]</div>
+        </div>
+        <a asp-action="@(type == InventoryDocType.SupplierPayment ? "Payments" : InventoryLabels.ListAction(type))" class="btn btn-light"><i class="fa fa-arrow-left" aria-hidden="true"></i> @L["Back"]</a>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger d-flex gap-2 align-items-start" role="alert">
+            <i class="fa fa-times-circle mt-1" aria-hidden="true"></i>
+            <div>@foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors)) { <div>@e.ErrorMessage</div> }</div>
+        </div>
+    }
+
+    @if (hasLines && !Model.Items.Any())
+    {
+        <div class="notice warn"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><div>@L["There are no items to choose from yet."] <a asp-controller="InventoryItems" asp-action="Create">@L["New Item"]</a></div></div>
+    }
+    else
+    {
+    <form asp-action="Create" method="post" enctype="multipart/form-data" id="entry-form" novalidate>
+        <input type="hidden" name="DocType" value="@type" />
+
+        <div class="card">
+            <div class="card-header"><h2><i class="fa fa-info-circle" aria-hidden="true"></i> @L["Details"]</h2></div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-sm-6 col-lg-2">
+                        <label class="form-label is-required" for="DocDate">@L["Date"]</label>
+                        <input type="date" class="form-control" id="DocDate" name="DocDate" value="@Money.Input(Model.DocDate == default ? Model.Today : Model.DocDate)" max="@Money.Input(Model.Today)" required />
+                    </div>
+
+                    @if (hasLines)
+                    {
+                        <div class="col-sm-6 col-lg-3">
+                            <label class="form-label is-required" for="StoreId">@L[type == InventoryDocType.Transfer ? "From Store" : "Store"]</label>
+                            <select class="form-select" id="StoreId" name="StoreId" required>
+                                @foreach (var s in Model.Stores) { <option value="@s.Value" selected="@s.Selected">@s.Text</option> }
+                            </select>
+                        </div>
+                    }
+                    @if (type == InventoryDocType.Transfer)
+                    {
+                        <div class="col-sm-6 col-lg-3">
+                            <label class="form-label is-required" for="ToStoreId">@L["To Store"]</label>
+                            <select class="form-select" id="ToStoreId" name="ToStoreId" required>
+                                <option value="">@L["-- choose store --"]</option>
+                                @foreach (var s in Model.Stores) { <option value="@s.Value" selected="@(Model.ToStoreId?.ToString() == s.Value)">@s.Text</option> }
+                            </select>
+                        </div>
+                    }
+                    @if (type is InventoryDocType.Purchase or InventoryDocType.SupplierPayment)
+                    {
+                        <div class="col-sm-6 col-lg-4">
+                            <label class="form-label @(type == InventoryDocType.SupplierPayment ? "is-required" : "")" for="SupplierId">@L["Supplier"]</label>
+                            <select class="form-select" id="SupplierId" name="SupplierId" @(type == InventoryDocType.SupplierPayment ? "required" : "")>
+                                <option value="">@L[type == InventoryDocType.Purchase ? "-- cash purchase, no supplier --" : "-- choose supplier --"]</option>
+                                @foreach (var s in Model.Suppliers) { <option value="@s.Value" selected="@s.Selected">@s.Text</option> }
+                            </select>
+                            @if (type == InventoryDocType.Purchase) { <div class="muted mt-1">@L["Needed when part of the bill is paid later."] <a asp-controller="InventorySuppliers" asp-action="Create" target="_blank" rel="noopener">@L["New Supplier"]</a></div> }
+                            else { <div class="muted mt-1" id="supplier-due" aria-live="polite"></div> }
+                        </div>
+                    }
+                    @if (type == InventoryDocType.Issue)
+                    {
+                        <div class="col-sm-6 col-lg-4">
+                            <label class="form-label is-required" for="EmployeeId">@L["Issued To"]</label>
+                            <select class="form-select" id="EmployeeId" name="EmployeeId" required>
+                                <option value="">@L["-- choose employee --"]</option>
+                                @foreach (var e in Model.Employees) { <option value="@e.Value" selected="@e.Selected">@e.Text</option> }
+                            </select>
+                        </div>
+                    }
+                    <div class="col-sm-6 col-lg-3">
+                        <label class="form-label" for="Reference">@L[type == InventoryDocType.Purchase ? "Bill / Reference No" : "Reference No"]</label>
+                        <input class="form-control" id="Reference" name="Reference" value="@Model.Reference" maxlength="100" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (hasLines)
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fa fa-list-ol" aria-hidden="true"></i> @L["Items"]</h2>
+                    <span class="muted" id="line-count"></span>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm lines" id="lines">
+                        <thead>
+                            <tr>
+                                <th class="col-item">@L["Item"]</th>
+                                <th class="col-qty num">@L["Quantity"]</th>
+                                @if (priced) { <th class="col-price num">@L["Unit Price"]</th><th class="col-amount num">@L["Amount"]</th> }
+                                @if (type == InventoryDocType.Damage) { <th class="col-reason">@L["Reason"]</th> }
+                                @if (type is InventoryDocType.Damage or InventoryDocType.Issue or InventoryDocType.Adjustment) { <th>@L["Note"]</th> }
+                                <th class="col-remove"><span class="visually-hidden">@L["Remove"]</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var i = 0; i < Model.Lines.Count; i++)
+                            {
+                                var line = Model.Lines[i];
+                                <tr class="line">
+                                    <td class="col-item" data-label="@L["Item"]">
+                                        <select class="form-select line-item" name="Lines[@i].ItemId" aria-label="@L["Item"]">
+                                            <option value="">@L["-- choose item --"]</option>
+                                            @foreach (var g in groups)
+                                            {
+                                                <optgroup label="@g.Key">
+                                                    @foreach (var it in g) { <option value="@it.Id" selected="@(it.Id == line.ItemId)">@it.Name (@it.Code)</option> }
+                                                </optgroup>
+                                            }
+                                        </select>
+                                        <div class="line-avail" aria-live="polite"></div>
+                                    </td>
+                                    <td class="col-qty" data-label="@L["Quantity"]">
+                                        <input type="number" step="any" class="form-control text-end line-qty" name="Lines[@i].Quantity" value="@Num(line.Quantity ?? 0)" @(type == InventoryDocType.Adjustment ? "" : "min=0") aria-label="@L["Quantity"]" />
+                                        <div class="line-unit"></div>
+                                    </td>
+                                    @if (priced)
+                                    {
+                                        <td class="col-price" data-label="@L["Unit Price"]"><input type="number" step="0.01" min="0" class="form-control text-end line-price" name="Lines[@i].UnitPrice" value="@MoneyInput(line.UnitPrice ?? 0)" aria-label="@L["Unit Price"]" /></td>
+                                        <td class="col-amount num strong" data-label="@L["Amount"]"><span class="line-amount">0.00</span></td>
+                                    }
+                                    @if (type == InventoryDocType.Damage)
+                                    {
+                                        <td class="col-reason" data-label="@L["Reason"]">
+                                            <select class="form-select line-reason" name="Lines[@i].DamageReason" aria-label="@L["Reason"]">
+                                                <option value="">@L["-- reason --"]</option>
+                                                @foreach (var r in reasons) { <option value="@r" selected="@(line.DamageReason == r)">@L[InventoryLabels.Reason(r)]</option> }
+                                            </select>
+                                        </td>
+                                    }
+                                    @if (type is InventoryDocType.Damage or InventoryDocType.Issue or InventoryDocType.Adjustment)
+                                    {
+                                        <td data-label="@L["Note"]"><input class="form-control line-note" name="Lines[@i].Note" value="@line.Note" maxlength="300" aria-label="@L["Note"]" /></td>
+                                    }
+                                    <td class="col-remove"><button type="button" class="btn btn-sm btn-link text-danger line-remove" title="@L["Remove"]"><i class="fa fa-times" aria-hidden="true"></i><span class="visually-hidden">@L["Remove"]</span></button></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="add-line"><i class="fa fa-plus" aria-hidden="true"></i> @L["Add item"]</button>
+                    @if (type == InventoryDocType.Adjustment)
+                    {
+                        <div class="muted mt-2"><i class="fa fa-info-circle" aria-hidden="true"></i> @L["For stock added without a price, the item's current average cost is used."]</div>
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="row g-3">
+            <div class="col-lg-7">
+                <div class="card h-100">
+                    <div class="card-header"><h2><i class="fa fa-paperclip" aria-hidden="true"></i> @L["Remarks & Attachments"]</h2></div>
+                    <div class="card-body">
+                        <label class="form-label" for="Remarks">@L["Remarks"]</label>
+                        <textarea class="form-control mb-3" id="Remarks" name="Remarks" rows="2" maxlength="500">@Model.Remarks</textarea>
+                        <div class="inv-files">
+                            <label class="form-label mb-1" for="attachments">@L[type == InventoryDocType.Damage ? "Photos or reports" : "Bill or supporting files"]</label>
+                            <input type="file" class="form-control" id="attachments" name="attachments" multiple accept="@InventoryFileStore.Accept" />
+                            <div class="muted mt-1">@string.Format(L["JPG, PNG or PDF; up to {0} files, {1} MB each. Kept privately with the entry."].Value, InventoryFileStore.MaxFiles, InventoryFileStore.MaxBytes / 1024 / 1024)</div>
+                            <ul class="file-list" id="file-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card h-100">
+                    <div class="card-header"><h2><i class="fa fa-calculator" aria-hidden="true"></i> @L["Summary"]</h2></div>
+                    <div class="card-body">
+                        <div class="summary">
+                            @if (hasLines)
+                            {
+                                <div class="row-line"><span>@L["Items"]</span><span id="sum-lines">0</span></div>
+                                <div class="row-line"><span>@L["Total quantity"]</span><span id="sum-qty">0</span></div>
+                            }
+                            @if (type == InventoryDocType.Purchase)
+                            {
+                                <div class="row-line total"><span>@L["Total"]</span><span id="sum-total">0.00</span></div>
+                            }
+                            @if (type == InventoryDocType.SupplierPayment)
+                            {
+                                <div class="row-line"><span>@L["Owed to supplier"]</span><span id="sum-owed">0.00</span></div>
+                            }
+                        </div>
+
+                        @if (type is InventoryDocType.Purchase or InventoryDocType.SupplierPayment)
+                        {
+                            <div class="row g-3 mt-1">
+                                <div class="col-sm-6">
+                                    <label class="form-label @(type == InventoryDocType.SupplierPayment ? "is-required" : "")" for="PaidAmount">@L[type == InventoryDocType.Purchase ? "Paid now" : "Amount"]</label>
+                                    <div class="input-group">
+                                        <input type="number" step="0.01" min="0" class="form-control text-end" id="PaidAmount" name="PaidAmount" value="@MoneyInput(Model.PaidAmount ?? 0)" placeholder="0.00" />
+                                        @if (type == InventoryDocType.Purchase) { <button type="button" class="btn btn-outline-secondary" id="pay-full">@L["Full"]</button> }
+                                        else { <button type="button" class="btn btn-outline-secondary" id="pay-full">@L["All due"]</button> }
+                                    </div>
+                                </div>
+                                <div class="col-sm-6" id="paid-from-wrap">
+                                    <label class="form-label @(Model.PostToAccounts ? "is-required" : "")" for="PaidFromAccountId">@L["Paid From"]</label>
+                                    <select class="form-select" id="PaidFromAccountId" name="PaidFromAccountId">
+                                        <option value="">@L["-- choose account --"]</option>
+                                        @foreach (var a in Model.PaidFromAccounts) { <option value="@a.Value" selected="@a.Selected">@a.Text</option> }
+                                    </select>
+                                </div>
+                            </div>
+                            @if (type == InventoryDocType.Purchase)
+                            {
+                                <div class="summary mt-3"><div class="row-line due"><span>@L["Owed to supplier"]</span><span id="sum-due">0.00</span></div></div>
+                            }
+                            @if (Model.PostToAccounts) { <div class="muted mt-2"><i class="fa fa-info-circle" aria-hidden="true"></i> @L["The amount paid is posted to Finance › Accounts automatically."]</div> }
+                        }
+                        @if (type == InventoryDocType.Damage && Model.RequiresApproval)
+                        {
+                            <div class="notice warn mt-3"><i class="fa fa-hourglass-half" aria-hidden="true"></i><div>@L["The entry waits for approval; stock is deducted only once it is approved."]</div></div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="sticky-actions">
+                <a asp-action="@(type == InventoryDocType.SupplierPayment ? "Payments" : InventoryLabels.ListAction(type))" class="btn btn-light">@L["Cancel"]</a>
+                <button type="submit" class="btn btn-primary" id="save-btn"><i class="fa fa-save" aria-hidden="true"></i> @L[type == InventoryDocType.Damage && Model.RequiresApproval ? "Submit for approval" : "Save"]</button>
+            </div>
+        </div>
+    </form>
+    }
+</div>
+
+<script>
+    (function () {
+        var form = document.getElementById('entry-form');
+        if (!form) return;
+        var type = '@type';
+        var items = {};
+        (@Json.Serialize(Model.Items)).forEach(function (i) { items[i.id] = i; });
+        var available = @Json.Serialize(Model.Available);
+        var dues = @Json.Serialize(Model.SupplierDues);
+        var outgoing = @(outgoing ? "true" : "false");
+        var text = @Json.Serialize(new Dictionary<string, string>
+        {
+            ["onHand"] = L["On hand: {0} {1}"].Value,
+            ["short"] = L["Only {0} {1} on hand"].Value,
+            ["owed"] = L["Owed: {0}"].Value,
+            ["lines"] = L["{0} items"].Value,
+            ["needItem"] = L["Add at least one item."].Value,
+            ["needQty"] = L["Enter a quantity for every item."].Value,
+            ["needReason"] = L["Choose the reason for every damaged item."].Value,
+            ["sameStore"] = L["Choose two different stores."].Value,
+            ["tooMuch"] = L["The amount paid is more than the purchase total."].Value,
+            ["overDue"] = L["The amount is more than what is owed to this supplier."].Value,
+            ["duplicate"] = L["An item is on the list twice. Put it on one line."].Value,
+            ["saving"] = L["Saving…"].Value
+        });
+        function fmt(n, d) { return (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+        function qtyFmt(n) { return (Math.round(n * 1000) / 1000).toLocaleString('en-US', { maximumFractionDigits: 3 }); }
+        function num(el) { var v = parseFloat(el && el.value); return isNaN(v) ? 0 : v; }
+        function f(t) { var a = arguments; return t.replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1] === undefined ? '' : a[+i + 1]; }); }
+
+        var tbody = document.querySelector('#lines tbody');
+        var template = tbody ? tbody.querySelector('tr.line').cloneNode(true) : null;
+        var storeSel = document.getElementById('StoreId');
+
+        function reindex() {
+            if (!tbody) return;
+            tbody.querySelectorAll('tr.line').forEach(function (tr, i) {
+                tr.querySelectorAll('[name]').forEach(function (el) { el.name = el.name.replace(/Lines\[\d+\]/, 'Lines[' + i + ']'); });
+            });
+        }
+
+        function refresh() {
+            var total = 0, qty = 0, count = 0;
+            var store = storeSel ? storeSel.value : null;
+            if (tbody) {
+                tbody.querySelectorAll('tr.line').forEach(function (tr) {
+                    var item = items[tr.querySelector('.line-item').value];
+                    var q = num(tr.querySelector('.line-qty'));
+                    var price = tr.querySelector('.line-price');
+                    var unit = tr.querySelector('.line-unit');
+                    var avail = tr.querySelector('.line-avail');
+                    unit.textContent = item ? item.unit || '' : '';
+                    if (item && price && !price.value && type === 'Adjustment' && item.averageCost > 0) price.placeholder = fmt(item.averageCost, 2);
+                    var amount = price ? q * num(price) : 0;
+                    var amountEl = tr.querySelector('.line-amount');
+                    if (amountEl) amountEl.textContent = fmt(amount, 2);
+                    var have = item && store && available[store] ? (available[store][item.id] || 0) : 0;
+                    avail.textContent = item ? f(text.onHand, qtyFmt(have), item.unit || '') : '';
+                    var short = item && (outgoing || (type === 'Adjustment' && q < 0)) && Math.abs(q) > have;
+                    avail.classList.toggle('short', !!short);
+                    if (short) avail.textContent = f(text.short, qtyFmt(have), item.unit || '');
+                    if (item) { count++; qty += q; total += amount; }
+                });
+                var lc = document.getElementById('line-count');
+                if (lc) lc.textContent = f(text.lines, count);
+                document.getElementById('sum-lines').textContent = count;
+                document.getElementById('sum-qty').textContent = qtyFmt(qty);
+            }
+            var paid = document.getElementById('PaidAmount');
+            var totalEl = document.getElementById('sum-total');
+            if (totalEl) totalEl.textContent = fmt(total, 2);
+            var dueEl = document.getElementById('sum-due');
+            if (dueEl) dueEl.textContent = fmt(Math.max(0, total - num(paid)), 2);
+            var supplier = document.getElementById('SupplierId');
+            if (type === 'SupplierPayment' && supplier) {
+                var owed = dues[supplier.value] || 0;
+                document.getElementById('sum-owed').textContent = fmt(owed, 2);
+                document.getElementById('supplier-due').textContent = supplier.value ? f(text.owed, fmt(owed, 2)) : '';
+            }
+            var wrap = document.getElementById('paid-from-wrap');
+            if (wrap && type === 'Purchase') wrap.style.visibility = num(paid) > 0 ? 'visible' : 'hidden';
+            form.dataset.total = total;
+        }
+
+        if (tbody) {
+            document.getElementById('add-line').addEventListener('click', function () {
+                var row = template.cloneNode(true);
+                row.querySelectorAll('input').forEach(function (i) { i.value = ''; i.placeholder = ''; });
+                row.querySelectorAll('select').forEach(function (s) { s.selectedIndex = 0; });
+                tbody.appendChild(row);
+                reindex();
+                refresh();
+                row.querySelector('.line-item').focus();
+            });
+            tbody.addEventListener('click', function (e) {
+                var btn = e.target.closest('.line-remove');
+                if (!btn) return;
+                var rows = tbody.querySelectorAll('tr.line');
+                if (rows.length === 1) { rows[0].querySelectorAll('input').forEach(function (i) { i.value = ''; }); rows[0].querySelectorAll('select').forEach(function (s) { s.selectedIndex = 0; }); }
+                else btn.closest('tr').remove();
+                reindex();
+                refresh();
+            });
+        }
+        form.addEventListener('input', refresh);
+        form.addEventListener('change', refresh);
+
+        var payFull = document.getElementById('pay-full');
+        if (payFull) payFull.addEventListener('click', function () {
+            var paid = document.getElementById('PaidAmount');
+            if (type === 'Purchase') paid.value = (+form.dataset.total || 0).toFixed(2);
+            else { var s = document.getElementById('SupplierId'); paid.value = ((dues[s.value] || 0)).toFixed(2); }
+            refresh();
+        });
+
+        var files = document.getElementById('attachments');
+        if (files) files.addEventListener('change', function () {
+            var list = document.getElementById('file-list');
+            list.innerHTML = '';
+            Array.prototype.forEach.call(files.files, function (file) {
+                var li = document.createElement('li');
+                var icon = document.createElement('i');
+                icon.className = 'fa ' + (/\.pdf$/i.test(file.name) ? 'fa-file-pdf text-danger' : 'fa-file-image text-primary');
+                li.appendChild(icon);
+                li.appendChild(document.createTextNode(' ' + file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)'));
+                list.appendChild(li);
+            });
+        });
+
+        // Quick checks before posting; the server checks everything again.
+        form.addEventListener('submit', function (e) {
+            var error = null;
+            if (tbody) {
+                var seen = {}, any = false;
+                tbody.querySelectorAll('tr.line').forEach(function (tr) {
+                    var id = tr.querySelector('.line-item').value;
+                    if (!id) return;
+                    any = true;
+                    if (seen[id]) error = error || text.duplicate;
+                    seen[id] = true;
+                    if (!num(tr.querySelector('.line-qty'))) error = error || text.needQty;
+                    var reason = tr.querySelector('.line-reason');
+                    if (reason && !reason.value) error = error || text.needReason;
+                });
+                if (!any) error = error || text.needItem;
+            }
+            var to = document.getElementById('ToStoreId');
+            if (to && storeSel && to.value && to.value === storeSel.value) error = error || text.sameStore;
+            var paid = document.getElementById('PaidAmount');
+            if (type === 'Purchase' && paid && num(paid) > (+form.dataset.total || 0) + 0.001) error = error || text.tooMuch;
+            if (type === 'SupplierPayment') {
+                var s = document.getElementById('SupplierId');
+                if (num(paid) > (dues[s.value] || 0) + 0.001) error = error || text.overDue;
+            }
+            if (error) { e.preventDefault(); alert(error); return; }
+            var btn = document.getElementById('save-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> ' + text.saving;
+        });
+        refresh();
+    })();
+</script>

@@ -1,0 +1,249 @@
+@model SMS_App.ViewModels.Inventory.InventoryEntryDetailsVM
+@using SMS.Entities.Accounting
+@using SMS.Entities.Inventory
+@using SMS_App.ViewModels.Accounting
+@using SMS_App.ViewModels.Inventory
+@{
+    var d = Model.Document;
+    var type = d.DocType;
+    ViewData["Title"] = d.DocNo;
+    var navKey = type == InventoryDocType.SupplierPayment ? "Suppliers" : InventoryLabels.ListAction(type);
+    var priced = type is InventoryDocType.Purchase or InventoryDocType.Adjustment;
+    var off = d.Status == InventoryDocStatus.Cancelled || d.Status == InventoryDocStatus.Rejected;
+    var voucherSource = type == InventoryDocType.Purchase ? VoucherSource.InventoryPurchase : VoucherSource.InventorySupplierPayment;
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@navKey" />
+
+    <div class="page-head no-print">
+        <div>
+            <h1>
+                <span class="icon"><i class="@InventoryLabels.Icon(type)" aria-hidden="true"></i></span>
+                @L[InventoryLabels.DocType(type)] <span class="code">@d.DocNo</span>
+                <span class="badge-soft @InventoryLabels.StatusBadge(d.Status)">@L[InventoryLabels.Status(d.Status)]</span>
+            </h1>
+            <div class="sub">@string.Format(L["Recorded by {0} on {1}"].Value, d.CreatedBy, d.CreatedAt.ToString("dd MMM yyyy, hh:mm tt", System.Globalization.CultureInfo.InvariantCulture))</div>
+        </div>
+        <div class="actions">
+            <a asp-action="@InventoryLabels.ListAction(type)" class="btn btn-light"><i class="fa fa-arrow-left" aria-hidden="true"></i> @L[InventoryLabels.ListTitle(type)]</a>
+            <button type="button" class="btn btn-outline-primary" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+        </div>
+    </div>
+
+    <partial name="_InventoryAlerts" />
+
+    @if (d.Status == InventoryDocStatus.Pending)
+    {
+        <div class="notice warn mb-3 no-print"><i class="fa fa-hourglass-half" aria-hidden="true"></i><div>@L["Waiting for approval. The stock has not been deducted yet."]</div></div>
+    }
+
+    <div class="row g-3">
+        <div class="col-xl-8">
+            <div class="card acc-print">
+                <div class="card-body">
+                    <div class="acc-print-only text-center mb-3">
+                        <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+                        <div class="strong">@L[InventoryLabels.DocType(type)] — @d.DocNo</div>
+                        @if (off) { <div class="text-danger strong">@L[InventoryLabels.Status(d.Status)]</div> }
+                    </div>
+
+                    <div class="info-grid mb-3">
+                        <div><div class="muted">@L["Date"]</div><div class="strong">@Money.Date(d.DocDate)</div></div>
+                        @if (d.Store != null)
+                        {
+                            <div><div class="muted">@L[type == InventoryDocType.Transfer ? "From Store" : "Store"]</div><div class="strong">@d.Store.Name</div></div>
+                        }
+                        @if (d.ToStore != null) { <div><div class="muted">@L["To Store"]</div><div class="strong">@d.ToStore.Name</div></div> }
+                        @if (d.Supplier != null) { <div><div class="muted">@L["Supplier"]</div><div class="strong"><a asp-controller="InventorySuppliers" asp-action="Details" asp-route-id="@d.Supplier.Id">@d.Supplier.Name</a></div></div> }
+                        @if (Model.EmployeeName != null) { <div><div class="muted">@L["Issued To"]</div><div class="strong">@Model.EmployeeName</div></div> }
+                        @if (!string.IsNullOrEmpty(d.Reference)) { <div><div class="muted">@L["Bill / Reference No"]</div><div class="strong">@d.Reference</div></div> }
+                    </div>
+
+                    @if (d.Lines.Any())
+                    {
+                        <table class="table table-sm table-stack">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>@L["Item"]</th>
+                                    <th class="num">@L["Quantity"]</th>
+                                    @if (priced) { <th class="num">@L["Unit Price"]</th><th class="num">@L["Amount"]</th> }
+                                    @if (type == InventoryDocType.Damage) { <th>@L["Reason"]</th> }
+                                    <th>@L["Note"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ var n = 0; }
+                                @foreach (var l in d.Lines.OrderBy(l => l.Id))
+                                {
+                                    n++;
+                                    <tr>
+                                        <td data-label="#" class="muted">@n</td>
+                                        <td data-label="@L["Item"]"><span class="strong">@l.Item?.Name</span> <span class="code">@l.Item?.Code</span></td>
+                                        <td data-label="@L["Quantity"]" class="num">
+                                            <span class="@(l.Quantity < 0 ? "text-out" : "")">@InventoryLabels.Qty(l.Quantity)</span> <span class="muted">@l.Item?.Unit?.Name</span>
+                                        </td>
+                                        @if (priced)
+                                        {
+                                            <td data-label="@L["Unit Price"]" class="num">@(l.UnitPrice > 0 ? Money.Format(l.UnitPrice) : "—")</td>
+                                            <td data-label="@L["Amount"]" class="num">@(l.Amount != 0 ? Money.Format(l.Amount) : "—")</td>
+                                        }
+                                        @if (type == InventoryDocType.Damage) { <td data-label="@L["Reason"]"><span class="badge-soft b-red">@L[InventoryLabels.Reason(l.DamageReason)]</span></td> }
+                                        <td data-label="@L["Note"]">@l.Note</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            @if (type == InventoryDocType.Purchase)
+                            {
+                                <tfoot>
+                                    <tr class="total-row d-none d-md-table-row"><td colspan="4" class="text-end">@L["Total"]</td><td class="num">@Money.Format(d.TotalAmount)</td><td></td></tr>
+                                </tfoot>
+                            }
+                        </table>
+                    }
+
+                    @if (type is InventoryDocType.Purchase or InventoryDocType.SupplierPayment)
+                    {
+                        <div class="row justify-content-end mt-2">
+                            <div class="col-md-6">
+                                <div class="summary">
+                                    @if (type == InventoryDocType.Purchase)
+                                    {
+                                        <div class="row-line"><span>@L["Total"]</span><span>@Money.Format(d.TotalAmount)</span></div>
+                                        <div class="row-line"><span>@L["Paid"]</span><span>@Money.Format(d.PaidAmount)</span></div>
+                                        <div class="row-line total @(d.TotalAmount > d.PaidAmount ? "due" : "")"><span>@L["Owed to supplier"]</span><span>@Money.Format(d.TotalAmount - d.PaidAmount)</span></div>
+                                    }
+                                    else
+                                    {
+                                        <div class="row-line total"><span>@L["Amount"]</span><span>@Money.Format(d.PaidAmount)</span></div>
+                                    }
+                                    @if (Model.PaidFromName != null) { <div class="row-line muted"><span>@L["Paid From"]</span><span>@Model.PaidFromName</span></div> }
+                                </div>
+                                @if (Model.CanSeeVouchers && d.PaidAmount > 0 && !off)
+                                {
+                                    <div class="text-end mt-2 no-print">
+                                        <a asp-controller="Vouchers" asp-action="Index" asp-route-source="@voucherSource" asp-route-search="@d.DocNo" asp-route-from="@Money.Input(d.DocDate)" asp-route-to="@Money.Input(d.DocDate)" class="small">
+                                            <i class="fa fa-file-invoice" aria-hidden="true"></i> @L["See the voucher in Accounts"]
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(d.Remarks))
+                    {
+                        <div class="mt-3"><div class="muted">@L["Remarks"]</div><div>@d.Remarks</div></div>
+                    }
+                    @if (d.Status == InventoryDocStatus.Rejected || (d.DecidedBy != null && !string.IsNullOrEmpty(d.DecisionNote)))
+                    {
+                        <div class="mt-3"><div class="muted">@L["Decision note"]</div><div>@d.DecisionNote</div></div>
+                    }
+                    @if (d.Status == InventoryDocStatus.Cancelled)
+                    {
+                        <div class="mt-3"><div class="muted">@L["Reason for cancelling"]</div><div class="text-danger">@d.CancelReason</div></div>
+                    }
+
+                    <div class="acc-print-only">
+                        <div class="d-flex justify-content-between" style="margin-top: 70px;">
+                            <div style="border-top: 1px solid #000; width: 28%; text-align: center;">@L[type == InventoryDocType.Issue ? "Received by" : "Prepared by"]</div>
+                            <div style="border-top: 1px solid #000; width: 28%; text-align: center;">@L["Store keeper"]</div>
+                            <div style="border-top: 1px solid #000; width: 28%; text-align: center;">@L["Approved by"]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 no-print">
+            @if (Model.CanApprove)
+            {
+                <div class="card">
+                    <div class="card-header"><h2><i class="fa fa-gavel" aria-hidden="true"></i> @L["Decision"]</h2></div>
+                    <div class="card-body">
+                        <form method="post" id="decision-form">
+                            <label class="form-label" for="note">@L["Note"]</label>
+                            <textarea class="form-control mb-3" id="note" name="note" rows="2" maxlength="300" placeholder="@L["Required when rejecting"]"></textarea>
+                            <div class="d-flex gap-2">
+                                <button type="submit" asp-action="Approve" asp-route-id="@d.Id" class="btn btn-success flex-fill" data-confirm="@L["Approve this entry? The stock will be deducted."]"><i class="fa fa-check" aria-hidden="true"></i> @L["Approve"]</button>
+                                <button type="submit" asp-action="Reject" asp-route-id="@d.Id" class="btn btn-outline-danger flex-fill" data-confirm="@L["Reject this entry? The stock will not change."]" data-needs-note="true"><i class="fa fa-times" aria-hidden="true"></i> @L["Reject"]</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            }
+
+            <div class="card">
+                <div class="card-header"><h2><i class="fa fa-paperclip" aria-hidden="true"></i> @L["Attachments"]</h2></div>
+                <div class="card-body">
+                    @if (!d.Attachments.Any())
+                    {
+                        <div class="muted">@L["No files attached."]</div>
+                    }
+                    @foreach (var a in d.Attachments)
+                    {
+                        var pdf = a.StoredName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
+                        <div class="attachment">
+                            <i class="fa @(pdf ? "fa-file-pdf" : "fa-file-image") fa-lg" aria-hidden="true"></i>
+                            <div class="flex-fill text-truncate">
+                                <a asp-action="Attachment" asp-route-id="@d.Id" asp-route-fileId="@a.Id" target="_blank" rel="noopener" class="strong">@a.FileName</a>
+                                <div class="muted">@InventoryLabels.FileSize(a.Size)</div>
+                            </div>
+                            <a asp-action="Attachment" asp-route-id="@d.Id" asp-route-fileId="@a.Id" asp-route-download="true" class="btn btn-sm btn-link" title="@L["Download"]"><i class="fa fa-download" aria-hidden="true"></i><span class="visually-hidden">@L["Download"]</span></a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h2><i class="fa fa-history" aria-hidden="true"></i> @L["History"]</h2></div>
+                <div class="card-body">
+                    <ul class="timeline">
+                        @foreach (var h in d.History.OrderBy(h => h.At).ThenBy(h => h.Id))
+                        {
+                            <li>
+                                <div class="strong">@L[h.Action]</div>
+                                <div class="muted">@h.By · @h.At.ToString("dd MMM yyyy, hh:mm tt", System.Globalization.CultureInfo.InvariantCulture)</div>
+                                @if (!string.IsNullOrEmpty(h.Note)) { <div class="small mt-1">@h.Note</div> }
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            @if (Model.CanCancel)
+            {
+                <div class="card">
+                    <div class="card-header"><h2 class="text-danger"><i class="fa fa-ban" aria-hidden="true"></i> @L["Cancel this entry"]</h2></div>
+                    <div class="card-body">
+                        <p class="muted">@L[d.Status == InventoryDocStatus.Pending
+                            ? "The entry is withdrawn; nothing was deducted yet."
+                            : "The stock is put back and any voucher is cancelled. The entry stays in the history."]</p>
+                        <form asp-action="Cancel" asp-route-id="@d.Id" method="post" data-confirm="@L["Cancel this entry?"]">
+                            <label class="form-label is-required" for="reason">@L["Reason"]</label>
+                            <textarea class="form-control mb-2" id="reason" name="reason" rows="2" maxlength="300" required></textarea>
+                            <button type="submit" class="btn btn-outline-danger w-100"><i class="fa fa-ban" aria-hidden="true"></i> @L["Cancel entry"]</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<partial name="_InventoryScripts" />
+<script>
+    (function () {
+        var form = document.getElementById('decision-form');
+        if (!form) return;
+        form.querySelectorAll('button[data-confirm]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                var note = document.getElementById('note');
+                if (btn.dataset.needsNote && !note.value.trim()) { e.preventDefault(); note.focus(); note.classList.add('is-invalid'); return; }
+                if (!confirm(btn.dataset.confirm)) e.preventDefault();
+            });
+        });
+    })();
+</script>

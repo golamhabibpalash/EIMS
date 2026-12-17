@@ -92,6 +92,7 @@
                                     @if (v.IsCancelled) { <span class="badge-soft b-red">@L["Cancelled"]</span> }
                                     else if (v.Source == VoucherSource.FeeCollection) { <span class="badge-soft b-green">@L["Fee collection"]</span> }
                                     else if (v.Source == VoucherSource.Expense) { <span class="badge-soft b-amber">@L["Expense"]</span> }
+                                    else if (v.Source == VoucherSource.InventoryPurchase || v.Source == VoucherSource.InventorySupplierPayment) { <span class="badge-soft b-purple">@L[Money.SourceLabel(v.Source)]</span> }
                                     else { <span class="badge-soft b-grey">@L["Manual"]</span> }
                                 </td>
                                 <td data-label="@L["Amount"]" class="num">@Money.Format(v.Amount)</td>

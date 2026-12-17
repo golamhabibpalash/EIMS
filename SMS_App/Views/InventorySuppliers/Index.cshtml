@@ -1,0 +1,102 @@
+@model SMS_App.ViewModels.Inventory.InventorySupplierIndexVM
+@using SMS_App.ViewModels.Accounting
+@{
+    ViewData["Title"] = "Suppliers";
+    var due = Model.Rows.Sum(r => r.Due);
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@("Suppliers")" />
+
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="fa fa-truck" aria-hidden="true"></i></span> @L["Suppliers"]</h1>
+            <div class="sub">@L["Who the school buys from, what has been bought and paid, and what is still owed."]</div>
+        </div>
+        <div class="actions">
+            @if (Model.PurchasesEnabled && due > 0)
+            {
+                <a asp-controller="InventoryEntries" asp-action="Create" asp-route-type="SupplierPayment" class="btn btn-outline-primary"><i class="fa fa-money-bill-wave" aria-hidden="true"></i> @L["Pay Supplier"]</a>
+            }
+            <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus" aria-hidden="true"></i> @L["New Supplier"]</a>
+        </div>
+    </div>
+
+    <partial name="_InventoryAlerts" />
+
+    <div class="stats">
+        <div class="stat"><div class="label">@L["Suppliers"]</div><div class="value">@Model.Rows.Count</div></div>
+        <div class="stat"><div class="label">@L["Purchased"]</div><div class="value">@Money.Format(Model.Rows.Sum(r => r.Purchased))</div></div>
+        <div class="stat"><div class="label">@L["Paid"]</div><div class="value">@Money.Format(Model.Rows.Sum(r => r.Paid))</div></div>
+        <div class="stat @(due > 0 ? "warn" : "")"><div class="label">@L["Total due"]</div><div class="value">@Money.Format(due)</div></div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="get" class="filters mb-3">
+                <div style="flex: 1 1 240px;"><label class="form-label" for="search">@L["Search"]</label><input type="search" id="search" name="search" class="form-control" value="@Model.Search" placeholder="@L["Name, contact person or phone"]" /></div>
+                <div class="form-check mb-2" style="min-width: auto;">
+                    <input class="form-check-input" type="checkbox" id="showInactive" name="showInactive" value="true" checked="@Model.ShowInactive" />
+                    <label class="form-check-label" for="showInactive">@L["Show inactive"]</label>
+                </div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            @if (!Model.Rows.Any())
+            {
+                <div class="empty"><i class="fa fa-truck" aria-hidden="true"></i><div class="title">@L["No suppliers yet."]</div><div>@L["Add the shops and vendors the school buys from."]</div></div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Supplier Name"]</th>
+                            <th>@L["Contact"]</th>
+                            <th class="num">@L["Purchased"]</th>
+                            <th class="num">@L["Paid"]</th>
+                            <th class="num">@L["Due"]</th>
+                            <th class="text-end">@L["Action"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.Rows)
+                        {
+                            <tr>
+                                <td data-label="@L["Supplier Name"]">
+                                    <a asp-action="Details" asp-route-id="@r.Supplier.Id" class="strong">@r.Supplier.Name</a>
+                                    @if (!r.Supplier.IsActive) { <span class="badge-soft b-grey">@L["Inactive"]</span> }
+                                </td>
+                                <td data-label="@L["Contact"]">
+                                    @r.Supplier.ContactPerson
+                                    @if (!string.IsNullOrEmpty(r.Supplier.Phone)) { <div class="muted"><i class="fa fa-phone" aria-hidden="true"></i> <a href="tel:@r.Supplier.Phone">@r.Supplier.Phone</a></div> }
+                                </td>
+                                <td data-label="@L["Purchased"]" class="num">@Money.Format(r.Purchased)</td>
+                                <td data-label="@L["Paid"]" class="num">@Money.Format(r.Paid)</td>
+                                <td data-label="@L["Due"]" class="num @(r.Due > 0 ? "qty-low" : "muted")">@Money.Format(r.Due)</td>
+                                <td data-label="@L["Action"]" class="text-end text-nowrap">
+                                    @if (Model.PurchasesEnabled && r.Due > 0)
+                                    {
+                                        <a asp-controller="InventoryEntries" asp-action="Create" asp-route-type="SupplierPayment" asp-route-supplierId="@r.Supplier.Id" class="btn btn-sm btn-outline-primary">@L["Pay"]</a>
+                                    }
+                                    <a asp-action="Details" asp-route-id="@r.Supplier.Id" class="btn btn-sm btn-link" title="@L["Statement"]"><i class="fa fa-file-alt" aria-hidden="true"></i><span class="visually-hidden">@L["Statement"]</span></a>
+                                    <a asp-action="Edit" asp-route-id="@r.Supplier.Id" class="btn btn-sm btn-link" title="@L["Edit"]"><i class="fa fa-pen" aria-hidden="true"></i><span class="visually-hidden">@L["Edit"]</span></a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="2" class="text-end">@L["Total"]</td>
+                            <td class="num">@Money.Format(Model.Rows.Sum(r => r.Purchased))</td>
+                            <td class="num">@Money.Format(Model.Rows.Sum(r => r.Paid))</td>
+                            <td class="num">@Money.Format(due)</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            }
+        </div>
+    </div>
+</div>

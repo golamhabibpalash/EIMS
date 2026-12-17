@@ -1,0 +1,115 @@
+@model SMS_App.ViewModels.Inventory.InventoryStockVM
+@using SMS_App.ViewModels.Accounting
+@using SMS_App.ViewModels.Inventory
+@{
+    ViewData["Title"] = "Stock on Hand";
+    var low = Model.Rows.Count(r => r.IsLow);
+    var empty = Model.Rows.Count(r => r.Quantity <= 0);
+    var storeName = Model.StoreId.HasValue ? Model.Stores.FirstOrDefault(s => s.Selected)?.Text : null;
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@("Stock")" />
+
+    <div class="page-head no-print">
+        <div>
+            <h1><span class="icon"><i class="fa fa-warehouse" aria-hidden="true"></i></span> @L["Stock on Hand"]</h1>
+            <div class="sub">@L["What is in stock now, valued at average cost."]</div>
+        </div>
+    </div>
+
+    <partial name="_InventoryAlerts" />
+
+    @if (Model.PendingDamage > 0)
+    {
+        <div class="notice warn mb-3 no-print"><i class="fa fa-hourglass-half" aria-hidden="true"></i><div>@string.Format(L["Damage entries waiting for approval: {0}"].Value, Model.PendingDamage) <a asp-controller="InventoryEntries" asp-action="Damage" asp-route-status="Pending" class="fw-semibold">@L["Show them"]</a></div></div>
+    }
+
+    <div class="stats no-print">
+        <div class="stat"><div class="label">@L["Items"]</div><div class="value">@Model.Rows.Count</div></div>
+        <div class="stat"><div class="label">@L["Stock value"]</div><div class="value">@Money.Format(Model.Rows.Sum(r => r.Value))</div></div>
+        <a class="stat @(low > 0 ? "warn" : "") text-decoration-none" asp-route-storeId="@Model.StoreId" asp-route-categoryId="@Model.CategoryId" asp-route-low="true"><div class="label">@L["Low stock"]</div><div class="value">@low</div></a>
+        <div class="stat @(empty > 0 ? "danger" : "")"><div class="label">@L["Out of stock"]</div><div class="value">@empty</div></div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-list" aria-hidden="true"></i> @L["Stock on Hand"]</h2>
+            <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+        </div>
+        <div class="card-body acc-print">
+            <form method="get" class="filters mb-3 no-print">
+                <div>
+                    <label class="form-label" for="storeId">@L["Store"]</label>
+                    <select id="storeId" name="storeId" class="form-select">
+                        <option value="">@L["All stores"]</option>
+                        @foreach (var s in Model.Stores) { <option value="@s.Value" selected="@s.Selected">@s.Text</option> }
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="categoryId">@L["Category"]</label>
+                    <select id="categoryId" name="categoryId" class="form-select">
+                        <option value="">@L["All"]</option>
+                        @foreach (var c in Model.Categories) { <option value="@c.Value" selected="@c.Selected">@c.Text</option> }
+                    </select>
+                </div>
+                <div class="form-check mb-2" style="min-width: auto;">
+                    <input class="form-check-input" type="checkbox" id="low" name="low" value="true" checked="@Model.LowOnly" />
+                    <label class="form-check-label" for="low">@L["Low stock only"]</label>
+                </div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            <div class="acc-print-only text-center mb-2">
+                <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+                <div>@L["Stock on Hand"] — @(storeName ?? L["All stores"].Value) — @Money.Date(SMS_App.Utilities.Institutes.InstituteClock.Now())</div>
+            </div>
+
+            @if (!Model.Rows.Any())
+            {
+                <div class="empty"><i class="fa fa-box-open" aria-hidden="true"></i><div class="title">@L["Nothing to show."]</div></div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Code"]</th>
+                            <th>@L["Item Name"]</th>
+                            <th>@L["Category"]</th>
+                            <th class="num">@L["On Hand"]</th>
+                            <th>@L["Unit"]</th>
+                            <th class="num">@L["Re-order Level"]</th>
+                            <th class="num">@L["Average Cost"]</th>
+                            <th class="num">@L["Value"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var g in Model.Rows.GroupBy(r => r.CategoryName))
+                        {
+                            <tr class="group-row"><td colspan="7">@g.Key</td><td class="num">@Money.Format(g.Sum(r => r.Value))</td></tr>
+                            foreach (var r in g)
+                            {
+                                var qtyClass = r.Quantity <= 0 ? "qty-zero" : r.IsLow ? "qty-low" : "strong";
+                                <tr>
+                                    <td data-label="@L["Code"]"><span class="code">@r.ItemCode</span></td>
+                                    <td data-label="@L["Item Name"]"><a asp-action="Ledger" asp-route-itemId="@r.ItemId" asp-route-storeId="@Model.StoreId">@r.ItemName</a> @if (r.IsLow) { <span class="badge-soft b-amber no-print">@L["Low"]</span> }</td>
+                                    <td data-label="@L["Category"]">@r.CategoryName</td>
+                                    <td data-label="@L["On Hand"]" class="num"><span class="@qtyClass">@InventoryLabels.Qty(r.Quantity)</span></td>
+                                    <td data-label="@L["Unit"]" class="muted">@r.UnitName</td>
+                                    <td data-label="@L["Re-order Level"]" class="num muted">@(r.ReorderLevel > 0 ? InventoryLabels.Qty(r.ReorderLevel) : "—")</td>
+                                    <td data-label="@L["Average Cost"]" class="num">@(r.Quantity > 0 ? Money.Format(r.AverageCost) : "—")</td>
+                                    <td data-label="@L["Value"]" class="num">@Money.Format(r.Value)</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row"><td colspan="7" class="text-end">@L["Total"]</td><td class="num">@Money.Format(Model.Rows.Sum(r => r.Value))</td></tr>
+                    </tfoot>
+                </table>
+            }
+        </div>
+    </div>
+</div>

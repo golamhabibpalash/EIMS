@@ -1,0 +1,39 @@
+@* Quick links between the Inventory screens. Model: the active link's key. Shows only what the user
+   may open and what is switched on in Inventory > Setup (same rule as the sidebar). *@
+@model string
+@using Microsoft.AspNetCore.Authorization
+@using SMS_App.Utilities.Inventory
+@inject IAuthorizationService AuthorizationService
+@inject InventoryMenuClaims MenuClaims
+@{
+    var held = new List<string>();
+    foreach (var policy in new[] { "IndexInventoryPolicy", "PurchaseInventoryPolicy", "IssueInventoryPolicy", "DamageInventoryPolicy", "ApproveDamageInventoryPolicy", "SetupInventoryPolicy" })
+    {
+        if ((await AuthorizationService.AuthorizeAsync(User, policy)).Succeeded) { held.Add(policy); }
+    }
+    held.AddRange(await MenuClaims.GetAsync(held));
+    var links = new[]
+    {
+        ("Stock", "InventoryStock", "Index", "Stock on Hand", "IndexInventoryPolicy", "fa fa-warehouse"),
+        ("Purchases", "InventoryEntries", "Purchases", "Purchases", InventoryMenuClaims.Purchases, "fa fa-cart-plus"),
+        ("Issues", "InventoryEntries", "Issues", "Issues", InventoryMenuClaims.Issues, "fa fa-hand-holding"),
+        ("Transfers", "InventoryEntries", "Transfers", "Transfers", InventoryMenuClaims.Transfers, "fa fa-exchange-alt"),
+        ("Damage", "InventoryEntries", "Damage", "Damage & Wastage", InventoryMenuClaims.Damage, "fa fa-heart-broken"),
+        ("Adjustments", "InventoryEntries", "Adjustments", "Adjustments", "SetupInventoryPolicy", "fa fa-sliders-h"),
+        ("Suppliers", "InventorySuppliers", "Index", "Suppliers", InventoryMenuClaims.Purchases, "fa fa-truck"),
+        ("Items", "InventoryItems", "Index", "Items", "IndexInventoryPolicy", "fa fa-boxes"),
+        ("Ledger", "InventoryStock", "Ledger", "Item Ledger", "IndexInventoryPolicy", "fa fa-book"),
+        ("Setup", "InventorySetup", "Index", "Setup", "SetupInventoryPolicy", "fa fa-cog"),
+    };
+}
+<nav class="subnav no-print" aria-label="@L["Inventory"]">
+    @foreach (var (key, controller, action, label, claim, icon) in links)
+    {
+        if (held.Contains(claim))
+        {
+            <a asp-controller="@controller" asp-action="@action" class="@(key == Model ? "active" : "")" aria-current="@(key == Model ? "page" : null)">
+                <i class="@icon" aria-hidden="true"></i> @L[label]
+            </a>
+        }
+    }
+</nav>

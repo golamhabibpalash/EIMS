@@ -2525,4 +2525,330 @@
   <data name="What is this entry for?" xml:space="preserve"><value>এই এন্ট্রি কিসের জন্য?</value></data>
   <data name="Write why the voucher is being cancelled." xml:space="preserve"><value>ভাউচার কেন বাতিল করা হচ্ছে লিখুন।</value></data>
   <data name="e.g. Electricity, Sports day" xml:space="preserve"><value>যেমন বিদ্যুৎ, ক্রীড়া দিবস</value></data>
+  <data name="-- cash purchase, no supplier --" xml:space="preserve"><value>-- নগদ ক্রয়, সরবরাহকারী নেই --</value></data>
+  <data name="-- choose category --" xml:space="preserve"><value>-- ক্যাটাগরি বাছাই করুন --</value></data>
+  <data name="-- choose employee --" xml:space="preserve"><value>-- কর্মী বাছাই করুন --</value></data>
+  <data name="-- choose item --" xml:space="preserve"><value>-- আইটেম বাছাই করুন --</value></data>
+  <data name="-- choose store --" xml:space="preserve"><value>-- স্টোর বাছাই করুন --</value></data>
+  <data name="-- choose supplier --" xml:space="preserve"><value>-- সরবরাহকারী বাছাই করুন --</value></data>
+  <data name="-- choose unit --" xml:space="preserve"><value>-- একক বাছাই করুন --</value></data>
+  <data name="-- none --" xml:space="preserve"><value>-- কোনোটি নয় --</value></data>
+  <data name="-- reason --" xml:space="preserve"><value>-- কারণ --</value></data>
+  <data name="A damage entry waits for someone with the approval permission before the stock is deducted." xml:space="preserve"><value>স্টক কমানোর আগে ক্ষতির এন্ট্রি অনুমোদনের অনুমতিপ্রাপ্ত কারও অনুমোদনের অপেক্ষায় থাকে।</value></data>
+  <data name="A price cannot be negative." xml:space="preserve"><value>দাম ঋণাত্মক হতে পারে না।</value></data>
+  <data name="A price is too large." xml:space="preserve"><value>দাম অনেক বেশি।</value></data>
+  <data name="A quantity is too large." xml:space="preserve"><value>পরিমাণ অনেক বেশি।</value></data>
+  <data name="Add a category and a unit first." xml:space="preserve"><value>আগে একটি ক্যাটাগরি ও একটি একক যোগ করুন।</value></data>
+  <data name="Add a store" xml:space="preserve"><value>স্টোর যোগ করুন</value></data>
+  <data name="Add at least one item." xml:space="preserve"><value>অন্তত একটি আইটেম যোগ করুন।</value></data>
+  <data name="Add category" xml:space="preserve"><value>ক্যাটাগরি যোগ করুন</value></data>
+  <data name="Add item" xml:space="preserve"><value>আইটেম যোগ করুন</value></data>
+  <data name="Add store" xml:space="preserve"><value>স্টোর যোগ করুন</value></data>
+  <data name="Add the shops and vendors the school buys from." xml:space="preserve"><value>প্রতিষ্ঠান যেসব দোকান ও বিক্রেতার কাছ থেকে কেনে, তাদের যোগ করুন।</value></data>
+  <data name="Add the things the school keeps in stock, then record purchases or opening stock." xml:space="preserve"><value>প্রতিষ্ঠান যেসব জিনিস স্টকে রাখে সেগুলো যোগ করুন, তারপর ক্রয় বা প্রারম্ভিক স্টক লিখুন।</value></data>
+  <data name="Add unit" xml:space="preserve"><value>একক যোগ করুন</value></data>
+  <data name="Adjust Stock" xml:space="preserve"><value>স্টক সমন্বয়</value></data>
+  <data name="Adjustments" xml:space="preserve"><value>সমন্বয়</value></data>
+  <data name="All due" xml:space="preserve"><value>সম্পূর্ণ বকেয়া</value></data>
+  <data name="All stores" xml:space="preserve"><value>সব স্টোর</value></data>
+  <data name="Amount Paid" xml:space="preserve"><value>পরিশোধিত টাকা</value></data>
+  <data name="An item is on the list twice. Put it on one line." xml:space="preserve"><value>একটি আইটেম তালিকায় দুবার আছে। এক লাইনে রাখুন।</value></data>
+  <data name="An item on the list was not found." xml:space="preserve"><value>তালিকার একটি আইটেম পাওয়া যায়নি।</value></data>
+  <data name="Another category already has this name." xml:space="preserve"><value>এই নামে আরেকটি ক্যাটাগরি আছে।</value></data>
+  <data name="Another item already uses this code." xml:space="preserve"><value>এই কোড আরেকটি আইটেম ব্যবহার করছে।</value></data>
+  <data name="Another store already has this name." xml:space="preserve"><value>এই নামে আরেকটি স্টোর আছে।</value></data>
+  <data name="Another supplier already has this name." xml:space="preserve"><value>এই নামে আরেকজন সরবরাহকারী আছে।</value></data>
+  <data name="Another unit already has this name." xml:space="preserve"><value>এই নামে আরেকটি একক আছে।</value></data>
+  <data name="Approve this entry? The stock will be deducted." xml:space="preserve"><value>এই এন্ট্রি অনুমোদন করবেন? স্টক কমে যাবে।</value></data>
+  <data name="Approved" xml:space="preserve"><value>অনুমোদিত</value></data>
+  <data name="Approved write-offs: what was lost, why, and what it cost." xml:space="preserve"><value>অনুমোদিত বাদ দেওয়া স্টক: কী নষ্ট হয়েছে, কেন, এবং কত খরচ হয়েছে।</value></data>
+  <data name="Approved. The stock was deducted." xml:space="preserve"><value>অনুমোদিত হয়েছে। স্টক কমানো হয়েছে।</value></data>
+  <data name="Attach at most {0} files." xml:space="preserve"><value>সর্বোচ্চ {0}টি ফাইল সংযুক্ত করুন।</value></data>
+  <data name="Automatic" xml:space="preserve"><value>স্বয়ংক্রিয়</value></data>
+  <data name="Average Cost" xml:space="preserve"><value>গড় খরচ</value></data>
+  <data name="Back to items" xml:space="preserve"><value>আইটেমে ফিরে যান</value></data>
+  <data name="Bill / Reference No" xml:space="preserve"><value>বিল / রেফারেন্স নং</value></data>
+  <data name="Bill or supporting files" xml:space="preserve"><value>বিল বা সহায়ক ফাইল</value></data>
+  <data name="Broken" xml:space="preserve"><value>ভাঙা</value></data>
+  <data name="Buy stock from suppliers, pay now or later, and keep track of what is owed." xml:space="preserve"><value>সরবরাহকারীর কাছ থেকে স্টক কিনুন, এখন বা পরে পরিশোধ করুন, এবং বকেয়ার হিসাব রাখুন।</value></data>
+  <data name="Cancel entry" xml:space="preserve"><value>এন্ট্রি বাতিল</value></data>
+  <data name="Cancel this entry" xml:space="preserve"><value>এই এন্ট্রি বাতিল করুন</value></data>
+  <data name="Cancel this entry?" xml:space="preserve"><value>এই এন্ট্রি বাতিল করবেন?</value></data>
+  <data name="Category Name" xml:space="preserve"><value>ক্যাটাগরির নাম</value></data>
+  <data name="Check the category details." xml:space="preserve"><value>ক্যাটাগরির তথ্য যাচাই করুন।</value></data>
+  <data name="Check the entry details." xml:space="preserve"><value>এন্ট্রির তথ্য যাচাই করুন।</value></data>
+  <data name="Check the store details." xml:space="preserve"><value>স্টোরের তথ্য যাচাই করুন।</value></data>
+  <data name="Check the unit details." xml:space="preserve"><value>এককের তথ্য যাচাই করুন।</value></data>
+  <data name="Choose an active supplier." xml:space="preserve"><value>একজন সক্রিয় সরবরাহকারী বাছাই করুন।</value></data>
+  <data name="Choose an item to see its ledger." xml:space="preserve"><value>লেজার দেখতে একটি আইটেম বাছাই করুন।</value></data>
+  <data name="Choose the active account inventory purchases are charged to." xml:space="preserve"><value>যে সক্রিয় হিসাবে ইনভেন্টরি ক্রয়ের খরচ লেখা হবে, সেটি বাছাই করুন।</value></data>
+  <data name="Choose the active cash or bank account the money was paid from." xml:space="preserve"><value>যে সক্রিয় নগদ বা ব্যাংক হিসাব থেকে টাকা দেওয়া হয়েছে, সেটি বাছাই করুন।</value></data>
+  <data name="Choose the active employee who receives the items." xml:space="preserve"><value>যে সক্রিয় কর্মী আইটেমগুলো গ্রহণ করবেন, তাকে বাছাই করুন।</value></data>
+  <data name="Choose the category." xml:space="preserve"><value>ক্যাটাগরি বাছাই করুন।</value></data>
+  <data name="Choose the item on every line." xml:space="preserve"><value>প্রতিটি লাইনে আইটেম বাছাই করুন।</value></data>
+  <data name="Choose the reason (damaged, expired, lost, …) on every line." xml:space="preserve"><value>প্রতিটি লাইনে কারণ (ক্ষতিগ্রস্ত, মেয়াদোত্তীর্ণ, হারানো, …) বাছাই করুন।</value></data>
+  <data name="Choose the reason for every damaged item." xml:space="preserve"><value>প্রতিটি ক্ষতিগ্রস্ত আইটেমের কারণ বাছাই করুন।</value></data>
+  <data name="Choose the store the items go to." xml:space="preserve"><value>আইটেমগুলো যে স্টোরে যাবে, সেটি বাছাই করুন।</value></data>
+  <data name="Choose the store." xml:space="preserve"><value>স্টোর বাছাই করুন।</value></data>
+  <data name="Choose the supplier." xml:space="preserve"><value>সরবরাহকারী বাছাই করুন।</value></data>
+  <data name="Choose the supplier: part of this purchase is unpaid, so it is owed to them." xml:space="preserve"><value>সরবরাহকারী বাছাই করুন: এই ক্রয়ের কিছু অংশ অপরিশোধিত, তাই তা তাদের কাছে বকেয়া থাকবে।</value></data>
+  <data name="Choose the unit." xml:space="preserve"><value>একক বাছাই করুন।</value></data>
+  <data name="Choose two different stores." xml:space="preserve"><value>দুটি ভিন্ন স্টোর বাছাই করুন।</value></data>
+  <data name="Choose which inventory features the school uses, and set up its stores, categories and units." xml:space="preserve"><value>প্রতিষ্ঠান ইনভেন্টরির কোন সুবিধাগুলো ব্যবহার করবে তা বাছাই করুন, এবং স্টোর, ক্যাটাগরি ও একক সেটআপ করুন।</value></data>
+  <data name="Closing" xml:space="preserve"><value>সমাপনী</value></data>
+  <data name="Closing balance" xml:space="preserve"><value>সমাপনী ব্যালেন্স</value></data>
+  <data name="Contact Person" xml:space="preserve"><value>যোগাযোগের ব্যক্তি</value></data>
+  <data name="Damage" xml:space="preserve"><value>ক্ষতি</value></data>
+  <data name="Damage &amp; Wastage" xml:space="preserve"><value>ক্ষতি ও অপচয়</value></data>
+  <data name="Damage &amp; wastage is switched off in the inventory settings." xml:space="preserve"><value>ইনভেন্টরি সেটিংসে ক্ষতি ও অপচয় বন্ধ করা আছে।</value></data>
+  <data name="Damage Report" xml:space="preserve"><value>ক্ষতির রিপোর্ট</value></data>
+  <data name="Damage needs approval" xml:space="preserve"><value>ক্ষতির জন্য অনুমোদন লাগবে</value></data>
+  <data name="Damaged" xml:space="preserve"><value>ক্ষতিগ্রস্ত</value></data>
+  <data name="Damaged, expired, lost, broken or wasted stock written off." xml:space="preserve"><value>ক্ষতিগ্রস্ত, মেয়াদোত্তীর্ণ, হারানো, ভাঙা বা অপচয় হওয়া স্টক বাদ দেওয়া।</value></data>
+  <data name="Decision note" xml:space="preserve"><value>সিদ্ধান্তের নোট</value></data>
+  <data name="Delete this category?" xml:space="preserve"><value>এই ক্যাটাগরি মুছবেন?</value></data>
+  <data name="Delete this item?" xml:space="preserve"><value>এই আইটেম মুছবেন?</value></data>
+  <data name="Delete this store?" xml:space="preserve"><value>এই স্টোর মুছবেন?</value></data>
+  <data name="Delete this supplier?" xml:space="preserve"><value>এই সরবরাহকারী মুছবেন?</value></data>
+  <data name="Delete this unit?" xml:space="preserve"><value>এই একক মুছবেন?</value></data>
+  <data name="Edit Item" xml:space="preserve"><value>আইটেম সম্পাদনা</value></data>
+  <data name="Edit Supplier" xml:space="preserve"><value>সরবরাহকারী সম্পাদনা</value></data>
+  <data name="Enter a quantity for every item." xml:space="preserve"><value>প্রতিটি আইটেমের পরিমাণ লিখুন।</value></data>
+  <data name="Enter a quantity greater than zero on every line." xml:space="preserve"><value>প্রতিটি লাইনে শূন্যের বেশি পরিমাণ লিখুন।</value></data>
+  <data name="Enter the category name." xml:space="preserve"><value>ক্যাটাগরির নাম লিখুন।</value></data>
+  <data name="Enter the date." xml:space="preserve"><value>তারিখ লিখুন।</value></data>
+  <data name="Enter the item code." xml:space="preserve"><value>আইটেম কোড লিখুন।</value></data>
+  <data name="Enter the item name." xml:space="preserve"><value>আইটেমের নাম লিখুন।</value></data>
+  <data name="Enter the quantity to add (positive) or remove (negative) on every line." xml:space="preserve"><value>প্রতিটি লাইনে যোগ করার (ধনাত্মক) বা বাদ দেওয়ার (ঋণাত্মক) পরিমাণ লিখুন।</value></data>
+  <data name="Enter the store name." xml:space="preserve"><value>স্টোরের নাম লিখুন।</value></data>
+  <data name="Enter the supplier name." xml:space="preserve"><value>সরবরাহকারীর নাম লিখুন।</value></data>
+  <data name="Enter the unit name." xml:space="preserve"><value>এককের নাম লিখুন।</value></data>
+  <data name="Every movement of an item, with the running balance." xml:space="preserve"><value>একটি আইটেমের প্রতিটি আসা-যাওয়া, চলমান ব্যালেন্সসহ।</value></data>
+  <data name="Everything the school keeps in stock, with the quantity on hand in all stores." xml:space="preserve"><value>প্রতিষ্ঠান যা কিছু স্টকে রাখে, সব স্টোরে মজুদ পরিমাণসহ।</value></data>
+  <data name="Expired" xml:space="preserve"><value>মেয়াদোত্তীর্ণ</value></data>
+  <data name="Features" xml:space="preserve"><value>সুবিধাসমূহ</value></data>
+  <data name="Finance › Accounts" xml:space="preserve"><value>ফাইন্যান্স › হিসাব</value></data>
+  <data name="For stock added without a price, the item&#x27;s current average cost is used." xml:space="preserve"><value>দাম ছাড়া যোগ করা স্টকের জন্য আইটেমের বর্তমান গড় খরচ ধরা হয়।</value></data>
+  <data name="From Store" xml:space="preserve"><value>যে স্টোর থেকে</value></data>
+  <data name="From → To" xml:space="preserve"><value>থেকে → পর্যন্ত</value></data>
+  <data name="Full" xml:space="preserve"><value>সম্পূর্ণ</value></data>
+  <data name="Hand items out to teachers and staff; stock goes down and the issue report shows who received what." xml:space="preserve"><value>শিক্ষক ও কর্মীদের আইটেম দিন; স্টক কমে যায় এবং ইস্যু রিপোর্টে দেখা যায় কে কী পেয়েছেন।</value></data>
+  <data name="In" xml:space="preserve"><value>প্রবেশ</value></data>
+  <data name="Inventory" xml:space="preserve"><value>ইনভেন্টরি</value></data>
+  <data name="Inventory Setup" xml:space="preserve"><value>ইনভেন্টরি সেটআপ</value></data>
+  <data name="Inventory purchase" xml:space="preserve"><value>ইনভেন্টরি ক্রয়</value></data>
+  <data name="Issue Items" xml:space="preserve"><value>আইটেম ইস্যু</value></data>
+  <data name="Issue Report" xml:space="preserve"><value>ইস্যু রিপোর্ট</value></data>
+  <data name="Issue to Employees" xml:space="preserve"><value>কর্মীদের ইস্যু</value></data>
+  <data name="Issued To" xml:space="preserve"><value>যাকে ইস্যু করা হয়েছে</value></data>
+  <data name="Issues" xml:space="preserve"><value>ইস্যু</value></data>
+  <data name="Issuing to employees is switched off in the inventory settings." xml:space="preserve"><value>ইনভেন্টরি সেটিংসে কর্মীদের ইস্যু করা বন্ধ করা আছে।</value></data>
+  <data name="Item" xml:space="preserve"><value>আইটেম</value></data>
+  <data name="Item Code" xml:space="preserve"><value>আইটেম কোড</value></data>
+  <data name="Item Ledger" xml:space="preserve"><value>আইটেম লেজার</value></data>
+  <data name="Item Name" xml:space="preserve"><value>আইটেমের নাম</value></data>
+  <data name="Item name or code" xml:space="preserve"><value>আইটেমের নাম বা কোড</value></data>
+  <data name="Items belong to this category, so it cannot be deleted. Mark it inactive instead." xml:space="preserve"><value>এই ক্যাটাগরিতে আইটেম আছে, তাই মোছা যাবে না। এর বদলে নিষ্ক্রিয় করুন।</value></data>
+  <data name="Items handed out to employees. Stock goes down when an issue is saved." xml:space="preserve"><value>কর্মীদের দেওয়া আইটেম। ইস্যু সংরক্ষণ করলে স্টক কমে যায়।</value></data>
+  <data name="Items use this unit, so it cannot be deleted. Mark it inactive instead." xml:space="preserve"><value>আইটেম এই একক ব্যবহার করছে, তাই মোছা যাবে না। এর বদলে নিষ্ক্রিয় করুন।</value></data>
+  <data name="JPG, PNG or PDF; up to {0} files, {1} MB each. Kept privately with the entry." xml:space="preserve"><value>JPG, PNG বা PDF; সর্বোচ্চ {0}টি ফাইল, প্রতিটি {1} MB। এন্ট্রির সাথে গোপনে সংরক্ষিত থাকে।</value></data>
+  <data name="Keep at least one active store." xml:space="preserve"><value>অন্তত একটি সক্রিয় স্টোর রাখুন।</value></data>
+  <data name="Leave empty to number it automatically." xml:space="preserve"><value>স্বয়ংক্রিয় নম্বরের জন্য খালি রাখুন।</value></data>
+  <data name="Lines" xml:space="preserve"><value>লাইন</value></data>
+  <data name="Lines issued" xml:space="preserve"><value>ইস্যু করা লাইন</value></data>
+  <data name="Lost" xml:space="preserve"><value>হারানো</value></data>
+  <data name="Low" xml:space="preserve"><value>কম</value></data>
+  <data name="Low stock" xml:space="preserve"><value>কম স্টক</value></data>
+  <data name="Low stock only" xml:space="preserve"><value>শুধু কম স্টক</value></data>
+  <data name="Money paid for purchases and to suppliers is posted to Finance › Accounts as a payment voucher." xml:space="preserve"><value>ক্রয় ও সরবরাহকারীকে দেওয়া টাকা পেমেন্ট ভাউচার হিসেবে ফাইন্যান্স › হিসাবে পোস্ট হয়।</value></data>
+  <data name="Money paid to suppliers against what is owed." xml:space="preserve"><value>বকেয়ার বিপরীতে সরবরাহকারীকে দেওয়া টাকা।</value></data>
+  <data name="Name, contact person or phone" xml:space="preserve"><value>নাম, যোগাযোগের ব্যক্তি বা ফোন</value></data>
+  <data name="Needed when part of the bill is paid later." xml:space="preserve"><value>বিলের কিছু অংশ পরে পরিশোধ করলে দরকার।</value></data>
+  <data name="New Item" xml:space="preserve"><value>নতুন আইটেম</value></data>
+  <data name="New Purchase" xml:space="preserve"><value>নতুন ক্রয়</value></data>
+  <data name="New Supplier" xml:space="preserve"><value>নতুন সরবরাহকারী</value></data>
+  <data name="No" xml:space="preserve"><value>নং</value></data>
+  <data name="No items found." xml:space="preserve"><value>কোনো আইটেম পাওয়া যায়নি।</value></data>
+  <data name="No movements in this period." xml:space="preserve"><value>এই সময়ে কোনো আসা-যাওয়া নেই।</value></data>
+  <data name="No purchases or payments yet." xml:space="preserve"><value>এখনও কোনো ক্রয় বা পরিশোধ নেই।</value></data>
+  <data name="No suppliers yet." xml:space="preserve"><value>এখনও কোনো সরবরাহকারী নেই।</value></data>
+  <data name="No, reference or remarks" xml:space="preserve"><value>নং, রেফারেন্স বা মন্তব্য</value></data>
+  <data name="Not enough {0} in the store: {1} {2} on hand, {3} needed." xml:space="preserve"><value>স্টোরে যথেষ্ট {0} নেই: মজুদ {1} {2}, দরকার {3}।</value></data>
+  <data name="Not enough {0} in the store: {1} {2} on hand, {3} needed. Reduce the quantity or reject the entry." xml:space="preserve"><value>স্টোরে যথেষ্ট {0} নেই: মজুদ {1} {2}, দরকার {3}। পরিমাণ কমান বা এন্ট্রিটি বাতিল (রিজেক্ট) করুন।</value></data>
+  <data name="Not enough {0} in the store: {1} {2} on hand, {3} written off." xml:space="preserve"><value>স্টোরে যথেষ্ট {0} নেই: মজুদ {1} {2}, বাদ দেওয়া হচ্ছে {3}।</value></data>
+  <data name="Nothing to show." xml:space="preserve"><value>দেখানোর কিছু নেই।</value></data>
+  <data name="Nothing was issued in this period." xml:space="preserve"><value>এই সময়ে কিছু ইস্যু করা হয়নি।</value></data>
+  <data name="Nothing was written off in this period." xml:space="preserve"><value>এই সময়ে কিছু বাদ দেওয়া হয়নি।</value></data>
+  <data name="On Hand" xml:space="preserve"><value>মজুদ</value></data>
+  <data name="On hand in all stores: {0}" xml:space="preserve"><value>সব স্টোরে মজুদ: {0}</value></data>
+  <data name="On hand: {0} {1}" xml:space="preserve"><value>মজুদ: {0} {1}</value></data>
+  <data name="Only a pending damage entry can be approved." xml:space="preserve"><value>শুধু অপেক্ষমাণ ক্ষতির এন্ট্রি অনুমোদন করা যায়।</value></data>
+  <data name="Only a pending damage entry can be rejected." xml:space="preserve"><value>শুধু অপেক্ষমাণ ক্ষতির এন্ট্রি প্রত্যাখ্যান করা যায়।</value></data>
+  <data name="Only {0} {1} on hand" xml:space="preserve"><value>মাত্র {0} {1} মজুদ</value></data>
+  <data name="Open the inventory entry" xml:space="preserve"><value>ইনভেন্টরি এন্ট্রি খুলুন</value></data>
+  <data name="Opening" xml:space="preserve"><value>প্রারম্ভিক</value></data>
+  <data name="Opening Due" xml:space="preserve"><value>প্রারম্ভিক বকেয়া</value></data>
+  <data name="Opening balance" xml:space="preserve"><value>প্রারম্ভিক ব্যালেন্স</value></data>
+  <data name="Opening stock and corrections after a stock count." xml:space="preserve"><value>প্রারম্ভিক স্টক এবং স্টক গণনার পরের সংশোধন।</value></data>
+  <data name="Out" xml:space="preserve"><value>বাহির</value></data>
+  <data name="Out of stock" xml:space="preserve"><value>স্টক শেষ</value></data>
+  <data name="Owed to supplier" xml:space="preserve"><value>সরবরাহকারীর পাওনা</value></data>
+  <data name="Owed: {0}" xml:space="preserve"><value>পাওনা: {0}</value></data>
+  <data name="Paid now" xml:space="preserve"><value>এখন পরিশোধ</value></data>
+  <data name="Party" xml:space="preserve"><value>পক্ষ</value></data>
+  <data name="Pay Supplier" xml:space="preserve"><value>সরবরাহকারীকে পরিশোধ</value></data>
+  <data name="Payments dated on or after {0} are posted." xml:space="preserve"><value>{0} বা তার পরের তারিখের পরিশোধ পোস্ট হয়।</value></data>
+  <data name="Pending approval" xml:space="preserve"><value>অনুমোদনের অপেক্ষায়</value></data>
+  <data name="Photos or reports" xml:space="preserve"><value>ছবি বা রিপোর্ট</value></data>
+  <data name="Post to Accounts" xml:space="preserve"><value>হিসাবে পোস্ট করুন</value></data>
+  <data name="Posted" xml:space="preserve"><value>পোস্ট করা</value></data>
+  <data name="Posted automatically from inventory. To undo it, cancel the inventory entry; the voucher follows." xml:space="preserve"><value>ইনভেন্টরি থেকে স্বয়ংক্রিয়ভাবে পোস্ট হয়েছে। বাতিল করতে ইনভেন্টরি এন্ট্রিটি বাতিল করুন; ভাউচারও সেই অনুযায়ী বাতিল হবে।</value></data>
+  <data name="Purchase" xml:space="preserve"><value>ক্রয়</value></data>
+  <data name="Purchased" xml:space="preserve"><value>ক্রয়কৃত</value></data>
+  <data name="Purchases" xml:space="preserve"><value>ক্রয়</value></data>
+  <data name="Purchases Account" xml:space="preserve"><value>ক্রয়ের হিসাব</value></data>
+  <data name="Quantity" xml:space="preserve"><value>পরিমাণ</value></data>
+  <data name="Quantity on hand" xml:space="preserve"><value>মজুদ পরিমাণ</value></data>
+  <data name="Re-order Level" xml:space="preserve"><value>পুনঃঅর্ডার সীমা</value></data>
+  <data name="Reason for cancelling" xml:space="preserve"><value>বাতিলের কারণ</value></data>
+  <data name="Received by" xml:space="preserve"><value>গ্রহণকারী</value></data>
+  <data name="Record Damage / Wastage" xml:space="preserve"><value>ক্ষতি / অপচয় লিখুন</value></data>
+  <data name="Record money paid to a supplier against what the school owes them." xml:space="preserve"><value>প্রতিষ্ঠানের বকেয়ার বিপরীতে সরবরাহকারীকে দেওয়া টাকা লিখুন।</value></data>
+  <data name="Recorded" xml:space="preserve"><value>লিপিবদ্ধ</value></data>
+  <data name="Recorded by {0} on {1}" xml:space="preserve"><value>{0} কর্তৃক {1} তারিখে লিপিবদ্ধ</value></data>
+  <data name="Reference No" xml:space="preserve"><value>রেফারেন্স নং</value></data>
+  <data name="Reject this entry? The stock will not change." xml:space="preserve"><value>এই এন্ট্রি প্রত্যাখ্যান করবেন? স্টক বদলাবে না।</value></data>
+  <data name="Rejected. The stock was not changed." xml:space="preserve"><value>প্রত্যাখ্যাত হয়েছে। স্টক বদলায়নি।</value></data>
+  <data name="Remarks &amp; Attachments" xml:space="preserve"><value>মন্তব্য ও সংযুক্তি</value></data>
+  <data name="Required when rejecting" xml:space="preserve"><value>প্রত্যাখ্যান করলে আবশ্যক</value></data>
+  <data name="Review them" xml:space="preserve"><value>পর্যালোচনা করুন</value></data>
+  <data name="Save and add another" xml:space="preserve"><value>সংরক্ষণ করে আরেকটি যোগ করুন</value></data>
+  <data name="Save item" xml:space="preserve"><value>আইটেম সংরক্ষণ</value></data>
+  <data name="Save supplier" xml:space="preserve"><value>সরবরাহকারী সংরক্ষণ</value></data>
+  <data name="Saved and sent for approval. Stock is deducted once it is approved." xml:space="preserve"><value>সংরক্ষিত হয়েছে এবং অনুমোদনের জন্য পাঠানো হয়েছে। অনুমোদনের পর স্টক কমবে।</value></data>
+  <data name="Saved, but not posted to Accounts. Check the inventory settings and Finance › Vouchers." xml:space="preserve"><value>সংরক্ষিত হয়েছে, কিন্তু হিসাবে পোস্ট হয়নি। ইনভেন্টরি সেটিংস ও ফাইন্যান্স › ভাউচার দেখুন।</value></data>
+  <data name="Saved, but not posted to Accounts: choose the purchases account in the inventory settings." xml:space="preserve"><value>সংরক্ষিত হয়েছে, কিন্তু হিসাবে পোস্ট হয়নি: ইনভেন্টরি সেটিংসে ক্রয়ের হিসাব বাছাই করুন।</value></data>
+  <data name="Saving…" xml:space="preserve"><value>সংরক্ষণ হচ্ছে…</value></data>
+  <data name="See the voucher in Accounts" xml:space="preserve"><value>হিসাবে ভাউচার দেখুন</value></data>
+  <data name="Show inactive" xml:space="preserve"><value>নিষ্ক্রিয়ও দেখান</value></data>
+  <data name="Show them" xml:space="preserve"><value>দেখান</value></data>
+  <data name="Shown as low stock at or below this. 0 = no alert." xml:space="preserve"><value>এই পরিমাণ বা তার কম হলে কম স্টক দেখাবে। 0 = সতর্কতা নেই।</value></data>
+  <data name="Statement" xml:space="preserve"><value>বিবরণী</value></data>
+  <data name="Stock Adjustment" xml:space="preserve"><value>স্টক সমন্বয়</value></data>
+  <data name="Stock Adjustments" xml:space="preserve"><value>স্টক সমন্বয়</value></data>
+  <data name="Stock bought from suppliers. Unpaid amounts are owed to the supplier." xml:space="preserve"><value>সরবরাহকারীর কাছ থেকে কেনা স্টক। অপরিশোধিত টাকা সরবরাহকারীর পাওনা থাকে।</value></data>
+  <data name="Stock is added to the store as soon as the purchase is saved." xml:space="preserve"><value>ক্রয় সংরক্ষণ করার সাথে সাথে স্টোরে স্টক যোগ হয়।</value></data>
+  <data name="Stock is deducted as soon as the entry is saved." xml:space="preserve"><value>এন্ট্রি সংরক্ষণ করার সাথে সাথে স্টক কমে যায়।</value></data>
+  <data name="Stock leaves the store as soon as the issue is saved." xml:space="preserve"><value>ইস্যু সংরক্ষণ করার সাথে সাথে স্টোর থেকে স্টক বের হয়।</value></data>
+  <data name="Stock moved from one store to another." xml:space="preserve"><value>এক স্টোর থেকে অন্য স্টোরে সরানো স্টক।</value></data>
+  <data name="Stock moves from one store to the other at its current cost." xml:space="preserve"><value>বর্তমান খরচে স্টক এক স্টোর থেকে অন্য স্টোরে যায়।</value></data>
+  <data name="Stock on Hand" xml:space="preserve"><value>মজুদ স্টক</value></data>
+  <data name="Stock on hand, transfers between stores and stock adjustments are always available. Turn the rest on or off at any time; switching a feature off hides it but keeps its history." xml:space="preserve"><value>মজুদ স্টক, স্টোরের মধ্যে স্থানান্তর এবং স্টক সমন্বয় সবসময় চালু থাকে। বাকিগুলো যেকোনো সময় চালু বা বন্ধ করুন; কোনো সুবিধা বন্ধ করলে তা লুকানো হয়, কিন্তু ইতিহাস থেকে যায়।</value></data>
+  <data name="Stock value" xml:space="preserve"><value>স্টকের মূল্য</value></data>
+  <data name="Store" xml:space="preserve"><value>স্টোর</value></data>
+  <data name="Store Name" xml:space="preserve"><value>স্টোরের নাম</value></data>
+  <data name="Store Transfer" xml:space="preserve"><value>স্টোর স্থানান্তর</value></data>
+  <data name="Store Transfers" xml:space="preserve"><value>স্টোর স্থানান্তর</value></data>
+  <data name="Store keeper" xml:space="preserve"><value>স্টোর কিপার</value></data>
+  <data name="Stores" xml:space="preserve"><value>স্টোর</value></data>
+  <data name="Submit for approval" xml:space="preserve"><value>অনুমোদনের জন্য জমা দিন</value></data>
+  <data name="Submitted for approval" xml:space="preserve"><value>অনুমোদনের জন্য জমা দেওয়া হয়েছে</value></data>
+  <data name="Summary" xml:space="preserve"><value>সারসংক্ষেপ</value></data>
+  <data name="Supplier" xml:space="preserve"><value>সরবরাহকারী</value></data>
+  <data name="Supplier Name" xml:space="preserve"><value>সরবরাহকারীর নাম</value></data>
+  <data name="Supplier Payment" xml:space="preserve"><value>সরবরাহকারীকে পরিশোধ</value></data>
+  <data name="Supplier Payments" xml:space="preserve"><value>সরবরাহকারীকে পরিশোধ</value></data>
+  <data name="Supplier Statement" xml:space="preserve"><value>সরবরাহকারীর বিবরণী</value></data>
+  <data name="Supplier payment" xml:space="preserve"><value>সরবরাহকারীকে পরিশোধ</value></data>
+  <data name="Suppliers" xml:space="preserve"><value>সরবরাহকারী</value></data>
+  <data name="Suppliers &amp; Purchases" xml:space="preserve"><value>সরবরাহকারী ও ক্রয়</value></data>
+  <data name="Suppliers &amp; purchases are switched off in the inventory settings." xml:space="preserve"><value>ইনভেন্টরি সেটিংসে সরবরাহকারী ও ক্রয় বন্ধ করা আছে।</value></data>
+  <data name="The account charged when inventory is paid for, e.g. Stationery &amp; Printing." xml:space="preserve"><value>ইনভেন্টরির দাম পরিশোধ করলে যে হিসাবে খরচ লেখা হয়, যেমন স্টেশনারি ও মুদ্রণ।</value></data>
+  <data name="The accounts start date is not set yet, so nothing is posted until it is." xml:space="preserve"><value>হিসাবের শুরুর তারিখ এখনও দেওয়া হয়নি, তাই দেওয়া না পর্যন্ত কিছু পোস্ট হবে না।</value></data>
+  <data name="The amount is more than what is owed to this supplier." xml:space="preserve"><value>টাকার পরিমাণ এই সরবরাহকারীর পাওনার চেয়ে বেশি।</value></data>
+  <data name="The amount paid cannot be negative." xml:space="preserve"><value>পরিশোধিত টাকা ঋণাত্মক হতে পারে না।</value></data>
+  <data name="The amount paid is more than the purchase total." xml:space="preserve"><value>পরিশোধিত টাকা ক্রয়ের মোটের চেয়ে বেশি।</value></data>
+  <data name="The amount paid is posted to Finance › Accounts automatically." xml:space="preserve"><value>পরিশোধিত টাকা স্বয়ংক্রিয়ভাবে ফাইন্যান্স › হিসাবে পোস্ট হয়।</value></data>
+  <data name="The category was deleted." xml:space="preserve"><value>ক্যাটাগরি মুছে ফেলা হয়েছে।</value></data>
+  <data name="The category was not found." xml:space="preserve"><value>ক্যাটাগরি পাওয়া যায়নি।</value></data>
+  <data name="The category was saved." xml:space="preserve"><value>ক্যাটাগরি সংরক্ষিত হয়েছে।</value></data>
+  <data name="The date cannot be in the future." xml:space="preserve"><value>তারিখ ভবিষ্যতের হতে পারে না।</value></data>
+  <data name="The entry is empty." xml:space="preserve"><value>এন্ট্রি খালি।</value></data>
+  <data name="The entry is withdrawn; nothing was deducted yet." xml:space="preserve"><value>এন্ট্রি প্রত্যাহার করা হবে; এখনও কিছু কমানো হয়নি।</value></data>
+  <data name="The entry waits for approval; stock is deducted only once it is approved." xml:space="preserve"><value>এন্ট্রি অনুমোদনের অপেক্ষায় থাকে; অনুমোদনের পরই স্টক কমে।</value></data>
+  <data name="The entry was cancelled and its stock put back." xml:space="preserve"><value>এন্ট্রি বাতিল হয়েছে এবং স্টক ফেরত রাখা হয়েছে।</value></data>
+  <data name="The entry was cancelled, but its voucher could not be cancelled. Cancel it in Finance › Vouchers." xml:space="preserve"><value>এন্ট্রি বাতিল হয়েছে, কিন্তু এর ভাউচার বাতিল করা যায়নি। ফাইন্যান্স › ভাউচারে গিয়ে বাতিল করুন।</value></data>
+  <data name="The entry was not found." xml:space="preserve"><value>এন্ট্রি পাওয়া যায়নি।</value></data>
+  <data name="The entry was saved." xml:space="preserve"><value>এন্ট্রি সংরক্ষিত হয়েছে।</value></data>
+  <data name="The files could not be saved. Try again." xml:space="preserve"><value>ফাইলগুলো সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</value></data>
+  <data name="The inventory settings were saved." xml:space="preserve"><value>ইনভেন্টরি সেটিংস সংরক্ষিত হয়েছে।</value></data>
+  <data name="The item is empty." xml:space="preserve"><value>আইটেম খালি।</value></data>
+  <data name="The item was deleted." xml:space="preserve"><value>আইটেম মুছে ফেলা হয়েছে।</value></data>
+  <data name="The item was not found." xml:space="preserve"><value>আইটেম পাওয়া যায়নি।</value></data>
+  <data name="The item was saved." xml:space="preserve"><value>আইটেম সংরক্ষিত হয়েছে।</value></data>
+  <data name="The opening due cannot be negative." xml:space="preserve"><value>প্রারম্ভিক বকেয়া ঋণাত্মক হতে পারে না।</value></data>
+  <data name="The opening due is too large." xml:space="preserve"><value>প্রারম্ভিক বকেয়া অনেক বেশি।</value></data>
+  <data name="The re-order level cannot be negative." xml:space="preserve"><value>পুনঃঅর্ডার সীমা ঋণাত্মক হতে পারে না।</value></data>
+  <data name="The re-order level is too large." xml:space="preserve"><value>পুনঃঅর্ডার সীমা অনেক বেশি।</value></data>
+  <data name="The same item is listed twice. Put the whole quantity on one line." xml:space="preserve"><value>একই আইটেম দুবার আছে। পুরো পরিমাণ এক লাইনে লিখুন।</value></data>
+  <data name="The settings are empty." xml:space="preserve"><value>সেটিংস খালি।</value></data>
+  <data name="The stock is put back and any voucher is cancelled. The entry stays in the history." xml:space="preserve"><value>স্টক ফেরত রাখা হবে এবং কোনো ভাউচার থাকলে বাতিল হবে। এন্ট্রিটি ইতিহাসে থেকে যাবে।</value></data>
+  <data name="The store was deleted." xml:space="preserve"><value>স্টোর মুছে ফেলা হয়েছে।</value></data>
+  <data name="The store was not found." xml:space="preserve"><value>স্টোর পাওয়া যায়নি।</value></data>
+  <data name="The store was saved." xml:space="preserve"><value>স্টোর সংরক্ষিত হয়েছে।</value></data>
+  <data name="The supplier was deleted." xml:space="preserve"><value>সরবরাহকারী মুছে ফেলা হয়েছে।</value></data>
+  <data name="The supplier was not found." xml:space="preserve"><value>সরবরাহকারী পাওয়া যায়নি।</value></data>
+  <data name="The supplier was saved." xml:space="preserve"><value>সরবরাহকারী সংরক্ষিত হয়েছে।</value></data>
+  <data name="The unit was deleted." xml:space="preserve"><value>একক মুছে ফেলা হয়েছে।</value></data>
+  <data name="The unit was not found." xml:space="preserve"><value>একক পাওয়া যায়নি।</value></data>
+  <data name="The unit was saved." xml:space="preserve"><value>একক সংরক্ষিত হয়েছে।</value></data>
+  <data name="The usual paid-from account must be an active cash or bank account." xml:space="preserve"><value>সাধারণ পরিশোধের হিসাবটি সক্রিয় নগদ বা ব্যাংক হিসাব হতে হবে।</value></data>
+  <data name="There are no items to choose from yet." xml:space="preserve"><value>বাছাই করার মতো কোনো আইটেম এখনও নেই।</value></data>
+  <data name="This category is inactive." xml:space="preserve"><value>এই ক্যাটাগরি নিষ্ক্রিয়।</value></data>
+  <data name="This entry is already cancelled or rejected." xml:space="preserve"><value>এই এন্ট্রি আগেই বাতিল বা প্রত্যাখ্যাত হয়েছে।</value></data>
+  <data name="This feature is switched off in the inventory settings." xml:space="preserve"><value>ইনভেন্টরি সেটিংসে এই সুবিধা বন্ধ করা আছে।</value></data>
+  <data name="This feature is switched off in the inventory settings. Earlier entries are still shown here." xml:space="preserve"><value>ইনভেন্টরি সেটিংসে এই সুবিধা বন্ধ করা আছে। আগের এন্ট্রিগুলো এখানে এখনও দেখা যাবে।</value></data>
+  <data name="This item already has stock entries, so its unit cannot be changed." xml:space="preserve"><value>এই আইটেমের স্টক এন্ট্রি আছে, তাই এর একক বদলানো যাবে না।</value></data>
+  <data name="This item has stock entries, so it cannot be deleted. Mark it inactive instead." xml:space="preserve"><value>এই আইটেমের স্টক এন্ট্রি আছে, তাই মোছা যাবে না। এর বদলে নিষ্ক্রিয় করুন।</value></data>
+  <data name="This store has entries, so it cannot be deleted. Mark it inactive instead." xml:space="preserve"><value>এই স্টোরে এন্ট্রি আছে, তাই মোছা যাবে না। এর বদলে নিষ্ক্রিয় করুন।</value></data>
+  <data name="This store still holds stock. Transfer or adjust it to zero before making the store inactive." xml:space="preserve"><value>এই স্টোরে এখনও স্টক আছে। নিষ্ক্রিয় করার আগে স্থানান্তর বা সমন্বয় করে শূন্য করুন।</value></data>
+  <data name="This supplier has an opening due. Set it to zero before deleting the supplier." xml:space="preserve"><value>এই সরবরাহকারীর প্রারম্ভিক বকেয়া আছে। মোছার আগে তা শূন্য করুন।</value></data>
+  <data name="This supplier has purchases or payments, so it cannot be deleted. Mark it inactive instead." xml:space="preserve"><value>এই সরবরাহকারীর ক্রয় বা পরিশোধ আছে, তাই মোছা যাবে না। এর বদলে নিষ্ক্রিয় করুন।</value></data>
+  <data name="This unit is inactive." xml:space="preserve"><value>এই একক নিষ্ক্রিয়।</value></data>
+  <data name="To Store" xml:space="preserve"><value>যে স্টোরে</value></data>
+  <data name="Total loss" xml:space="preserve"><value>মোট ক্ষতি</value></data>
+  <data name="Total quantity" xml:space="preserve"><value>মোট পরিমাণ</value></data>
+  <data name="Total value" xml:space="preserve"><value>মোট মূল্য</value></data>
+  <data name="Transfer" xml:space="preserve"><value>স্থানান্তর</value></data>
+  <data name="Transfer Stock" xml:space="preserve"><value>স্টক স্থানান্তর</value></data>
+  <data name="Transfers need at least two active stores." xml:space="preserve"><value>স্থানান্তরের জন্য অন্তত দুটি সক্রিয় স্টোর লাগবে।</value></data>
+  <data name="Unit" xml:space="preserve"><value>একক</value></data>
+  <data name="Unit Name" xml:space="preserve"><value>এককের নাম</value></data>
+  <data name="Unit Price" xml:space="preserve"><value>একক দাম</value></data>
+  <data name="Units" xml:space="preserve"><value>একক</value></data>
+  <data name="Unknown entry type." xml:space="preserve"><value>অজানা এন্ট্রির ধরন।</value></data>
+  <data name="Unpaid" xml:space="preserve"><value>অপরিশোধিত</value></data>
+  <data name="Use a positive quantity to add stock (opening stock, items found) and a negative one to remove it (stock count shortfall)." xml:space="preserve"><value>স্টক যোগ করতে (প্রারম্ভিক স্টক, পাওয়া আইটেম) ধনাত্মক এবং বাদ দিতে (গণনায় ঘাটতি) ঋণাত্মক পরিমাণ লিখুন।</value></data>
+  <data name="Usually Paid From" xml:space="preserve"><value>সাধারণত যে হিসাব থেকে পরিশোধ</value></data>
+  <data name="Waiting for approval. The stock has not been deducted yet." xml:space="preserve"><value>অনুমোদনের অপেক্ষায়। স্টক এখনও কমানো হয়নি।</value></data>
+  <data name="Wasted" xml:space="preserve"><value>অপচয়</value></data>
+  <data name="What is in stock now, valued at average cost." xml:space="preserve"><value>এখন স্টকে যা আছে, গড় খরচে মূল্যায়িত।</value></data>
+  <data name="What the school already owed this supplier before using inventory." xml:space="preserve"><value>ইনভেন্টরি ব্যবহারের আগে এই সরবরাহকারীর কাছে প্রতিষ্ঠানের যা বকেয়া ছিল।</value></data>
+  <data name="What was issued to whom, and its cost." xml:space="preserve"><value>কাকে কী ইস্যু করা হয়েছে, এবং তার খরচ।</value></data>
+  <data name="Where stock is kept. Most schools need only one; add more (e.g. Lab Store) to move stock between them." xml:space="preserve"><value>যেখানে স্টক রাখা হয়। বেশিরভাগ প্রতিষ্ঠানের একটিই লাগে; স্টোরের মধ্যে স্টক সরাতে আরও যোগ করুন (যেমন ল্যাব স্টোর)।</value></data>
+  <data name="Who the school buys from, what has been bought and paid, and what is still owed." xml:space="preserve"><value>প্রতিষ্ঠান কার কাছ থেকে কেনে, কী কেনা ও পরিশোধ হয়েছে, এবং কী এখনও বকেয়া।</value></data>
+  <data name="Write off damaged, expired, lost, broken or wasted stock, with the reason and supporting files." xml:space="preserve"><value>ক্ষতিগ্রস্ত, মেয়াদোত্তীর্ণ, হারানো, ভাঙা বা অপচয় হওয়া স্টক কারণ ও সহায়ক ফাইলসহ বাদ দিন।</value></data>
+  <data name="Write why the entry is cancelled." xml:space="preserve"><value>এন্ট্রি কেন বাতিল করা হচ্ছে লিখুন।</value></data>
+  <data name="Write why the entry is rejected." xml:space="preserve"><value>এন্ট্রি কেন প্রত্যাখ্যান করা হচ্ছে লিখুন।</value></data>
+  <data name="cancelled entries not counted" xml:space="preserve"><value>বাতিল এন্ট্রি গণনায় নেই</value></data>
+  <data name="e.g. A4 Paper (80 gsm)" xml:space="preserve"><value>যেমন A4 কাগজ (80 gsm)</value></data>
+  <data name="e.g. Ground floor, Room 3" xml:space="preserve"><value>যেমন নিচতলা, কক্ষ ৩</value></data>
+  <data name="e.g. pcs, box, ream" xml:space="preserve"><value>যেমন পিস, বক্স, রিম</value></data>
+  <data name="Damage entries waiting for approval: {0}" xml:space="preserve"><value>অনুমোদনের অপেক্ষায় থাকা ক্ষতির এন্ট্রি: {0}</value></data>
+  <data name="{0} from this entry has already been used: {1} holds {2} {3}, {4} would be taken back. Cancel the later issues first, or record a stock adjustment instead." xml:space="preserve"><value>এই এন্ট্রির {0} ইতিমধ্যে ব্যবহার হয়েছে: {1}-এ আছে {2} {3}, ফেরত নিতে হবে {4}। আগে পরের ইস্যুগুলো বাতিল করুন, অথবা এর বদলে স্টক সমন্বয় লিখুন।</value></data>
+  <data name="{0} is inactive, so it cannot be bought or added." xml:space="preserve"><value>{0} নিষ্ক্রিয়, তাই কেনা বা যোগ করা যাবে না।</value></data>
+  <data name="{0} is larger than {1} MB." xml:space="preserve"><value>{0} এর আকার {1} MB-এর বেশি।</value></data>
+  <data name="{0} is not a valid photo (JPG, PNG) or PDF file." xml:space="preserve"><value>{0} কোনো বৈধ ছবি (JPG, PNG) বা PDF ফাইল নয়।</value></data>
+  <data name="{0} items" xml:space="preserve"><value>{0}টি আইটেম</value></data>
+  <data name="Delete supplier" xml:space="preserve"><value>সরবরাহকারী মুছুন</value></data>
 </root>

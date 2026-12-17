@@ -165,6 +165,13 @@ SignalR covers the web; the Flutter app is reached via Firebase Cloud Messaging.
 - Non-manual vouchers belong to their source (`Source` + `SourceId`, unique via `UX_Vouchers_Source`): an expense saves together with its payment voucher; **fee payments** are posted by `SyncFeeCollectionsAsync` — idempotent, a no-op until `AccountingSettings.StartDate` is set, called best-effort after each `StudentPayments` save/edit/delete and in full when Vouchers/Ledger/Trial Balance/Chart open. Never let posting fail a payment.
 - Schema + starter chart/expense types: `Resources/sql/Accounting_*.sql`, permissions `Accounting_Claims_*.sql`, both auto-applied by `SchemaBootstrapper`.
 
+### Inventory
+- Screens: `InventorySetup` (feature switches, stores, categories, units), `InventoryItems`, `InventorySuppliers`, `InventoryEntries` (purchases, issues, transfers, damage & wastage, adjustments/opening stock, supplier payments), `InventoryStock` (stock on hand, item ledger), `InventoryReports`. All go through `IInventoryManager` (`SMS.BLL/Managers/Inventory/`); `InventoryRules` holds the pure rules. Tests: `SMS.Tests/Inventory/`.
+- Stock is the sum of append-only `InventoryMovements` (signed quantity and value, moving average cost); it can never go below zero per store. Documents are never edited or deleted: cancelling writes reversing movements (refused when the stock has already been used) and cancels the voucher.
+- Damage entries are `Pending` (no movement) until approved when `DamageRequiresApproval` is on. Money paid (purchases, supplier payments) posts best-effort via `IAccountingManager.PostSourcePaymentAsync` (`VoucherSource.InventoryPurchase/InventorySupplierPayment`), never failing the entry.
+- Switched-off features vanish from the menu through virtual claims (`*Menu`, `Utilities/Inventory/InventoryMenuClaims`). Manager messages are English templates with `{n}` placeholders (`InventoryResult.ErrorArgs`), translated in `InventoryControllerBase.Text`. Attachments are private (`InventoryFileStore`, `PrivatePath("InventoryFiles")`).
+- Schema + seeds: `Resources/sql/Inventory_*.sql`, permissions `Inventory_Claims_*.sql`, both auto-applied by `SchemaBootstrapper`.
+
 ### AutoMapper
 - Profiles configured in `SMS_App/Utilities/AutoMapperConfiguration/AutoMapperProfile.cs`
 - Injected as `IMapper` into managers and controllers

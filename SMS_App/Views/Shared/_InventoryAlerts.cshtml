@@ -1,0 +1,4 @@
+@* Success / warning / error messages set by the Inventory controllers (already translated). *@
+@if (TempData["success"] != null) { <div class="alert alert-success d-flex gap-2 align-items-start" role="status"><i class="fa fa-check-circle mt-1" aria-hidden="true"></i><div>@TempData["success"]</div></div> }
+@if (TempData["warning"] != null) { <div class="alert alert-warning d-flex gap-2 align-items-start" role="status"><i class="fa fa-exclamation-triangle mt-1" aria-hidden="true"></i><div>@TempData["warning"]</div></div> }
+@if (TempData["error"] != null) { <div class="alert alert-danger d-flex gap-2 align-items-start" role="alert"><i class="fa fa-times-circle mt-1" aria-hidden="true"></i><div>@TempData["error"]</div></div> }

@@ -174,6 +174,20 @@ namespace SMS.DB
         public DbSet<Expense> Expenses { get; set; }
         #endregion
 
+        #region Inventory
+        public DbSet<SMS.Entities.Inventory.InventorySetting> InventorySettings { get; set; }
+        public DbSet<SMS.Entities.Inventory.InventoryStore> InventoryStores { get; set; }
+        public DbSet<SMS.Entities.Inventory.InventoryCategory> InventoryCategories { get; set; }
+        public DbSet<SMS.Entities.Inventory.InventoryUnit> InventoryUnits { get; set; }
+        public DbSet<SMS.Entities.Inventory.InventoryItem> InventoryItems { get; set; }
+        public DbSet<SMS.Entities.Inventory.InventorySupplier> InventorySuppliers { get; set; }
+        public DbSet<SMS.Entities.Inventory.InventoryDocument> InventoryDocuments { get; set; }
+        public DbSet<SMS.Entities.Inventory.InventoryDocumentLine> InventoryDocumentLines { get; set; }
+        public DbSet<SMS.Entities.Inventory.InventoryAttachment> InventoryAttachments { get; set; }
+        public DbSet<SMS.Entities.Inventory.InventoryDocumentHistory> InventoryDocumentHistories { get; set; }
+        public DbSet<SMS.Entities.Inventory.InventoryMovement> InventoryMovements { get; set; }
+        #endregion
+
         #region Evaluation (Teacher / Employee Evaluation module)
         public DbSet<SMS.Entities.Evaluation.EvaluationTemplate> EvaluationTemplates { get; set; }
         public DbSet<SMS.Entities.Evaluation.EvaluationTemplateVersion> EvaluationTemplateVersions { get; set; }
@@ -308,6 +322,63 @@ namespace SMS.DB
                 e.HasOne(x => x.Voucher).WithMany().HasForeignKey(x => x.VoucherId).OnDelete(DeleteBehavior.Restrict);
                 e.HasIndex(x => x.ExpenseDate);
                 e.Property(x => x.Amount).HasPrecision(18, 2);
+            });
+
+            // Inventory. Schema for existing databases: Resources/sql/Inventory_*.sql (same names).
+            builder.Entity<SMS.Entities.Inventory.InventorySetting>(e =>
+            {
+                e.HasOne<SMS.Entities.Accounting.AccountHead>().WithMany().HasForeignKey(s => s.PurchaseAccountId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne<SMS.Entities.Accounting.AccountHead>().WithMany().HasForeignKey(s => s.DefaultPaidFromAccountId).OnDelete(DeleteBehavior.Restrict);
+            });
+            builder.Entity<SMS.Entities.Inventory.InventoryStore>(e =>
+                e.HasIndex(s => s.Name).IsUnique().HasDatabaseName("UX_InventoryStores_Name"));
+            builder.Entity<SMS.Entities.Inventory.InventoryCategory>(e =>
+                e.HasIndex(c => c.Name).IsUnique().HasDatabaseName("UX_InventoryCategories_Name"));
+            builder.Entity<SMS.Entities.Inventory.InventoryUnit>(e =>
+                e.HasIndex(u => u.Name).IsUnique().HasDatabaseName("UX_InventoryUnits_Name"));
+            builder.Entity<SMS.Entities.Inventory.InventoryItem>(e =>
+            {
+                e.HasIndex(i => i.Code).IsUnique().HasDatabaseName("UX_InventoryItems_Code");
+                e.HasOne(i => i.Category).WithMany().HasForeignKey(i => i.CategoryId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(i => i.Unit).WithMany().HasForeignKey(i => i.UnitId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(i => i.ReorderLevel).HasPrecision(18, 3);
+            });
+            builder.Entity<SMS.Entities.Inventory.InventorySupplier>(e =>
+            {
+                e.HasIndex(s => s.Name).IsUnique().HasDatabaseName("UX_InventorySuppliers_Name");
+                e.Property(s => s.OpeningDue).HasPrecision(18, 2);
+            });
+            builder.Entity<SMS.Entities.Inventory.InventoryDocument>(e =>
+            {
+                e.HasIndex(d => d.DocNo).IsUnique().HasDatabaseName("UX_InventoryDocuments_DocNo");
+                e.HasIndex(d => new { d.DocType, d.DocDate });
+                e.HasOne(d => d.Store).WithMany().HasForeignKey(d => d.StoreId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(d => d.ToStore).WithMany().HasForeignKey(d => d.ToStoreId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(d => d.Supplier).WithMany().HasForeignKey(d => d.SupplierId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(d => d.Employee).WithMany().HasForeignKey(d => d.EmployeeId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne<SMS.Entities.Accounting.AccountHead>().WithMany().HasForeignKey(d => d.PaidFromAccountId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(d => d.TotalAmount).HasPrecision(18, 2);
+                e.Property(d => d.PaidAmount).HasPrecision(18, 2);
+                e.HasMany(d => d.Lines).WithOne(l => l.Document).HasForeignKey(l => l.DocumentId).OnDelete(DeleteBehavior.Cascade);
+                e.HasMany(d => d.Attachments).WithOne(a => a.Document).HasForeignKey(a => a.DocumentId).OnDelete(DeleteBehavior.Cascade);
+                e.HasMany(d => d.History).WithOne(h => h.Document).HasForeignKey(h => h.DocumentId).OnDelete(DeleteBehavior.Cascade);
+            });
+            builder.Entity<SMS.Entities.Inventory.InventoryDocumentLine>(e =>
+            {
+                e.HasOne(l => l.Item).WithMany().HasForeignKey(l => l.ItemId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(l => l.Quantity).HasPrecision(18, 3);
+                e.Property(l => l.UnitPrice).HasPrecision(18, 2);
+                e.Property(l => l.Amount).HasPrecision(18, 2);
+            });
+            builder.Entity<SMS.Entities.Inventory.InventoryMovement>(e =>
+            {
+                e.HasOne(m => m.Document).WithMany().HasForeignKey(m => m.DocumentId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(m => m.Item).WithMany().HasForeignKey(m => m.ItemId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(m => m.Store).WithMany().HasForeignKey(m => m.StoreId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(m => new { m.ItemId, m.StoreId });
+                e.HasIndex(m => m.MovementDate);
+                e.Property(m => m.Quantity).HasPrecision(18, 3);
+                e.Property(m => m.Value).HasPrecision(18, 2);
             });
 
             builder.Entity<ProjectModule>()

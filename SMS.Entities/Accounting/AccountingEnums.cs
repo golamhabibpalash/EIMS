@@ -27,6 +27,10 @@ namespace SMS.Entities.Accounting
     {
         Manual = 0,
         FeeCollection = 1,
-        Expense = 2
+        Expense = 2,
+        /// <summary>The amount paid at purchase on an Inventory › Purchases entry.</summary>
+        InventoryPurchase = 3,
+        /// <summary>An Inventory › Supplier payment.</summary>
+        InventorySupplierPayment = 4
     }
 }

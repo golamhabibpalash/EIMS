@@ -1,0 +1,117 @@
+@model SMS_App.ViewModels.Inventory.InventoryItemIndexVM
+@using SMS_App.ViewModels.Accounting
+@using SMS_App.ViewModels.Inventory
+@{
+    ViewData["Title"] = "Items";
+    var low = Model.Items.Count(r => r.IsLow);
+    var empty = Model.Items.Count(r => r.Quantity <= 0);
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@("Items")" />
+
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="fa fa-boxes" aria-hidden="true"></i></span> @L["Items"]</h1>
+            <div class="sub">@L["Everything the school keeps in stock, with the quantity on hand in all stores."]</div>
+        </div>
+        @if (Model.CanManage)
+        {
+            <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus" aria-hidden="true"></i> @L["New Item"]</a>
+        }
+    </div>
+
+    <partial name="_InventoryAlerts" />
+
+    <div class="stats">
+        <div class="stat"><div class="label">@L["Items"]</div><div class="value">@Model.Items.Count</div></div>
+        <div class="stat"><div class="label">@L["Stock value"]</div><div class="value">@Money.Format(Model.Items.Sum(r => r.Value))</div></div>
+        <div class="stat @(low > 0 ? "warn" : "")"><div class="label">@L["Low stock"]</div><div class="value">@low</div></div>
+        <div class="stat @(empty > 0 ? "danger" : "")"><div class="label">@L["Out of stock"]</div><div class="value">@empty</div></div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="get" class="filters mb-3">
+                <div style="flex: 1 1 220px;"><label class="form-label" for="search">@L["Search"]</label><input type="search" id="search" name="search" class="form-control" value="@Model.Search" placeholder="@L["Item name or code"]" /></div>
+                <div>
+                    <label class="form-label" for="categoryId">@L["Category"]</label>
+                    <select id="categoryId" name="categoryId" class="form-select">
+                        <option value="">@L["All"]</option>
+                        @foreach (var c in Model.Categories) { <option value="@c.Value" selected="@c.Selected">@c.Text</option> }
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="status">@L["Status"]</label>
+                    <select id="status" name="status" class="form-select">
+                        <option value="active" selected="@(Model.Status == "active")">@L["Active"]</option>
+                        <option value="inactive" selected="@(Model.Status == "inactive")">@L["Inactive"]</option>
+                        <option value="all" selected="@(Model.Status == "all")">@L["All"]</option>
+                    </select>
+                </div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            @if (!Model.Items.Any())
+            {
+                <div class="empty">
+                    <i class="fa fa-box-open" aria-hidden="true"></i>
+                    <div class="title">@L["No items found."]</div>
+                    @if (Model.CanManage) { <div>@L["Add the things the school keeps in stock, then record purchases or opening stock."]</div> }
+                </div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Code"]</th>
+                            <th>@L["Item Name"]</th>
+                            <th>@L["Category"]</th>
+                            <th class="num">@L["On Hand"]</th>
+                            <th class="num">@L["Re-order Level"]</th>
+                            <th class="num">@L["Average Cost"]</th>
+                            <th class="num">@L["Value"]</th>
+                            <th class="text-end">@L["Action"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.Items)
+                        {
+                            var qtyClass = r.Quantity <= 0 ? "qty-zero" : r.IsLow ? "qty-low" : "strong";
+                            <tr>
+                                <td data-label="@L["Code"]"><span class="code">@r.ItemCode</span></td>
+                                <td data-label="@L["Item Name"]">
+                                    <span class="strong">@r.ItemName</span>
+                                    @if (!r.ItemIsActive) { <span class="badge-soft b-grey">@L["Inactive"]</span> }
+                                    @if (r.IsLow && r.Quantity > 0) { <span class="badge-soft b-amber"><i class="fa fa-arrow-down" aria-hidden="true"></i> @L["Low"]</span> }
+                                </td>
+                                <td data-label="@L["Category"]">@r.CategoryName</td>
+                                <td data-label="@L["On Hand"]" class="num"><span class="@qtyClass">@InventoryLabels.Qty(r.Quantity)</span> <span class="muted">@r.UnitName</span></td>
+                                <td data-label="@L["Re-order Level"]" class="num muted">@(r.ReorderLevel > 0 ? InventoryLabels.Qty(r.ReorderLevel) : "—")</td>
+                                <td data-label="@L["Average Cost"]" class="num">@(r.Quantity > 0 ? Money.Format(r.AverageCost) : "—")</td>
+                                <td data-label="@L["Value"]" class="num">@Money.Format(r.Value)</td>
+                                <td data-label="@L["Action"]" class="text-end text-nowrap">
+                                    <a asp-controller="InventoryStock" asp-action="Ledger" asp-route-itemId="@r.ItemId" class="btn btn-sm btn-link" title="@L["Item Ledger"]"><i class="fa fa-book" aria-hidden="true"></i><span class="visually-hidden">@L["Item Ledger"]</span></a>
+                                    @if (Model.CanManage)
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@r.ItemId" class="btn btn-sm btn-link" title="@L["Edit"]"><i class="fa fa-pen" aria-hidden="true"></i><span class="visually-hidden">@L["Edit"]</span></a>
+                                        <form asp-action="Delete" asp-route-id="@r.ItemId" method="post" class="d-inline" data-confirm="@L["Delete this item?"]">
+                                            <button type="submit" class="btn btn-sm btn-link text-danger" title="@L["Delete"]"><i class="fa fa-trash" aria-hidden="true"></i><span class="visually-hidden">@L["Delete"]</span></button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row"><td colspan="6" class="text-end">@L["Total"]</td><td class="num">@Money.Format(Model.Items.Sum(r => r.Value))</td><td></td></tr>
+                    </tfoot>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+
+<partial name="_InventoryScripts" />

@@ -1,0 +1,81 @@
+@model SMS_App.ViewModels.Inventory.InventoryItemFormVM
+@using SMS_App.ViewModels.Inventory
+@{
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "New Item" : "Edit Item";
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@("Items")" />
+
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="fa fa-box" aria-hidden="true"></i></span> @L[isNew ? "New Item" : "Edit Item"]</h1>
+            @if (!isNew) { <div class="sub">@string.Format(L["On hand in all stores: {0}"].Value, InventoryLabels.Qty(Model.OnHand))</div> }
+        </div>
+        <a asp-action="Index" class="btn btn-light"><i class="fa fa-arrow-left" aria-hidden="true"></i> @L["Back to items"]</a>
+    </div>
+
+    <partial name="_InventoryAlerts" />
+
+    <form method="post" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.Id)">
+        <div class="card">
+            <div class="card-body">
+                @if (!ViewData.ModelState.IsValid) { <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div> }
+                @if (!Model.Categories.Any() || !Model.Units.Any())
+                {
+                    <div class="notice warn mb-3"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><div>@L["Add a category and a unit first."] <a asp-controller="InventorySetup" asp-action="Index" asp-route-tab="categories">@L["Inventory Setup"]</a></div></div>
+                }
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label is-required" asp-for="Name">@L["Item Name"]</label>
+                        <input class="form-control" asp-for="Name" maxlength="150" autofocus placeholder="@L["e.g. A4 Paper (80 gsm)"]" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" asp-for="Code">@L["Item Code"]</label>
+                        <input class="form-control" asp-for="Code" maxlength="30" placeholder="@(isNew ? L["Automatic"].Value : "")" />
+                        @if (isNew) { <div class="muted mt-1">@L["Leave empty to number it automatically."]</div> }
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" asp-for="ReorderLevel">@L["Re-order Level"]</label>
+                        <input class="form-control text-end" type="number" step="any" min="0" name="ReorderLevel" id="ReorderLevel" value="@InventoryLabels.QtyInput(Model.ReorderLevel ?? 0)" />
+                        <div class="muted mt-1">@L["Shown as low stock at or below this. 0 = no alert."]</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label is-required" asp-for="CategoryId">@L["Category"]</label>
+                        <select class="form-select" asp-for="CategoryId" required>
+                            <option value="">@L["-- choose category --"]</option>
+                            @foreach (var c in Model.Categories) { <option value="@c.Value" selected="@c.Selected">@c.Text</option> }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label is-required" asp-for="UnitId">@L["Unit"]</label>
+                        <select class="form-select" asp-for="UnitId" required>
+                            <option value="">@L["-- choose unit --"]</option>
+                            @foreach (var u in Model.Units) { <option value="@u.Value" selected="@u.Selected">@u.Text</option> }
+                        </select>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" role="switch" id="IsActive" name="IsActive" value="true" checked="@Model.IsActive" />
+                            <label class="form-check-label" for="IsActive">@L["Active"]</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" asp-for="Description">@L["Description"]</label>
+                        <textarea class="form-control" asp-for="Description" rows="2" maxlength="300"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="sticky-actions">
+                <a asp-action="Index" class="btn btn-light">@L["Cancel"]</a>
+                @if (isNew)
+                {
+                    <button type="submit" name="next" value="new" class="btn btn-outline-primary"><i class="fa fa-plus" aria-hidden="true"></i> @L["Save and add another"]</button>
+                }
+                <button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save item"]</button>
+            </div>
+        </div>
+    </form>
+</div>

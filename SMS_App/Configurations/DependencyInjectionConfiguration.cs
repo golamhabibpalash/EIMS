@@ -238,6 +238,11 @@ public static class DependencyInjectionConfiguration
         services.AddScoped<IAccountingRepository, AccountingRepository>();
         services.AddScoped<IAccountingManager, SMS.BLL.Managers.Accounting.AccountingManager>();
 
+        services.AddScoped<IInventoryRepository, InventoryRepository>();
+        services.AddScoped<IInventoryManager, SMS.BLL.Managers.Inventory.InventoryManager>();
+        services.AddScoped<SMS_App.Utilities.Inventory.InventoryFileStore>();
+        services.AddScoped<SMS_App.Utilities.Inventory.InventoryMenuClaims>();
+
 
         //Reporing part start here===================================
         services.AddScoped<IReportManager, ReportManager>();

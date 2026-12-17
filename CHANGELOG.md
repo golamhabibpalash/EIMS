@@ -23,6 +23,29 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.5.0] - 2026-12-17
+
+### Added
+
+- **Inventory** (new menu): keep track of everything the school stocks, such as stationery,
+  exam papers, cleaning and lab items, in one or more stores. **Inventory › Setup** turns each
+  part on or off at any time (switching one off hides it but keeps its history), and holds the
+  stores, categories and units. **Items** lists each item with its code, re-order level and the
+  quantity and value on hand, and **Stock on Hand** shows low and out-of-stock items at a glance.
+- **Inventory › Purchases and Suppliers**: record what is bought, from whom and at what price.
+  Pay in full, in part or later. Each supplier has a statement showing what was bought, paid and
+  is still owed, and **Pay Supplier** settles it. Money paid is posted to **Finance › Accounts**
+  as a payment voucher automatically (switchable in Setup).
+- **Inventory › Issue to Employees**, **Store Transfers** and **Stock Adjustments** (also used
+  for opening stock): stock moves at its average cost and can never go below zero.
+- **Inventory › Damage & Wastage**: write off damaged, expired, lost, broken or wasted stock
+  item by item, with the reason, remarks and photos or PDF files. By default an entry waits for
+  approval and stock is deducted only once it is approved; a rejection needs a reason.
+- Every inventory entry keeps its full history (who recorded, approved, rejected or cancelled
+  it, and when). Entries are never edited: cancelling one puts the stock back and cancels its
+  voucher. **Item Ledger**, **Damage Report** and **Issue Report** are printable, and every
+  screen is in English and Bangla.
+
 ## [4.4.1] - 2026-12-15
 
 ### Fixed

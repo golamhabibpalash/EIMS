@@ -529,6 +529,68 @@ namespace SMS.BLL.Managers.Accounting
         }
 
         // =====================================================================================
+        // Vouchers owned by another module's record
+        // =====================================================================================
+
+        public async Task<AccountingResult> PostSourcePaymentAsync(VoucherSource source, int sourceId, DateTime date, decimal amount,
+            int debitAccountId, int paidFromAccountId, string narration, string reference, string user)
+        {
+            if (source == VoucherSource.Manual || sourceId <= 0) return AccountingResult.Fail("The voucher has no source record.");
+            amount = Math.Round(amount, 2, MidpointRounding.AwayFromZero);
+            if (amount <= 0) return await CancelSourceVoucherAsync(source, sourceId, "Nothing was paid.", user);
+
+            var settings = await _repo.GetSettingsAsync();
+            if (settings?.StartDate == null || date.Date < settings.StartDate.Value.Date) return AccountingResult.Success(0);
+
+            var accounts = (await _repo.GetAccountsAsync()).ToDictionary(a => a.Id);
+            if (!accounts.TryGetValue(paidFromAccountId, out var paidFrom) || !paidFrom.IsCashOrBank || !paidFrom.IsActive)
+                return AccountingResult.Fail("Choose the active cash or bank account the money was paid from.");
+            if (!accounts.TryGetValue(debitAccountId, out var debit) || !debit.IsActive)
+                return AccountingResult.Fail("The purchases account is missing or inactive. Choose one in the settings.");
+
+            var lines = new List<VoucherLineInput>
+            {
+                new() { AccountHeadId = debit.Id, Debit = amount },
+                new() { AccountHeadId = paidFrom.Id, Credit = amount }
+            };
+
+            return await _repo.ExecuteInTransactionAsync(async () =>
+            {
+                var voucher = (await _repo.GetSourceVouchersForUpdateAsync(source, sourceId)).FirstOrDefault();
+                if (voucher == null)
+                {
+                    voucher = await NewVoucherAsync(VoucherType.Payment, date, narration, reference, lines, source, sourceId, user, new Dictionary<string, string>());
+                }
+                else
+                {
+                    voucher.VoucherDate = date.Date;
+                    voucher.Narration = AccountingRules.Trim(narration?.Trim(), 500);
+                    voucher.Reference = AccountingRules.Trim(reference?.Trim(), 100);
+                    voucher.IsCancelled = false;
+                    voucher.CancelledAt = null;
+                    voucher.CancelledBy = null;
+                    voucher.CancelReason = null;
+                    ReplaceLines(voucher, lines);
+                    voucher.EditedBy = user;
+                    voucher.EditedAt = DateTime.Now;
+                }
+                await _repo.SaveChangesAsync();
+                return AccountingResult.Success(voucher.Id);
+            }, r => r.Ok);
+        }
+
+        public async Task<AccountingResult> CancelSourceVoucherAsync(VoucherSource source, int sourceId, string reason, string user)
+        {
+            return await _repo.ExecuteInTransactionAsync(async () =>
+            {
+                var vouchers = await _repo.GetSourceVouchersForUpdateAsync(source, sourceId);
+                foreach (var v in vouchers.Where(v => !v.IsCancelled)) Cancel(v, reason, user);
+                await _repo.SaveChangesAsync();
+                return AccountingResult.Success(vouchers.FirstOrDefault()?.Id ?? 0);
+            }, r => r.Ok);
+        }
+
+        // =====================================================================================
         // Helpers
         // =====================================================================================
 

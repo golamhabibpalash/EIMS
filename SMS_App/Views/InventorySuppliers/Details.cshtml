@@ -1,0 +1,110 @@
+@model SMS_App.ViewModels.Inventory.InventorySupplierDetailsVM
+@using SMS.Entities.Inventory
+@using SMS_App.ViewModels.Accounting
+@using SMS_App.ViewModels.Inventory
+@{
+    var s = Model.Row.Supplier;
+    ViewData["Title"] = s.Name;
+    var running = s.OpeningDue;
+}
+<partial name="_InventoryStyles" />
+
+<div class="inv-page acc-page">
+    <partial name="_InventoryNav" model="@("Suppliers")" />
+
+    <div class="page-head no-print">
+        <div>
+            <h1><span class="icon"><i class="fa fa-truck" aria-hidden="true"></i></span> @s.Name @if (!s.IsActive) { <span class="badge-soft b-grey">@L["Inactive"]</span> }</h1>
+            <div class="sub">
+                @if (!string.IsNullOrEmpty(s.ContactPerson)) { <span><i class="fa fa-user" aria-hidden="true"></i> @s.ContactPerson</span> }
+                @if (!string.IsNullOrEmpty(s.Phone)) { <span class="ms-3"><i class="fa fa-phone" aria-hidden="true"></i> <a href="tel:@s.Phone">@s.Phone</a></span> }
+                @if (!string.IsNullOrEmpty(s.Email)) { <span class="ms-3"><i class="fa fa-envelope" aria-hidden="true"></i> @s.Email</span> }
+            </div>
+        </div>
+        <div class="actions">
+            <a asp-action="Index" class="btn btn-light"><i class="fa fa-arrow-left" aria-hidden="true"></i> @L["Suppliers"]</a>
+            <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-outline-secondary"><i class="fa fa-pen" aria-hidden="true"></i> @L["Edit"]</a>
+            @if (Model.PurchasesEnabled)
+            {
+                <a asp-controller="InventoryEntries" asp-action="Create" asp-route-type="Purchase" asp-route-supplierId="@s.Id" class="btn btn-outline-primary"><i class="fa fa-cart-plus" aria-hidden="true"></i> @L["New Purchase"]</a>
+                @if (Model.Row.Due > 0)
+                {
+                    <a asp-controller="InventoryEntries" asp-action="Create" asp-route-type="SupplierPayment" asp-route-supplierId="@s.Id" class="btn btn-primary"><i class="fa fa-money-bill-wave" aria-hidden="true"></i> @L["Pay Supplier"]</a>
+                }
+            }
+        </div>
+    </div>
+
+    <partial name="_InventoryAlerts" />
+
+    <div class="stats no-print">
+        <div class="stat"><div class="label">@L["Opening Due"]</div><div class="value">@Money.Format(s.OpeningDue)</div></div>
+        <div class="stat"><div class="label">@L["Purchased"]</div><div class="value">@Money.Format(Model.Row.Purchased)</div></div>
+        <div class="stat"><div class="label">@L["Paid"]</div><div class="value">@Money.Format(Model.Row.Paid)</div></div>
+        <div class="stat @(Model.Row.Due > 0 ? "warn" : "")"><div class="label">@L["Due"]</div><div class="value">@Money.Format(Model.Row.Due)</div></div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-file-alt" aria-hidden="true"></i> @L["Statement"]</h2>
+            <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+        </div>
+        <div class="card-body acc-print">
+            <div class="acc-print-only text-center mb-3">
+                <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+                <div>@L["Supplier Statement"]: <strong>@s.Name</strong></div>
+            </div>
+            <table class="table table-sm table-stack">
+                <thead>
+                    <tr>
+                        <th>@L["Date"]</th>
+                        <th>@L["No"]</th>
+                        <th>@L["Type"]</th>
+                        <th>@L["Bill / Reference No"]</th>
+                        <th class="num">@L["Purchased"]</th>
+                        <th class="num">@L["Paid"]</th>
+                        <th class="num">@L["Due"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="group-row"><td colspan="6">@L["Opening Due"]</td><td class="num">@Money.Format(s.OpeningDue)</td></tr>
+                    @foreach (var e in Model.Entries)
+                    {
+                        var counts = e.Status != InventoryDocStatus.Cancelled && e.Status != InventoryDocStatus.Rejected;
+                        var purchased = e.DocType == InventoryDocType.Purchase ? e.TotalAmount : 0;
+                        var paid = e.PaidAmount;
+                        if (counts) { running += purchased - paid; }
+                        <tr class="@(counts ? "" : "cancelled")">
+                            <td data-label="@L["Date"]" class="text-nowrap">@Money.Date(e.DocDate)</td>
+                            <td data-label="@L["No"]" class="keep"><a asp-controller="InventoryEntries" asp-action="Details" asp-route-id="@e.Id" class="strong">@e.DocNo</a></td>
+                            <td data-label="@L["Type"]" class="keep">@L[InventoryLabels.DocType(e.DocType)] @if (!counts) { <span class="badge-soft b-grey">@L[InventoryLabels.Status(e.Status)]</span> }</td>
+                            <td data-label="@L["Bill / Reference No"]">@e.Reference</td>
+                            <td data-label="@L["Purchased"]" class="num">@(purchased > 0 ? Money.Format(purchased) : "")</td>
+                            <td data-label="@L["Paid"]" class="num">@(paid > 0 ? Money.Format(paid) : "")</td>
+                            <td data-label="@L["Due"]" class="num keep">@(counts ? Money.Format(running) : "")</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="total-row d-none d-md-table-row">
+                        <td colspan="4" class="text-end">@L["Total"]</td>
+                        <td class="num">@Money.Format(Model.Row.Purchased)</td>
+                        <td class="num">@Money.Format(Model.Row.Paid)</td>
+                        <td class="num">@Money.Format(Model.Row.Due)</td>
+                    </tr>
+                </tfoot>
+            </table>
+            @if (!Model.Entries.Any()) { <div class="empty"><i class="fa fa-receipt" aria-hidden="true"></i><div class="title">@L["No purchases or payments yet."]</div></div> }
+            @if (!string.IsNullOrEmpty(s.Address)) { <p class="muted mt-3 mb-0"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> @s.Address</p> }
+        </div>
+    </div>
+
+    @if (!Model.Entries.Any() && s.OpeningDue == 0)
+    {
+        <form asp-action="Delete" asp-route-id="@s.Id" method="post" class="text-end no-print" data-confirm="@L["Delete this supplier?"]">
+            <button type="submit" class="btn btn-sm btn-link text-danger"><i class="fa fa-trash" aria-hidden="true"></i> @L["Delete supplier"]</button>
+        </form>
+    }
+</div>
+
+<partial name="_InventoryScripts" />

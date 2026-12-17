@@ -1,0 +1,38 @@
+@* Small behaviours shared by the Inventory screens (no library needed):
+   - [data-open="dialogId"] opens a <dialog>; data-f-* values fill its [data-field] inputs, data-reset clears them.
+   - [data-close] closes its dialog; a click on the backdrop closes it too.
+   - form[data-confirm] asks before submitting.
+   - input[data-controls="id"] shows the element only while the switch is on. *@
+<script>
+    (function () {
+        document.querySelectorAll('[data-open]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var dlg = document.getElementById(btn.dataset.open);
+                if (!dlg) return;
+                dlg.querySelectorAll('[data-field]').forEach(function (input) {
+                    var key = 'f' + input.dataset.field.charAt(0).toUpperCase() + input.dataset.field.slice(1);
+                    var value = btn.dataset.reset ? undefined : btn.dataset[key];
+                    if (input.type === 'checkbox') input.checked = value === undefined ? true : value === 'true';
+                    else input.value = value === undefined ? (input.type === 'hidden' ? '0' : '') : value;
+                });
+                dlg.showModal();
+                var first = dlg.querySelector('input:not([type=hidden]), textarea, select');
+                if (first) first.focus();
+            });
+        });
+        document.querySelectorAll('dialog').forEach(function (dlg) {
+            dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+            dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+        });
+        document.querySelectorAll('form[data-confirm]').forEach(function (form) {
+            form.addEventListener('submit', function (e) { if (!confirm(form.dataset.confirm)) e.preventDefault(); });
+        });
+        document.querySelectorAll('input[data-controls]').forEach(function (sw) {
+            var target = document.getElementById(sw.dataset.controls);
+            if (!target) return;
+            var sync = function () { target.style.display = sw.checked ? '' : 'none'; };
+            sw.addEventListener('change', sync);
+            sync();
+        });
+    })();
+</script>

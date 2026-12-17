@@ -248,6 +248,15 @@ public class AuthorizationPolicies
         options.AddPolicy("EditExpensesPolicy", policy => policy.RequireClaim("Edit Expenses"));
         options.AddPolicy("DeleteExpensesPolicy", policy => policy.RequireClaim("Delete Expenses"));
 
+        //Inventory (claims: Resources/sql/Inventory_Claims_*.sql)
+        options.AddPolicy("SetupInventoryPolicy", policy => policy.RequireClaim("Manage Inventory Setup"));
+        options.AddPolicy("IndexInventoryPolicy", policy => policy.RequireClaim("View Inventory"));
+        options.AddPolicy("PurchaseInventoryPolicy", policy => policy.RequireClaim("Inventory Purchases"));
+        options.AddPolicy("IssueInventoryPolicy", policy => policy.RequireClaim("Issue Inventory Stock"));
+        options.AddPolicy("DamageInventoryPolicy", policy => policy.RequireClaim("Record Inventory Damage"));
+        options.AddPolicy("ApproveDamageInventoryPolicy", policy => policy.RequireClaim("Approve Inventory Damage"));
+        options.AddPolicy("CancelInventoryPolicy", policy => policy.RequireClaim("Cancel Inventory Entries"));
+
         //Expense Types
         options.AddPolicy("IndexExpensTypesPolicy", policy => policy.RequireClaim("View Expense Types"));
         options.AddPolicy("DetailsExpensTypesPolicy", policy => policy.RequireClaim("Details Expense Types"));
