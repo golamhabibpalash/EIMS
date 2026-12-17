@@ -169,7 +169,7 @@ SignalR covers the web; the Flutter app is reached via Firebase Cloud Messaging.
 - Screens: `InventorySetup` (feature switches, stores, categories, units), `InventoryItems`, `InventorySuppliers`, `InventoryEntries` (purchases, issues, transfers, damage & wastage, adjustments/opening stock, supplier payments), `InventoryStock` (stock on hand, item ledger), `InventoryReports`. All go through `IInventoryManager` (`SMS.BLL/Managers/Inventory/`); `InventoryRules` holds the pure rules. Tests: `SMS.Tests/Inventory/`.
 - Stock is the sum of append-only `InventoryMovements` (signed quantity and value, moving average cost); it can never go below zero per store. Documents are never edited or deleted: cancelling writes reversing movements (refused when the stock has already been used) and cancels the voucher.
 - Damage entries are `Pending` (no movement) until approved when `DamageRequiresApproval` is on. Money paid (purchases, supplier payments) posts best-effort via `IAccountingManager.PostSourcePaymentAsync` (`VoucherSource.InventoryPurchase/InventorySupplierPayment`), never failing the entry.
-- Switched-off features vanish from the menu through virtual claims (`*Menu`, `Utilities/Inventory/InventoryMenuClaims`). Manager messages are English templates with `{n}` placeholders (`InventoryResult.ErrorArgs`), translated in `InventoryControllerBase.Text`. Attachments are private (`InventoryFileStore`, `PrivatePath("InventoryFiles")`).
+- Switched-off features vanish from the menu through virtual claims (`*Menu`, `Utilities/Inventory/InventoryMenuClaims`). Who may record/see which entry type lives in `InventoryAccess` (web and mobile API share it). Manager messages are English templates with `{n}` placeholders (`InventoryResult.ErrorArgs`), translated in `InventoryControllerBase.Text`. Attachments are private (`InventoryFileStore`, `PrivatePath("InventoryFiles")`).
 - Schema + seeds: `Resources/sql/Inventory_*.sql`, permissions `Inventory_Claims_*.sql`, both auto-applied by `SchemaBootstrapper`.
 
 ### AutoMapper
@@ -214,6 +214,12 @@ web app (default scheme stays the cookie). Key pieces:
   identity, counts and structured employee presence.
 - `Areas/API/Controllers/AcademicsController.cs` (`/API/Academics/classes`, `classes/{id}`,
   `grading`) — staff academics reference data.
+- `Areas/API/Controllers/InventoryController.cs` (`/API/Inventory/summary|lookups|stock|items/{id}/ledger|
+  entries|entries/{id}|entries/{id}/attachments/{fileId}|my-issues`, POST `entries` (JSON, or multipart
+  with the JSON in `entry` + files in `attachments`) and `entries/{id}/approve|reject|cancel`) — the
+  mobile Inventory. Permission and feature-switch checks come from `Utilities/Inventory/InventoryAccess`,
+  shared with the web `InventoryEntriesController`, so the app never allows more than the website;
+  `my-issues` is employee self-service. Messages follow the `.SchoolBD.Language` cookie.
 - `Areas/API/Controllers/InstituteController.cs` (`/API/Institute/profile`) — `[AllowAnonymous]`
   deployment branding (name, logo, open-now) the app reads before login; `logo` is a path relative
   to the instance root, null when none is uploaded.

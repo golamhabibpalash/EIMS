@@ -236,29 +236,11 @@ public class InventoryEntriesController : InventoryControllerBase
 
     // ---- Helpers -------------------------------------------------------------------------------
 
-    private static string CreatePolicy(InventoryDocType type) => type switch
-    {
-        InventoryDocType.Purchase or InventoryDocType.SupplierPayment => "PurchaseInventoryPolicy",
-        InventoryDocType.Issue or InventoryDocType.Transfer => "IssueInventoryPolicy",
-        InventoryDocType.Damage => "DamageInventoryPolicy",
-        _ => "SetupInventoryPolicy"
-    };
+    private Task<bool> CanCreateAsync(InventoryDocType type) => InventoryAccess.CanCreateAsync(Authorization, User, type);
 
-    private Task<bool> CanCreateAsync(InventoryDocType type) => CanAsync(CreatePolicy(type));
+    private Task<bool> CanViewAsync(InventoryDocType type) => InventoryAccess.CanViewAsync(Authorization, User, type);
 
-    /// <summary>Anyone who may view inventory, record this kind of entry, or (damage) approve it.</summary>
-    private async Task<bool> CanViewAsync(InventoryDocType type) =>
-        await CanAsync("IndexInventoryPolicy")
-        || await CanCreateAsync(type)
-        || (type == InventoryDocType.Damage && await CanAsync("ApproveDamageInventoryPolicy"));
-
-    private static bool IsEnabled(InventoryDocType type, InventorySetting settings) => type switch
-    {
-        InventoryDocType.Purchase or InventoryDocType.SupplierPayment => settings.EnablePurchases,
-        InventoryDocType.Issue => settings.EnableIssues,
-        InventoryDocType.Damage => settings.EnableDamage,
-        _ => true
-    };
+    private static bool IsEnabled(InventoryDocType type, InventorySetting settings) => InventoryAccess.IsEnabled(type, settings);
 
     private static InventoryDocumentInput ToInput(InventoryEntryFormVM form, List<InventoryAttachmentInput> files) => new()
     {

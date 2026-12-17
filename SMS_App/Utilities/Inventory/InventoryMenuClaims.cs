@@ -21,10 +21,16 @@ namespace SMS_App.Utilities.Inventory
         public const string DamageReport = "InventoryDamageReportMenu";
         public const string IssueReport = "InventoryIssueReportMenu";
 
+        /// <summary>
+        /// Stock Adjustments needs the setup permission. It gets its own menu claim so that, in the
+        /// permission screens, "Manage Inventory Setup" is filed under Setup and not under Stock.
+        /// </summary>
+        public const string Adjustments = "InventoryAdjustmentsMenu";
+
         private static readonly string[] InventoryPolicies =
         {
             "IndexInventoryPolicy", "PurchaseInventoryPolicy", "IssueInventoryPolicy",
-            "DamageInventoryPolicy", "ApproveDamageInventoryPolicy"
+            "DamageInventoryPolicy", "ApproveDamageInventoryPolicy", "SetupInventoryPolicy"
         };
 
         private readonly IInventoryManager _inventory;
@@ -41,6 +47,7 @@ namespace SMS_App.Utilities.Inventory
         {
             var result = new List<string>();
             if (!InventoryPolicies.Any(held.Contains)) return result;
+            if (held.Contains("SetupInventoryPolicy")) result.Add(Adjustments);
             try
             {
                 var settings = await _inventory.GetSettingsAsync();

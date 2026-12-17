@@ -205,7 +205,7 @@
                                                         <legend class="p-0 text-primary" style="width:inherit" id="legendTitle">@module.ModuleName</legend>
                                                         <div class="">
                                                             <div class="shadow">
-                                                                @foreach (var sModule in module.SubModuleList.OrderBy(s => s.SubModuleName))
+                                                                @foreach (var sModule in module.SubModuleList.Where(s => s.ClaimStoresList?.Count > 0).OrderBy(s => s.SubModuleName))
                                                                 {
                                                                     <div class="col-sm-6 col-md-4 col-lg-4 mb-3">
                                                                         <div class="card shadow">

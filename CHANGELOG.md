@@ -45,6 +45,12 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
   it, and when). Entries are never edited: cancelling one puts the stock back and cancels its
   voucher. **Item Ledger**, **Damage Report** and **Issue Report** are printable, and every
   screen is in English and Bangla.
+- **Inventory in the mobile app**: staff can check stock and the item ledger, record purchases,
+  issues, transfers, adjustments and damage (with photos from the phone), and approve, reject or
+  cancel entries, each only with the same permission they have on the website. Every employee can
+  see what has been issued to them.
+- **Admin › User Profile** no longer shows empty permission boxes for sub-menus that have no
+  permission of their own.
 
 ## [4.4.1] - 2026-12-15
 

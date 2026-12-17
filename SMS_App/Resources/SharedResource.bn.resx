@@ -2851,4 +2851,11 @@
   <data name="{0} is not a valid photo (JPG, PNG) or PDF file." xml:space="preserve"><value>{0} কোনো বৈধ ছবি (JPG, PNG) বা PDF ফাইল নয়।</value></data>
   <data name="{0} items" xml:space="preserve"><value>{0}টি আইটেম</value></data>
   <data name="Delete supplier" xml:space="preserve"><value>সরবরাহকারী মুছুন</value></data>
+  <data name="Unknown status." xml:space="preserve"><value>অজানা অবস্থা।</value></data>
+  <data name="Entry not found." xml:space="preserve"><value>এন্ট্রি পাওয়া যায়নি।</value></data>
+  <data name="File not found." xml:space="preserve"><value>ফাইল পাওয়া যায়নি।</value></data>
+  <data name="Item not found." xml:space="preserve"><value>আইটেম পাওয়া যায়নি।</value></data>
+  <data name="The start date must be on or before the end date." xml:space="preserve"><value>শুরুর তারিখ শেষের তারিখের আগে বা একই দিনে হতে হবে।</value></data>
+  <data name="You do not have permission for this." xml:space="preserve"><value>এর জন্য আপনার অনুমতি নেই।</value></data>
+  <data name="This area is for employee accounts." xml:space="preserve"><value>এই অংশটি কর্মচারীদের অ্যাকাউন্টের জন্য।</value></data>
 </root>
