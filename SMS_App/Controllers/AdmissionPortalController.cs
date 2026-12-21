@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using SMS_App.Utilities.GeoRestriction;
 
 namespace SMS_App.Controllers;
 
@@ -89,6 +90,7 @@ public class AdmissionPortalController : GuardianPortalControllerBase
     }
 
     [HttpPost, ValidateAntiForgeryToken, GuardianAnonymous]
+    [SignInEndpoint]
     [EnableRateLimiting(AdmissionRateLimits.Auth)]
     public async Task<IActionResult> Login(GuardianLoginVM model)
     {
@@ -116,6 +118,7 @@ public class AdmissionPortalController : GuardianPortalControllerBase
     }
 
     [HttpPost, ValidateAntiForgeryToken, GuardianAnonymous]
+    [SignInEndpoint]
     [EnableRateLimiting(AdmissionRateLimits.Auth)]
     public async Task<IActionResult> Register(GuardianRegisterVM model)
     {
@@ -156,6 +159,7 @@ public class AdmissionPortalController : GuardianPortalControllerBase
     }
 
     [HttpPost, ValidateAntiForgeryToken, GuardianAnonymous]
+    [SignInEndpoint]
     [EnableRateLimiting(AdmissionRateLimits.Auth)]
     public async Task<IActionResult> VerifyMobile(GuardianOtpVM model, string returnUrl = null)
     {
@@ -179,6 +183,7 @@ public class AdmissionPortalController : GuardianPortalControllerBase
     }
 
     [HttpPost, ValidateAntiForgeryToken, GuardianAnonymous]
+    [SignInEndpoint]
     [EnableRateLimiting(AdmissionRateLimits.Auth)]
     public async Task<IActionResult> ResendCode(string returnUrl = null)
     {
@@ -192,6 +197,7 @@ public class AdmissionPortalController : GuardianPortalControllerBase
     public IActionResult ForgotPassword() => View(new GuardianForgotPasswordVM());
 
     [HttpPost, ValidateAntiForgeryToken, GuardianAnonymous]
+    [SignInEndpoint]
     [EnableRateLimiting(AdmissionRateLimits.Auth)]
     public async Task<IActionResult> ForgotPassword(GuardianForgotPasswordVM model)
     {
@@ -228,6 +234,7 @@ public class AdmissionPortalController : GuardianPortalControllerBase
     }
 
     [HttpPost, ValidateAntiForgeryToken, GuardianAnonymous]
+    [SignInEndpoint]
     [EnableRateLimiting(AdmissionRateLimits.Auth)]
     public async Task<IActionResult> ResetPassword(GuardianResetPasswordVM model)
     {

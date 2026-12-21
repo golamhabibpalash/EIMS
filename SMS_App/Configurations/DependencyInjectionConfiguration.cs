@@ -238,6 +238,14 @@ public static class DependencyInjectionConfiguration
         services.AddScoped<IAccountingRepository, AccountingRepository>();
         services.AddScoped<IAccountingManager, SMS.BLL.Managers.Accounting.AccountingManager>();
 
+        // Country access check (Utilities/GeoRestriction): settings per school, one country database per process.
+        services.AddScoped<IGeoRestrictionRepository, GeoRestrictionRepository>();
+        services.AddScoped<IGeoRestrictionManager, SMS.BLL.Managers.GeoRestriction.GeoRestrictionManager>();
+        services.AddScoped<SMS_App.Utilities.GeoRestriction.GeoRestrictionSettingsCache>();
+        services.AddSingleton<SMS_App.Utilities.GeoRestriction.GeoIpDatabase>();
+        services.AddSingleton<SMS_App.Utilities.GeoRestriction.SignInThrottle>();
+        services.AddSingleton<SMS_App.Utilities.GeoRestriction.GeoBlockLog>();
+        services.AddHostedService<SMS_App.Utilities.GeoRestriction.GeoDatabaseUpdater>();
         services.AddScoped<IInventoryRepository, InventoryRepository>();
         services.AddScoped<IInventoryManager, SMS.BLL.Managers.Inventory.InventoryManager>();
         services.AddScoped<SMS_App.Utilities.Inventory.InventoryFileStore>();

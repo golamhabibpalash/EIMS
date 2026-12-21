@@ -21,6 +21,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using SMS_App.Utilities.GeoRestriction;
 
 namespace SMS_App.Areas.API.Controllers;
 
@@ -76,6 +77,7 @@ public class AuthController : ControllerBase
 
     [HttpPost("login")]
     [AllowAnonymous]
+    [SignInEndpoint]
     [EnableRateLimiting(MobileApiRateLimits.Login)]
     public async Task<IActionResult> Login([FromBody] LoginRequestDto dto)
     {
@@ -141,6 +143,7 @@ public class AuthController : ControllerBase
     /// </summary>
     [HttpPost("forgot-password")]
     [AllowAnonymous]
+    [SignInEndpoint]
     [EnableRateLimiting(MobileApiRateLimits.Login)]
     public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequestDto dto)
     {
@@ -210,6 +213,7 @@ public class AuthController : ControllerBase
     /// </summary>
     [HttpPost("reset-password")]
     [AllowAnonymous]
+    [SignInEndpoint]
     [EnableRateLimiting(MobileApiRateLimits.Login)]
     public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordRequestDto dto)
     {

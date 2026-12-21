@@ -8,11 +8,13 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
+using SMS_App.Utilities.GeoRestriction;
 
 
 namespace SMS_App.Controllers
 {
 
+    [GeoExempt]
     [Route("api/[controller]/[action]")]
     [ApiController]
     public class API_AttendanceController : ControllerBase

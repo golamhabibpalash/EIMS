@@ -484,6 +484,9 @@ app.UseStaticFiles();
 app.UseSession();      // Session BEFORE routing
 app.UseAppLocalization(); // screen language from the user's choice; formatting culture unchanged
 app.UseRouting();
+// Country access (Admin › Security Setup › Country Access): after routing so it knows sign-in and
+// exempt endpoints, before the rate limiter and authentication so refused visitors cost nothing more.
+app.UseMiddleware<SMS_App.Utilities.GeoRestriction.GeoRestrictionMiddleware>();
 app.UseRateLimiter();
 
 // CORS must sit between routing and auth (for the Flutter web client).

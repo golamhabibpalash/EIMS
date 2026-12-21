@@ -248,6 +248,9 @@ public class AuthorizationPolicies
         options.AddPolicy("EditExpensesPolicy", policy => policy.RequireClaim("Edit Expenses"));
         options.AddPolicy("DeleteExpensesPolicy", policy => policy.RequireClaim("Delete Expenses"));
 
+        //Country access (claims: Resources/sql/GeoRestriction_Claims_*.sql)
+        options.AddPolicy("ManageCountryAccessPolicy", policy => policy.RequireClaim("Manage Country Access"));
+
         //Inventory (claims: Resources/sql/Inventory_Claims_*.sql)
         options.AddPolicy("SetupInventoryPolicy", policy => policy.RequireClaim("Manage Inventory Setup"));
         options.AddPolicy("IndexInventoryPolicy", policy => policy.RequireClaim("View Inventory"));

@@ -23,6 +23,22 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.6.0] - 2026-12-21
+
+### Added
+
+- **Country Access** (Admin › Security › Country Access): choose which countries the website and
+  the mobile app can be used from. Bangladesh has full access; a list of countries where families
+  and staff live abroad (Saudi Arabia, UAE, Malaysia, UK, USA and others, which you can change)
+  also has full access, but each address there gets only a few sign-in attempts every 15 minutes,
+  which stops password guessing. Every other country can be blocked completely, or only from
+  signing in. Specific IP addresses can be always allowed, you can test any address before
+  saving, and the screen lists recently refused visits. It is **off** until an admin switches it
+  on, saving is refused if it would block your own connection, and attendance machines are never
+  checked. The country list updates itself every month (IP Geolocation by DB-IP).
+- **Sign-in protection**: while Country Access is on, sign-in, password reset and admission
+  portal sign-in also refuse more than 20 attempts a minute from one address in Bangladesh.
+
 ## [4.5.0] - 2026-12-17
 
 ### Added

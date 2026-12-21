@@ -36,6 +36,10 @@
 		<EmbeddedResource Include="..\Resources\sql\Inventory_SqlServer.sql" LogicalName="SMS_App.sql.Inventory_SqlServer.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Inventory_Claims_PostgreSQL.sql" LogicalName="SMS_App.sql.Inventory_Claims_PostgreSQL.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Inventory_Claims_SqlServer.sql" LogicalName="SMS_App.sql.Inventory_Claims_SqlServer.sql" />
+		<EmbeddedResource Include="..\Resources\sql\GeoRestriction_PostgreSQL.sql" LogicalName="SMS_App.sql.GeoRestriction_PostgreSQL.sql" />
+		<EmbeddedResource Include="..\Resources\sql\GeoRestriction_SqlServer.sql" LogicalName="SMS_App.sql.GeoRestriction_SqlServer.sql" />
+		<EmbeddedResource Include="..\Resources\sql\GeoRestriction_Claims_PostgreSQL.sql" LogicalName="SMS_App.sql.GeoRestriction_Claims_PostgreSQL.sql" />
+		<EmbeddedResource Include="..\Resources\sql\GeoRestriction_Claims_SqlServer.sql" LogicalName="SMS_App.sql.GeoRestriction_Claims_SqlServer.sql" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -108,6 +112,7 @@
 		<PackageReference Include="ClosedXML" Version="0.104.2" />
 		<PackageReference Include="Hangfire" Version="1.8.7" />
 		<PackageReference Include="Hangfire.PostgreSql" Version="1.20.10" />
+		<PackageReference Include="MaxMind.Db" Version="5.3.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.11" />
 		<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.11" />
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="7.0.11" />

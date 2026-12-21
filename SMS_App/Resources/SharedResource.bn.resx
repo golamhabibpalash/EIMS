@@ -2858,4 +2858,75 @@
   <data name="The start date must be on or before the end date." xml:space="preserve"><value>শুরুর তারিখ শেষের তারিখের আগে বা একই দিনে হতে হবে।</value></data>
   <data name="You do not have permission for this." xml:space="preserve"><value>এর জন্য আপনার অনুমতি নেই।</value></data>
   <data name="This area is for employee accounts." xml:space="preserve"><value>এই অংশটি কর্মচারীদের অ্যাকাউন্টের জন্য।</value></data>
+  <data name="Blocked" xml:space="preserve"><value>বন্ধ</value></data>
+  <data name="Can browse, cannot sign in" xml:space="preserve"><value>দেখা যাবে, সাইন ইন করা যাবে না</value></data>
+  <data name="Always allowed" xml:space="preserve"><value>সবসময় অনুমোদিত</value></data>
+  <data name="Full access" xml:space="preserve"><value>পূর্ণ প্রবেশাধিকার</value></data>
+  <data name="Allowed, {0} sign-in attempts per {1} minutes" xml:space="preserve"><value>অনুমোদিত, প্রতি {1} মিনিটে {0} বার সাইন ইনের চেষ্টা</value></data>
+  <data name="Country Access" xml:space="preserve"><value>দেশভিত্তিক প্রবেশাধিকার</value></data>
+  <data name="Choose the countries the website and the mobile app can be used from. It keeps out most bots and password-guessing from abroad, while families and staff abroad can still sign in." xml:space="preserve"><value>কোন কোন দেশ থেকে ওয়েবসাইট ও মোবাইল অ্যাপ ব্যবহার করা যাবে তা বেছে নিন। এতে বিদেশ থেকে আসা বেশিরভাগ বট ও পাসওয়ার্ড অনুমানের চেষ্টা আটকে যায়, তবে বিদেশে থাকা অভিভাবক ও কর্মীরা সাইন ইন করতে পারেন।</value></data>
+  <data name="The country check is switched off on this server (GeoRestriction:ForceOff). The settings below are kept but not applied." xml:space="preserve"><value>এই সার্ভারে দেশভিত্তিক যাচাই বন্ধ করা আছে (GeoRestriction:ForceOff)। নিচের সেটিংস সংরক্ষিত আছে, কিন্তু প্রয়োগ হচ্ছে না।</value></data>
+  <data name="Restrict access by country" xml:space="preserve"><value>দেশ অনুযায়ী প্রবেশ সীমিত করুন</value></data>
+  <data name="Off: anyone can visit. On: each visit is checked against the lists below. Attendance machines are never checked." xml:space="preserve"><value>বন্ধ: যে কেউ প্রবেশ করতে পারবে। চালু: প্রতিটি প্রবেশ নিচের তালিকা অনুযায়ী যাচাই হবে। হাজিরা মেশিন কখনো যাচাই হয় না।</value></data>
+  <data name="Full-access countries" xml:space="preserve"><value>পূর্ণ প্রবেশাধিকারের দেশ</value></data>
+  <data name="Everything works. Sign-in is only limited against bursts ({0} attempts a minute from one address)." xml:space="preserve"><value>সবকিছু চলবে। শুধু হঠাৎ অনেক চেষ্টা আটকাতে সাইন ইন সীমিত (একটি ঠিকানা থেকে মিনিটে {0} বার)।</value></data>
+  <data name="Add a country" xml:space="preserve"><value>দেশ যোগ করুন</value></data>
+  <data name="+ Add a country" xml:space="preserve"><value>+ দেশ যোগ করুন</value></data>
+  <data name="Abroad countries" xml:space="preserve"><value>প্রবাসের দেশ</value></data>
+  <data name="For guardians and staff living abroad. Everything works, but one address may make only a few sign-in attempts, which stops password guessing." xml:space="preserve"><value>বিদেশে থাকা অভিভাবক ও কর্মীদের জন্য। সবকিছু চলবে, তবে একটি ঠিকানা থেকে অল্প কয়েকবার সাইন ইনের চেষ্টা করা যাবে, ফলে পাসওয়ার্ড অনুমান আটকে যায়।</value></data>
+  <data name="Use the usual list" xml:space="preserve"><value>প্রচলিত তালিকা ব্যবহার করুন</value></data>
+  <data name="Sign-in attempts per address" xml:space="preserve"><value>প্রতি ঠিকানায় সাইন ইনের চেষ্টা</value></data>
+  <data name="every {0} minutes (1 to 50; 5 suits a family)" xml:space="preserve"><value>প্রতি {0} মিনিটে (১ থেকে ৫০; একটি পরিবারের জন্য ৫ যথেষ্ট)</value></data>
+  <data name="Every other country" xml:space="preserve"><value>অন্যান্য সব দেশ</value></data>
+  <data name="Block everything" xml:space="preserve"><value>সবকিছু বন্ধ</value></data>
+  <data name="Recommended. No page opens, so bots find nothing to attack." xml:space="preserve"><value>প্রস্তাবিত। কোনো পেজ খোলে না, তাই বট আক্রমণের কিছু পায় না।</value></data>
+  <data name="Block sign-in only" xml:space="preserve"><value>শুধু সাইন ইন বন্ধ</value></data>
+  <data name="Public pages (such as admission) stay open; signing in, registering and password resets are refused." xml:space="preserve"><value>পাবলিক পেজ (যেমন ভর্তি) খোলা থাকবে; সাইন ইন, নিবন্ধন ও পাসওয়ার্ড রিসেট করা যাবে না।</value></data>
+  <data name="Allow unknown locations" xml:space="preserve"><value>অজানা অবস্থান অনুমোদন করুন</value></data>
+  <data name="A few addresses have no known country. When allowed, they are limited like abroad." xml:space="preserve"><value>কিছু ঠিকানার দেশ জানা যায় না। অনুমোদন দিলে সেগুলো প্রবাসের মতো সীমিত থাকবে।</value></data>
+  <data name="Always-allowed IP addresses" xml:space="preserve"><value>সবসময় অনুমোদিত আইপি ঠিকানা</value></data>
+  <data name="One address or range (CIDR) per line, for example an office abroad. These are never refused or limited by country. Local and private addresses are always allowed." xml:space="preserve"><value>প্রতি লাইনে একটি ঠিকানা বা রেঞ্জ (CIDR), যেমন বিদেশের কোনো অফিস। এগুলো কখনো দেশের কারণে বন্ধ বা সীমিত হয় না। লোকাল ও প্রাইভেট ঠিকানা সবসময় অনুমোদিত।</value></data>
+  <data name="Your connection" xml:space="preserve"><value>আপনার সংযোগ</value></data>
+  <data name="Country" xml:space="preserve"><value>দেশ</value></data>
+  <data name="Unknown" xml:space="preserve"><value>অজানা</value></data>
+  <data name="With the check on" xml:space="preserve"><value>যাচাই চালু থাকলে</value></data>
+  <data name="Saving is refused if the settings would block your own connection." xml:space="preserve"><value>সেটিংস আপনার নিজের সংযোগ বন্ধ করে দিলে সংরক্ষণ করা যাবে না।</value></data>
+  <data name="Test an address" xml:space="preserve"><value>একটি ঠিকানা পরীক্ষা করুন</value></data>
+  <data name="Check" xml:space="preserve"><value>পরীক্ষা</value></data>
+  <data name="Checked against the saved settings." xml:space="preserve"><value>সংরক্ষিত সেটিংস অনুযায়ী পরীক্ষা করা হয়েছে।</value></data>
+  <data name="Country database" xml:space="preserve"><value>দেশের ডাটাবেস</value></data>
+  <data name="Loaded" xml:space="preserve"><value>লোড হয়েছে</value></data>
+  <data name="Not loaded yet" xml:space="preserve"><value>এখনো লোড হয়নি</value></data>
+  <data name="Data from" xml:space="preserve"><value>তথ্যের তারিখ</value></data>
+  <data name="Last checked" xml:space="preserve"><value>শেষ যাচাই</value></data>
+  <data name="Until it is loaded nobody is refused, so a school is never locked out by mistake." xml:space="preserve"><value>লোড না হওয়া পর্যন্ত কাউকে আটকানো হয় না, তাই ভুল করে কোনো প্রতিষ্ঠান বন্ধ হয়ে যায় না।</value></data>
+  <data name="Update now" xml:space="preserve"><value>এখনই হালনাগাদ করুন</value></data>
+  <data name="Updated automatically every month." xml:space="preserve"><value>প্রতি মাসে স্বয়ংক্রিয়ভাবে হালনাগাদ হয়।</value></data>
+  <data name="Refused requests" xml:space="preserve"><value>প্রত্যাখ্যাত অনুরোধ</value></data>
+  <data name="{0} since the app last started" xml:space="preserve"><value>অ্যাপ সর্বশেষ চালুর পর থেকে {0}টি</value></data>
+  <data name="Nothing refused yet." xml:space="preserve"><value>এখনো কিছু প্রত্যাখ্যাত হয়নি।</value></data>
+  <data name="Page" xml:space="preserve"><value>পেজ</value></data>
+  <data name="Country not allowed" xml:space="preserve"><value>দেশ অনুমোদিত নয়</value></data>
+  <data name="Too many sign-ins" xml:space="preserve"><value>অতিরিক্ত সাইন ইনের চেষ্টা</value></data>
+  <data name="No country chosen" xml:space="preserve"><value>কোনো দেশ বাছাই করা হয়নি</value></data>
+  <data name="Enter a valid IP address, such as 103.4.145.10." xml:space="preserve"><value>সঠিক আইপি ঠিকানা দিন, যেমন 103.4.145.10।</value></data>
+  <data name="These settings would block your own connection ({0}, {1}). Add your country, or your IP address to the always-allowed list, first." xml:space="preserve"><value>এই সেটিংস আপনার নিজের সংযোগ ({0}, {1}) বন্ধ করে দেবে। আগে আপনার দেশ যোগ করুন, অথবা আপনার আইপি ঠিকানা সবসময় অনুমোদিত তালিকায় দিন।</value></data>
+  <data name="unknown location" xml:space="preserve"><value>অজানা অবস্থান</value></data>
+  <data name="Saved. Country access is now checked on every visit." xml:space="preserve"><value>সংরক্ষিত হয়েছে। এখন থেকে প্রতিটি প্রবেশে দেশ যাচাই হবে।</value></data>
+  <data name="Saved. Country access is switched off: everyone can visit." xml:space="preserve"><value>সংরক্ষিত হয়েছে। দেশভিত্তিক যাচাই বন্ধ: সবাই প্রবেশ করতে পারবে।</value></data>
+  <data name="The country database is not loaded yet, so nobody is refused until it is. Use Update now below." xml:space="preserve"><value>দেশের ডাটাবেস এখনো লোড হয়নি, তাই লোড না হওয়া পর্যন্ত কাউকে আটকানো হবে না। নিচের "এখনই হালনাগাদ করুন" ব্যবহার করুন।</value></data>
+  <data name="The country database is up to date (built {0})." xml:space="preserve"><value>দেশের ডাটাবেস হালনাগাদ আছে (তৈরি {0})।</value></data>
+  <data name="The country database could not be downloaded. The server may not reach the internet; it will try again tomorrow." xml:space="preserve"><value>দেশের ডাটাবেস ডাউনলোড করা যায়নি। সার্ভার হয়তো ইন্টারনেটে পৌঁছাতে পারছে না; আগামীকাল আবার চেষ্টা করবে।</value></data>
+  <data name="your location" xml:space="preserve"><value>আপনার অবস্থান</value></data>
+  <data name="Access from {0} is not allowed. If you need access, please contact the school." xml:space="preserve"><value>{0} থেকে প্রবেশের অনুমতি নেই। প্রবেশের প্রয়োজন হলে প্রতিষ্ঠানের সাথে যোগাযোগ করুন।</value></data>
+  <data name="Too many sign-in attempts from your network. Please try again in {0} minutes." xml:space="preserve"><value>আপনার নেটওয়ার্ক থেকে অনেকবার সাইন ইনের চেষ্টা হয়েছে। {0} মিনিট পর আবার চেষ্টা করুন।</value></data>
+  <data name="Unknown country code: {0}" xml:space="preserve"><value>অজানা দেশ কোড: {0}</value></data>
+  <data name="Choose at least one full-access country." xml:space="preserve"><value>অন্তত একটি পূর্ণ প্রবেশাধিকারের দেশ বাছাই করুন।</value></data>
+  <data name="Not a valid IP address or range: {0}" xml:space="preserve"><value>সঠিক আইপি ঠিকানা বা রেঞ্জ নয়: {0}</value></data>
+  <data name="Choose what happens to other countries." xml:space="preserve"><value>অন্যান্য দেশের ক্ষেত্রে কী হবে তা বাছাই করুন।</value></data>
+  <data name="Sign-in attempts from abroad must be between 1 and 50." xml:space="preserve"><value>বিদেশ থেকে সাইন ইনের চেষ্টা ১ থেকে ৫০-এর মধ্যে হতে হবে।</value></data>
+  <data name="The lists are too long." xml:space="preserve"><value>তালিকাগুলো অনেক বড়।</value></data>
+  <data name="Other countries" xml:space="preserve"><value>অন্যান্য দেশ</value></data>
+  <data name="Sign-in attempts from abroad" xml:space="preserve"><value>বিদেশ থেকে সাইন ইনের চেষ্টা</value></data>
+  <data name="For example:" xml:space="preserve"><value>উদাহরণ:</value></data>
 </root>

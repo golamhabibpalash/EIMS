@@ -417,3 +417,6 @@ publish-fd/
 *.dump
 *.backup
 Resources/DB Backup/
+
+# Country database downloaded at runtime (Country Access)
+**/App_Data/GeoData/

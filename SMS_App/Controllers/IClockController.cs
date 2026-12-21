@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using SMS.BLL.Contracts;
 using SMS_App.Utilities.Notifications;
 using SMS_App.Utilities.ShortMessageService;
+using SMS_App.Utilities.GeoRestriction;
 
 namespace SMS_App.Controllers
 {
@@ -24,6 +25,7 @@ namespace SMS_App.Controllers
     /// All responses are plain text. The firmware parses them literally and
     /// will drop its buffer or retry forever if the wording is wrong.
     /// </summary>
+    [GeoExempt]
     [AllowAnonymous]
     [Route("iclock")]
     public class IClockController : Controller

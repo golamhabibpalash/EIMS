@@ -8,6 +8,7 @@ using SMS_App.ViewModels.OnlineAdmission;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using SMS_App.Utilities.GeoRestriction;
 
 namespace SMS_App.Controllers;
 
@@ -85,6 +86,7 @@ public class AdmissionController : Controller
     // POST: /Admission/Track - status only; the application number and the guardian's mobile must
     // both match, and no personal details are shown (sign in for those).
     [HttpPost, ValidateAntiForgeryToken]
+    [SignInEndpoint]
     [EnableRateLimiting(AdmissionRateLimits.Auth)]
     public async Task<IActionResult> Track(AdmissionTrackVM model)
     {

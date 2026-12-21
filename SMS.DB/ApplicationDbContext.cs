@@ -175,6 +175,7 @@ namespace SMS.DB
         #endregion
 
         #region Inventory
+        public DbSet<SMS.Entities.Security.GeoRestrictionSetting> GeoRestrictionSettings { get; set; }
         public DbSet<SMS.Entities.Inventory.InventorySetting> InventorySettings { get; set; }
         public DbSet<SMS.Entities.Inventory.InventoryStore> InventoryStores { get; set; }
         public DbSet<SMS.Entities.Inventory.InventoryCategory> InventoryCategories { get; set; }

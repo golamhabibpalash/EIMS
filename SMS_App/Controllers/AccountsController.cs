@@ -18,6 +18,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Net.Mail;
+using SMS_App.Utilities.GeoRestriction;
 
 namespace SMS_App.Controllers;
 
@@ -243,6 +244,7 @@ public class AccountsController : Controller
     }
 
     [HttpPost, AllowAnonymous]
+    [SignInEndpoint]
     public async Task<IActionResult> UserLogin(string userId)
     {
         ViewBag.userId = userId;
@@ -270,6 +272,7 @@ public class AccountsController : Controller
     }
 
     [HttpPost, AllowAnonymous]
+    [SignInEndpoint]
     public async Task<IActionResult> Login(LoginVm model)
     {
         if (ModelState.IsValid)
@@ -363,6 +366,7 @@ public class AccountsController : Controller
 
     [HttpPost]
     [AllowAnonymous]
+    [SignInEndpoint]
     public async Task<IActionResult> UnLock(string password)
     {
         try
@@ -506,6 +510,7 @@ public class AccountsController : Controller
 
     [AllowAnonymous]
     [HttpPost]
+    [SignInEndpoint]
     public async Task<IActionResult> ForgotPassword(ForgotPasswordVM model)
     {
         if (!ModelState.IsValid)
@@ -643,6 +648,7 @@ public class AccountsController : Controller
     }
 
     [HttpPost, AllowAnonymous]
+    [SignInEndpoint]
     public IActionResult OTPGenerate(OTPVM model)
     {
         
@@ -678,6 +684,7 @@ public class AccountsController : Controller
     }
 
     [HttpPost, AllowAnonymous]
+    [SignInEndpoint]
     public async Task<IActionResult> ResetPassword(ResetPasswordVM model)
     {
         if (ModelState.IsValid)

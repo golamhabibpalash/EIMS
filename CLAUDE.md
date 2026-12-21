@@ -172,6 +172,14 @@ SignalR covers the web; the Flutter app is reached via Firebase Cloud Messaging.
 - Switched-off features vanish from the menu through virtual claims (`*Menu`, `Utilities/Inventory/InventoryMenuClaims`). Who may record/see which entry type lives in `InventoryAccess` (web and mobile API share it). Manager messages are English templates with `{n}` placeholders (`InventoryResult.ErrorArgs`), translated in `InventoryControllerBase.Text`. Attachments are private (`InventoryFileStore`, `PrivatePath("InventoryFiles")`).
 - Schema + seeds: `Resources/sql/Inventory_*.sql`, permissions `Inventory_Claims_*.sql`, both auto-applied by `SchemaBootstrapper`.
 
+### Country Access (geo restriction)
+- Per-school setting (`GeoRestrictionSettings`, one row, off by default) edited at `CountryAccessController` (`ManageCountryAccessPolicy`). `GeoRestrictionRules.Decide` holds the pure rules: home countries full access (sign-in 20/min/IP), abroad list full access (sign-in `AbroadSignInLimit` per 15 min/IP), other countries blocked everywhere or only at sign-in; private and always-allowed IPs are never refused. Tests: `SMS.Tests/Security/`.
+- `GeoRestrictionMiddleware` runs after `UseRouting` (needs endpoint metadata). **Mark every new sign-in / password / OTP POST with `[SignInEndpoint]`** (that is what gets throttled and what "block sign-in only" refuses) and machine endpoints with `[GeoExempt]` (`IClockController`, `API_AttendanceController` have it). Settings are cached 1 min per tenant (`GeoRestrictionSettingsCache`); refusals go to the in-memory `GeoBlockLog`, throttle counts to `SignInThrottle` (per process).
+- Client IP: `ClientIpResolver` trusts `CF-Connecting-IP` only from Cloudflare ranges, otherwise `RemoteIpAddress` (after `UseForwardedHeaders`, loopback only).
+- Country data: DB-IP Lite `.mmdb` in `App_Data/GeoData/` (read with MaxMind.Db), downloaded/refreshed by `GeoDatabaseUpdater` (start + daily, replaced when older than 35 days). Licence CC BY 4.0: keep the "IP Geolocation by DB-IP" link on the screen. Until the file loads, nobody is refused (fail open); a settings read error also fails open.
+- Config: `GeoRestriction:ForceOff=true` is the break-glass (check skipped, settings kept); `GeoRestriction:AutoUpdate=false` stops downloads (servers without internet).
+- Schema + permission: `Resources/sql/GeoRestriction_*.sql`, `GeoRestriction_Claims_*.sql`, auto-applied by `SchemaBootstrapper`.
+
 ### AutoMapper
 - Profiles configured in `SMS_App/Utilities/AutoMapperConfiguration/AutoMapperProfile.cs`
 - Injected as `IMapper` into managers and controllers
