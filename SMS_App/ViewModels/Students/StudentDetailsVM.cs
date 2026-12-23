@@ -53,6 +53,7 @@ public class PersonalDetails
     public int StudentId { get; set; }
     public bool HasFatherNid { get; set; }
     public bool HasMotherNid { get; set; }
+    public bool HasBirthCertificate { get; set; }
     public string GuardianPhone { get; set; }
 
     // Address Information

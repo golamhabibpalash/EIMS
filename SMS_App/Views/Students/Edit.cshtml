@@ -243,7 +243,7 @@
 
                 <label asp-for="BirthCertificateImage" class="control-label col-form-label text-md-end col-md-2"></label>
                 <div class="col-md-4">
-                    <input type="file" name="DOBFile" class="form-control-plaintext" />
+                    <input type="file" name="DOBFile" class="form-control-plaintext" accept=".jpg,.jpeg,.png,.pdf" />
                     <span asp-validation-for="BirthCertificateImage" class="text-danger"></span>
                 </div>
             </div>

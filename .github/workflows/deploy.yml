@@ -7,10 +7,12 @@ name: Deploy EIMS
 #
 # Instances (GitHub Settings -> Environments; names must match exactly):
 #
-#   DMCPS          https://eims.mcpsbd.com           Windows shared hosting (IIS/Plesk)
 #   Unityschoolbd  https://eims.unityschoolbd.com    Windows shared hosting (IIS/Plesk)
-#   Curiosity      https://curiosity.mcpsbd.com      Windows shared hosting (IIS/Plesk)
 #   SchoolBD       https://schoolbd.hekzor.com       Linux VPS (systemd + nginx)
+#
+#   Retired 2026-12-22 (the schools moved to the SchoolBD platform, *.schoolbd.net):
+#   DMCPS (eims.mcpsbd.com) and Curiosity (curiosity.mcpsbd.com). Their GitHub Environments
+#   are kept but no longer deployed.
 #
 # Windows instances get a SELF-CONTAINED win-x64 package over FTP, so they never
 # depend on which .NET runtime the host happens to have installed.
@@ -51,9 +53,7 @@ on:
         type: choice
         options:
           - all
-          - DMCPS
           - Unityschoolbd
-          - Curiosity
           - SchoolBD
       full_sync:
         description: "Windows: ignore the server's release manifest and mirror every file (slow; use if a server's files may have been changed by hand)"
@@ -83,7 +83,7 @@ jobs:
             echo "::error::Deploys run only from FinalDeployment (this run is on $GITHUB_REF). Pick FinalDeployment under 'Use workflow from'."
             exit 1
           fi
-          windows=(DMCPS Unityschoolbd Curiosity)
+          windows=(Unityschoolbd)
           linux=(SchoolBD)
           sel="${{ github.event.inputs.client }}"
           if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ -z "$sel" ] || [ "$sel" = "all" ]; then

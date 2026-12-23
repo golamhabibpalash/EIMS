@@ -78,7 +78,13 @@
                         <td class="fw-bold text-nowrap">
                             <i class="bi bi-calendar me-2 text-primary"></i>@L["Date of Birth"]
                         </td>
-                        <td class="text-muted">@Model.DOB.ToString("MMM dd, yyyy")</td>
+                        <td class="text-muted">
+                            @Model.DOB.ToString("MMM dd, yyyy")
+                            @if (!string.IsNullOrEmpty(Model.BirthCertificateImage))
+                            {
+                                <a class="small ms-2" asp-controller="Students" asp-action="BirthCertificate" asp-route-id="@Model.Id" target="_blank" rel="noopener">@L["View birth certificate"]</a>
+                            }
+                        </td>
                     </tr>
                     <tr class="border-bottom">
                         <td class="fw-bold text-nowrap">

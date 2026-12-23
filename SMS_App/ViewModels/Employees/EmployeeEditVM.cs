@@ -66,7 +66,7 @@ public class EmployeeEditVM
     public DateTime JoiningDate { get; set; }
 
     [Display(Name = "Present Address")]
-    public required string PresentAddress { get; set; }
+    public string? PresentAddress { get; set; }
 
     [Display(Name = "Upazila")]
     public int PresentUpazilaId { get; set; }

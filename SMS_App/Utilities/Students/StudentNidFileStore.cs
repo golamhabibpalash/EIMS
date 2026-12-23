@@ -26,7 +26,27 @@ namespace SMS_App.Utilities.Students
 
         public StudentNidFileStore(SMS_App.MultiTenancy.ITenantFileStorage storage) => _storage = storage;
 
-        private string Root => _storage.PrivatePath("StudentNid");
+        /// <summary>Private folder of this store (also holds students' birth certificate scans).</summary>
+        protected virtual string Folder => "StudentNid";
+
+        private string Root => _storage.PrivatePath(Folder);
+
+        /// <summary>
+        /// Opens a document saved before it moved to private storage: a plain file name (no folders)
+        /// under the school's public folder, e.g. Images/Student. Those files are no longer served by
+        /// URL (<see cref="SMS_App.Utilities.Security.PrivateUploadsGuard"/>), only through this.
+        /// </summary>
+        public FileStream OpenLegacy(string publicFolder, string fileName)
+        {
+            if (string.IsNullOrWhiteSpace(fileName) || Path.GetFileName(fileName) != fileName || fileName.Contains(".."))
+                return null;
+            var path = Path.Combine(_storage.WebRootPath, publicFolder, fileName);
+            return File.Exists(path) ? new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read) : null;
+        }
+
+        /// <summary>A stored private file, or else a legacy public one.</summary>
+        public FileStream OpenAny(string name, string legacyPublicFolder) =>
+            IsStoredName(name) ? OpenRead(name) : OpenLegacy(legacyPublicFolder, name);
 
         /// <summary>Saves an upload after checking size and real file type. Returns the stored name or an error.</summary>
         public async Task<(string storedName, string error)> SaveAsync(IFormFile file, string label)
@@ -90,5 +110,12 @@ namespace SMS_App.Utilities.Students
 
         private string ResolvePath(string storedName) =>
             IsStoredName(storedName) ? Path.Combine(Root, storedName) : null;
+    }
+
+    /// <summary>Private storage for employees' NID card scans ({school}/EmployeeNid), streamed only by EmployeesController.NidCard.</summary>
+    public class EmployeeNidFileStore : StudentNidFileStore
+    {
+        public EmployeeNidFileStore(SMS_App.MultiTenancy.ITenantFileStorage storage) : base(storage) { }
+        protected override string Folder => "EmployeeNid";
     }
 }

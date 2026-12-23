@@ -10,10 +10,12 @@ Actions -> Deploy EIMS -> Run workflow   ->  pick one instance (or "all")
 
 | Environment     | Site URL                         | Host                          | How it deploys |
 |-----------------|----------------------------------|-------------------------------|----------------|
-| `DMCPS`         | https://eims.mcpsbd.com          | Windows shared hosting (Plesk) | FTP, self-contained win-x64 |
 | `Unityschoolbd` | https://eims.unityschoolbd.com   | Windows shared hosting (Plesk) | FTP, self-contained win-x64 |
-| `Curiosity`     | https://curiosity.mcpsbd.com     | Windows shared hosting (Plesk) | FTP, self-contained win-x64 |
 | `SchoolBD`      | https://schoolbd.hekzor.com      | Linux VPS (systemd + nginx)    | SSH → `eims-deploy.sh` builds on the box |
+
+DMCPS (eims.mcpsbd.com) and Curiosity (curiosity.mcpsbd.com) were retired on 2026-12-22: both schools
+now run on the SchoolBD platform (`*.schoolbd.net`). Their environments still exist in GitHub but the
+workflow no longer deploys them.
 
 ## What a run does
 

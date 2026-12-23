@@ -23,6 +23,32 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.6.1] - 2026-12-23
+
+### Fixed
+
+- **Students › Add** and **HR › Employees › Add**: on a school whose Institute profile is not filled in
+  yet, saving showed an error page even though the student or employee was saved. It now finishes
+  normally.
+- **HR › Employees › Edit**: an employee saved without a nominee phone or an address could not be
+  edited ("Enter a valid phone number." / "The Present Address field is required."). Both are optional
+  again, as on the Add page.
+- **Students**: two students born on the same day could overwrite each other's birth certificate scan.
+- **Privacy**: employees' NID cards and students' birth certificates could be opened by anyone who
+  guessed the file address. They are now kept private and open only for staff allowed to see the
+  record, from **View NID card** on the employee's page and the new **Birth Certificate › View** on
+  the student's page. Files uploaded earlier are protected the same way.
+- When something unexpected goes wrong, the friendly error page is shown again instead of a blank page.
+- A replaced student or employee photo now shows at once on the details page, instead of the old photo
+  for up to an hour.
+
+### Changed
+
+- CI DMCPS (eims.mcpsbd.com) and Curiosity (curiosity.mcpsbd.com) are no longer deployed; both
+  schools run on the SchoolBD platform.
+- CI New schools on the platform get the standard reference data (divisions, districts, upazilas,
+  blood groups, genders, religions, nationalities) automatically (`Seed_ReferenceData_PostgreSQL.sql`).
+
 ## [4.6.0] - 2026-12-21
 
 ### Added

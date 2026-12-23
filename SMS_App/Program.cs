@@ -462,7 +462,7 @@ app.Use(async (context, next) =>
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error");
+    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
@@ -477,6 +477,10 @@ app.UseMiddleware<SMS_App.MultiTenancy.TenantResolutionMiddleware>();
 app.UseMiddleware<ExceptionLoggingMiddleware>();
 
 app.UseHttpsRedirection();
+// NID cards and birth certificates are never served by direct URL (see PrivateUploadsGuard).
+app.Use((context, next) => SMS_App.Utilities.Security.PrivateUploadsGuard.IsPrivate(context.Request.Path)
+    ? SMS_App.Utilities.Security.PrivateUploadsGuard.Refuse(context)
+    : next());
 app.UseTenantStaticFiles(); // /Images, /Uploads from the current school's folder (multi-tenant only)
 app.UseStaticFiles();
 

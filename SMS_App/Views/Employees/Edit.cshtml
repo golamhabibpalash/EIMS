@@ -88,7 +88,7 @@
                         <span id="empImageHolder" class="align-middle">
                             <img class="shadow align-middle"
                                  id="blah" 
-                                 src="~/Images/Employee/photo/@Model.Image" 
+                                 src="~/Images/Employee/photo/@Model.Image?v=@Model.EditedAt.Ticks" 
                                  alt="your image" 
                                  style="width:100px; height:120px;" 
                                  onerror="this.onerror=null;this.src='/images/Employee/photo/maleEmployee.png';" />
@@ -140,7 +140,7 @@
 
                 <label asp-for="NIDCard" class="control-label col-md-2 text-md-end"></label>
                 <div class="col-md-4">
-                    <input asp-for="NIDCard" type="file" class="" />
+                    <input asp-for="NIDCard" type="file" class="" accept=".jpg,.jpeg,.png,.pdf" />
                     <input type="hidden" name="@Model.NIDCard" value="@Model.NIDCard" />
                     <span asp-validation-for="NIDCard" class="text-danger"></span>
                 </div>

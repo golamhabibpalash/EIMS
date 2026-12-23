@@ -928,7 +928,7 @@ public class HangfireController : ControllerBase
                     msgText = $"Attendance Summary ({DateTime.Today.ToString("dd MMM yyyy")}):\n" +
                         $"Employees: {totalEmployee} \n" +
                         $"Students:({totalBoysStudent}+{totalGirlsStudent})= {totalStudent} \n" +
-                        $"-" + instituteInfo.FirstOrDefault().ShortName;
+                        $"-" + instituteInfo.FirstOrDefault()?.ShortName;
 
                     if (totalStudent <= 0)
                     {
@@ -947,8 +947,8 @@ public class HangfireController : ControllerBase
                         var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Images","Institute");
                         var attendanceSummary = new AttendanceSummary()
                         {                            
-                            BackgroundImageUrl = Path.Combine(filePath, instituteInfo.FirstOrDefault().Logo),
-                            InstituteName = instituteInfo.FirstOrDefault().Name,
+                            BackgroundImageUrl = Path.Combine(filePath, instituteInfo.FirstOrDefault()?.Logo ?? string.Empty),
+                            InstituteName = instituteInfo.FirstOrDefault()?.Name,
                             AttendanceDate = DateTime.Now.Date.ToString("dd MMM yyyy"),
                             BoysCount = totalBoysStudent.ToString(),
                             GirlsCount = totalGirlsStudent.ToString(),
@@ -1253,7 +1253,7 @@ public class HangfireController : ControllerBase
                             $"Residential: {studentPaymentSummerySMS_VM.ResidentialPayment}\n" +
                             $"Non-Residential:{studentPaymentSummerySMS_VM.NonResidentialPayment} \n" +
                             $"Total = {studentPaymentSummerySMS_VM.ResidentialPayment + studentPaymentSummerySMS_VM.NonResidentialPayment}\n" +
-                            $"-" + instituteInfo.FirstOrDefault().Name;
+                            $"-" + instituteInfo.FirstOrDefault()?.Name;
 
                         foreach (var num in phoneNumber)
                         {

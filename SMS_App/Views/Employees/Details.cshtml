@@ -44,7 +44,7 @@
 <div class="row">
     <div class="col-md-3">
         <div class="row">
-            <img class="rounded-circle img-thumbnail w-50 d-block mx-auto" src="~/Images/Employee/photo/@image"
+            <img class="rounded-circle img-thumbnail w-50 d-block mx-auto" src="~/Images/Employee/photo/@(image)?v=@Model.EditedAt.Ticks"
                  alt="@Model.EmployeeName"
                  onerror="this.onerror=null;this.src='/Images/Employee/photo/maleEmployee.png';" />
         </div>
@@ -108,7 +108,7 @@
                         <td>
                             @if (!string.IsNullOrEmpty(Model.NIDCard))
                             {
-                                <a class="link-light" href="/Images/Employee/NID/@Model.NIDCard" target="_blank" rel="noopener">@L["View NID card"]</a>
+                                <a class="link-light" asp-controller="Employees" asp-action="NidCard" asp-route-id="@Model.Id" target="_blank" rel="noopener">@L["View NID card"]</a>
                             }
                             else
                             {

@@ -10,6 +10,8 @@ namespace SMS_App.ViewModels.Employees
     public class EmployeeDetailsVM
     {
         public int Id { get; set; }
+        /// <summary>Last change; versions the photo link so a replaced photo shows at once.</summary>
+        public DateTime EditedAt { get; set; }
 
         [Display(Name = "Employee Name"), Required, StringLength(40)]
         public string EmployeeName { get; set; }

@@ -53,6 +53,15 @@ p server-add  --name "$SERVER_NAME" --provider PostgreSQL --host 127.0.0.1 --por
 p tenant-add  --code "$CODE" --name "$NAME"
 p tenant-db   --code "$CODE" --server "$SERVER_NAME" --database "$DB" --user "$ROLE" --password-env SBD_DB_PW
 p tenant-init --code "$CODE" --admin-email "$ADMIN_EMAIL" --admin-password-env SBD_ADMIN_PW
+# Generic reference data (divisions, districts, upazilas, blood groups, genders, religions,
+# nationalities). Idempotent. Looked for next to this script or in the repo's Resources/sql.
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+for REF in "$SCRIPT_DIR/Seed_ReferenceData_PostgreSQL.sql" "$SCRIPT_DIR/../../sql/Seed_ReferenceData_PostgreSQL.sql"; do
+    if [ -f "$REF" ]; then
+        sudo -u postgres psql -p "$PG_PORT" -d "$DB" -v ON_ERROR_STOP=1 -q -f "$REF" >/dev/null && echo "[new-school] reference data loaded"
+        break
+    fi
+done
 p domain-add  --code "$CODE" --domain "$CODE.schoolbd.net" --primary
 p tenant-status --code "$CODE" --status Active
 echo "[new-school] done. Admin login is in $SECRET_FILE (root only)."

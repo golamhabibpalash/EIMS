@@ -25,6 +25,20 @@
             <td class="text-start">@Model.DateOfBirth.ToString("dd MMM yyyy") (@Model.Age years)</td>
         </tr>
         <tr>
+            <td class="text-end">@L["Birth Certificate"]</td>
+            <td>:</td>
+            <td class="text-start">
+                @if (Model.HasBirthCertificate)
+                {
+                    <a asp-controller="Students" asp-action="BirthCertificate" asp-route-id="@Model.StudentId" target="_blank" rel="noopener">@L["View"]</a>
+                }
+                else
+                {
+                    <span class="text-muted">@L["Not uploaded"]</span>
+                }
+            </td>
+        </tr>
+        <tr>
             <td class="text-end">@L["Nationality"]</td>
             <td>:</td>
             <td class="text-start">@Model.Nationality</td>

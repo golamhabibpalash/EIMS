@@ -112,7 +112,7 @@
                 }
                 else
                 {
-                    <img class="student-avatar" src="~/Images/Student/@Model.Student.Photo" alt="Student Photo" onerror="this.src='@Url.Content("~/Images/Student/noimage.jpg")'" />
+                    <img class="student-avatar" src="~/Images/Student/@Model.Student.Photo?v=@Model.Student.EditedAt.Ticks" alt="Student Photo" onerror="this.src='@Url.Content("~/Images/Student/noimage.jpg")'" />
                 }
             </div>
         </div>

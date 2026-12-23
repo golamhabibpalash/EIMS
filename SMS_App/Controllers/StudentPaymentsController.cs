@@ -744,7 +744,7 @@ public class StudentPaymentsController : Controller
                 var feeHead = await _studentFeeHeadManager.GetByIdAsync(item.StudentFeeHeadId);
                 var instituteInfo = await _instituteManager.GetAllAsync();
 
-                string smsText = $"{studentObject.Name} has Paid {item.PaidAmount}Tk as {feeHead.Name} - {instituteInfo.FirstOrDefault().Name}";
+                string smsText = $"{studentObject.Name} has Paid {item.PaidAmount}Tk as {feeHead.Name} - {instituteInfo.FirstOrDefault()?.Name}";
                 string phoneNo = studentObject.GuardianPhone;
                 bool isSend = await MobileSMS.SendSMS(phoneNo, smsText);
                 if (isSend)

@@ -35,8 +35,12 @@ namespace SMS_App.Utilities.AutoMapperConfiguration
             CreateMap<EmployeeCreateVM, Employee>();
             CreateMap<Employee, EmployeeCreateVM>();
 
-            CreateMap<EmployeeEditVM, Employee>();
-            CreateMap<Employee, EmployeeEditVM>();
+            // Nominee phone is stored as a number (0 = none). Show "none" as an empty box, not "0",
+            // so an employee saved without one can still be edited; an empty box saves as 0 again.
+            CreateMap<EmployeeEditVM, Employee>()
+                .ForMember(d => d.NomineePhone, o => o.MapFrom(s => ParsePhone(s.NomineePhone)));
+            CreateMap<Employee, EmployeeEditVM>()
+                .ForMember(d => d.NomineePhone, o => o.MapFrom(s => s.NomineePhone > 0 ? "0" + s.NomineePhone : null));
 
             CreateMap<EmployeeDetailsVM, Employee>();
             CreateMap<Employee, EmployeeDetailsVM>();
@@ -56,5 +60,8 @@ namespace SMS_App.Utilities.AutoMapperConfiguration
             CreateMap<Log, ActivityLogVM>().ReverseMap();
 
         }
-    }
+    
+    private static long ParsePhone(string value) =>
+        long.TryParse((value ?? string.Empty).Trim(), out var n) ? n : 0;
+}
 }
