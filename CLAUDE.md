@@ -133,6 +133,7 @@ Each user picks the screen language (English default, বাংলা) with the 
 - `[Display(Name)]`, `ErrorMessage`, default validation messages, model-binding messages and bare property names (for fields with no `[Display]`) are translated through the same table.
 - Never translate text that is posted or saved: `<option>` without a `value`, named submit buttons (`GradingTable/Delete` checks `dVal == "Delete"`), and the option text the exam pages read with `.text()` to build exam names. Those stay English on purpose.
 - `BanglaLocalizationTests` fails if a `SiteMap.Config` menu label has no Bangla entry, or a translation adds a `{n}` placeholder the English lacks.
+- The institute name on screen comes from `InstituteDisplayName.For(institute)` (`Institute.NameBangla` for Bangla users when set, else `Name`); the layouts put it in `GlobalUI.InstituteName`. SMS, PDF reports and the mobile API keep `Institute.Name`. Column ships as `Resources/sql/Institute_NameBangla_*.sql` (auto-applied).
 - Not translated yet: messages set in controllers (`TempData`), text built in JavaScript, QuestPDF reports, the Identity default UI pages, and the mobile API.
 
 ### Real-Time Notifications (SignalR)

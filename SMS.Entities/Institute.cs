@@ -12,6 +12,9 @@ namespace SMS.Entities
     {
         [Display(Name ="Institute Name")]
         public string Name { get; set; }
+        /// <summary>Optional name in Bangla, shown instead of <see cref="Name"/> to users who chose Bangla.</summary>
+        [StringLength(300), Display(Name = "Institute Name (Bangla)")]
+        public string NameBangla { get; set; }
         [Display(Name ="Short Name")]
         public string ShortName { get; set; }
         /// <summary>

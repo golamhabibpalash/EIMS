@@ -65,6 +65,12 @@
                             <input asp-for="Name" class="form-control" placeholder="e.g. Dhaka Model College & Public School" autofocus autocomplete="organization" />
                             <span asp-validation-for="Name" class="text-danger small"></span>
                         </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="NameBangla" class="form-label"></label>
+                            <input asp-for="NameBangla" class="form-control" lang="bn" placeholder="@L["e.g. ঢাকা মডেল কলেজ"]" />
+                            <small class="form-text text-muted">@L["Shown at the top of every page to users who choose Bangla. Leave blank to use the English name."]</small>
+                            <span asp-validation-for="NameBangla" class="text-danger small d-block"></span>
+                        </div>
                         <div class="row">
                             <div class="col-md-6 form-group mb-3">
                                 <label asp-for="ShortName" class="form-label"></label>

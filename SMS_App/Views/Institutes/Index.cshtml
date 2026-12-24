@@ -12,7 +12,7 @@
     <div class="col-md-4">
         <div class="card">
             <div class="card-body text-center">
-                <img src="~/Images/Institute/@Model.Logo" alt="Institute Logo" style="max-width:200px;" />
+                @if (!string.IsNullOrEmpty(Model.Logo)) { <img src="~/Images/Institute/@Model.Logo" alt="Institute Logo" style="max-width:200px;" /> }
             </div>
             <div class="card-footer text-center">
                 <span class="h3">@Model.Name</span>
@@ -35,6 +35,12 @@
                     <td>@Html.DisplayNameFor(model => model.Name)</td>
                     <td>:</td>
                     <td>@Html.DisplayFor(modelItem => modelItem.Name)</td>
+                </tr>
+
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.NameBangla)</td>
+                    <td>:</td>
+                    <td lang="bn">@Html.DisplayFor(modelItem => modelItem.NameBangla)</td>
                 </tr>
 
                 <tr>
@@ -62,12 +68,12 @@
                 <tr>
                     <td>@Html.DisplayNameFor(model => model.Banner)</td>
                     <td>:</td>
-                    <td><img src="~/Images/Institute/@Model.Banner" alt="Institute Banner" style="max-height:100px" ; /></td>
+                    <td>@if (!string.IsNullOrEmpty(Model.Banner)) { <img src="~/Images/Institute/@Model.Banner" alt="Institute Banner" style="max-height:100px" /> }</td>
                 </tr>
                 <tr>
                     <td>@Html.DisplayNameFor(model => model.FavIcon)</td>
                     <td>:</td>
-                    <td><img src="~/Images/Institute/@Model.FavIcon" alt="Title Icon" style="max-height:100px" ; /></td>
+                    <td>@if (!string.IsNullOrEmpty(Model.FavIcon)) { <img src="~/Images/Institute/@Model.FavIcon" alt="Title Icon" style="max-height:100px" /> }</td>
                 </tr>
                
 
@@ -343,6 +349,12 @@
                                 <label asp-for="Name" class="col-md-2 col-form-label text-md-end"></label>
                                 <div class="col-md-10">
                                     <input spellcheck="true" asp-for="Name" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <label asp-for="NameBangla" class="col-md-2 col-form-label text-md-end"></label>
+                                <div class="col-md-10">
+                                    <input asp-for="NameBangla" class="form-control" lang="bn" placeholder="@L["Leave blank to use the English name"]" />
                                 </div>
                             </div>
                             <div class="row mb-2">

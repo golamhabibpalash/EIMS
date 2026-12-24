@@ -12,7 +12,7 @@
     var info = await _instituteManager.GetAllAsync();
     if (info.Count() > 0)
     {
-        GlobalUI.InstituteName = info.FirstOrDefault().Name;
+        GlobalUI.InstituteName = SMS_App.Localization.InstituteDisplayName.For(info.FirstOrDefault());
         GlobalUI.Logo = info.FirstOrDefault().Logo;
     }
     string instituteName = GlobalUI.InstituteName != null ? GlobalUI.InstituteName : "Institute Name";

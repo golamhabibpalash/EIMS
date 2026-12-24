@@ -18,7 +18,7 @@
     if (info.Any())
     {
         var firstInstitute = info.First();
-        GlobalUI.InstituteName = firstInstitute.Name;
+        GlobalUI.InstituteName = SMS_App.Localization.InstituteDisplayName.For(firstInstitute);
         GlobalUI.Logo = firstInstitute.Logo;
         GlobalUI.Language = "En";
     }

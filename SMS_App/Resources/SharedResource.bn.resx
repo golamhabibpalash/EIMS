@@ -2930,4 +2930,8 @@
   <data name="Sign-in attempts from abroad" xml:space="preserve"><value>বিদেশ থেকে সাইন ইনের চেষ্টা</value></data>
   <data name="For example:" xml:space="preserve"><value>উদাহরণ:</value></data>
   <data name="View birth certificate" xml:space="preserve"><value>জন্ম সনদ দেখুন</value></data>
+  <data name="Institute Name (Bangla)" xml:space="preserve"><value>প্রতিষ্ঠানের নাম (বাংলা)</value></data>
+  <data name="Shown at the top of every page to users who choose Bangla. Leave blank to use the English name." xml:space="preserve"><value>বাংলা বেছে নেওয়া ব্যবহারকারীদের প্রতিটি পেজের উপরে দেখানো হয়। ফাঁকা রাখলে ইংরেজি নাম দেখাবে।</value></data>
+  <data name="Leave blank to use the English name" xml:space="preserve"><value>ফাঁকা রাখলে ইংরেজি নাম দেখাবে</value></data>
+  <data name="e.g. ঢাকা মডেল কলেজ" xml:space="preserve"><value>যেমন: ঢাকা মডেল কলেজ</value></data>
 </root>

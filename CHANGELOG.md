@@ -23,6 +23,21 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.7.0] - 2026-12-24
+
+### Added
+
+- **Institute name in Bangla**: **Admin › Institute** has a new optional field, **Institute Name
+  (Bangla)**. Users who choose বাংলা now see the institute name in Bangla at the top left of every
+  page and on the dashboard; users who choose English see the English name. When no Bangla name is
+  entered, everyone sees the English name as before. SMS messages, printed reports and the mobile
+  app keep using the official English name.
+
+### Fixed
+
+- **Admin › Institute**: the page no longer shows broken images when no logo, banner or title icon
+  has been uploaded.
+
 ## [4.6.1] - 2026-12-23
 
 ### Fixed

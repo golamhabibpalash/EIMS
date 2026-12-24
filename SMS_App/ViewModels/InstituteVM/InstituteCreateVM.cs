@@ -16,6 +16,10 @@ public class InstituteCreateVM : IValidatableObject
     [Display(Name = "Institute Name")]
     public string Name { get; set; }
 
+    [StringLength(300)]
+    [Display(Name = "Institute Name (Bangla)")]
+    public string NameBangla { get; set; }
+
     [StringLength(50)]
     [Display(Name = "Short Name")]
     public string ShortName { get; set; }

@@ -100,7 +100,7 @@ public class HomeController : Controller
 
             var institute = await _instituteManager.GetFirstOrDefaultAsync();
             ViewBag.InstituteLogo = institute?.Logo;
-            ViewBag.InstituteName = institute?.Name;
+            ViewBag.InstituteName = SMS_App.Localization.InstituteDisplayName.For(institute);
 
             var dashboard = new DashboardIndexVM();
 

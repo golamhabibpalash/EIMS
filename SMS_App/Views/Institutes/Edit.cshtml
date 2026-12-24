@@ -60,6 +60,12 @@
                             <input asp-for="Name" class="form-control" spellcheck="true" />
                             <span asp-validation-for="Name" class="text-danger small"></span>
                         </div>
+                        <div class="col-12">
+                            <label asp-for="NameBangla" class="form-label"></label>
+                            <input asp-for="NameBangla" class="form-control" lang="bn" />
+                            <small class="form-text text-muted">@L["Shown at the top of every page to users who choose Bangla. Leave blank to use the English name."]</small>
+                            <span asp-validation-for="NameBangla" class="text-danger small"></span>
+                        </div>
                         <div class="col-md-4">
                             <label asp-for="ShortName" class="form-label"></label>
                             <input asp-for="ShortName" class="form-control" />
