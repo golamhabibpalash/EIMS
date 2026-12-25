@@ -54,6 +54,8 @@ public class AdmitCardPdfBuilder : IDocument
     private readonly Institute _institute;
     private readonly string _logoBase64;
     private readonly string _signatureBase64;
+    private readonly string _signatureTitle;
+    private readonly string _signerName;
     private readonly List<RptAdmitCardVM> _data;
     private readonly AdmitCardSheet _sheet;
 
@@ -70,8 +72,11 @@ public class AdmitCardPdfBuilder : IDocument
             : CultureInfo.CurrentCulture.TextInfo.ToTitleCase(s.ToLowerInvariant());
 
     public AdmitCardPdfBuilder(Institute institute, string logoBase64, string signatureBase64,
-        List<RptAdmitCardVM> data, AdmitCardSheet sheet = AdmitCardSheet.Legal)
+        List<RptAdmitCardVM> data, AdmitCardSheet sheet = AdmitCardSheet.Legal,
+        string signatureTitle = null, string signerName = null)
     {
+        _signatureTitle = string.IsNullOrWhiteSpace(signatureTitle) ? "Controller of Examinations" : signatureTitle;
+        _signerName = signerName;
         _institute = institute;
         _logoBase64 = logoBase64;
         _signatureBase64 = signatureBase64;
@@ -158,7 +163,11 @@ public class AdmitCardPdfBuilder : IDocument
                         }
                         catch { }
                     }
-                    sig.Item().AlignCenter().Text("Controller of Examinations").SemiBold().FontSize(Sz(DirectionFont));
+                    if (!string.IsNullOrWhiteSpace(_signerName))
+                    {
+                        sig.Item().AlignCenter().Text(_signerName).FontSize(Sz(DirectionFont));
+                    }
+                    sig.Item().AlignCenter().Text(_signatureTitle).SemiBold().FontSize(Sz(DirectionFont));
                     sig.Item().AlignCenter().Text(_institute.Name ?? "").FontSize(Sz(DirectionFont));
                 });
             });

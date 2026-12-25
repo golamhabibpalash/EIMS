@@ -1,0 +1,42 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using QuestPDF.Fluent;
+using QuestPDF.Infrastructure;
+using SMS.Entities;
+using SMS.Entities.RptModels;
+using SMS_App.Utilities.Reports;
+using Xunit;
+
+namespace SMS.Tests.Reports
+{
+    /// <summary>A signer name and a long title from Admin › Institute › Signatures must not push admit cards or mark sheets onto extra pages.</summary>
+    public class AdmitCardSignaturePdfTests
+    {
+        static AdmitCardSignaturePdfTests() => QuestPDF.Settings.License = LicenseType.Community;
+
+        private static readonly string Png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
+        private static List<RptAdmitCardVM> Cards(int students) =>
+            Enumerable.Range(1, students).SelectMany(i => Enumerable.Range(1, 6).Select(s => new RptAdmitCardVM
+            {
+                StudentId = i, ClassRoll = 2706000 + i, StudentName = "Student " + i, FatherName = "Father", MotherName = "Mother",
+                SessionName = "2026", ClassName = "Seven", SectionName = "A", SubjectCode = 100 + s, SubjectName = "Subject " + s,
+                ExamTypeName = "Half Yearly", ExamGroupName = "Half Yearly 2026", InstituteName = "Test School", Gender = "Male", Religion = "Islam"
+            })).ToList();
+
+        private static int Pages(IDocument doc) => doc.GenerateImages(new ImageGenerationSettings { RasterDpi = 20 }).Count();
+
+        [Theory]
+        [InlineData(AdmitCardSheet.Legal)]
+        [InlineData(AdmitCardSheet.A4ThreePerPage)]
+        public void Signer_name_and_title_keep_the_same_number_of_pages(AdmitCardSheet sheet)
+        {
+            var institute = new Institute { Name = "Test School" };
+            var plain = Pages(new AdmitCardPdfBuilder(institute, Png, Png, Cards(6), sheet));
+            var named = Pages(new AdmitCardPdfBuilder(institute, Png, Png, Cards(6), sheet,
+                "Principal and Controller of Examinations", "Md. Abdur Rahman Khan"));
+            Assert.Equal(plain, named);
+        }
+    }
+}

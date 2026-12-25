@@ -1,0 +1,202 @@
+@model SMS_App.ViewModels.ReportSignatures.ReportSignaturesVM
+@using SMS.Entities.Enums
+@using SMS_App.ViewModels.ReportSignatures
+@using SMS_App.Utilities.Reports
+@{
+    ViewData["Title"] = "Signatures";
+}
+<partial name="_InventoryStyles" />
+<style>
+    .sig-thumb { width: 140px; height: 56px; border: 1px dashed #cfd6e0; border-radius: 6px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .sig-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .sig-preview { min-height: 90px; border: 1px dashed #cfd6e0; border-radius: 8px; background: #fafbfc; display: flex; align-items: center; justify-content: center; padding: 8px; }
+    .sig-preview img { max-height: 80px; max-width: 100%; object-fit: contain; }
+    .sig-preview .empty { color: #8a94a6; font-size: .85rem; }
+</style>
+
+<div class="inv-page acc-page">
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="fa fa-signature" aria-hidden="true"></i></span> @L["Signatures"]</h1>
+            <div class="sub">@L["The signature printed on Admit Cards and Mark Sheets. Each document prints its active signature with the name and title under it."]</div>
+        </div>
+        @if (Model.CanManage)
+        {
+            <div>
+                <button type="button" class="btn btn-primary" data-open="signature-dialog" data-reset="true" data-new="true"><i class="fa fa-plus" aria-hidden="true"></i> @L["Add signature"]</button>
+            </div>
+        }
+    </div>
+
+    <partial name="_InventoryAlerts" />
+
+    @foreach (var document in Model.WithoutActive)
+    {
+        <div class="alert alert-info d-flex gap-2 align-items-start" role="status">
+            <i class="fa fa-info-circle mt-1" aria-hidden="true"></i>
+            <div>@L["No active signature for the {0} yet, so it prints the signature already uploaded for the institute (if any) with the title \"{1}\".", L[ReportSignatureLabels.Of(document)].Value, ReportSignatureLabels.DefaultTitle(document)]</div>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-signature" aria-hidden="true"></i> @L["Signatures"] <span class="badge-soft b-grey">@Model.Signatures.Count</span></h2>
+        </div>
+        <div class="card-body">
+            @if (!Model.Signatures.Any())
+            {
+                <p class="muted mb-0">@L["No signatures yet."] @if (Model.CanManage) { @L["Add one to choose what the Admit Card and Mark Sheet print."] }</p>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack align-middle">
+                    <thead>
+                        <tr>
+                            <th>@L["Signature"]</th>
+                            <th>@L["Title"]</th>
+                            <th>@L["Signed By"]</th>
+                            <th>@L["Document"]</th>
+                            <th>@L["Status"]</th>
+                            <th>@L["Last Modified"]</th>
+                            @if (Model.CanManage) { <th class="text-end no-print">@L["Action"]</th> }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Signatures)
+                        {
+                            <tr>
+                                <td data-label="@L["Signature"]">
+                                    <div class="sig-thumb">
+                                        @if (SignatureFileStore.IsStoredName(item.ImageFile))
+                                        {
+                                            <img src="@Url.Action("Image", new { id = item.Id, v = item.EditedAt.Ticks })" alt="@L["Signature"]" loading="lazy" />
+                                        }
+                                        else
+                                        {
+                                            <span class="muted small">@L["No image"]</span>
+                                        }
+                                    </div>
+                                </td>
+                                <td data-label="@L["Title"]" class="strong">@item.Title</td>
+                                <td data-label="@L["Signed By"]">@item.SignerName</td>
+                                <td data-label="@L["Document"]">@L[ReportSignatureLabels.Of(item.Document)]</td>
+                                <td data-label="@L["Status"]">
+                                    @if (item.IsActive) { <span class="badge-soft b-green">@L["Printed"]</span> } else { <span class="badge-soft b-grey">@L["Inactive"]</span> }
+                                </td>
+                                <td data-label="@L["Last Modified"]" class="text-nowrap">@item.EditedAt.ToString("dd MMM yyyy")</td>
+                                @if (Model.CanManage)
+                                {
+                                    <td data-label="@L["Action"]" class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-link" data-open="signature-dialog" title="@L["Edit"]"
+                                                data-f-id="@item.Id" data-f-document="@((int)item.Document)" data-f-title="@item.Title" data-f-signer="@item.SignerName"
+                                                data-f-active="@item.IsActive.ToString().ToLowerInvariant()"
+                                                data-image="@(SignatureFileStore.IsStoredName(item.ImageFile) ? Url.Action("Image", new { id = item.Id, v = item.EditedAt.Ticks }) : "")">
+                                            <i class="fa fa-pen" aria-hidden="true"></i><span class="visually-hidden">@L["Edit"]</span>
+                                        </button>
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" data-confirm="@L["Delete this signature?"]">
+                                            <button type="submit" class="btn btn-sm btn-link text-danger" title="@L["Delete"]"><i class="fa fa-trash" aria-hidden="true"></i><span class="visually-hidden">@L["Delete"]</span></button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    @if (Model.CanManage)
+    {
+        <dialog id="signature-dialog" aria-labelledby="signature-dialog-title">
+            <form asp-action="Save" method="post" enctype="multipart/form-data">
+                <div class="dlg-head"><h3 id="signature-dialog-title">@L["Signature"]</h3><button type="button" class="btn-close" data-close aria-label="@L["Close"]"></button></div>
+                <div class="dlg-body">
+                    <input type="hidden" name="Id" data-field="id" value="0" />
+                    <div class="mb-3">
+                        <label class="form-label is-required" for="sig-document">@L["Document"]</label>
+                        <select class="form-select" id="sig-document" name="Document" data-field="document" required>
+                            @foreach (var d in ReportSignatureLabels.Documents)
+                            {
+                                <option value="@((int)d)" data-default-title="@ReportSignatureLabels.DefaultTitle(d)">@L[ReportSignatureLabels.Of(d)]</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label is-required" for="sig-title">@L["Title"]</label>
+                        <input class="form-control" id="sig-title" name="Title" data-field="title" maxlength="100" required placeholder="@L["e.g. Controller of Examinations"]" />
+                        <div class="muted mt-1">@L["Printed under the signature."]</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="sig-signer">@L["Signed By"]</label>
+                        <input class="form-control" id="sig-signer" name="SignerName" data-field="signer" maxlength="100" placeholder="@L["Optional: the name printed above the title"]" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" id="sig-image-label" for="sig-image">@L["Signature Image"]</label>
+                        <div class="sig-preview mb-2" id="sig-preview"><span class="empty">@L["No image chosen"]</span></div>
+                        <input class="form-control" type="file" id="sig-image" name="image" accept="@SignatureFileStore.Accept" />
+                        <div class="muted mt-1" id="sig-image-hint">@L["PNG or JPG, up to 1 MB. A signature on a white or transparent background prints best."]</div>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="sig-active" name="IsActive" value="true" data-field="active" checked />
+                        <label class="form-check-label" for="sig-active">@L["Print this signature"]</label>
+                        <div class="muted">@L["Only one signature per document is printed; turning this on turns off the others for the same document."]</div>
+                    </div>
+                </div>
+                <div class="dlg-foot"><button type="button" class="btn btn-light" data-close>@L["Cancel"]</button><button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save"]</button></div>
+            </form>
+        </dialog>
+    }
+</div>
+
+<partial name="_InventoryScripts" />
+@if (Model.CanManage)
+{
+    <script>
+        (function () {
+            var dlg = document.getElementById('signature-dialog');
+            var file = document.getElementById('sig-image');
+            var preview = document.getElementById('sig-preview');
+            var doc = document.getElementById('sig-document');
+            var title = document.getElementById('sig-title');
+            var emptyText = preview.innerHTML;
+            var isNew = false;
+
+            function show(src) {
+                preview.innerHTML = '';
+                if (!src) { preview.innerHTML = emptyText; return; }
+                var img = document.createElement('img');
+                img.src = src; img.alt = '';
+                preview.appendChild(img);
+            }
+            function defaultTitle() { return doc.options[doc.selectedIndex].dataset.defaultTitle || ''; }
+
+            // The shared dialog code fills the fields; this adds the image preview, and a new
+            // signature must have an image while an edit keeps the current one unless replaced.
+            document.querySelectorAll('[data-open="signature-dialog"]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    isNew = !!btn.dataset.new;
+                    file.value = '';
+                    file.required = isNew;
+                    document.getElementById('sig-image-label').classList.toggle('is-required', isNew);
+                    if (isNew) { doc.selectedIndex = 0; title.value = defaultTitle(); }
+                    show(btn.dataset.image || '');
+                });
+            });
+            doc.addEventListener('change', function () {
+                if (isNew || !title.value.trim()) title.value = defaultTitle();
+            });
+            file.addEventListener('change', function () {
+                var f = file.files && file.files[0];
+                if (!f) return;
+                if (f.size > @SignatureFileStore.MaxBytes) {
+                    alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["The signature image must be 1 MB or smaller."].Value)));
+                    file.value = ''; return;
+                }
+                var reader = new FileReader();
+                reader.onload = function (e) { show(e.target.result); };
+                reader.readAsDataURL(f);
+            });
+        })();
+    </script>
+}

@@ -23,6 +23,20 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.8.0] - 2026-12-25
+
+### Added
+
+- **Signatures for Admit Cards and Mark Sheets**: a new screen, **Admin › Institute › Signatures**,
+  to add, edit, switch off and delete the signature printed on Admit Cards and Mark Sheets. Each
+  signature has an image (PNG or JPG), a title (e.g. Controller of Examinations) and an optional
+  name printed above the title. Each document prints its one active signature, so switching a new
+  one on switches the others off. Until a school adds one, the documents print the same signature as
+  before. The Admit Card page links to the new screen. Signature images are private: only signed-in
+  users with the permission can open them. New permissions **View Signatures** and **Manage
+  Signatures** (Admin › Security › User Profile, Institute section) are given to SuperAdmins
+  automatically.
+
 ## [4.7.1] - 2026-12-25
 
 ### Fixed

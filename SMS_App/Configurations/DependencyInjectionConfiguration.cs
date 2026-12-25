@@ -241,6 +241,10 @@ public static class DependencyInjectionConfiguration
 
         // Country access check (Utilities/GeoRestriction): settings per school, one country database per process.
         services.AddScoped<IGeoRestrictionRepository, GeoRestrictionRepository>();
+        // Signatures printed on admit cards and mark sheets (Admin › Institute › Signatures).
+        services.AddScoped<IReportSignatureRepository, ReportSignatureRepository>();
+        services.AddScoped<IReportSignatureManager, ReportSignatureManager>();
+        services.AddScoped<SMS_App.Utilities.Reports.SignatureFileStore>();
         services.AddScoped<IGeoRestrictionManager, SMS.BLL.Managers.GeoRestriction.GeoRestrictionManager>();
         services.AddScoped<SMS_App.Utilities.GeoRestriction.GeoRestrictionSettingsCache>();
         services.AddSingleton<SMS_App.Utilities.GeoRestriction.GeoIpDatabase>();

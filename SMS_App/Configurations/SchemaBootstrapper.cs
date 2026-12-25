@@ -25,7 +25,7 @@ public static class SchemaBootstrapper
 {
     // Base names, applied in order; the provider suffix + ".sql" is appended. Tables must come
     // before the permission script that references their menu.
-    private static readonly string[] Scripts = { "Evaluation", "Evaluation_Claims", "Institute_AppName", "Institute_NameBangla", "Accounting", "Accounting_Claims", "Inventory", "Inventory_Claims", "GeoRestriction", "GeoRestriction_Claims" };
+    private static readonly string[] Scripts = { "Evaluation", "Evaluation_Claims", "Institute_AppName", "Institute_NameBangla", "Accounting", "Accounting_Claims", "Inventory", "Inventory_Claims", "GeoRestriction", "GeoRestriction_Claims", "ReportSignatures", "ReportSignatures_Claims" };
 
     public static async Task ApplyAsync(ApplicationDbContext db)
     {

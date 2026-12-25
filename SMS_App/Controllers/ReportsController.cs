@@ -21,6 +21,7 @@ using SMS_App.ViewModels.AttendanceVM;
 using SMS_App.ViewModels.ReportVM;
 using QuestPDF.Fluent;
 using SMS_App.Utilities.Reports;
+using SMS.Entities.Enums;
 using SMS_App.ViewModels.ReportVM.MarkSheet;
 using System;
 using System.Collections.Generic;
@@ -61,9 +62,12 @@ public class ReportsController : Controller
     #region Constructor
     private readonly SMS_App.MultiTenancy.ITenantFileStorage _tenantFiles;
 
-    public ReportsController(IWebHostEnvironment host, IStudentManager studentManager, IReportManager reportManager, IAcademicClassManager academicClassManager, IAttendanceMachineManager attendanceMachineManager, IOffDayManager dayManager, IAcademicSessionManager academicSessionManager, IAcademicSectionManager academicSectionManager, IInstituteManager instituteManager, IAcademicExamDetailsManager academicExamDetailsManager, IAcademicExamManager academicExamManager, IGradingTableManager gradingTableManager, IAcademicExamGroupManager academicExamGroupManager, IStudentFeeHeadManager studentFeeHeadManager, IExamResultManager examResultManager, IAppLogger appLogger, SMS_App.MultiTenancy.ITenantFileStorage tenantFiles)
+    private readonly SignatureFileStore _signatures;
+
+    public ReportsController(IWebHostEnvironment host, IStudentManager studentManager, IReportManager reportManager, IAcademicClassManager academicClassManager, IAttendanceMachineManager attendanceMachineManager, IOffDayManager dayManager, IAcademicSessionManager academicSessionManager, IAcademicSectionManager academicSectionManager, IInstituteManager instituteManager, IAcademicExamDetailsManager academicExamDetailsManager, IAcademicExamManager academicExamManager, IGradingTableManager gradingTableManager, IAcademicExamGroupManager academicExamGroupManager, IStudentFeeHeadManager studentFeeHeadManager, IExamResultManager examResultManager, IAppLogger appLogger, SMS_App.MultiTenancy.ITenantFileStorage tenantFiles, SignatureFileStore signatures = null)
     {
         _tenantFiles = tenantFiles;
+        _signatures = signatures;
         _host = host;
         _studentManager = studentManager;
         _reportManager = reportManager;
@@ -82,6 +86,15 @@ public class ReportsController : Controller
         _appLogger = appLogger;
     }
     #endregion Constructor
+
+    /// <summary>The signature block for a document (Admin › Institute › Signatures, else the older signature.jpg).</summary>
+    private async Task<PrintedSignature> SignatureForAsync(SignatureDocument document, string defaultTitle)
+    {
+        if (_signatures != null) return await _signatures.ForDocumentAsync(document, defaultTitle);
+        var legacy = Path.Combine(_tenantFiles.WebRootPath, "Images", "Institute", "signature.jpg");
+        return new PrintedSignature(System.IO.File.Exists(legacy) ? Convert.ToBase64String(await System.IO.File.ReadAllBytesAsync(legacy)) : null, defaultTitle, null);
+    }
+
 
     #region Student List Report
     [Authorize(Policy = "StudentsReportsPolicy")]
@@ -815,10 +828,8 @@ public class ReportsController : Controller
 
         var gradingTables = (await _gradingTableManager.GetAllAsync()).ToList();
         var academicExamGroup = await _academicExamGroupManager.GetByIdAsync(examGroupId);
-        string signaturePath2 = Path.Combine(_tenantFiles.WebRootPath, "Images", "Institute", "signature.jpg");
-        string signatureParam2 = System.IO.File.Exists(signaturePath2)
-            ? Convert.ToBase64String(await System.IO.File.ReadAllBytesAsync(signaturePath2))
-            : string.Empty;
+        var markSheetSignature2 = await SignatureForAsync(SignatureDocument.MarkSheet, "Controller of Examination");
+        string signatureParam2 = markSheetSignature2.ImageBase64 ?? string.Empty;
 
         var annualReports2 = new Dictionary<int, List<SubRerportAnnualReport>>();
         foreach (var sid in examDetails.Select(r => r.StudentId).Distinct())
@@ -834,7 +845,9 @@ public class ReportsController : Controller
             academicExamGroup?.ExamGroupName ?? "",
             examDetails.FirstOrDefault()?.ClassName ?? "",
             DateTime.Today.ToString("dd MMM yyyy"),
-            examDetails.Max(r => r.TotalObtainMarks).ToString());
+            examDetails.Max(r => r.TotalObtainMarks).ToString(),
+            markSheetSignature2.Title,
+            markSheetSignature2.SignerName);
 
         var pdf = swBuilder.Generate();
         fileName = (string.IsNullOrEmpty(fileName) ? "marksheet" : fileName) + "_" + DateTime.Now.ToString("yyyyMMdd");
@@ -889,10 +902,8 @@ public class ReportsController : Controller
         Institute institute = await _instituteManager.GetFirstOrDefaultAsync();
         string imageParam = await LoadInstituteLogoAsync(institute.Logo);
 
-        string signaturePath = Path.Combine(_tenantFiles.WebRootPath, "Images", "Institute", "signature.jpg");
-        string signatureParam = System.IO.File.Exists(signaturePath)
-            ? Convert.ToBase64String(await System.IO.File.ReadAllBytesAsync(signaturePath))
-            : string.Empty;
+        var markSheetSignature = await SignatureForAsync(SignatureDocument.MarkSheet, "Controller of Examination");
+        string signatureParam = markSheetSignature.ImageBase64 ?? string.Empty;
 
         string publicationDate = results.Select(r => r.CreatedAt).FirstOrDefault().ToString("dd MMM yyyy");
         string examName = results.Select(s => s.ExamGroupName).FirstOrDefault();
@@ -916,7 +927,9 @@ public class ReportsController : Controller
             examName,
             className,
             publicationDate,
-            highestMarks);
+            highestMarks,
+            markSheetSignature.Title,
+            markSheetSignature.SignerName);
 
         var reportBytes = builder.Generate();
 
@@ -1169,10 +1182,8 @@ public class ReportsController : Controller
 
         string imageParam = ConvertImageToBase64(logoPath);
 
-        string signaturePath = Path.Combine(_tenantFiles.WebRootPath, "Images", "Institute", "signature.jpg");
-        string signatureParam = System.IO.File.Exists(signaturePath)
-            ? Convert.ToBase64String(await System.IO.File.ReadAllBytesAsync(signaturePath))
-            : string.Empty;
+        var admitCardSignature = await SignatureForAsync(SignatureDocument.AdmitCard, SignatureFileStore.DefaultTitle);
+        string signatureParam = admitCardSignature.ImageBase64 ?? string.Empty;
 
         var renderType = string.IsNullOrEmpty(reportType) ? RenderType.Pdf : GetRenderType(reportType);
 
@@ -1204,7 +1215,8 @@ public class ReportsController : Controller
             _ => AdmitCardSheet.Legal,
         };
 
-        var admitDoc = new AdmitCardPdfBuilder(institute, StripDataUriPrefix(imageParam), signatureParam, admitCardList, cardSheet);
+        var admitDoc = new AdmitCardPdfBuilder(institute, StripDataUriPrefix(imageParam), signatureParam, admitCardList, cardSheet,
+            admitCardSignature.Title, admitCardSignature.SignerName);
         var result = admitDoc.GeneratePdf();
         fileName = (string.IsNullOrEmpty(fileName) ? "admit_card" : fileName) + "_" + DateTime.Now.ToString("yyyyMMdd");
 

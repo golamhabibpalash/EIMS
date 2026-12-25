@@ -2939,4 +2939,37 @@
   <data name="Select what the payment is for, then submit again." xml:space="preserve"><value>কিসের জন্য পেমেন্ট তা নির্বাচন করে আবার জমা দিন।</value></data>
   <data name="New payment added successfully!" xml:space="preserve"><value>নতুন পেমেন্ট সফলভাবে যোগ হয়েছে!</value></data>
   <data name="Failed to payment" xml:space="preserve"><value>পেমেন্ট সংরক্ষণ করা যায়নি</value></data>
+  <data name="Add one to choose what the Admit Card and Mark Sheet print." xml:space="preserve"><value>প্রবেশপত্র ও মার্কশিটে কী ছাপা হবে তা বেছে নিতে একটি যোগ করুন।</value></data>
+  <data name="Add signature" xml:space="preserve"><value>স্বাক্ষর যোগ করুন</value></data>
+  <data name="Change the signature printed on admit cards" xml:space="preserve"><value>প্রবেশপত্রে ছাপা স্বাক্ষর পরিবর্তন করুন</value></data>
+  <data name="Choose the document this signature is for." xml:space="preserve"><value>স্বাক্ষরটি কোন ডকুমেন্টের জন্য তা নির্বাচন করুন।</value></data>
+  <data name="Delete this signature?" xml:space="preserve"><value>এই স্বাক্ষরটি মুছে ফেলবেন?</value></data>
+  <data name="Enter the title printed under the signature." xml:space="preserve"><value>স্বাক্ষরের নিচে ছাপা পদবি লিখুন।</value></data>
+  <data name="Keep the title and name to 100 characters or fewer." xml:space="preserve"><value>পদবি ও নাম ১০০ অক্ষরের মধ্যে রাখুন।</value></data>
+  <data name="No active signature for the {0} yet, so it prints the signature already uploaded for the institute (if any) with the title &quot;{1}&quot;." xml:space="preserve"><value>{0}-এর জন্য এখনো কোনো সক্রিয় স্বাক্ষর নেই, তাই প্রতিষ্ঠানের জন্য আগে আপলোড করা স্বাক্ষর (যদি থাকে) "{1}" পদবিসহ ছাপা হয়।</value></data>
+  <data name="No image" xml:space="preserve"><value>ছবি নেই</value></data>
+  <data name="No image chosen" xml:space="preserve"><value>কোনো ছবি বাছাই করা হয়নি</value></data>
+  <data name="No signatures yet." xml:space="preserve"><value>এখনো কোনো স্বাক্ষর নেই।</value></data>
+  <data name="Nothing to save." xml:space="preserve"><value>সংরক্ষণ করার মতো কিছু নেই।</value></data>
+  <data name="Only one signature per document is printed; turning this on turns off the others for the same document." xml:space="preserve"><value>প্রতিটি ডকুমেন্টে একটিই স্বাক্ষর ছাপা হয়; এটি চালু করলে একই ডকুমেন্টের অন্যগুলো বন্ধ হয়ে যাবে।</value></data>
+  <data name="Optional: the name printed above the title" xml:space="preserve"><value>ঐচ্ছিক: পদবির উপরে ছাপা নাম</value></data>
+  <data name="PNG or JPG, up to 1 MB. A signature on a white or transparent background prints best." xml:space="preserve"><value>PNG বা JPG, সর্বোচ্চ ১ MB। সাদা বা স্বচ্ছ পটভূমিতে স্বাক্ষর সবচেয়ে ভালো ছাপা হয়।</value></data>
+  <data name="Print this signature" xml:space="preserve"><value>এই স্বাক্ষরটি ছাপুন</value></data>
+  <data name="Printed" xml:space="preserve"><value>ছাপা হচ্ছে</value></data>
+  <data name="Printed under the signature." xml:space="preserve"><value>স্বাক্ষরের নিচে ছাপা হয়।</value></data>
+  <data name="Signature" xml:space="preserve"><value>স্বাক্ষর</value></data>
+  <data name="Signature Image" xml:space="preserve"><value>স্বাক্ষরের ছবি</value></data>
+  <data name="Signatures" xml:space="preserve"><value>স্বাক্ষর</value></data>
+  <data name="Signed By" xml:space="preserve"><value>স্বাক্ষরকারী</value></data>
+  <data name="The image could not be saved. Try again." xml:space="preserve"><value>ছবিটি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</value></data>
+  <data name="The signature could not be deleted. Try again." xml:space="preserve"><value>স্বাক্ষরটি মুছে ফেলা যায়নি। আবার চেষ্টা করুন।</value></data>
+  <data name="The signature image must be 1 MB or smaller." xml:space="preserve"><value>স্বাক্ষরের ছবি ১ MB বা তার কম হতে হবে।</value></data>
+  <data name="The signature must be a PNG or JPG image." xml:space="preserve"><value>স্বাক্ষরটি PNG বা JPG ছবি হতে হবে।</value></data>
+  <data name="The signature printed on Admit Cards and Mark Sheets. Each document prints its active signature with the name and title under it." xml:space="preserve"><value>প্রবেশপত্র ও মার্কশিটে ছাপা স্বাক্ষর। প্রতিটি ডকুমেন্টে তার সক্রিয় স্বাক্ষর, নিচে নাম ও পদবিসহ ছাপা হয়।</value></data>
+  <data name="The signature was deleted." xml:space="preserve"><value>স্বাক্ষরটি মুছে ফেলা হয়েছে।</value></data>
+  <data name="The signature was added." xml:space="preserve"><value>স্বাক্ষরটি যোগ করা হয়েছে।</value></data>
+  <data name="The signature was updated." xml:space="preserve"><value>স্বাক্ষরটি হালনাগাদ করা হয়েছে।</value></data>
+  <data name="This signature no longer exists." xml:space="preserve"><value>এই স্বাক্ষরটি আর নেই।</value></data>
+  <data name="Upload the signature image." xml:space="preserve"><value>স্বাক্ষরের ছবি আপলোড করুন।</value></data>
+  <data name="e.g. Controller of Examinations" xml:space="preserve"><value>যেমন: Controller of Examinations</value></data>
 </root>

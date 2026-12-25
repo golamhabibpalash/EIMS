@@ -1,5 +1,8 @@
 ﻿@using System.Globalization
+@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
 @{
+    var canSeeSignatures = (await AuthorizationService.AuthorizeAsync(User, "ViewReportSignaturesPolicy")).Succeeded;
     ViewData["Title"] = "Admit Cards";
     GlobalUI.PageTitle = ViewData["Title"].ToString();
 }
@@ -81,6 +84,12 @@
                             <span id="myButton" class="btn btn-sm btn-info">@L["Load Report"]</span>
                         </div>
                     </fieldset>
+                    @if (canSeeSignatures)
+                    {
+                        <div class="small mt-2">
+                            <a asp-controller="ReportSignatures" asp-action="Index"><i class="fa fa-signature" aria-hidden="true"></i> @L["Change the signature printed on admit cards"]</a>
+                        </div>
+                    }
                 </form>
             </div>
         </div>

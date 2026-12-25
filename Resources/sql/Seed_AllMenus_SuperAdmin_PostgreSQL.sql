@@ -103,6 +103,7 @@ BEGIN
         ('Administration', 'InstituteSetup', 'View Off Days', 'IndexOffDaysPolicy'),
         ('Administration', 'InstituteSetup', 'Create Off Days', 'CreateOffDaysPolicy'),
         ('Administration', 'InstituteSetup', 'View Config Data', 'IndexParamBusConfigPolicy'),
+        ('Administration', 'InstituteSetup', 'View Signatures', 'ViewReportSignaturesPolicy'),
         ('Administration', 'AcademicSetup', 'View Academic Session', 'IndexAcademicSessionPolicy'),
         ('Administration', 'AcademicSetup', 'View Academic Class', 'IndexAcademicClassesPolicy'),
         ('Administration', 'AcademicSetup', 'View Academic Section', 'IndexAcademicSectionPolicy'),
@@ -283,6 +284,7 @@ BEGIN
         ('Finance', 'Expenses', 'Create Expenses', 'CreateExpensesPolicy'),
         ('Finance', 'Expenses', 'Edit Expenses', 'EditExpensesPolicy'),
         ('Finance', 'Expenses', 'Delete Expenses', 'DeleteExpensesPolicy'),
+        ('Administration', 'InstituteSetup', 'Manage Signatures', 'ManageReportSignaturesPolicy'),
         ('Inventory', 'InventoryStock', 'Inventory Purchases', 'PurchaseInventoryPolicy'),
         ('Inventory', 'InventoryStock', 'Issue Inventory Stock', 'IssueInventoryPolicy'),
         ('Inventory', 'InventoryStock', 'Record Inventory Damage', 'DamageInventoryPolicy'),
@@ -659,6 +661,7 @@ BEGIN
         ('Manage Evaluation Periods', 'ManageEvaluationPeriodsPolicy'),
         ('Manage Evaluation Templates', 'ManageEvaluationTemplatesPolicy'),
         ('Manage Machine Users', 'ManageMachineUsersPolicy'),
+        ('Manage Signatures', 'ManageReportSignaturesPolicy'),
         ('Details Student Payment', 'PaymentStudentPaymentsPolicy'),
         ('View Previous Due Amount', 'PreviousDuePaymentStudentPaymentsPolicy'),
         ('Process Result', 'ProcessResultExamResultsPolicy'),
@@ -692,6 +695,7 @@ BEGIN
         ('View Class-wise Subject Allocation', 'ViewClassWiseSubjectAllocationAcademicSubjectPolicy'),
         ('View Evaluation Analytics', 'ViewEvaluationAnalyticsPolicy'),
         ('View Evaluation', 'ViewEvaluationPolicy'),
+        ('View Signatures', 'ViewReportSignaturesPolicy'),
         ('View User Role', 'ViewRolesAccountsPolicy'),
         ('View User Profile', 'ViewUserProfileAdministrationsPolicy');
 

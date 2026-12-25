@@ -22,6 +22,8 @@ public class MarkSheetPdfBuilder
     private readonly string _publicationDate;
     private readonly string _highestMarks;
     private readonly string _signatureBase64;
+    private readonly string _signatureTitle;
+    private readonly string _signerName;
     private readonly Dictionary<string, double> _maxMarksPerSubject;
 
     public MarkSheetPdfBuilder(
@@ -34,8 +36,12 @@ public class MarkSheetPdfBuilder
         string examName,
         string className,
         string publicationDate,
-        string highestMarks)
+        string highestMarks,
+        string signatureTitle = null,
+        string signerName = null)
     {
+        _signatureTitle = string.IsNullOrWhiteSpace(signatureTitle) ? "Controller of Examination" : signatureTitle;
+        _signerName = signerName;
         _institute = institute;
         _logoBase64 = logoBase64;
         _signatureBase64 = signatureBase64;
@@ -321,7 +327,11 @@ public class MarkSheetPdfBuilder
                         c.Item().AlignRight().Width(70).Image(
                             Convert.FromBase64String(_signatureBase64)).FitArea();
                     }
-                    c.Item().PaddingTop(2).AlignRight().Text("Controller of Examination").Bold().FontSize(10);
+                    if (!string.IsNullOrWhiteSpace(_signerName))
+                    {
+                        c.Item().PaddingTop(2).AlignRight().Text(_signerName).FontSize(9);
+                    }
+                    c.Item().PaddingTop(2).AlignRight().Text(_signatureTitle).Bold().FontSize(10);
                     c.Item().AlignRight().Text($"({_institute.Name})").FontSize(9);
                 });
             });
