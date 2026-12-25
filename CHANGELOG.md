@@ -23,6 +23,14 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.9.1] - 2026-12-25
+
+### Changed
+
+- **Admit Card layout**: the Direction and signature block now sits on the bottom border of every
+  card, however many subjects the card lists. The signature image is centred over the title under it
+  (e.g. Controller of Examinations).
+
 ## [4.9.0] - 2026-12-25
 
 ### Added

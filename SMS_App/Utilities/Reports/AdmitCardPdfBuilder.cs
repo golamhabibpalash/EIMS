@@ -148,40 +148,62 @@ public class AdmitCardPdfBuilder : IDocument
     // the whole page and pushes every card onto its own sheet.
     private void ComposeCard(IContainer container, RptAdmitCardVM student, List<RptAdmitCardVM> subjects)
     {
-        container.Padding(Sz(14)).Border(1).Padding(Sz(4)).Column(card =>
+        // The bordered box fills the card's fixed-height slot. The body sits at the top and the
+        // Direction / signature block sits on the bottom border, however many subjects there are.
+        // Two layers do that without ExtendVertical (which, inside the slot, pushed every card onto
+        // its own sheet): the primary layer is the body followed by an invisible copy of the bottom
+        // block, so the space the block needs is still measured and the body can never run into it;
+        // the second layer draws the real block aligned to the bottom.
+        container.Padding(Sz(14)).Border(1).Padding(Sz(4)).Layers(layers =>
         {
-            ComposeBody(card, student, subjects);
-
-            // Both portions hug the bottom of the row so the last direction line and
-            // the "Controller of Examinations" line share a baseline regardless of
-            // how many lines the directions wrap to.
-            card.Item().PaddingTop(Sz(4)).Row(bottomRow =>
+            layers.PrimaryLayer().Column(card =>
             {
-                bottomRow.RelativeItem(3).AlignBottom().Column(directions =>
-                {
-                    directions.Item().Text(_text.Direction).SemiBold().FontSize(Sz(DirectionFont));
-                    directions.Item().Text(_text.Direction1).FontSize(Sz(DirectionFont));
-                    directions.Item().Text(_text.Direction2).FontSize(Sz(DirectionFont));
-                });
+                ComposeBody(card, student, subjects);
+                card.Item().PaddingTop(Sz(4)).Element(c => ComposeFooter(c, ghost: true));
+            });
+            layers.Layer().AlignBottom().Element(c => ComposeFooter(c, ghost: false));
+        });
+    }
 
-                bottomRow.RelativeItem(2).AlignBottom().AlignRight().Column(sig =>
+    /// <summary>
+    /// Directions on the left, signature on the right; both hug the bottom so the last direction line
+    /// and the institute line share a baseline. The signature image, signer name, title and institute
+    /// are centred on one line, so the signature sits centred over the title. A ghost copy draws
+    /// nothing visible but takes the same space.
+    /// </summary>
+    private void ComposeFooter(IContainer container, bool ghost)
+    {
+        TextSpanDescriptor Style(TextSpanDescriptor t) => ghost ? t.FontColor(Colors.Transparent) : t;
+
+        container.Row(bottomRow =>
+        {
+            bottomRow.RelativeItem(3).AlignBottom().Column(directions =>
+            {
+                Style(directions.Item().Text(_text.Direction).SemiBold().FontSize(Sz(DirectionFont)));
+                Style(directions.Item().Text(_text.Direction1).FontSize(Sz(DirectionFont)));
+                Style(directions.Item().Text(_text.Direction2).FontSize(Sz(DirectionFont)));
+            });
+
+            bottomRow.RelativeItem(2).AlignBottom().AlignRight().Column(sig =>
+            {
+                if (!string.IsNullOrEmpty(_signatureBase64))
                 {
-                    if (!string.IsNullOrEmpty(_signatureBase64))
+                    var slot = sig.Item().Height(Sz(38));
+                    if (!ghost)
                     {
                         try
                         {
-                            sig.Item().Height(Sz(38)).AlignRight().Image(
-                                Convert.FromBase64String(_signatureBase64)).FitArea();
+                            slot.AlignCenter().AlignBottom().Image(Convert.FromBase64String(_signatureBase64)).FitArea();
                         }
                         catch { }
                     }
-                    if (!string.IsNullOrWhiteSpace(_signerName))
-                    {
-                        sig.Item().AlignCenter().Text(_signerName).FontSize(Sz(DirectionFont));
-                    }
-                    sig.Item().AlignCenter().Text(_text.Value(_signatureTitle)).SemiBold().FontSize(Sz(DirectionFont));
-                    sig.Item().AlignCenter().Text(_text.InstituteName(_institute)).FontSize(Sz(DirectionFont));
-                });
+                }
+                if (!string.IsNullOrWhiteSpace(_signerName))
+                {
+                    Style(sig.Item().AlignCenter().Text(_signerName).FontSize(Sz(DirectionFont)));
+                }
+                Style(sig.Item().AlignCenter().Text(_text.Value(_signatureTitle)).SemiBold().FontSize(Sz(DirectionFont)));
+                Style(sig.Item().AlignCenter().Text(_text.InstituteName(_institute)).FontSize(Sz(DirectionFont)));
             });
         });
     }
