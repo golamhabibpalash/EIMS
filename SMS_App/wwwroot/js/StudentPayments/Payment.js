@@ -310,92 +310,83 @@ $('.modalViewId').click(function () {
 
 });
 
-// Session change handler - Update fee heads when session changes
-$('#sessionDropdown').change(function () {
-    let sessionId = $(this).val();
-    let classId = $('#classDropdown').val();
-    let isResidential = $('#studentIsResidential').val();
+// "Payment For" follows the session and class: every change reloads the list for this student.
+// With no class (a session change), the server picks the class the student paid under in that
+// session, or the student's own class.
+function loadPaymentOptions(sessionId, classId) {
+    var $fee = $('#feeHeadDropdown');
+    var studentId = $('#StudentPayment_StudentId').val();
+    var placeholder = $fee.data('placeholder') || 'Select Payment';
+    var empty = $fee.data('empty') || 'No fee heads found';
+    var token = (loadPaymentOptions.token || 0) + 1;
+    loadPaymentOptions.token = token;
 
-    // Update hidden field for form submission
-    $('#selectedSessionId').val(sessionId);
-    $('#academicSessionId').val(sessionId);
-
-    // If session is current, set class to student's original class
-    // Otherwise, keep the selected class (user can change it)
-    if (sessionId == currentSessionId) {
-        let originalClassId = $('#originalClassId').val();
-        $('#classDropdown').val(originalClassId);
-        classId = originalClassId;
-        $('#selectedClassId').val(originalClassId);
-    } else {
-        // For previous sessions, update class dropdown based on session
-        updateClassDropdownForSession(sessionId);
-    }
-
-    //loadFeeHeads(sessionId, classId, isResidential);
-    let studentId = $('#StudentPayment.StudentId').val();
-    loadFeeHeadsByStudent(sessionId, classId, studentId);
-});
-
-// Class change handler - Update fee heads when class changes
-$('#classDropdown').change(function () {
-    let sessionId = $('#sessionDropdown').val();
-    let classId = $(this).val();
-    let isResidential = $('#studentIsResidential').val();
-
-    // Update hidden field for form submission
-    $('#selectedClassId').val(classId);
-    $('#academicClassId').val(classId);
-
-    //loadFeeHeads(sessionId, classId, isResidential);
-    let studentId = $('#StudentPayment.StudentId').val();
-    loadFeeHeadsByStudent(sessionId, classId, studentId);
-});
-
-// Function to load fee heads based on session and class
-function loadFeeHeads(sessionId, classId, isResidential) {
-    // Clear current selection and amount
-    $('#feeHeadDropdown').empty();
-    $('#feeHeadDropdown').append('<option selected disabled>Select Payment</option>');
+    $fee.empty().append($('<option selected disabled value="">').text(placeholder)).prop('disabled', true);
     $('#StudentPayment_StudentPaymentDetails_0__PaidAmount').val('');
+    $('#StudentPayment_StudentPaymentDetails_0__ClassFeeId').val('0');
     $('#StudentPayment_TotalPayment').val('');
+    $('#amountText, #totalAmountText').html('');
 
-    // Load fee heads for selected session and class
     $.ajax({
-        url: '/StudentFeeHeads/GetClassFeeListBySession',
-        data: { sessionId: sessionId, classId: classId, isResidential: isResidential },
+        url: '/StudentPayments/PaymentOptions',
+        data: { studentId: studentId, sessionId: sessionId, classId: classId || 0 },
         cache: false,
         type: 'GET',
         dataType: 'json',
         success: function (data) {
-            if (data && data.length > 0) {
-                $.each(data, function (i, item) {
-                    var op = '<option value="' + item.studentFeeHeadId + '" data-amount="' + item.amount + '" data-classFeeId="' + item.id + '">' + item.studentFeeHead.name + ' - ' + item.amount + '</option>';
-                    $('#feeHeadDropdown').append(op);
+            if (token !== loadPaymentOptions.token) return; // a newer change is already loading
+            $('#classDropdown').val(String(data.classId));
+            $('#selectedClassId, #academicClassId').val(data.classId);
+            if (data.fees && data.fees.length > 0) {
+                $.each(data.fees, function (i, item) {
+                    $fee.append($('<option>')
+                        .val(item.studentFeeHeadId)
+                        .attr('data-amount', item.amount)
+                        .attr('data-classfeeid', item.classFeeId)
+                        .text(item.name + ' - ' + item.amount));
                 });
             } else {
-                var op = '<option disabled>No fee heads found</option>';
-                $('#feeHeadDropdown').append(op);
+                $fee.append($('<option disabled>').text(empty));
             }
+            $fee.prop('disabled', false);
         },
         error: function (err) {
-            console.log('Error loading fee heads:', err);
+            if (token !== loadPaymentOptions.token) return;
+            $fee.append($('<option disabled>').text(empty)).prop('disabled', false);
+            console.log('Error loading payment options:', err);
         }
     });
 }
 
-// Function to update class dropdown when session changes to previous session
-function updateClassDropdownForSession(sessionId) {
-    // For previous sessions, show all classes so user can select which class to collect fee for
-    $('#classDropdown').empty();
+$('#sessionDropdown').change(function () {
+    let sessionId = $(this).val();
+    $('#selectedSessionId, #academicSessionId').val(sessionId);
+    loadPaymentOptions(sessionId, 0);
+});
 
-    if (availableClasses && availableClasses.length > 0) {
-        $.each(availableClasses, function (i, item) {
-            var op = '<option value="' + item.id + '">' + item.name + '</option>';
-            $('#classDropdown').append(op);
-        });
+$('#classDropdown').change(function () {
+    let classId = $(this).val();
+    $('#selectedClassId, #academicClassId').val(classId);
+    loadPaymentOptions($('#sessionDropdown').val(), classId);
+});
+
+$(function () {
+    if ($('#feeHeadDropdown').length && $('#sessionDropdown').val()) {
+        loadPaymentOptions($('#sessionDropdown').val(), $('#classDropdown').val());
     }
-}
+});
+
+// Nothing chosen in "Payment For": don't post a payment without a fee.
+$('#studentPaymentFormId').on('submit', function (e) {
+    if ($(this).attr('action') && $(this).attr('action').toLowerCase().indexOf('/edit') >= 0) return;
+    var classFeeId = parseInt($('#StudentPayment_StudentPaymentDetails_0__ClassFeeId').val() || '0', 10);
+    if (!classFeeId) {
+        e.preventDefault();
+        var msg = $('#feeHeadDropdown').data('required') || 'Select what the payment is for.';
+        if (window.alertify) alertify.error(msg); else alert(msg);
+        $('#feeHeadDropdown').focus();
+    }
+});
 
 // Update amount when fee head is selected
 $('#feeHeadDropdown').change(function () {
@@ -423,28 +414,3 @@ $('#feeHeadDropdown').change(function () {
         }
     });
 });
-
-function loadFeeHeadsByStudent(sessionId, classId, studentId) {
-    // Load fee heads for selected session and class
-    $.ajax({
-        url: '/StudentFeeHeads/GetFeeHeadsBySessionIdClassIdStudentIdAsync',
-        data: { sessionId: sessionId, classId: classId, studentId: studentId },
-        cache: false,
-        type: 'GET',
-        dataType: 'json',
-        success: function (data) {
-            if (data && data.length > 0) {
-                $.each(data, function (i, item) {
-                    var op = '<option value="' + item.studentFeeHeadId + '" data-amount="' + item.amount + '" data-classFeeId="' + item.id + '">' + item.studentFeeHead.name + ' - ' + item.amount + '</option>';
-                    $('#feeHeadDropdown').append(op);
-                });
-            } else {
-                var op = '<option disabled>No fee heads found</option>';
-                $('#feeHeadDropdown').append(op);
-            }
-        },
-        error: function (err) {
-            console.log('Error loading fee heads:', err);
-        }
-    });
-}

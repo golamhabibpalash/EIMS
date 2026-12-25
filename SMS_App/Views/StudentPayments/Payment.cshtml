@@ -240,7 +240,7 @@
 
                                     <label class="col-md-2 col-form-label text-md-end text-left">@L["Payment For"] </label>
                                     <div class="col-md-4">
-                                        <select class="form-control" id="feeHeadDropdown"  asp-for="StudentPayment.StudentPaymentDetails[0].StudentFeeHeadId">
+                                        <select class="form-control" id="feeHeadDropdown" asp-for="StudentPayment.StudentPaymentDetails[0].StudentFeeHeadId" data-placeholder="@L["Select Payment"]" data-empty="@L["No payment set for this session and class"]" data-required="@L["Select what the payment is for."]">
                                             <option selected disabled>@L["Select Payment"]</option>
                                         </select>
                                         <span asp-validation-for="ClassFeeHeadId" class="text-danger col-form-label"></span>
@@ -448,6 +448,15 @@
         $(function () {
             let deleted = '@TempData["deleted"]';
             let edited = '@TempData["updated"]';
+            let created = @Html.Raw(Json.Serialize(TempData["created"] != null ? L[TempData["created"].ToString()].Value : ""));
+            let failed = @Html.Raw(Json.Serialize(TempData["failed"] != null ? L[TempData["failed"].ToString()].Value : ""));
+
+            if (created != "") {
+                alertify.success(created);
+            }
+            if (failed != "") {
+                alertify.error(failed);
+            }
 
             if (deleted != "") {
                 alertify.error("Deleted Successfully");
@@ -456,11 +465,6 @@
                 alertify.message('Updated Successfully');
             }
         });
-    </script>
-    <script>
-        // Global variable for available classes
-        var availableClasses = @Html.Raw(Json.Serialize(Model.AvailableClasses));
-        var currentSessionId = @Model.CurrentAcademicSession?.Id ?? 0;
     </script>
     <script>
         function openReport(paymentId) {
@@ -472,37 +476,4 @@
         }
     </script>
     <script src="@Url.Content("~/js/StudentPayments/Payment.js")"></script>
-    <script>
-        function loadFeeHeadsByStudent(sessionId, classId, studentId) {
-            $.ajax({
-                url: '/ClassFeeLists/GetClassFeeWithHeadBySessionClassStudentId',
-                data: { sessionId: sessionId, classId: classId, studentId: studentId },
-                cache: false,
-                type: 'GET',
-                dataType: 'json',
-                success: function (data) {
-                    console.log(data);
-                    if (data && data.length > 0) {
-                        $.each(data, function (i, item) {
-                            var op = '<option value="' + item.studentFeeHeadId + '" data-amount="' + item.amount + '" data-classFeeId="' + item.id + '">' + item.studentFeeHead.name + ' - ' + item.amount + '</option>';
-                            $('#feeHeadDropdown').append(op);
-                        });
-                    } else {
-                        var op = '<option disabled>No fee heads found</option>';
-                        $('#feeHeadDropdown').append(op);
-                    }
-                },
-                error: function (err) {
-                    console.log('Error loading fee heads:', err);
-                }
-            });
-        }
-
-        $(document).ready(function () {
-            let sessionId = $('#selectedSessionId').val();
-            let classId = $('#originalClassId').val();
-            let studentId = $('#StudentPayment_StudentId').val();
-            loadFeeHeadsByStudent(sessionId, classId, studentId);
-        });
-    </script>
 }

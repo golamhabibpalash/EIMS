@@ -23,6 +23,7 @@ using SMS_App.Utilities.MACIPServices;
 using SMS_App.Utilities.Others;
 using SMS_App.Utilities.Reports;
 using SMS_App.Utilities.ShortMessageService;
+using SMS_App.Utilities.StudentPayments;
 using SMS_App.ViewModels;
 using SMS_App.ViewModels.PaymentVM;
 using SessionWisePaymentVM = SMS.Entities.AdditionalModels.SessionWisePaymentVM;
@@ -96,7 +97,7 @@ public class StudentPaymentsController : Controller
 
     [HttpGet]
     [Authorize(Policy = "PaymentStudentPaymentsPolicy")]
-    public async Task<IActionResult> Payment(int? stRoll)
+    public async Task<IActionResult> Payment(int? stRoll, int? sessionId = null, int? classId = null)
     {
         if (!IsValidRoll(stRoll))
         {
@@ -112,6 +113,18 @@ public class StudentPaymentsController : Controller
             return RedirectToAction("Index");
         }
         var spvm = await CreateStudentPaymentVM(student);
+
+        // Coming back after a save: keep the session and class the payment was taken for.
+        if (sessionId is > 0 && spvm.AvailableSessions.Any(s => s.Id == sessionId))
+        {
+            spvm.SelectedSessionId = sessionId.Value;
+            spvm.SelectedClassId = student.AcademicClassId;
+        }
+        if (classId is > 0 && spvm.AvailableClasses.Any(c => c.Id == classId))
+        {
+            spvm.SelectedClassId = classId.Value;
+        }
+        ViewData["OpenSession"] = spvm.AvailableSessions.FirstOrDefault(s => s.Id == spvm.SelectedSessionId)?.Name;
 
         ViewBag.roll = stRoll;
 
@@ -132,17 +145,68 @@ public class StudentPaymentsController : Controller
         {
             paymentObject.CurrentAcademicSession = await _academicSessionManager.GetCurrentAcademicSessionAsync();
         }
-        try
+
+        var student = await _studentManager.GetByIdAsync(paymentObject.StudentPayment?.StudentId ?? 0);
+        if (student == null || paymentObject.CurrentAcademicSession == null)
         {
-            await ProcessPayment(paymentObject);
-        }
-        catch (Exception)
-        {
-            throw;
+            TempData["studentNotFound"] = "Student Not Found";
+            return RedirectToAction("Index");
         }
 
-        var student = await _studentManager.GetByIdAsync(paymentObject.StudentPayment.StudentId);
-        return RedirectToAction("Payment", new { stRoll = student.ClassRoll });
+        // The fee must be one of this session's class fees; the fee head and class come from it,
+        // so a stale page can't save a payment under the wrong session or class.
+        var detail = paymentObject.StudentPayment.StudentPaymentDetails?.FirstOrDefault();
+        var classFee = detail is { ClassFeeId: > 0 } ? await _classFeeListManager.GetByIdAsync(detail.ClassFeeId) : null;
+        if (classFee == null || classFee.AcademicSessionId != paymentObject.CurrentAcademicSession.Id)
+        {
+            TempData["fail"] = "Select what the payment is for, then submit again.";
+            return RedirectToAction("Payment", new { stRoll = student.ClassRoll, sessionId = paymentObject.CurrentAcademicSession.Id, classId = paymentObject.SelectedClassId });
+        }
+        detail.StudentFeeHeadId = classFee.StudentFeeHeadId;
+        paymentObject.SelectedClassId = classFee.AcademicClassId;
+
+        await ProcessPayment(paymentObject);
+
+        return RedirectToAction("Payment", new { stRoll = student.ClassRoll, sessionId = paymentObject.CurrentAcademicSession.Id, classId = paymentObject.SelectedClassId });
+    }
+
+    /// <summary>
+    /// The "Payment For" options on the Payment page for a student in a session and class. With no
+    /// class, the class the student paid under in that session is used (else their own class).
+    /// </summary>
+    [HttpGet]
+    [Authorize(Policy = "PaymentStudentPaymentsPolicy")]
+    public async Task<IActionResult> PaymentOptions(int studentId, int sessionId, int classId = 0)
+    {
+        var student = await _studentManager.GetByIdAsync(studentId);
+        var session = sessionId > 0 ? await _academicSessionManager.GetByIdAsync(sessionId) : null;
+        if (student == null || session == null) return NotFound();
+
+        if (classId <= 0)
+        {
+            var payments = await _studentPaymentManager.GetAllByStudentIdAsync(student.Id);
+            var earlier = new List<(int SessionId, DateTime PaidAt, int ClassId)>();
+            foreach (var payment in payments.Where(p => p.AcademicSessionId == session.Id))
+            {
+                foreach (var feeId in payment.StudentPaymentDetails.Select(d => d.ClassFeeId).Where(id => id > 0).Distinct())
+                {
+                    var fee = await _classFeeListManager.GetByIdAsync(feeId);
+                    if (fee != null) earlier.Add((session.Id, payment.CreatedAt, fee.AcademicClassId));
+                }
+            }
+            classId = PaymentFeeOptions.ClassFor(student, session.Id, earlier);
+        }
+
+        var classFees = await _classFeeListManager.GetByClassIdSessionIdStudentIdAsync(classId, session.Id, student.Id);
+        var allocations = await _studentFeeAllocationManager.GetStudentFeeAllocationsByStudentId(student.Id);
+        var fees = PaymentFeeOptions.For(classFees, student, session.Name, allocations).Select(f => new
+        {
+            classFeeId = f.ClassFeeId,
+            studentFeeHeadId = f.StudentFeeHeadId,
+            name = f.Name,
+            amount = f.Amount
+        });
+        return Json(new { classId, fees });
     }
 
     // GET: StudentPayments/Details/5
@@ -549,6 +613,11 @@ public class StudentPaymentsController : Controller
         if (TempData["msg"] != null)
         {
             msg = TempData["msg"].ToString();
+        }
+        if (TempData["fail"] != null)
+        {
+            msg = TempData["fail"].ToString();
+            TempData["failed"] = msg;
         }
         if (TempData["studentNotFound"] != null)
         {

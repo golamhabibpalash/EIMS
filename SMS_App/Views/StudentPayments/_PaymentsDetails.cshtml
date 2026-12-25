@@ -6,7 +6,7 @@
     int trCount = 1;
     var dueAmountClass = "";
     var collapsedShow = "";
-    collapsedShow = Model.AcademicSession == Model.CurrentSession?"show":"";
+    collapsedShow = Model.AcademicSession == (ViewData["OpenSession"] as string ?? Model.CurrentSession) ? "show" : "";
     if (Model.TotalDueAmount > 0)
     {
         dueAmountClass = "text-warning";

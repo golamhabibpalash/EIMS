@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Bangla screen text. name = the English text exactly as written in the view, [Display(Name)],
      ErrorMessage or SiteMap.Config displayName; value = the Bangla. A text with no entry here is
      shown in English. Keep {0}-style placeholders; a translation may drop one but never add one. -->
@@ -2934,4 +2934,9 @@
   <data name="Shown at the top of every page to users who choose Bangla. Leave blank to use the English name." xml:space="preserve"><value>বাংলা বেছে নেওয়া ব্যবহারকারীদের প্রতিটি পেজের উপরে দেখানো হয়। ফাঁকা রাখলে ইংরেজি নাম দেখাবে।</value></data>
   <data name="Leave blank to use the English name" xml:space="preserve"><value>ফাঁকা রাখলে ইংরেজি নাম দেখাবে</value></data>
   <data name="e.g. ঢাকা মডেল কলেজ" xml:space="preserve"><value>যেমন: ঢাকা মডেল কলেজ</value></data>
+  <data name="No payment set for this session and class" xml:space="preserve"><value>এই সেশন ও শ্রেণির জন্য কোনো ফি নির্ধারণ করা নেই</value></data>
+  <data name="Select what the payment is for." xml:space="preserve"><value>কিসের জন্য পেমেন্ট তা নির্বাচন করুন।</value></data>
+  <data name="Select what the payment is for, then submit again." xml:space="preserve"><value>কিসের জন্য পেমেন্ট তা নির্বাচন করে আবার জমা দিন।</value></data>
+  <data name="New payment added successfully!" xml:space="preserve"><value>নতুন পেমেন্ট সফলভাবে যোগ হয়েছে!</value></data>
+  <data name="Failed to payment" xml:space="preserve"><value>পেমেন্ট সংরক্ষণ করা যায়নি</value></data>
 </root>

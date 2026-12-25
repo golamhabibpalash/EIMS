@@ -23,6 +23,21 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.7.1] - 2026-12-25
+
+### Fixed
+
+- **Student Fees › Collection (Payment page)**: changing the **Session** or **Class** now reloads
+  **Payment For** with that session's and class's fees for the student. Before, the list kept the
+  old options or showed "No fee heads found". Choosing an earlier session also picks the class the
+  student paid under in that session (or their own class), and you can still change the class. The list shows
+  the admission fee only in the session of the admission year and the session fee in later ones,
+  leaves out monthly fees before the admission month, and shows the student's own amount when a fee
+  allocation is set.
+- **Payment page after saving**: the page now comes back on the same session and class, opens that
+  session's payment table and shows "New payment added successfully!". Submitting without choosing
+  what the payment is for is stopped instead of saving an incomplete payment.
+
 ## [4.7.0] - 2026-12-24
 
 ### Added
