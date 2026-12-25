@@ -1271,7 +1271,7 @@ public class ReportsController : Controller
     #region Seat Plan Reports
 
     [Authorize(Policy = "SeatPlanReportsPolicy")]
-    public async Task<IActionResult> SeatPlanExport(string reportType, string fileName, int monthId, string academicClassId, string academicSectionId, int examTypeId, int examGroupId = 0, int genderId = 0, string roll = "", bool download = false, string sheet = "Legal")
+    public async Task<IActionResult> SeatPlanExport(string reportType, string fileName, int monthId, string academicClassId, string academicSectionId, int examTypeId, int examGroupId = 0, int genderId = 0, string roll = "", bool download = false, string sheet = "Legal", string lang = "en")
     {
         var institute = await _instituteManager.GetByIdAsync(1);
         if (institute == null)
@@ -1314,9 +1314,19 @@ public class ReportsController : Controller
             ? SeatPlanSheet.A4
             : SeatPlanSheet.Legal;
 
-        var seatPlanDoc = new SeatPlanPdfBuilder(institute, seatPlanList, seatSheet);
+        // Bangla seat plan: Bangla labels and each student's Bangla name where it is filled in.
+        var language = AdmitCardText.Parse(lang);
+        Dictionary<int, StudentBanglaNames> banglaNames = null;
+        if (language == AdmitCardLanguage.Bangla)
+        {
+            var ids = seatPlanList.Select(s => s.StudentId).Distinct().ToList();
+            banglaNames = (await _studentManager.GetBanglaNamesAsync(ids))
+                .ToDictionary(s => s.Id, s => new StudentBanglaNames(s.NameBangla, s.FatherNameBangla, s.MotherNameBangla));
+        }
+
+        var seatPlanDoc = new SeatPlanPdfBuilder(institute, seatPlanList, seatSheet, language, banglaNames);
         var result = seatPlanDoc.GeneratePdf();
-        fileName = (string.IsNullOrEmpty(fileName) ? "seat_plan" : fileName) + "_" + DateTime.Now.ToString("yyyyMMdd");
+        fileName = (string.IsNullOrEmpty(fileName) ? "seat_plan" : fileName) + (language == AdmitCardLanguage.Bangla ? "_bn" : "") + "_" + DateTime.Now.ToString("yyyyMMdd");
 
         Response.Headers["Content-Disposition"] = download
             ? $"attachment; filename=\"{fileName}.pdf\""

@@ -57,6 +57,8 @@ namespace SMS.Tests.Reports
         public void Bangla_card_uses_bangla_digits_and_names_when_filled()
         {
             Assert.Equal("প্রবেশপত্র", Bn.Title);
+            Assert.Equal("আসন বিন্যাস", Bn.SeatPlan);
+            Assert.Equal("SEAT PLAN", En.SeatPlan);
             Assert.Equal("২০২৭০৬০০১০", Bn.Digits("2027060010"));
             Assert.Equal("রহিম", Bn.Name("Rahim", " রহিম "));
             Assert.Equal("Rahim", Bn.Name("Rahim", "  "));

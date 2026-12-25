@@ -51,5 +51,18 @@ namespace SMS.Tests.Reports
             var bangla = Pages(new AdmitCardPdfBuilder(institute, Png, Png, Cards(6), sheet, null, null, AdmitCardLanguage.Bangla, names));
             Assert.Equal(english, bangla);
         }
+
+        [Theory]
+        [InlineData(SeatPlanSheet.Legal)]
+        [InlineData(SeatPlanSheet.A4)]
+        public void Bangla_seat_plan_keeps_the_same_number_of_pages(SeatPlanSheet sheet)
+        {
+            var institute = new Institute { Name = "Test School", NameBangla = "টেস্ট স্কুল অ্যান্ড কলেজ" };
+            var students = Cards(40);
+            var names = Enumerable.Range(1, 40).ToDictionary(i => i, i => new StudentBanglaNames("মোঃ আব্দুর রহমান খান " + i, null, null));
+            var english = Pages(new SeatPlanPdfBuilder(institute, students, sheet));
+            var bangla = Pages(new SeatPlanPdfBuilder(institute, students, sheet, AdmitCardLanguage.Bangla, names));
+            Assert.Equal(english, bangla);
+        }
     }
 }

@@ -16,7 +16,7 @@ public enum AdmitCardLanguage
 public sealed record StudentBanglaNames(string Name, string FatherName, string MotherName);
 
 /// <summary>
-/// The words printed on an admit card, in English or Bangla. Labels and directions are fixed text;
+/// The words printed on an admit card or seat plan, in English or Bangla. Labels and directions are fixed text;
 /// values from the database (gender, religion, class, signature title) are put into Bangla when they
 /// are a known word, otherwise printed as stored. Numbers use Bangla digits on the Bangla card.
 /// </summary>
@@ -52,6 +52,10 @@ public sealed class AdmitCardText
     public string Subjects => Pick("Subjects:", "বিষয়সমূহ:");
     public string Direction => Pick("Direction:", "নির্দেশনা:");
     public string Eiin => Pick("EIIN: ", "ইআইআইএন: ");
+
+    // Seat plan cards (SeatPlanPdfBuilder) share this wording.
+    public string SeatPlan => Pick("SEAT PLAN", "আসন বিন্যাস");
+    public string RollNo => Pick("ROLL NO.", "রোল নং");
 
     public string Direction1 => Pick(
         "1. The Examinee must bring the Admit Card in the Examination hall.",

@@ -81,6 +81,16 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="form-group row">
+                            <label for="CardLanguage" class="col-sm-3 col-form-label">@L["Language"]</label>
+                            <div class="col-sm-9">
+                                <select id="CardLanguage" name="lang" class="form-control">
+                                    <option value="en" selected>English</option>
+                                    <option value="bn">বাংলা (Bangla)</option>
+                                </select>
+                                <small class="form-text text-muted">@L["The Bangla seat plan prints Bangla labels and each student's Bangla name where it is filled in."]</small>
+                            </div>
+                        </div>
                         <div class="text-end">
                             <span id="myButton" class="btn btn-sm btn-info">@L["Load Report"]</span>
                         </div>
@@ -111,6 +121,7 @@
                     <input type="hidden" id="exportGender" name="genderId" />
                     <input type="hidden" id="exportRoll" name="roll" />
                     <input type="hidden" id="exportSheet" name="sheet" />
+                    <input type="hidden" id="exportLang" name="lang" />
                     <input type="hidden" name="download" value="true" />
                     <input type="hidden" name="fileName" value="Seat Plan" />
                     <button type="submit" class="btn-sm btn btn-danger" data-toggle="tooltip" title="@L["Export PDF"]" data-placement="left"><i class="fas fa-file-pdf"></i> @L["Export PDF"]</button>
@@ -190,6 +201,7 @@
                 let genderId = $('#GenderId option:selected').val() || '0';
                 let roll = $('#RollNo').val() || '';
                 let sheetSize = $('#SheetSize option:selected').val() || 'Legal';
+                let cardLang = $('#CardLanguage option:selected').val() || 'en';
 
                 if (academicClassId <= '0' || examGroupId <= '0') {
                     $('#InvalidForm').show();
@@ -205,6 +217,7 @@
                     $('#exportGender').attr('value', genderId);
                     $('#exportRoll').attr('value', roll);
                     $('#exportSheet').attr('value', sheetSize);
+                    $('#exportLang').attr('value', cardLang);
 
                     lastPreviewUrl = '/Reports/SeatPlanExport?reportType=' + reportType +
                         '&academicClassId=' + academicClassId +
@@ -214,7 +227,8 @@
                         '&examGroupId=' + examGroupId +
                         '&genderId=' + genderId +
                         '&roll=' + encodeURIComponent(roll) +
-                        '&sheet=' + sheetSize;
+                        '&sheet=' + sheetSize +
+                        '&lang=' + encodeURIComponent(cardLang);
 
                     // Cache-buster so a re-generated plan (or a fresh deploy) never shows a
                     // previously cached PDF in the iframe.

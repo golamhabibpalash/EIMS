@@ -23,6 +23,16 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.10.0] - 2026-12-25
+
+### Added
+
+- **Seat Plan in Bangla**: the Seat Plan page has a new **Language** choice, English (the default)
+  or বাংলা, like the Admit Card. The Bangla seat plan prints আসন বিন্যাস and রোল নং, the roll in
+  Bangla digits, the institute's Bangla name, each student's Bangla name where it is filled in
+  (otherwise the English name), and the class in Bangla (e.g. শ্রেণি: সপ্তম). Exam and section names
+  print as they are saved.
+
 ## [4.9.1] - 2026-12-25
 
 ### Changed
