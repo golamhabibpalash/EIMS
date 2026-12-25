@@ -341,6 +341,7 @@
                                     </tr>
                                 </tbody>
                             </table>
+                            @await Component.InvokeAsync("StudentClassHistory", new { studentId = Model.Student.Id })
                         </div>
                     </div>
 

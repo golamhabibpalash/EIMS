@@ -177,6 +177,7 @@ namespace SMS.DB
         #region Inventory
         public DbSet<SMS.Entities.Security.GeoRestrictionSetting> GeoRestrictionSettings { get; set; }
         public DbSet<ReportSignature> ReportSignatures { get; set; }
+        public DbSet<StudentClassHistory> StudentClassHistories { get; set; }
         public DbSet<SMS.Entities.Inventory.InventorySetting> InventorySettings { get; set; }
         public DbSet<SMS.Entities.Inventory.InventoryStore> InventoryStores { get; set; }
         public DbSet<SMS.Entities.Inventory.InventoryCategory> InventoryCategories { get; set; }
@@ -266,6 +267,16 @@ namespace SMS.DB
 
             // Class teacher history. Deleting a class, section or employee must never wipe it
             // (and SQL Server rejects the multiple cascade paths anyway).
+            // One history row per student and session (Students › Promotion).
+            builder.Entity<StudentClassHistory>(e =>
+            {
+                e.HasIndex(h => new { h.StudentId, h.AcademicSessionId })
+                    .IsUnique()
+                    .HasDatabaseName("UX_StudentClassHistories_StudentSession");
+                e.HasIndex(h => new { h.AcademicSessionId, h.AcademicClassId })
+                    .HasDatabaseName("IX_StudentClassHistories_SessionClass");
+            });
+
             builder.Entity<ClassTeacherAssignment>(e =>
             {
                 e.HasOne(a => a.AcademicClass).WithMany().HasForeignKey(a => a.AcademicClassId).OnDelete(DeleteBehavior.Restrict);

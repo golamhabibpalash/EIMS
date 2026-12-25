@@ -254,6 +254,8 @@ public class AuthorizationPolicies
         //Signatures on admit cards and mark sheets (claims: Resources/sql/ReportSignatures_Claims_*.sql)
         options.AddPolicy("ViewReportSignaturesPolicy", policy => policy.RequireClaim("View Signatures"));
         options.AddPolicy("ManageReportSignaturesPolicy", policy => policy.RequireClaim("Manage Signatures"));
+        options.AddPolicy("ViewStudentPromotionsPolicy", policy => policy.RequireClaim("View Student Promotion"));
+        options.AddPolicy("PromoteStudentsPolicy", policy => policy.RequireClaim("Promote Students"));
 
         //Inventory (claims: Resources/sql/Inventory_Claims_*.sql)
         options.AddPolicy("SetupInventoryPolicy", policy => policy.RequireClaim("Manage Inventory Setup"));

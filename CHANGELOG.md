@@ -23,6 +23,20 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.12.0] - 2026-12-25
+
+### Added
+
+- **Student Promotion** (Students › Records › Promotion): move a class into the new session in one
+  step. Choose the session and class to promote from, then the new session, the class to promote to
+  and (optionally) its section. Each student can be **promoted**, **kept in the same class**, marked
+  as **left** (deactivated), or left for later (**not now**). Every student gets a new roll for the
+  new session and class, built from their current roll number (e.g. 2706001 → 2707001), which you
+  can change before saving; a roll already used in the new class is refused and nothing is saved.
+  Unique ID, login and attendance machine enrolment do not change.
+- **Class history** on each student's page (Academic Information): the class, section and roll the
+  student had in every past session, and whether they were promoted, kept in class or left.
+
 ## [4.11.0] - 2026-12-25
 
 ### Added

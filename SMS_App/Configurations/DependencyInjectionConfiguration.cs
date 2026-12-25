@@ -244,6 +244,8 @@ public static class DependencyInjectionConfiguration
         // Signatures printed on admit cards and mark sheets (Admin › Institute › Signatures).
         services.AddScoped<IReportSignatureRepository, ReportSignatureRepository>();
         services.AddScoped<IReportSignatureManager, ReportSignatureManager>();
+        services.AddScoped<IStudentPromotionRepository, StudentPromotionRepository>();
+        services.AddScoped<IStudentPromotionManager, SMS.BLL.Managers.StudentPromotion.StudentPromotionManager>();
         services.AddScoped<SMS_App.Utilities.Reports.SignatureFileStore>();
         services.AddScoped<IGeoRestrictionManager, SMS.BLL.Managers.GeoRestriction.GeoRestrictionManager>();
         services.AddScoped<SMS_App.Utilities.GeoRestriction.GeoRestrictionSettingsCache>();

@@ -1,0 +1,285 @@
+@model SMS_App.ViewModels.StudentPromotions.StudentPromotionVM
+@using SMS.BLL.Managers.StudentPromotion
+@{
+    ViewData["Title"] = "Student Promotion";
+    var fromSession = Model.Sessions.FirstOrDefault(s => s.Id == Model.FromSessionId);
+    var fromClass = Model.Classes.FirstOrDefault(c => c.Id == Model.FromClassId);
+    var pending = Model.Rows.Count(r => !r.AlreadyDone);
+    string YearDigits(string name) { var d = new string((name ?? "").Where(char.IsDigit).ToArray()); return d.Length >= 2 ? d[^2..] : ""; }
+}
+<partial name="_InventoryStyles" />
+<style>
+    .promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .promo-box { border: 1px solid #e3e8ef; border-radius: 10px; padding: 12px 14px; background: #fafbfc; }
+    .promo-box .promo-title { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin: 0 0 10px; }
+    .promo-head { font-size: 1.05rem; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px; }
+    .promo-count { font-size: .75rem; font-weight: 600; background: #eef2f7; color: #475569; border-radius: 999px; padding: 2px 10px; }
+    .promo-arrow { display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 1.4rem; }
+    .promo-table td, .promo-table th { vertical-align: middle; }
+    .promo-table .roll-input { width: 90px; }
+    .promo-table .new-roll { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .promo-table tr.is-leave td:not(:last-child) { color: #9a3412; }
+    .promo-table tr.is-skip { opacity: .55; }
+    .promo-table tr.has-error { background: #fef2f2; }
+    .promo-table .row-error { color: #b91c1c; font-size: .82rem; margin-top: 2px; }
+</style>
+
+<div class="inv-page">
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="fa fa-level-up-alt" aria-hidden="true"></i></span> @L["Student Promotion"]</h1>
+            <div class="sub">@L["Move a class into the new session: promote each student to the next class, keep them in the same class, or mark them as left. Every student gets a new roll and a history record."]</div>
+        </div>
+    </div>
+
+    <partial name="_InventoryAlerts" />
+    @foreach (var error in Model.Errors)
+    {
+        <div class="alert alert-danger d-flex gap-2 align-items-start" role="alert"><i class="fa fa-times-circle mt-1" aria-hidden="true"></i><div>@error</div></div>
+    }
+
+    <form id="promoForm" method="post" asp-action="Promote">
+        <input type="hidden" name="FromSessionId" value="@Model.FromSessionId" />
+        <input type="hidden" name="FromClassId" value="@Model.FromClassId" />
+        <input type="hidden" name="FromSectionId" value="@Model.FromSectionId" />
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="row g-3 align-items-stretch">
+                    <div class="col-lg-5">
+                        <div class="promo-box h-100">
+                            <div class="promo-title">@L["Promote from"]</div>
+                            <div class="promo-grid">
+                                <div>
+                                    <label class="form-label" for="fromSession">@L["Session"]</label>
+                                    <select id="fromSession" class="form-select" data-reload>
+                                        @foreach (var s in Model.Sessions) { <option value="@s.Id" selected="@(s.Id == Model.FromSessionId)">@s.Name</option> }
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="fromClass">@L["Class"]</label>
+                                    <select id="fromClass" class="form-select" data-reload>
+                                        <option value="0">@L["Choose a class"]</option>
+                                        @foreach (var c in Model.Classes) { <option value="@c.Id" selected="@(c.Id == Model.FromClassId)">@c.Name</option> }
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="fromSection">@L["Section"]</label>
+                                    <select id="fromSection" class="form-select" data-reload data-section-for="from">
+                                        <option value="">@L["All sections"]</option>
+                                        @foreach (var s in Model.Sections) { <option value="@s.Id" data-class="@s.AcademicClassId" data-session="@s.AcademicSessionId" selected="@(s.Id == Model.FromSectionId)">@s.Name</option> }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-1 promo-arrow"><i class="fa fa-arrow-right d-none d-lg-inline" aria-hidden="true"></i><i class="fa fa-arrow-down d-lg-none" aria-hidden="true"></i></div>
+                    <div class="col-lg-6">
+                        <div class="promo-box h-100">
+                            <div class="promo-title">@L["Promote into"]</div>
+                            <div class="promo-grid">
+                                <div>
+                                    <label class="form-label" for="toSession">@L["New session"]</label>
+                                    <select id="toSession" name="ToSessionId" class="form-select">
+                                        <option value="0">@L["Choose a session"]</option>
+                                        @foreach (var s in Model.Sessions) { <option value="@s.Id" data-year="@YearDigits(s.Name)" selected="@(s.Id == Model.ToSessionId)">@s.Name</option> }
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="toClass">@L["Promote to class"]</label>
+                                    <select id="toClass" name="ToClassId" class="form-select">
+                                        <option value="0" data-serial="">@L["Choose a class"]</option>
+                                        @foreach (var c in Model.Classes) { <option value="@c.Id" data-serial="@c.ClassSerial.ToString("d2")" selected="@(c.Id == Model.ToClassId)">@c.Name</option> }
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="toSection">@L["Section"]</label>
+                                    <select id="toSection" name="ToSectionId" class="form-select" data-section-for="to">
+                                        <option value="">@L["No Section"]</option>
+                                        @foreach (var s in Model.Sections) { <option value="@s.Id" data-class="@s.AcademicClassId" data-session="@s.AcademicSessionId" selected="@(s.Id == Model.ToSectionId)">@s.Name</option> }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hint mt-3"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                    @L["Before promoting: process the final exam results of the old session. After promoting: set fee allocations (waivers) and sections for the new session. Students kept in the same class get no section; set it from their profile."]
+                </div>
+            </div>
+        </div>
+
+        @if (!Model.Loaded)
+        {
+            <div class="card"><div class="card-body"><p class="muted mb-0">@L["Choose the session and class to promote from to see its students."]</p></div></div>
+        }
+        else
+        {
+            <div class="card">
+                <div class="card-header d-flex flex-wrap gap-2 align-items-center justify-content-between">
+                    <div class="promo-head"><i class="fa fa-users text-primary" aria-hidden="true"></i> @fromClass?.Name · @fromSession?.Name <span class="promo-count">@L["{0} students", Model.Rows.Count]</span></div>
+                    @if (Model.CanPromote && pending > 0)
+                    {
+                        <div class="d-flex gap-2 align-items-center">
+                            <label class="form-label mb-0 small" for="setAll">@L["Set all to"]</label>
+                            <select id="setAll" class="form-select form-select-sm" style="width:auto">
+                                <option value="">—</option>
+                                <option value="@((int)StudentPromotionAction.Promote)">@L["Promote"]</option>
+                                <option value="@((int)StudentPromotionAction.Repeat)">@L["Keep in class"]</option>
+                                <option value="@((int)StudentPromotionAction.Leave)">@L["Left institute"]</option>
+                                <option value="@((int)StudentPromotionAction.Skip)">@L["Not now"]</option>
+                            </select>
+                        </div>
+                    }
+                </div>
+                <div class="card-body">
+                    @if (!Model.Rows.Any())
+                    {
+                        <p class="muted mb-0">@L["No active students in this class and session. They may already be promoted."]</p>
+                    }
+                    else
+                    {
+                        <table class="table table-sm table-hover table-stack promo-table" id="promoTable">
+                            <thead>
+                                <tr>
+                                    <th>@L["Roll"]</th>
+                                    <th>@L["Student"]</th>
+                                    <th>@L["Section"]</th>
+                                    <th>@L["Action"]</th>
+                                    <th>@L["New roll"]</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ var i = 0; }
+                                @foreach (var row in Model.Rows)
+                                {
+                                    if (row.AlreadyDone)
+                                    {
+                                        <tr class="is-skip">
+                                            <td data-label="@L["Roll"]">@row.ClassRoll</td>
+                                            <td data-label="@L["Student"]">@row.Name <span class="muted small">@row.UniqueId</span></td>
+                                            <td data-label="@L["Section"]">@row.SectionName</td>
+                                            <td colspan="3"><span class="badge-soft b-grey">@L["Already recorded for this session"]</span></td>
+                                        </tr>
+                                        continue;
+                                    }
+                                    <tr class="@(row.Error != null ? "has-error" : "")" data-row>
+                                        <td data-label="@L["Roll"]">@row.ClassRoll</td>
+                                        <td data-label="@L["Student"]">
+                                            @row.Name <span class="muted small">@row.UniqueId</span>
+                                            @if (row.Error != null) { <div class="row-error"><i class="fa fa-exclamation-circle" aria-hidden="true"></i> @row.Error</div> }
+                                            <input type="hidden" name="Items[@i].StudentId" value="@row.StudentId" />
+                                        </td>
+                                        <td data-label="@L["Section"]">@row.SectionName</td>
+                                        <td data-label="@L["Action"]">
+                                            <select name="Items[@i].Action" class="form-select form-select-sm" data-action disabled="@(!Model.CanPromote)" aria-label="@L["Action"]">
+                                                <option value="@((int)StudentPromotionAction.Promote)" selected="@(row.Action == StudentPromotionAction.Promote)">@L["Promote"]</option>
+                                                <option value="@((int)StudentPromotionAction.Repeat)" selected="@(row.Action == StudentPromotionAction.Repeat)">@L["Keep in class"]</option>
+                                                <option value="@((int)StudentPromotionAction.Leave)" selected="@(row.Action == StudentPromotionAction.Leave)">@L["Left institute"]</option>
+                                                <option value="@((int)StudentPromotionAction.Skip)" selected="@(row.Action == StudentPromotionAction.Skip)">@L["Not now"]</option>
+                                            </select>
+                                        </td>
+                                        <td data-label="@L["New roll"]">
+                                            <input type="number" min="1" max="999" name="Items[@i].Roll" value="@row.Roll" class="form-control form-control-sm roll-input" data-roll disabled="@(!Model.CanPromote)" aria-label="@L["New roll"]" />
+                                        </td>
+                                        <td><span class="new-roll" data-preview></span></td>
+                                    </tr>
+                                    i++;
+                                }
+                            </tbody>
+                        </table>
+                        @if (Model.CanPromote && pending > 0)
+                        {
+                            <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mt-3">
+                                <div class="muted small" id="promoSummary"></div>
+                                <button type="submit" class="btn btn-primary" id="promoSave"><i class="fa fa-check" aria-hidden="true"></i> @L["Save promotion"]</button>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const fromClassSerial = '@(fromClass?.ClassSerial.ToString("d2") ?? "")';
+            const canPromote = @(Model.CanPromote ? "true" : "false");
+            const T = {
+                summary: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(L["{0} to promote, {1} to keep in class, {2} left, {3} not now."].Value))',
+                confirm: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(L["Save this promotion? Students move to the new session with their new rolls; students marked as left are deactivated."].Value))',
+                noTarget: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(L["Choose the new session and the class to promote to."].Value))'
+            };
+            const $ = (s, r) => (r || document).querySelector(s);
+            const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+            // Reload the list when the source changes (and keep the target choices).
+            function reload() {
+                const q = new URLSearchParams({
+                    fromSessionId: $('#fromSession').value, fromClassId: $('#fromClass').value,
+                    fromSectionId: $('#fromSection').value || '', toSessionId: $('#toSession').value
+                });
+                location.href = '@Url.Action("Index")?' + q.toString();
+            }
+            $$('[data-reload]').forEach(el => el.addEventListener('change', () => {
+                if (el.id === 'fromClass' || el.id === 'fromSession') $('#fromSection').value = '';
+                reload();
+            }));
+
+            // Section lists show only sections of the chosen class and session.
+            function filterSections(which) {
+                const select = $('#' + which + 'Section');
+                const cls = $('#' + which + 'Class').value, ses = $('#' + which + 'Session').value;
+                select.querySelectorAll('option[data-class]').forEach(o => {
+                    const show = o.dataset.class === cls && o.dataset.session === ses;
+                    o.hidden = !show; o.disabled = !show;
+                    if (!show && o.selected) select.value = '';
+                });
+            }
+            ['from', 'to'].forEach(w => filterSections(w));
+            ['#toClass', '#toSession'].forEach(s => $(s).addEventListener('change', () => { filterSections('to'); refresh(); }));
+
+            // New roll preview: session year + class serial + 3-digit roll.
+            function refresh() {
+                const year = $('#toSession').selectedOptions[0]?.dataset.year || '';
+                const toSerial = $('#toClass').selectedOptions[0]?.dataset.serial || '';
+                const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+                $$('tr[data-row]').forEach(tr => {
+                    const action = $('[data-action]', tr).value, roll = $('[data-roll]', tr), preview = $('[data-preview]', tr);
+                    counts[action]++;
+                    const needsRoll = action === '1' || action === '2';
+                    roll.disabled = !needsRoll || !canPromote;
+                    tr.classList.toggle('is-leave', action === '3');
+                    tr.classList.toggle('is-skip', action === '4');
+                    const serial = action === '1' ? toSerial : fromClassSerial;
+                    const n = parseInt(roll.value, 10);
+                    preview.textContent = needsRoll && year && serial && n >= 1 && n <= 999 ? year + serial + String(n).padStart(3, '0') : '';
+                });
+                const summary = $('#promoSummary');
+                if (summary) summary.textContent = T.summary.replace('{0}', counts[1]).replace('{1}', counts[2]).replace('{2}', counts[3]).replace('{3}', counts[4]);
+            }
+            $$('tr[data-row] [data-action], tr[data-row] [data-roll]').forEach(el => el.addEventListener('input', refresh));
+            $$('tr[data-row] [data-action]').forEach(el => el.addEventListener('change', refresh));
+            const setAll = $('#setAll');
+            if (setAll) setAll.addEventListener('change', () => {
+                if (!setAll.value) return;
+                $$('tr[data-row] [data-action]').forEach(s => s.value = setAll.value);
+                setAll.value = ''; refresh();
+            });
+            refresh();
+
+            const form = $('#promoForm');
+            form.addEventListener('submit', e => {
+                const promoting = $$('tr[data-row] [data-action]').some(s => s.value === '1');
+                if ($('#toSession').value === '0' || (promoting && $('#toClass').value === '0')) { e.preventDefault(); alert(T.noTarget); return; }
+                if (!confirm(T.confirm)) { e.preventDefault(); return; }
+                // Rows left "not now" need no roll; disabled inputs are not posted, so enable the action selects.
+                $$('tr[data-row] [data-action]').forEach(s => s.disabled = false);
+                const btn = $('#promoSave'); if (btn) btn.disabled = true;
+            });
+        })();
+    </script>
+}

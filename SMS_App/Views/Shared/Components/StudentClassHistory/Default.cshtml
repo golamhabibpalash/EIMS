@@ -1,0 +1,41 @@
+@model List<SMS_App.ViewComponents.StudentClassHistoryViewComponent.Row>
+@using SMS.Entities.Enums
+<div class="mt-3">
+    <h6 class="text-primary"><i class="fa fa-history" aria-hidden="true"></i> @L["Class history"]</h6>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>@L["Session"]</th>
+                    <th>@L["Class"]</th>
+                    <th>@L["Section"]</th>
+                    <th>@L["Roll"]</th>
+                    <th>@L["Outcome"]</th>
+                    <th>@L["Moved to"]</th>
+                    <th>@L["Date"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model)
+                {
+                    <tr>
+                        <td>@row.Session</td>
+                        <td>@row.Class</td>
+                        <td>@row.Section</td>
+                        <td>@row.ClassRoll</td>
+                        <td>
+                            @switch (row.Outcome)
+                            {
+                                case StudentPromotionOutcome.Promoted: <span class="badge bg-success">@L["Promoted"]</span> break;
+                                case StudentPromotionOutcome.Repeated: <span class="badge bg-warning text-dark">@L["Kept in class"]</span> break;
+                                default: <span class="badge bg-secondary">@L["Left institute"]</span> break;
+                            }
+                        </td>
+                        <td>@(row.ToClassRoll == null ? "—" : $"{row.ToClass} · {row.ToSession} · {row.ToClassRoll}")</td>
+                        <td>@row.Date.ToString("dd MMM yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

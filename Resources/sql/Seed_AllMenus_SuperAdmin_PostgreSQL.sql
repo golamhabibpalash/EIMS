@@ -122,6 +122,7 @@ BEGIN
         ('Administration', 'SecuritySetup', 'Manage Country Access', 'ManageCountryAccessPolicy'),
         ('StudentManagement', 'StudentRecords', 'View Student List', 'IndexStudentsPolicy'),
         ('StudentManagement', 'StudentRecords', 'View Student ID Card', 'IdCardStudentsPolicy'),
+        ('StudentManagement', 'StudentRecords', 'View Student Promotion', 'ViewStudentPromotionsPolicy'),
         ('StudentManagement', 'StudentDocuments', 'View Testimonials', 'IndexTestimonialsPolicy'),
         ('StudentManagement', 'StudentDocuments', 'View Transfer Certificates', 'IndexTransferCertificatesPolicy'),
         ('HR', 'EmployeeManagement', 'View Employee', 'IndexEmployeesPolicy'),
@@ -285,6 +286,7 @@ BEGIN
         ('Finance', 'Expenses', 'Edit Expenses', 'EditExpensesPolicy'),
         ('Finance', 'Expenses', 'Delete Expenses', 'DeleteExpensesPolicy'),
         ('Administration', 'InstituteSetup', 'Manage Signatures', 'ManageReportSignaturesPolicy'),
+        ('StudentManagement', 'StudentRecords', 'Promote Students', 'PromoteStudentsPolicy'),
         ('Inventory', 'InventoryStock', 'Inventory Purchases', 'PurchaseInventoryPolicy'),
         ('Inventory', 'InventoryStock', 'Issue Inventory Stock', 'IssueInventoryPolicy'),
         ('Inventory', 'InventoryStock', 'Record Inventory Damage', 'DamageInventoryPolicy'),
@@ -666,6 +668,7 @@ BEGIN
         ('View Previous Due Amount', 'PreviousDuePaymentStudentPaymentsPolicy'),
         ('Process Result', 'ProcessResultExamResultsPolicy'),
         ('View Student Profile', 'ProfileStudentsPolicy'),
+        ('Promote Students', 'PromoteStudentsPolicy'),
         ('Publish Evaluation Results', 'PublishEvaluationResultsPolicy'),
         ('Inventory Purchases', 'PurchaseInventoryPolicy'),
         ('View Payment Receipt Report', 'ReceiptPaymentReportsPolicy'),
@@ -697,6 +700,7 @@ BEGIN
         ('View Evaluation', 'ViewEvaluationPolicy'),
         ('View Signatures', 'ViewReportSignaturesPolicy'),
         ('View User Role', 'ViewRolesAccountsPolicy'),
+        ('View Student Promotion', 'ViewStudentPromotionsPolicy'),
         ('View User Profile', 'ViewUserProfileAdministrationsPolicy');
 
     -- 1. Modules, sub-modules, permissions

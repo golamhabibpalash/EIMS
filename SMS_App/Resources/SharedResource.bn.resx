@@ -2977,4 +2977,49 @@
   <data name="The Bangla seat plan prints Bangla labels and each student's Bangla name where it is filled in." xml:space="preserve"><value>বাংলা আসন বিন্যাসে বাংলা লেবেল এবং যেখানে পূরণ করা আছে সেখানে শিক্ষার্থীর বাংলা নাম ছাপা হয়।</value></data>
   <data name="Show all" xml:space="preserve"><value>সব দেখুন</value></data>
   <data name="Showing {0} of {1} fees" xml:space="preserve"><value>{1}টির মধ্যে {0}টি ফি দেখানো হচ্ছে</value></data>
+  <data name="Promotion" xml:space="preserve"><value>প্রমোশন</value></data>
+  <data name="Student Promotion" xml:space="preserve"><value>শিক্ষার্থী প্রমোশন</value></data>
+  <data name="Move a class into the new session: promote each student to the next class, keep them in the same class, or mark them as left. Every student gets a new roll and a history record." xml:space="preserve"><value>একটি শ্রেণিকে নতুন সেশনে নিন: প্রত্যেক শিক্ষার্থীকে পরের শ্রেণিতে প্রমোশন দিন, একই শ্রেণিতে রাখুন, অথবা চলে গেছে হিসেবে চিহ্নিত করুন। প্রত্যেক শিক্ষার্থী নতুন রোল পায় এবং তার ইতিহাস সংরক্ষিত থাকে।</value></data>
+  <data name="Choose a class" xml:space="preserve"><value>শ্রেণি বাছাই করুন</value></data>
+  <data name="New session" xml:space="preserve"><value>নতুন সেশন</value></data>
+  <data name="Choose a session" xml:space="preserve"><value>সেশন বাছাই করুন</value></data>
+  <data name="Promote to class" xml:space="preserve"><value>যে শ্রেণিতে প্রমোশন</value></data>
+  <data name="Before promoting: process the final exam results of the old session. After promoting: set fee allocations (waivers) and sections for the new session. Students kept in the same class get no section; set it from their profile." xml:space="preserve"><value>প্রমোশনের আগে: পুরোনো সেশনের বার্ষিক পরীক্ষার ফলাফল প্রসেস করুন। প্রমোশনের পরে: নতুন সেশনের ফি বরাদ্দ (ছাড়) ও শাখা ঠিক করুন। একই শ্রেণিতে রাখা শিক্ষার্থীদের শাখা থাকে না; তাদের প্রোফাইল থেকে শাখা দিন।</value></data>
+  <data name="Choose the session and class to promote from to see its students." xml:space="preserve"><value>শিক্ষার্থীদের দেখতে যে সেশন ও শ্রেণি থেকে প্রমোশন দেবেন তা বাছাই করুন।</value></data>
+  <data name="Set all to" xml:space="preserve"><value>সবগুলোকে করুন</value></data>
+  <data name="Promote" xml:space="preserve"><value>প্রমোশন</value></data>
+  <data name="Keep in class" xml:space="preserve"><value>একই শ্রেণিতে রাখুন</value></data>
+  <data name="Not now" xml:space="preserve"><value>এখন নয়</value></data>
+  <data name="No active students in this class and session. They may already be promoted." xml:space="preserve"><value>এই শ্রেণি ও সেশনে কোনো সক্রিয় শিক্ষার্থী নেই। হয়তো আগেই প্রমোশন দেওয়া হয়েছে।</value></data>
+  <data name="New roll" xml:space="preserve"><value>নতুন রোল</value></data>
+  <data name="Already recorded for this session" xml:space="preserve"><value>এই সেশনের জন্য আগেই সংরক্ষিত</value></data>
+  <data name="Save promotion" xml:space="preserve"><value>প্রমোশন সংরক্ষণ করুন</value></data>
+  <data name="{0} to promote, {1} to keep in class, {2} left, {3} not now." xml:space="preserve"><value>প্রমোশন {0}, একই শ্রেণিতে {1}, চলে গেছে {2}, এখন নয় {3}।</value></data>
+  <data name="Save this promotion? Students move to the new session with their new rolls; students marked as left are deactivated." xml:space="preserve"><value>এই প্রমোশন সংরক্ষণ করবেন? শিক্ষার্থীরা নতুন রোলসহ নতুন সেশনে যাবে; চলে গেছে চিহ্নিত শিক্ষার্থীরা নিষ্ক্রিয় হবে।</value></data>
+  <data name="Choose the new session and the class to promote to." xml:space="preserve"><value>নতুন সেশন এবং যে শ্রেণিতে প্রমোশন দেবেন তা বাছাই করুন।</value></data>
+  <data name="Class history" xml:space="preserve"><value>শ্রেণির ইতিহাস</value></data>
+  <data name="Moved to" xml:space="preserve"><value>যেখানে গেছে</value></data>
+  <data name="Promoted" xml:space="preserve"><value>প্রমোশন পেয়েছে</value></data>
+  <data name="Kept in class" xml:space="preserve"><value>একই শ্রেণিতে</value></data>
+  <data name="Saved: {0} promoted, {1} kept in the same class, {2} marked as left." xml:space="preserve"><value>সংরক্ষিত হয়েছে: {0} জন প্রমোশন পেয়েছে, {1} জন একই শ্রেণিতে, {2} জন চলে গেছে।</value></data>
+  <data name="Choose the session and class to promote from." xml:space="preserve"><value>যে সেশন ও শ্রেণি থেকে প্রমোশন দেবেন তা বাছাই করুন।</value></data>
+  <data name="Choose the new session." xml:space="preserve"><value>নতুন সেশন বাছাই করুন।</value></data>
+  <data name="The new session must be different from {0}." xml:space="preserve"><value>নতুন সেশন {0} থেকে ভিন্ন হতে হবে।</value></data>
+  <data name="The new session must come after {0}." xml:space="preserve"><value>নতুন সেশন {0}-এর পরে হতে হবে।</value></data>
+  <data name="Choose at least one student to promote, keep in class or mark as left." xml:space="preserve"><value>অন্তত একজন শিক্ষার্থীকে প্রমোশন দিন, একই শ্রেণিতে রাখুন অথবা চলে গেছে চিহ্নিত করুন।</value></data>
+  <data name="Choose the class to promote to." xml:space="preserve"><value>যে শ্রেণিতে প্রমোশন দেবেন তা বাছাই করুন।</value></data>
+  <data name="Promote to a different class; use &quot;Keep in class&quot; for students who stay in {0}." xml:space="preserve"><value>ভিন্ন শ্রেণিতে প্রমোশন দিন; যারা {0}-এ থাকবে তাদের জন্য "একই শ্রেণিতে রাখুন" বাছাই করুন।</value></data>
+  <data name="Section {0} is not a section of {1} in {2}." xml:space="preserve"><value>শাখা {0}, {2} সেশনের {1}-এর শাখা নয়।</value></data>
+  <data name="A student in the list is no longer active in this class. Load the list again." xml:space="preserve"><value>তালিকার একজন শিক্ষার্থী আর এই শ্রেণিতে সক্রিয় নেই। তালিকা আবার লোড করুন।</value></data>
+  <data name="{0} already has a promotion recorded for {1}." xml:space="preserve"><value>{0}-এর {1} সেশনের প্রমোশন আগেই সংরক্ষিত আছে।</value></data>
+  <data name="The roll for {0} must be between 1 and 999." xml:space="preserve"><value>{0}-এর রোল ১ থেকে ৯৯৯-এর মধ্যে হতে হবে।</value></data>
+  <data name="Cannot build a roll for {0}: the session name {1} has no year." xml:space="preserve"><value>{0}-এর রোল তৈরি করা যায়নি: সেশনের নাম {1}-এ কোনো সাল নেই।</value></data>
+  <data name="Roll {0} is given to both {1} and {2}." xml:space="preserve"><value>রোল {0} একসাথে {1} ও {2} দুজনকে দেওয়া হয়েছে।</value></data>
+  <data name="Roll {0} in {1} ({2}) already belongs to another student." xml:space="preserve"><value>{1} ({2})-এ রোল {0} আগে থেকেই অন্য শিক্ষার্থীর।</value></data>
+  <data name="The chosen section no longer exists." xml:space="preserve"><value>বাছাই করা শাখাটি আর নেই।</value></data>
+  <data name="Left institute" xml:space="preserve"><value>প্রতিষ্ঠান ছেড়েছে</value></data>
+  <data name="Promote from" xml:space="preserve"><value>যেখান থেকে</value></data>
+  <data name="Promote into" xml:space="preserve"><value>যেখানে যাবে</value></data>
+  <data name="Outcome" xml:space="preserve"><value>অবস্থা</value></data>
+  <data name="{0} students" xml:space="preserve"><value>{0} জন শিক্ষার্থী</value></data>
 </root>
