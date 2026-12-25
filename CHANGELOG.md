@@ -23,6 +23,18 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.9.0] - 2026-12-25
+
+### Added
+
+- **Admit Cards in Bangla**: the Admit Card page has a new **Language** choice, English (the
+  default) or বাংলা. The Bangla card prints Bangla labels and directions, the institute's Bangla
+  name, each student's Bangla name and parents' Bangla names where they are filled in (otherwise
+  the English name), Bangla digits for roll, registration number, session and subject codes, and
+  common values in Bangla (gender, religion, class names such as সপ্তম, and signature titles such as
+  পরীক্ষা নিয়ন্ত্রক). Subject and section names print as they are saved. A Bangla font is now built
+  into the app, so the card prints the same on every server.
+
 ## [4.8.0] - 2026-12-25
 
 ### Added

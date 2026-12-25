@@ -38,5 +38,18 @@ namespace SMS.Tests.Reports
                 "Principal and Controller of Examinations", "Md. Abdur Rahman Khan"));
             Assert.Equal(plain, named);
         }
+
+        [Theory]
+        [InlineData(AdmitCardSheet.Legal)]
+        [InlineData(AdmitCardSheet.A4)]
+        [InlineData(AdmitCardSheet.A4ThreePerPage)]
+        public void Bangla_card_keeps_the_same_number_of_pages(AdmitCardSheet sheet)
+        {
+            var institute = new Institute { Name = "Test School", NameBangla = "টেস্ট স্কুল অ্যান্ড কলেজ" };
+            var names = Enumerable.Range(1, 6).ToDictionary(i => i, i => new StudentBanglaNames("মোঃ আব্দুর রহমান খান " + i, "মোঃ আব্দুল করিম", "মোসাঃ রোকেয়া বেগম"));
+            var english = Pages(new AdmitCardPdfBuilder(institute, Png, Png, Cards(6), sheet));
+            var bangla = Pages(new AdmitCardPdfBuilder(institute, Png, Png, Cards(6), sheet, null, null, AdmitCardLanguage.Bangla, names));
+            Assert.Equal(english, bangla);
+        }
     }
 }

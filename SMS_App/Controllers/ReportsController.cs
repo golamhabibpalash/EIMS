@@ -1159,7 +1159,7 @@ public class ReportsController : Controller
 
     #region Admit Card Reports
     [Authorize(Policy = "AdmitCardReportsPolicy")]
-    public async Task<IActionResult> AdmitCardExport(string reportType, string fileName, int monthId, string academicClassId, string academicSectionId, int examTypeId, int examGroupId = 0, bool download = false, string sheet = "Legal", int studentId = 0)
+    public async Task<IActionResult> AdmitCardExport(string reportType, string fileName, int monthId, string academicClassId, string academicSectionId, int examTypeId, int examGroupId = 0, bool download = false, string sheet = "Legal", int studentId = 0, string lang = "en")
     {
         var institute = await _instituteManager.GetByIdAsync(1);
         if (institute == null)
@@ -1215,10 +1215,20 @@ public class ReportsController : Controller
             _ => AdmitCardSheet.Legal,
         };
 
+        // Bangla card: labels in Bangla, and each student's Bangla names where they are filled in.
+        var language = AdmitCardText.Parse(lang);
+        Dictionary<int, StudentBanglaNames> banglaNames = null;
+        if (language == AdmitCardLanguage.Bangla)
+        {
+            var ids = admitCardList.Select(s => s.StudentId).Distinct().ToList();
+            banglaNames = (await _studentManager.GetBanglaNamesAsync(ids))
+                .ToDictionary(s => s.Id, s => new StudentBanglaNames(s.NameBangla, s.FatherNameBangla, s.MotherNameBangla));
+        }
+
         var admitDoc = new AdmitCardPdfBuilder(institute, StripDataUriPrefix(imageParam), signatureParam, admitCardList, cardSheet,
-            admitCardSignature.Title, admitCardSignature.SignerName);
+            admitCardSignature.Title, admitCardSignature.SignerName, language, banglaNames);
         var result = admitDoc.GeneratePdf();
-        fileName = (string.IsNullOrEmpty(fileName) ? "admit_card" : fileName) + "_" + DateTime.Now.ToString("yyyyMMdd");
+        fileName = (string.IsNullOrEmpty(fileName) ? "admit_card" : fileName) + (language == AdmitCardLanguage.Bangla ? "_bn" : "") + "_" + DateTime.Now.ToString("yyyyMMdd");
 
         Response.Headers["Content-Disposition"] = download
             ? $"attachment; filename=\"{fileName}.pdf\""

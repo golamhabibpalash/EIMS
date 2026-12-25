@@ -80,6 +80,16 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="form-group row">
+                            <label for="CardLanguage" class="col-sm-3 col-form-label">@L["Language"]</label>
+                            <div class="col-sm-9">
+                                <select id="CardLanguage" name="lang" class="form-control">
+                                    <option value="en" selected>English</option>
+                                    <option value="bn">বাংলা (Bangla)</option>
+                                </select>
+                                <small class="form-text text-muted">@L["The Bangla card prints Bangla labels and each student's Bangla name where it is filled in."]</small>
+                            </div>
+                        </div>
                         <div class="text-end">
                             <span id="myButton" class="btn btn-sm btn-info">@L["Load Report"]</span>
                         </div>
@@ -115,6 +125,7 @@
                     <input type="hidden" id="exportExamGroupId" name="examGroupId" />
                     <input type="hidden" id="exportStudentId" name="studentId" />
                     <input type="hidden" id="exportSheet" name="sheet" />
+                    <input type="hidden" id="exportLang" name="lang" />
                     <input type="hidden" name="download" value="true" />
                     <input type="hidden" name="fileName" value="Admit Cards" />
                     <button type="submit" class="btn-sm btn btn-danger" data-toggle="tooltip" title="@L["Export PDF"]" data-placement="left"><i class="fas fa-file-pdf"></i> @L["Export PDF"]</button>
@@ -247,6 +258,7 @@
                 examGroupId = $('#ExamGroupId option:selected').val();
                 let studentId = $('#StudentId option:selected').val() || '0';
                 let sheetSize = $('#SheetSize option:selected').val() || 'Legal';
+                let cardLang = $('#CardLanguage option:selected').val() || 'en';
 
                 if (academicClassId <= '0' || examGroupId <= '0') {
                     $('#InvalidForm').show();
@@ -261,6 +273,7 @@
                     $('#exportExamGroupId').attr('value', examGroupId);
                     $('#exportStudentId').attr('value', studentId);
                     $('#exportSheet').attr('value', sheetSize);
+                    $('#exportLang').attr('value', cardLang);
 
                     lastPreviewUrl = '/Reports/AdmitCardExport?reportType=' + reportType +
                         '&academicClassId=' + academicClassId +
@@ -269,7 +282,8 @@
                         '&examTypeId=' + examTypeId +
                         '&examGroupId=' + examGroupId +
                         '&studentId=' + studentId +
-                        '&sheet=' + encodeURIComponent(sheetSize);
+                        '&sheet=' + encodeURIComponent(sheetSize) +
+                        '&lang=' + encodeURIComponent(cardLang);
 
                     $('#myIframe').attr('src', lastPreviewUrl);
 

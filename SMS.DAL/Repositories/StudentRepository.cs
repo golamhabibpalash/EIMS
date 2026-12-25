@@ -295,6 +295,16 @@ namespace SMS.DAL.Repositories
                 .ToListAsync();
         }
 
+        public async Task<List<Student>> GetBanglaNamesAsync(ICollection<int> ids)
+        {
+            if (ids == null || ids.Count == 0) return new List<Student>();
+            return await _context.Student
+                .AsNoTracking()
+                .Where(s => ids.Contains(s.Id))
+                .Select(s => new Student { Id = s.Id, NameBangla = s.NameBangla, FatherNameBangla = s.FatherNameBangla, MotherNameBangla = s.MotherNameBangla })
+                .ToListAsync();
+        }
+
         public async Task<List<Student>> GetAccountLookupAsync(ICollection<int> ids, ICollection<string> uniqueIds)
         {
             // UniqueIds are zero-padded inconsistently across rows, so also try 1-2 leading zeros.

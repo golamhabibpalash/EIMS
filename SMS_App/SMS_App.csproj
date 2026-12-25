@@ -28,6 +28,9 @@
 		<EmbeddedResource Include="..\Resources\sql\Evaluation_Claims_SqlServer.sql" LogicalName="SMS_App.sql.Evaluation_Claims_SqlServer.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Institute_AppName_PostgreSQL.sql" LogicalName="SMS_App.sql.Institute_AppName_PostgreSQL.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Institute_AppName_SqlServer.sql" LogicalName="SMS_App.sql.Institute_AppName_SqlServer.sql" />
+		<EmbeddedResource Include="Resources\Fonts\NotoSansBengali-Regular.ttf" LogicalName="SMS_App.Fonts.NotoSansBengali-Regular.ttf" />
+		<EmbeddedResource Include="Resources\Fonts\NotoSansBengali-SemiBold.ttf" LogicalName="SMS_App.Fonts.NotoSansBengali-SemiBold.ttf" />
+		<EmbeddedResource Include="Resources\Fonts\NotoSansBengali-Bold.ttf" LogicalName="SMS_App.Fonts.NotoSansBengali-Bold.ttf" />
 		<EmbeddedResource Include="..\Resources\sql\Institute_NameBangla_PostgreSQL.sql" LogicalName="SMS_App.sql.Institute_NameBangla_PostgreSQL.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Institute_NameBangla_SqlServer.sql" LogicalName="SMS_App.sql.Institute_NameBangla_SqlServer.sql" />
 		<EmbeddedResource Include="..\Resources\sql\ReportSignatures_PostgreSQL.sql" LogicalName="SMS_App.sql.ReportSignatures_PostgreSQL.sql" />

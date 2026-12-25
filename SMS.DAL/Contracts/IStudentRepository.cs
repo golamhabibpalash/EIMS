@@ -39,6 +39,9 @@ namespace SMS.DAL.Contracts
         /// <summary>Students for a page of login accounts: by Id or by UniqueId (padding-tolerant). Light projection.</summary>
         Task<List<Student>> GetAccountLookupAsync(ICollection<int> ids, ICollection<string> uniqueIds);
 
+        /// <summary>Id and the Bangla names (student, father, mother) of the given students, for Bangla print-outs.</summary>
+        Task<List<Student>> GetBanglaNamesAsync(ICollection<int> ids);
+
         /// <summary>Students whose name, UniqueId or class roll matches <paramref name="term"/> (light projection, at most <paramref name="max"/>).</summary>
         Task<List<Student>> SearchForAccountsAsync(string term, int max);
     }

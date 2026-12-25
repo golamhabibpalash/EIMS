@@ -2972,4 +2972,6 @@
   <data name="This signature no longer exists." xml:space="preserve"><value>এই স্বাক্ষরটি আর নেই।</value></data>
   <data name="Upload the signature image." xml:space="preserve"><value>স্বাক্ষরের ছবি আপলোড করুন।</value></data>
   <data name="e.g. Controller of Examinations" xml:space="preserve"><value>যেমন: Controller of Examinations</value></data>
+  <data name="The Bangla card prints Bangla labels and each student's Bangla name where it is filled in." xml:space="preserve"><value>বাংলা প্রবেশপত্রে বাংলা লেবেল এবং যেখানে পূরণ করা আছে সেখানে শিক্ষার্থীর বাংলা নাম ছাপা হয়।</value></data>
+  <data name="Language" xml:space="preserve"><value>ভাষা</value></data>
 </root>

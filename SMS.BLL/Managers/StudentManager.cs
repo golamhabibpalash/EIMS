@@ -272,6 +272,9 @@ namespace SMS.BLL.Managers
         public Task<List<Student>> GetAccountLookupAsync(ICollection<int> ids, ICollection<string> uniqueIds) =>
             _studentRepository.GetAccountLookupAsync(ids, uniqueIds);
 
+        public Task<List<Student>> GetBanglaNamesAsync(ICollection<int> ids) =>
+            _studentRepository.GetBanglaNamesAsync(ids);
+
         public Task<List<Student>> SearchForAccountsAsync(string term, int max) =>
             _studentRepository.SearchForAccountsAsync(term, max);
     }

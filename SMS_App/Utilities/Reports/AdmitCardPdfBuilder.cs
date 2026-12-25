@@ -58,6 +58,8 @@ public class AdmitCardPdfBuilder : IDocument
     private readonly string _signerName;
     private readonly List<RptAdmitCardVM> _data;
     private readonly AdmitCardSheet _sheet;
+    private readonly AdmitCardText _text;
+    private readonly IReadOnlyDictionary<int, StudentBanglaNames> _banglaNames;
 
     // Multiplies every font, padding and fixed size on the card. 1.0 for the Legal/A4
     // layouts (so their output is unchanged); less than 1 for the 3-per-A4 layout, which
@@ -73,8 +75,13 @@ public class AdmitCardPdfBuilder : IDocument
 
     public AdmitCardPdfBuilder(Institute institute, string logoBase64, string signatureBase64,
         List<RptAdmitCardVM> data, AdmitCardSheet sheet = AdmitCardSheet.Legal,
-        string signatureTitle = null, string signerName = null)
+        string signatureTitle = null, string signerName = null,
+        AdmitCardLanguage language = AdmitCardLanguage.English,
+        IReadOnlyDictionary<int, StudentBanglaNames> banglaNames = null)
     {
+        ReportFonts.EnsureRegistered();
+        _text = AdmitCardText.For(language);
+        _banglaNames = banglaNames ?? new Dictionary<int, StudentBanglaNames>();
         _signatureTitle = string.IsNullOrWhiteSpace(signatureTitle) ? "Controller of Examinations" : signatureTitle;
         _signerName = signerName;
         _institute = institute;
@@ -116,7 +123,12 @@ public class AdmitCardPdfBuilder : IDocument
             {
                 page.Size(spec.Width, spec.Height, Unit.Inch);
                 page.Margin(0);
-                page.DefaultTextStyle(x => x.FontSize(Sz(ValueFont)));
+                // Bangla card: Noto Sans Bengali first, Lato for any Latin text it lacks; the English
+                // card keeps Lato and falls back to Noto only for stray Bangla characters.
+                page.DefaultTextStyle(x => (_text.IsBangla
+                        ? x.FontFamily(ReportFonts.Bangla, ReportFonts.Latin)
+                        : x.FontFamily(ReportFonts.Latin, ReportFonts.Bangla))
+                    .FontSize(Sz(ValueFont)));
 
                 page.Content().Column(col =>
                 {
@@ -147,9 +159,9 @@ public class AdmitCardPdfBuilder : IDocument
             {
                 bottomRow.RelativeItem(3).AlignBottom().Column(directions =>
                 {
-                    directions.Item().Text("Direction:").SemiBold().FontSize(Sz(DirectionFont));
-                    directions.Item().Text("1. The Examinee must bring the Admit Card in the Examination hall.").FontSize(Sz(DirectionFont));
-                    directions.Item().Text("2. The examinee must sign in the attendance sheet for each subject in the examination hall otherwise will be treated as absent in the respective subject(s).").FontSize(Sz(DirectionFont));
+                    directions.Item().Text(_text.Direction).SemiBold().FontSize(Sz(DirectionFont));
+                    directions.Item().Text(_text.Direction1).FontSize(Sz(DirectionFont));
+                    directions.Item().Text(_text.Direction2).FontSize(Sz(DirectionFont));
                 });
 
                 bottomRow.RelativeItem(2).AlignBottom().AlignRight().Column(sig =>
@@ -167,8 +179,8 @@ public class AdmitCardPdfBuilder : IDocument
                     {
                         sig.Item().AlignCenter().Text(_signerName).FontSize(Sz(DirectionFont));
                     }
-                    sig.Item().AlignCenter().Text(_signatureTitle).SemiBold().FontSize(Sz(DirectionFont));
-                    sig.Item().AlignCenter().Text(_institute.Name ?? "").FontSize(Sz(DirectionFont));
+                    sig.Item().AlignCenter().Text(_text.Value(_signatureTitle)).SemiBold().FontSize(Sz(DirectionFont));
+                    sig.Item().AlignCenter().Text(_text.InstituteName(_institute)).FontSize(Sz(DirectionFont));
                 });
             });
         });
@@ -194,19 +206,19 @@ public class AdmitCardPdfBuilder : IDocument
             }
             headerRow.RelativeItem().Column(c =>
             {
-                c.Item().AlignCenter().Text(_institute.Name ?? "").Bold().FontSize(Sz(InstituteNameFont));
+                c.Item().AlignCenter().Text(_text.InstituteName(_institute)).Bold().FontSize(Sz(InstituteNameFont));
                 if (!string.IsNullOrEmpty(_institute.Address))
                     c.Item().AlignCenter().Text(_institute.Address).FontSize(Sz(InstituteMetaFont));
                 if (!string.IsNullOrEmpty(_institute.EIIN))
-                    c.Item().AlignCenter().Text($"EIIN: {_institute.EIIN}").FontSize(Sz(InstituteMetaFont));
+                    c.Item().AlignCenter().Text(_text.Eiin + _text.Digits(_institute.EIIN)).FontSize(Sz(InstituteMetaFont));
             });
         });
 
         // Title + exam info on same row
         col.Item().Row(titleRow =>
         {
-            titleRow.RelativeItem(2).AlignCenter().Text("ADMIT CARD").Bold().FontSize(Sz(TitleFont));
-            titleRow.RelativeItem(3).AlignCenter().Text($"{student.ExamGroupName ?? student.ExamTypeName}  |  {student.SessionName}").FontSize(Sz(ExamInfoFont));
+            titleRow.RelativeItem(2).AlignCenter().Text(_text.Title).Bold().FontSize(Sz(TitleFont));
+            titleRow.RelativeItem(3).AlignCenter().Text($"{student.ExamGroupName ?? student.ExamTypeName}  |  {_text.Digits(student.SessionName)}").FontSize(Sz(ExamInfoFont));
         });
 
         col.Item().LineHorizontal(1);
@@ -220,10 +232,11 @@ public class AdmitCardPdfBuilder : IDocument
                 c.RelativeColumn();
             });
 
-            nameTable.Cell().Element(c => InfoCell(c, "Student Name: ", ToTitle(student.StudentName)));
-            nameTable.Cell().Element(c => InfoCell(c, "Father's Name: ", ToTitle(student.FatherName)));
-            nameTable.Cell().Element(c => InfoCell(c, "Mother's Name: ", ToTitle(student.MotherName)));
-            nameTable.Cell().Element(c => InfoCell(c, "Gender: ", student.Gender ?? ""));
+            _banglaNames.TryGetValue(student.StudentId, out var bn);
+            nameTable.Cell().Element(c => InfoCell(c, _text.StudentName, _text.Name(ToTitle(student.StudentName), bn?.Name)));
+            nameTable.Cell().Element(c => InfoCell(c, _text.FatherName, _text.Name(ToTitle(student.FatherName), bn?.FatherName)));
+            nameTable.Cell().Element(c => InfoCell(c, _text.MotherName, _text.Name(ToTitle(student.MotherName), bn?.MotherName)));
+            nameTable.Cell().Element(c => InfoCell(c, _text.Gender, _text.Value(student.Gender)));
         });
 
         // Roll is displayed as 6 digits (the leading digit of the stored class roll is
@@ -246,10 +259,10 @@ public class AdmitCardPdfBuilder : IDocument
                 c.RelativeColumn();
             });
 
-            otherTable.Cell().Element(c => InfoCell(c, "Class: ", $"{student.ClassName} - {student.SectionName}"));
-            otherTable.Cell().Element(c => InfoCell(c, "Roll: ", rollDisplay));
-            otherTable.Cell().Element(c => InfoCell(c, "Reg. No: ", registrationNo));
-            otherTable.Cell().Element(c => InfoCell(c, "Religion: ", student.Religion ?? ""));
+            otherTable.Cell().Element(c => InfoCell(c, _text.Class, $"{_text.Value(student.ClassName)} - {_text.Value(student.SectionName)}"));
+            otherTable.Cell().Element(c => InfoCell(c, _text.Roll, _text.Digits(rollDisplay)));
+            otherTable.Cell().Element(c => InfoCell(c, _text.RegistrationNo, _text.Digits(registrationNo)));
+            otherTable.Cell().Element(c => InfoCell(c, _text.Religion, _text.Value(student.Religion)));
         });
 
         col.Item().LineHorizontal(1);
@@ -268,7 +281,7 @@ public class AdmitCardPdfBuilder : IDocument
             _ => (Sz(6f), Sz(0.5f)),
         };
 
-        col.Item().Text("Subjects:").SemiBold().FontSize(Sz(LabelFont));
+        col.Item().Text(_text.Subjects).SemiBold().FontSize(Sz(LabelFont));
         col.Item().PaddingTop(Sz(1.5f)).Table(t =>
         {
             t.ColumnsDefinition(c =>
@@ -290,7 +303,7 @@ public class AdmitCardPdfBuilder : IDocument
                         IContainer D(IContainer c) => c.Background(bg).Padding(subjectPadding).BorderBottom(0.5f).BorderColor(Colors.Grey.Lighten2);
                         t.Cell().Element(D).AlignLeft().Text(txt =>
                         {
-                            txt.Span(subjects[idx].SubjectCode?.ToString() ?? "").SemiBold().FontSize(subjectFont);
+                            txt.Span(_text.Digits(subjects[idx].SubjectCode?.ToString() ?? "")).SemiBold().FontSize(subjectFont);
                             txt.Span(" ").FontSize(subjectFont);
                             txt.Span(subjects[idx].SubjectName ?? "").FontSize(subjectFont);
                         });

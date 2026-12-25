@@ -40,6 +40,7 @@ var builder = WebApplication.CreateBuilder(args);
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+SMS_App.Utilities.Reports.ReportFonts.EnsureRegistered();
 
 // Database provider selection
 string dbProvider = builder.Configuration.GetValue<string>("DatabaseProvider") ?? "SqlServer";

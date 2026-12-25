@@ -27,5 +27,8 @@ public interface IStudentManager : IManager<Student>
     Task<List<Student>> GetStudentsWithSectionBySectionIdAsync(int academicSectionId, int? classId = null, int? sessionId = null, bool? isResidential = null);
     Task<List<Student>> GetStudentsWithSectionByClassSessionResidentialAsync(int classId, int sessionId, bool isResidential);
     Task<List<Student>> GetAccountLookupAsync(ICollection<int> ids, ICollection<string> uniqueIds);
+
+    /// <summary>Id and the Bangla names (student, father, mother) of the given students, for Bangla print-outs.</summary>
+    Task<List<Student>> GetBanglaNamesAsync(ICollection<int> ids);
     Task<List<Student>> SearchForAccountsAsync(string term, int max);
 }
