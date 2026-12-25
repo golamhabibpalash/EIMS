@@ -5,7 +5,10 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using SMS_App.Utilities.MACIPServices;
 using SMS.BLL.Contracts;
+using Microsoft.AspNetCore.Identity;
 using SMS.Entities;
+using SMS_App.ViewModels.ClassFeeLists;
+using System.Collections.Generic;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -20,9 +23,14 @@ namespace SMS_App.Controllers
         private readonly IStudentFeeHeadManager _studentFeeHeadManager;
         private readonly IAcademicClassManager _academicClassManager;
         private readonly IAcademicSessionManager academicSessionManager;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public ClassFeeListsController(IClassFeeListManager classFeeListManager, IStudentFeeHeadManager studentFeeHeadManager, IAcademicClassManager academicClassManager, IAcademicSessionManager academicSessionManager)
+        // The list's last session / class filter, so coming back after Add, Edit or Delete keeps it.
+        private const string FilterSessionKey = "ClassFeeLists.Filter";
+
+        public ClassFeeListsController(IClassFeeListManager classFeeListManager, IStudentFeeHeadManager studentFeeHeadManager, IAcademicClassManager academicClassManager, IAcademicSessionManager academicSessionManager, UserManager<ApplicationUser> userManager)
         {
+            _userManager = userManager;
             _classFeeListManager = classFeeListManager;
             _studentFeeHeadManager = studentFeeHeadManager;
             _academicClassManager = academicClassManager;
@@ -31,19 +39,65 @@ namespace SMS_App.Controllers
 
         // GET: StudentFeeLists
         [Authorize(Policy = "IndexClassFeeListsPolicy")]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int? sessionId, int? classId, bool reset = false)
         {
-            string msg = "";
             if (TempData["success"] != null)
             {
-                msg = TempData["success"].ToString();
-                ViewBag.msg = msg;
+                ViewBag.msg = TempData["success"].ToString();
             }
-            AcademicSession currentSession = await academicSessionManager.GetCurrentAcademicSessionAsync();
-            ViewBag.currentSessionId = currentSession.Id;
-            var result = await _classFeeListManager.GetAllAsync();
 
-            return View(result);
+            var currentSession = await academicSessionManager.GetCurrentAcademicSessionAsync();
+            var sessions = (await academicSessionManager.GetAllAsync()).OrderByDescending(s => s.Name).ToList();
+            var classes = (await _academicClassManager.GetAllAsync()).OrderBy(c => c.ClassSerial).ThenBy(c => c.Name).ToList();
+
+            // Filter from the query string; without one, the last filter used; otherwise the
+            // current session and every class. 0 means "all".
+            if (reset)
+            {
+                HttpContext.Session.Remove(FilterSessionKey);
+            }
+            else if (sessionId == null && classId == null)
+            {
+                var saved = HttpContext.Session.GetString(FilterSessionKey)?.Split(':');
+                if (saved?.Length == 2 && int.TryParse(saved[0], out var s) && int.TryParse(saved[1], out var c))
+                {
+                    sessionId = s;
+                    classId = c;
+                }
+            }
+            var session = sessionId ?? currentSession?.Id ?? 0;
+            var academicClass = classId ?? 0;
+            if (session > 0 && !sessions.Any(s => s.Id == session)) session = 0;
+            if (academicClass > 0 && !classes.Any(c => c.Id == academicClass)) academicClass = 0;
+            HttpContext.Session.SetString(FilterSessionKey, $"{session}:{academicClass}");
+
+            var all = await _classFeeListManager.GetAllAsync();
+            var fees = ClassFeeListFilter.Apply(all, session, academicClass)
+                .OrderByDescending(f => f.AcademicSession?.Name)
+                .ThenBy(f => f.AcademicClass?.ClassSerial)
+                .ThenBy(f => f.SL)
+                .ThenBy(f => f.StudentFeeHead?.Name)
+                .ToList();
+
+            // Look each user up once, not once per row.
+            var userNames = new Dictionary<string, string>();
+            foreach (var id in fees.SelectMany(f => new[] { f.CreatedBy, f.EditedBy }).Where(id => !string.IsNullOrEmpty(id)).Distinct())
+            {
+                var user = await _userManager.FindByIdAsync(id);
+                userNames[id] = user?.UserName ?? "N/F";
+            }
+
+            return View(new ClassFeeListIndexVM
+            {
+                Fees = fees,
+                Sessions = sessions,
+                Classes = classes,
+                SessionId = session,
+                ClassId = academicClass,
+                CurrentSessionId = currentSession?.Id ?? 0,
+                TotalCount = all.Count,
+                UserNames = userNames
+            });
         }
 
         // GET: StudentFeeLists/Details/5

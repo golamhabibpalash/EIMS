@@ -1,90 +1,70 @@
-﻿@model IEnumerable<SMS.Entities.ClassFeeList>
-@inject UserManager<ApplicationUser> _userManager;
+﻿@model SMS_App.ViewModels.ClassFeeLists.ClassFeeListIndexVM
 
 @{
     ViewData["Title"] = "Fee List";
     GlobalUI.PageTitle = "Class Fee Lists";
-    string createdBy = string.Empty;
-    string updatedBy = string.Empty;
-    string trColor = string.Empty;
-    string panelShow = string.Empty;
+    var filtered = Model.SessionId > 0 || Model.ClassId > 0;
 }
 
-
 <div class="shadow-lg p-2">
+    <form method="get" asp-action="Index" class="row g-2 align-items-end mb-3" id="feeFilter">
+        <div class="col-sm-4 col-md-3">
+            <label for="sessionId" class="form-label mb-1">@L["Session"]</label>
+            <select id="sessionId" name="sessionId" class="form-select form-control" onchange="this.form.submit()">
+                <option value="0" selected="@(Model.SessionId == 0)">@L["All sessions"]</option>
+                @foreach (var session in Model.Sessions)
+                {
+                    <option value="@session.Id" selected="@(session.Id == Model.SessionId)">@session.Name@(session.Id == Model.CurrentSessionId ? " ★" : "")</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-4 col-md-3">
+            <label for="classId" class="form-label mb-1">@L["Class"]</label>
+            <select id="classId" name="classId" class="form-select form-control" onchange="this.form.submit()">
+                <option value="0" selected="@(Model.ClassId == 0)">@L["All classes"]</option>
+                @foreach (var academicClass in Model.Classes)
+                {
+                    <option value="@academicClass.Id" selected="@(academicClass.Id == Model.ClassId)">@academicClass.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-4 col-md-6 d-flex align-items-end gap-2 flex-wrap">
+            <noscript><button type="submit" class="btn btn-sm btn-info">@L["Filter"]</button></noscript>
+            @if (filtered)
+            {
+                <a asp-action="Index" asp-route-sessionId="0" asp-route-classId="0" class="btn btn-sm btn-outline-secondary"><i class="fa fa-times" aria-hidden="true"></i> @L["Show all"]</a>
+            }
+            <span class="text-muted small ms-md-2">@L["Showing {0} of {1} fees", Model.Fees.Count, Model.TotalCount]</span>
+        </div>
+    </form>
+
     <div class="">
         <table class="table table-responsive-sm" id="myTable">
             <thead class="bg-info text-light">
                 <tr>
-                    <th>
-                        #
-                    </th>
-                    <th>
-                        @Html.DisplayNameFor(model => model.StudentFeeHead.Name)
-                    </th>
-
-                    <th>
-                        @L["Academic Class"]
-                    </th>
-                    <th>
-                        @L["Academic Session"]
-                    </th>
-                    <th>
-                        @Html.DisplayNameFor(model => model.Amount)
-                    </th>
-                    <th>
-                        @L["Created By"]
-                    </th>
-                    <th>
-                        @L["Updated By"]
-                    </th>
-                    <th>
+                    <th>#</th>
+                    <th>@L["Fee Head"]</th>
+                    <th>@L["Academic Class"]</th>
+                    <th>@L["Academic Session"]</th>
+                    <th>@L["Amount"]</th>
+                    <th>@L["Created By"]</th>
+                    <th>@L["Updated By"]</th>
+                    <th class="no-sort no-search">
                         <a class="p-2 btn-sm btn-warning btn-round" asp-action="Create"><i class="fa fa-plus"></i> @L["Add"]</a>
                     </th>
                 </tr>
             </thead>
             <tbody>
-                @foreach (var item in Model.OrderByDescending(s => s.AcademicSessionId))
+                @foreach (var item in Model.Fees)
                 {
-                    trColor = ViewBag.currentSessionId == item.AcademicSessionId ? "text-primary" : "";
-                    <tr class="@trColor">
-                        <td>
-                            @item.SL
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.StudentFeeHead.Name)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.AcademicClass.Name)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.AcademicSession.Name)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.Amount)
-                        </td>
-                        <td>
-                            @if (item.CreatedBy != null)
-                            {
-                                ApplicationUser aUser = await _userManager.FindByIdAsync(item.CreatedBy);
-                                createdBy = aUser?.UserName ?? "N/F";
-                            }
-                            else
-                            {
-                                createdBy = "N/F";
-                            }
-                        </td>
-                        <td>
-                            @if (item.EditedBy != null)
-                            {
-                                ApplicationUser aUser = await _userManager.FindByIdAsync(item.EditedBy);
-                                updatedBy = aUser?.UserName ?? "N/F";
-                            }
-                            else
-                            {
-                                updatedBy = "N/F";
-                            }
-                        </td>
+                    <tr class="@(Model.CurrentSessionId == item.AcademicSessionId ? "text-primary" : "")">
+                        <td>@item.SL</td>
+                        <td>@item.StudentFeeHead?.Name</td>
+                        <td>@item.AcademicClass?.Name</td>
+                        <td>@item.AcademicSession?.Name</td>
+                        <td>@item.Amount</td>
+                        <td>@Model.UserName(item.CreatedBy)</td>
+                        <td>@Model.UserName(item.EditedBy)</td>
                         <td>
                             <partial name="_Edit_Details_Delete" model="@item.Id" />
                         </td>
@@ -92,7 +72,6 @@
                 }
             </tbody>
         </table>
-
     </div>
 
 </div>

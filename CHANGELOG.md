@@ -23,6 +23,20 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.11.0] - 2026-12-25
+
+### Added
+
+- **Class Fee Setup filter**: the Class Fee Setup list (Student Fees › Class Fee Setup) can now be
+  filtered by **Session** and **Class**. It opens on the current session (marked ★) with all classes,
+  shows how many fees match, and remembers your choice when you come back after adding, editing or
+  deleting a fee. **Show all** clears the filter.
+
+### Fixed
+
+- **Class Fee Setup list**: the Created By and Updated By columns now show the user name (they
+  were always blank).
+
 ## [4.10.0] - 2026-12-25
 
 ### Added
