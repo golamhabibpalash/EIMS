@@ -30,6 +30,10 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
   student's phone gets one SMS confirming the admission (class, session, roll) with the login ID and
   password. Untick it to skip the SMS. The student is saved either way, and if the SMS can't be sent
   (for example the school has no SMS service) the student list says so instead of failing.
+- HR › Employees › Add / Edit: after choosing a profile photo you can crop and adjust it (drag to
+  move, zoom, rotate, fit the whole photo) in a passport-size frame before saving. A "Crop / adjust"
+  button under the photo also works for the photo already saved. Large phone photos can now be
+  picked too: the cropped photo is made small enough for the 1 MB limit.
 
 ### Fixed
 - Admin › Institute: the name under the logo now follows the screen language (the Bangla name for

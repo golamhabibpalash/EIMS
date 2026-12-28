@@ -3027,4 +3027,16 @@
   <data name="Admission SMS sent to {0}" xml:space="preserve"><value>ভর্তির এসএমএস পাঠানো হয়েছে: {0}</value></data>
   <data name="Student saved, but the admission SMS could not be sent." xml:space="preserve"><value>শিক্ষার্থী সংরক্ষিত হয়েছে, কিন্তু ভর্তির এসএমএস পাঠানো যায়নি।</value></data>
   <data name="Student saved, but the admission SMS was not sent: no phone number." xml:space="preserve"><value>শিক্ষার্থী সংরক্ষিত হয়েছে, কিন্তু ফোন নম্বর না থাকায় ভর্তির এসএমএস পাঠানো হয়নি।</value></data>
+  <data name="Crop / adjust photo" xml:space="preserve"><value>ছবি কাটুন / ঠিক করুন</value></data>
+  <data name="Crop / adjust" xml:space="preserve"><value>কাটুন / ঠিক করুন</value></data>
+  <data name="Drag the photo to move it. Use the slider or the mouse wheel to zoom." xml:space="preserve"><value>ছবি সরাতে টেনে নিন। বড়-ছোট করতে স্লাইডার বা মাউসের চাকা ব্যবহার করুন।</value></data>
+  <data name="Zoom" xml:space="preserve"><value>জুম</value></data>
+  <data name="Rotate left" xml:space="preserve"><value>বামে ঘোরান</value></data>
+  <data name="Rotate right" xml:space="preserve"><value>ডানে ঘোরান</value></data>
+  <data name="Fit whole photo" xml:space="preserve"><value>পুরো ছবি দেখান</value></data>
+  <data name="Use this photo" xml:space="preserve"><value>এই ছবি নিন</value></data>
+  <data name="Photo must be a PNG or JPG image." xml:space="preserve"><value>ছবি অবশ্যই PNG বা JPG হতে হবে।</value></data>
+  <data name="This photo is too large to open." xml:space="preserve"><value>ছবিটি খোলার জন্য অনেক বড়।</value></data>
+  <data name="Could not open this photo." xml:space="preserve"><value>ছবিটি খোলা যায়নি।</value></data>
+  <data name="PNG or JPG. You can crop it after choosing." xml:space="preserve"><value>PNG বা JPG। বেছে নেওয়ার পর ছবিটি কেটে ঠিক করতে পারবেন।</value></data>
 </root>

@@ -73,7 +73,7 @@
                             <label asp-for="Image" class="control-label col-md-6 text-md-end"></label>
                             <div class="col-md-6">
                                 <input type="file" name="empImage" class="rounded-pill" id="empImage" accept=".png,.jpg,.jpeg" />
-                                <small class="form-text text-muted d-block">@L["PNG or JPG only, max 1 MB."]</small>
+                                <small class="form-text text-muted d-block">@L["PNG or JPG. You can crop it after choosing."]</small>
                                 <span asp-validation-for="Image" class="text-danger"></span>
                             </div>
                         </div>
@@ -98,8 +98,11 @@
                     </div>
                     <div class="col-md-4 text-center h-100" style=" background: #e6e9ea">
                         <span id="empImageHolder">
-                            <img class="shadow" id="blah" src="#" alt="your image" style="border:1px solid black; width:100px; height:120px;" />
+                            <img class="shadow" id="blah" src="#" alt="your image" style="border:1px solid black; width:100px; height:120px; object-fit:cover;" />
                         </span>
+                        <button type="button" id="blahAdjust" class="btn btn-sm btn-outline-secondary pc-adjust" style="display:none">
+                            <i class="fa fa-crop"></i> @L["Crop / adjust"]
+                        </button>
                     </div>
                 </div>
             </div>
@@ -292,6 +295,28 @@
 
 
 @section Scripts {
+<script src="~/js/photo-cropper.js" asp-append-version="true"></script>
+<script>
+    // Registered before the page's own photo handlers so the cropper sees a pick first.
+    PhotoCropper.attach({
+        input: '#empImage', preview: '#blah', adjustButton: '#blahAdjust',
+        aspect: 5 / 6, outputWidth: 600, maxBytes: 1024 * 1024,
+        labels: {
+            title: @Json.Serialize(L["Crop / adjust photo"].Value),
+            hint: @Json.Serialize(L["Drag the photo to move it. Use the slider or the mouse wheel to zoom."].Value),
+            zoom: @Json.Serialize(L["Zoom"].Value),
+            rotateLeft: @Json.Serialize(L["Rotate left"].Value),
+            rotateRight: @Json.Serialize(L["Rotate right"].Value),
+            fit: @Json.Serialize(L["Fit whole photo"].Value),
+            reset: @Json.Serialize(L["Reset"].Value),
+            apply: @Json.Serialize(L["Use this photo"].Value),
+            cancel: @Json.Serialize(L["Cancel"].Value),
+            badType: @Json.Serialize(L["Photo must be a PNG or JPG image."].Value),
+            tooLarge: @Json.Serialize(L["This photo is too large to open."].Value),
+            loadFailed: @Json.Serialize(L["Could not open this photo."].Value)
+        }
+    });
+</script>
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 <script>
     // Mirror of the server rule: PNG/JPG only, 1 MB max. Clears the chosen file on failure.
