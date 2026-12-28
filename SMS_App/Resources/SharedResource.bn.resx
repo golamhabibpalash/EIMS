@@ -3022,4 +3022,9 @@
   <data name="Promote into" xml:space="preserve"><value>যেখানে যাবে</value></data>
   <data name="Outcome" xml:space="preserve"><value>অবস্থা</value></data>
   <data name="{0} students" xml:space="preserve"><value>{0} জন শিক্ষার্থী</value></data>
+  <data name="Send admission SMS" xml:space="preserve"><value>ভর্তির এসএমএস পাঠান</value></data>
+  <data name="Texts the student's phone to confirm the admission, with the login ID and password. Untick to skip; the student is saved either way." xml:space="preserve"><value>শিক্ষার্থীর ফোনে ভর্তি নিশ্চিতকরণ এসএমএস যাবে, সাথে লগইন আইডি ও পাসওয়ার্ড। না পাঠাতে টিক তুলে দিন; শিক্ষার্থী যেভাবেই হোক সংরক্ষিত হবে।</value></data>
+  <data name="Admission SMS sent to {0}" xml:space="preserve"><value>ভর্তির এসএমএস পাঠানো হয়েছে: {0}</value></data>
+  <data name="Student saved, but the admission SMS could not be sent." xml:space="preserve"><value>শিক্ষার্থী সংরক্ষিত হয়েছে, কিন্তু ভর্তির এসএমএস পাঠানো যায়নি।</value></data>
+  <data name="Student saved, but the admission SMS was not sent: no phone number." xml:space="preserve"><value>শিক্ষার্থী সংরক্ষিত হয়েছে, কিন্তু ফোন নম্বর না থাকায় ভর্তির এসএমএস পাঠানো হয়নি।</value></data>
 </root>

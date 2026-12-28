@@ -23,6 +23,18 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.13.0] - 2026-12-28
+
+### Added
+- Students › Add New Student has a "Send admission SMS" box, ticked by default. When ticked, the
+  student's phone gets one SMS confirming the admission (class, session, roll) with the login ID and
+  password. Untick it to skip the SMS. The student is saved either way, and if the SMS can't be sent
+  (for example the school has no SMS service) the student list says so instead of failing.
+
+### Fixed
+- Admin › Institute: the name under the logo now follows the screen language (the Bangla name for
+  Bangla users when it is set).
+
 ## [4.12.0] - 2026-12-25
 
 ### Added

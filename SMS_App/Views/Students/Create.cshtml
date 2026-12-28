@@ -367,6 +367,14 @@
                     <input class="" asp-for="Status" /> @Html.DisplayNameFor(model => model.Status)
                 </label>
             </div>
+            <div class="form-group row">
+                <div class="col-md-8 offset-md-2">
+                    <label class="col-form-label">
+                        <input asp-for="SendAdmissionSms" /> @Html.DisplayNameFor(model => model.SendAdmissionSms)
+                    </label>
+                    <div class="form-text">@L["Texts the student's phone to confirm the admission, with the login ID and password. Untick to skip; the student is saved either way."]</div>
+                </div>
+            </div>
             <div class="form-group row ">
                 <div class="col-md-8 offset-md-2">
                     <partial name="_Create_Back" />

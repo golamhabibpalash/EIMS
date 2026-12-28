@@ -123,6 +123,10 @@ public class StudentCreateVM
     public bool IsResidential { get; set; } = false;
     [Display(Name ="SMS Service")]
     public bool SMSService { get; set; } = true;
+
+    /// <summary>Send the admission SMS (with the new login) once the student is saved. Checked by default.</summary>
+    [Display(Name = "Send admission SMS")]
+    public bool SendAdmissionSms { get; set; } = true;
     public ICollection<AttachDoc> Documents { get; set; }
 
     [Display(Name = "Active/Inactive")]

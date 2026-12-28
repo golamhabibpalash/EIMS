@@ -15,7 +15,7 @@
                 @if (!string.IsNullOrEmpty(Model.Logo)) { <img src="~/Images/Institute/@Model.Logo" alt="Institute Logo" style="max-width:200px;" /> }
             </div>
             <div class="card-footer text-center">
-                <span class="h3">@Model.Name</span>
+                <span class="h3">@InstituteDisplayName.For(Model)</span>
             </div>
         </div>
     </div>

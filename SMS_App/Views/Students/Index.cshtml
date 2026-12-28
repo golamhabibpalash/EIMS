@@ -196,6 +196,14 @@
             if (flash.deleted) alertify.error("Deleted Successfully");
             if (flash.edited) alertify.message('Updated Successfully');
             if (flash.failed) alertify.error(flash.failed);
+            @if (TempData["smsSent"] is string smsPhone)
+            {
+                <text>alertify.success(@Json.Serialize(L["Admission SMS sent to {0}", smsPhone].Value));</text>
+            }
+            @if (TempData["smsFailed"] is string smsFailed)
+            {
+                <text>alertify.warning(@Json.Serialize(L[smsFailed].Value));</text>
+            }
 
             // Enhance the filter dropdowns with Select2 when it is available (admin layout);
             // falls back to plain selects otherwise (teacher layout). Initialisation is deferred
