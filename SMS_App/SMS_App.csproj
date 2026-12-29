@@ -22,6 +22,8 @@
 
 	<!-- Idempotent schema/permission scripts applied automatically on startup (SchemaBootstrapper). -->
 	<ItemGroup>
+		<EmbeddedResource Include="..\Resources\sql\UserNotifications_PostgreSQL.sql" LogicalName="SMS_App.sql.UserNotifications_PostgreSQL.sql" />
+		<EmbeddedResource Include="..\Resources\sql\UserNotifications_SqlServer.sql" LogicalName="SMS_App.sql.UserNotifications_SqlServer.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Evaluation_PostgreSQL.sql" LogicalName="SMS_App.sql.Evaluation_PostgreSQL.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Evaluation_SqlServer.sql" LogicalName="SMS_App.sql.Evaluation_SqlServer.sql" />
 		<EmbeddedResource Include="..\Resources\sql\Evaluation_Claims_PostgreSQL.sql" LogicalName="SMS_App.sql.Evaluation_Claims_PostgreSQL.sql" />

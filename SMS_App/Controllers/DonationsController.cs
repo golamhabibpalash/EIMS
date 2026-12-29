@@ -209,6 +209,7 @@ public class DonationsController : AccountingControllerBase
     private async Task<DonationFormVM> WithListsAsync(DonationFormVM form)
     {
         form.Donors = (await _donations.GetDonorsAsync()).Where(d => d.IsActive || d.Id == form.DonorId).ToList();
+        if (form.Id == 0 && !form.Donors.Any()) form.IsNewDonor = true;
         form.Funds = (await _donations.GetFundsAsync()).Where(f => f.IsActive || f.Id == form.DonationFundId).ToList();
         var cash = (await Accounting.GetAccountsAsync()).Where(a => a.IsCashOrBank && (a.IsActive || a.Id == form.ReceivedIntoAccountId));
         form.ReceivedIntoAccounts = new SelectList(cash, "Id", "Name", form.ReceivedIntoAccountId);

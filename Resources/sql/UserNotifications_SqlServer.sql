@@ -38,4 +38,3 @@ BEGIN
     CREATE INDEX [IX_UserNotifications_RecipientUserId_IsRead]
         ON [dbo].[UserNotifications] ([RecipientUserId], [IsRead]);
 END
-GO
