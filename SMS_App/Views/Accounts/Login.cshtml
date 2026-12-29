@@ -7,6 +7,10 @@
 
 <form asp-action="login" asp-controller="accounts" method="post">
     <p class="text-danger">@Model.Error</p>
+    @if (TempData["msg"] is string signInMessage)
+    {
+        <div class="alert alert-warning">@signInMessage</div>
+    }
     <div asp-validation-summary="ModelOnly" class="alert alert-danger">
         <p>@Model.Error</p>
     </div>

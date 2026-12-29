@@ -3142,4 +3142,81 @@
   <data name="Choose the donor type." xml:space="preserve"><value>দাতার ধরন বাছাই করুন।</value></data>
   <data name="The donor is empty." xml:space="preserve"><value>দাতার তথ্য খালি।</value></data>
   <data name="Check the donation details." xml:space="preserve"><value>দানের তথ্য যাচাই করুন।</value></data>
+  <data name="After your password, the sign-in also asks for a 6-digit code from an authenticator app on your phone (Google Authenticator, Microsoft Authenticator and others). Someone who learns your password still cannot sign in without your phone." xml:space="preserve"><value>পাসওয়ার্ডের পরে সাইন-ইনে আপনার ফোনের অথেনটিকেটর অ্যাপ (Google Authenticator, Microsoft Authenticator ইত্যাদি) থেকে একটি ৬ অঙ্কের কোডও চাওয়া হয়। কেউ আপনার পাসওয়ার্ড জেনে গেলেও আপনার ফোন ছাড়া সাইন-ইন করতে পারবে না।</value></data>
+  <data name="After your password, the sign-in will also ask for a 6-digit code from an authenticator app on your phone." xml:space="preserve"><value>পাসওয়ার্ডের পরে সাইন-ইনে আপনার ফোনের অথেনটিকেটর অ্যাপ থেকে একটি ৬ অঙ্কের কোডও চাওয়া হবে।</value></data>
+  <data name="Allow &quot;remember this device&quot;" xml:space="preserve"><value>"এই ডিভাইস মনে রাখুন" চালু রাখুন</value></data>
+  <data name="Allow password reset with the app" xml:space="preserve"><value>অ্যাপ দিয়ে পাসওয়ার্ড রিসেট করতে দিন</value></data>
+  <data name="An administrator can turn it on in Admin › Security Setup › Two-Step Sign-in." xml:space="preserve"><value>অ্যাডমিন › সিকিউরিটি সেটআপ › দুই ধাপের সাইন-ইন থেকে একজন অ্যাডমিনিস্ট্রেটর এটি চালু করতে পারেন।</value></data>
+  <data name="Ask for a code on this device again" xml:space="preserve"><value>এই ডিভাইসে আবার কোড চাইবে</value></data>
+  <data name="Authenticator app" xml:space="preserve"><value>অথেনটিকেটর অ্যাপ</value></data>
+  <data name="Can't scan? Choose &quot;Enter a setup key&quot; in the app and type this key:" xml:space="preserve"><value>স্ক্যান করতে পারছেন না? অ্যাপে "Enter a setup key" বেছে নিয়ে এই কী লিখুন:</value></data>
+  <data name="Choose at least one role that must use two-step sign-in." xml:space="preserve"><value>অন্তত একটি রোল বাছাই করুন যাদের দুই ধাপের সাইন-ইন ব্যবহার করতেই হবে।</value></data>
+  <data name="Choose whether two-step sign-in is off, optional or required." xml:space="preserve"><value>দুই ধাপের সাইন-ইন বন্ধ, ঐচ্ছিক না বাধ্যতামূলক তা বাছাই করুন।</value></data>
+  <data name="Don't ask again on this device for 30 days" xml:space="preserve"><value>৩০ দিন এই ডিভাইসে আর কোড চাইবে না</value></data>
+  <data name="Each user may turn it on for their own login (Two-Step Sign-in in their account menu)." xml:space="preserve"><value>প্রত্যেক ব্যবহারকারী নিজের লগইনের জন্য এটি চালু করতে পারবেন (অ্যাকাউন্ট মেনুতে দুই ধাপের সাইন-ইন)।</value></data>
+  <data name="Enter one of the recovery codes you saved when you set up the app." xml:space="preserve"><value>অ্যাপ সেটআপের সময় সংরক্ষণ করা রিকভারি কোডগুলোর একটি লিখুন।</value></data>
+  <data name="Enter the 6-digit code the app shows" xml:space="preserve"><value>অ্যাপে দেখানো ৬ অঙ্কের কোড লিখুন</value></data>
+  <data name="Google Authenticator or Microsoft Authenticator, free from the Play Store or the App Store." xml:space="preserve"><value>Google Authenticator বা Microsoft Authenticator, Play Store বা App Store থেকে বিনামূল্যে।</value></data>
+  <data name="I have saved them" xml:space="preserve"><value>আমি সংরক্ষণ করেছি</value></data>
+  <data name="Install an authenticator app on your phone" xml:space="preserve"><value>আপনার ফোনে একটি অথেনটিকেটর অ্যাপ ইনস্টল করুন</value></data>
+  <data name="It takes about a minute." xml:space="preserve"><value>এতে প্রায় এক মিনিট লাগে।</value></data>
+  <data name="Keep these codes somewhere safe (print or write them down). If you lose your phone, each code lets you sign in once instead of the app code. They are shown only now." xml:space="preserve"><value>কোডগুলো নিরাপদ জায়গায় রাখুন (প্রিন্ট করুন বা লিখে রাখুন)। ফোন হারালে প্রতিটি কোড দিয়ে অ্যাপের কোডের বদলে একবার সাইন-ইন করা যাবে। এগুলো শুধু এখনই দেখানো হচ্ছে।</value></data>
+  <data name="Lost phone? Reset a user" xml:space="preserve"><value>ফোন হারিয়েছে? ব্যবহারকারী রিসেট করুন</value></data>
+  <data name="Lost your phone?" xml:space="preserve"><value>ফোন হারিয়েছেন?</value></data>
+  <data name="Make new recovery codes? The old ones stop working." xml:space="preserve"><value>নতুন রিকভারি কোড তৈরি করবেন? পুরনোগুলো আর কাজ করবে না।</value></data>
+  <data name="My two-step sign-in" xml:space="preserve"><value>আমার দুই ধাপের সাইন-ইন</value></data>
+  <data name="New recovery codes" xml:space="preserve"><value>নতুন রিকভারি কোড</value></data>
+  <data name="No users found." xml:space="preserve"><value>কোনো ব্যবহারকারী পাওয়া যায়নি।</value></data>
+  <data name="Nobody is asked for a code, even users who set up an app earlier. Their app is kept for when it is turned on again." xml:space="preserve"><value>কারো কাছে কোড চাওয়া হবে না, আগে অ্যাপ সেটআপ করা ব্যবহারকারীদের কাছেও না। আবার চালু করার জন্য তাদের অ্যাপ রেখে দেওয়া হয়।</value></data>
+  <data name="Not set up" xml:space="preserve"><value>সেটআপ হয়নি</value></data>
+  <data name="On the Forgot Password page, users who set up the app can reset their password with an app code instead of SMS or email." xml:space="preserve"><value>পাসওয়ার্ড ভুলে গেলে পেজে, অ্যাপ সেটআপ করা ব্যবহারকারীরা এসএমএস বা ইমেইলের বদলে অ্যাপের কোড দিয়ে পাসওয়ার্ড রিসেট করতে পারবেন।</value></data>
+  <data name="Open your authenticator app and enter the 6-digit code it shows for this school." xml:space="preserve"><value>আপনার অথেনটিকেটর অ্যাপ খুলে এই প্রতিষ্ঠানের জন্য দেখানো ৬ অঙ্কের কোড লিখুন।</value></data>
+  <data name="Optional" xml:space="preserve"><value>ঐচ্ছিক</value></data>
+  <data name="Password reset with the authenticator app is not available. Try SMS or Email." xml:space="preserve"><value>অথেনটিকেটর অ্যাপ দিয়ে পাসওয়ার্ড রিসেট চালু নেই। এসএমএস বা ইমেইল ব্যবহার করুন।</value></data>
+  <data name="QR code for the authenticator app" xml:space="preserve"><value>অথেনটিকেটর অ্যাপের QR কোড</value></data>
+  <data name="Recovery codes" xml:space="preserve"><value>রিকভারি কোড</value></data>
+  <data name="Recovery codes left: {0}" xml:space="preserve"><value>বাকি রিকভারি কোড: {0}</value></data>
+  <data name="Required for chosen roles" xml:space="preserve"><value>বাছাই করা রোলের জন্য বাধ্যতামূলক</value></data>
+  <data name="Scan this QR code with the app" xml:space="preserve"><value>অ্যাপ দিয়ে এই QR কোড স্ক্যান করুন</value></data>
+  <data name="Search results:" xml:space="preserve"><value>খোঁজার ফলাফল:</value></data>
+  <data name="Set up the authenticator app" xml:space="preserve"><value>অথেনটিকেটর অ্যাপ সেটআপ করুন</value></data>
+  <data name="Set up two-step sign-in" xml:space="preserve"><value>দুই ধাপের সাইন-ইন সেটআপ করুন</value></data>
+  <data name="The app will show it as {0} ({1})." xml:space="preserve"><value>অ্যাপে এটি {0} ({1}) নামে দেখাবে।</value></data>
+  <data name="The code is not correct. Check the time on your phone and try the newest code." xml:space="preserve"><value>কোডটি সঠিক নয়। ফোনের সময় ঠিক আছে কিনা দেখে সর্বশেষ কোডটি দিন।</value></data>
+  <data name="The password is not correct." xml:space="preserve"><value>পাসওয়ার্ড সঠিক নয়।</value></data>
+  <data name="The recovery code is not correct, or it was used already." xml:space="preserve"><value>রিকভারি কোডটি সঠিক নয়, অথবা আগেই ব্যবহার করা হয়েছে।</value></data>
+  <data name="The school has turned it off for now, so no code is asked for." xml:space="preserve"><value>প্রতিষ্ঠান এখন এটি বন্ধ রেখেছে, তাই কোড চাওয়া হচ্ছে না।</value></data>
+  <data name="The sign-in took too long. Please sign in again." xml:space="preserve"><value>সাইন-ইনে অনেক দেরি হয়েছে। আবার সাইন-ইন করুন।</value></data>
+  <data name="The two-step sign-in setting was saved." xml:space="preserve"><value>দুই ধাপের সাইন-ইনের সেটিং সংরক্ষণ করা হয়েছে।</value></data>
+  <data name="The user was not found." xml:space="preserve"><value>ব্যবহারকারী পাওয়া যায়নি।</value></data>
+  <data name="This account has no authenticator app set up. Try SMS or Email." xml:space="preserve"><value>এই অ্যাকাউন্টে কোনো অথেনটিকেটর অ্যাপ সেটআপ করা নেই। এসএমএস বা ইমেইল ব্যবহার করুন।</value></data>
+  <data name="This device will ask for a code at the next sign-in." xml:space="preserve"><value>পরের সাইন-ইনে এই ডিভাইসে কোড চাওয়া হবে।</value></data>
+  <data name="To turn it off, enter your password." xml:space="preserve"><value>বন্ধ করতে আপনার পাসওয়ার্ড লিখুন।</value></data>
+  <data name="Too many roles are chosen." xml:space="preserve"><value>অনেক বেশি রোল বাছাই করা হয়েছে।</value></data>
+  <data name="Too many wrong codes. Please start again." xml:space="preserve"><value>অনেকবার ভুল কোড দেওয়া হয়েছে। আবার শুরু করুন।</value></data>
+  <data name="Too many wrong codes. This account is locked for a few minutes." xml:space="preserve"><value>অনেকবার ভুল কোড দেওয়া হয়েছে। অ্যাকাউন্টটি কয়েক মিনিটের জন্য লক করা হয়েছে।</value></data>
+  <data name="Turn off" xml:space="preserve"><value>বন্ধ করুন</value></data>
+  <data name="Turn off two-step sign-in for this user? They can sign in with the password and set it up again." xml:space="preserve"><value>এই ব্যবহারকারীর দুই ধাপের সাইন-ইন বন্ধ করবেন? তিনি পাসওয়ার্ড দিয়ে সাইন-ইন করে আবার সেটআপ করতে পারবেন।</value></data>
+  <data name="Turn off two-step sign-in for your account?" xml:space="preserve"><value>আপনার অ্যাকাউন্টের দুই ধাপের সাইন-ইন বন্ধ করবেন?</value></data>
+  <data name="Turn on" xml:space="preserve"><value>চালু করুন</value></data>
+  <data name="Two-Step Sign-in" xml:space="preserve"><value>দুই ধাপের সাইন-ইন</value></data>
+  <data name="Two-step sign-in is not set up yet." xml:space="preserve"><value>দুই ধাপের সাইন-ইন এখনো সেটআপ করা হয়নি।</value></data>
+  <data name="Two-step sign-in is now on for your account." xml:space="preserve"><value>আপনার অ্যাকাউন্টে দুই ধাপের সাইন-ইন এখন চালু।</value></data>
+  <data name="Two-step sign-in is on for your account." xml:space="preserve"><value>আপনার অ্যাকাউন্টে দুই ধাপের সাইন-ইন চালু আছে।</value></data>
+  <data name="Two-step sign-in is turned off for this school." xml:space="preserve"><value>এই প্রতিষ্ঠানে দুই ধাপের সাইন-ইন বন্ধ আছে।</value></data>
+  <data name="Two-step sign-in is turned off. You can remove the entry from your authenticator app." xml:space="preserve"><value>দুই ধাপের সাইন-ইন বন্ধ করা হয়েছে। অথেনটিকেটর অ্যাপ থেকে এন্ট্রিটি মুছে ফেলতে পারেন।</value></data>
+  <data name="Two-step sign-in was reset for {0}. They can sign in with the password and set up the app again." xml:space="preserve"><value>{0} এর দুই ধাপের সাইন-ইন রিসেট করা হয়েছে। তিনি পাসওয়ার্ড দিয়ে সাইন-ইন করে আবার অ্যাপ সেটআপ করতে পারবেন।</value></data>
+  <data name="Use a recovery code" xml:space="preserve"><value>রিকভারি কোড ব্যবহার করুন</value></data>
+  <data name="Use the code from the app instead" xml:space="preserve"><value>বরং অ্যাপের কোড ব্যবহার করুন</value></data>
+  <data name="Username, email or phone" xml:space="preserve"><value>ইউজারনেম, ইমেইল বা ফোন</value></data>
+  <data name="Users may tick &quot;Don't ask again on this device for 30 days&quot; on their own phone or computer." xml:space="preserve"><value>ব্যবহারকারীরা নিজের ফোন বা কম্পিউটারে "৩০ দিন এই ডিভাইসে আর কোড চাইবে না" টিক দিতে পারবেন।</value></data>
+  <data name="Users of these roles must set up the app at their next sign-in before they can use the software. Everyone else may still turn it on." xml:space="preserve"><value>এই রোলের ব্যবহারকারীদের পরের সাইন-ইনে সফটওয়্যার ব্যবহারের আগে অ্যাপ সেটআপ করতে হবে। অন্যরাও চাইলে চালু করতে পারবেন।</value></data>
+  <data name="Users who have turned it on:" xml:space="preserve"><value>যারা চালু করেছেন:</value></data>
+  <data name="With two-step sign-in, a login also needs a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator) after the password. It is free: no SMS or email is sent." xml:space="preserve"><value>দুই ধাপের সাইন-ইনে পাসওয়ার্ডের পরে অথেনটিকেটর অ্যাপ (Google Authenticator, Microsoft Authenticator) থেকে একটি ৬ অঙ্কের কোডও লাগে। এটি বিনামূল্যে: কোনো এসএমএস বা ইমেইল পাঠানো হয় না।</value></data>
+  <data name="You have few recovery codes left. Make new ones on the Two-Step Sign-in page." xml:space="preserve"><value>আপনার রিকভারি কোড অল্প বাকি আছে। দুই ধাপের সাইন-ইন পেজে নতুন কোড তৈরি করুন।</value></data>
+  <data name="Your school requires it for your role." xml:space="preserve"><value>আপনার রোলের জন্য প্রতিষ্ঠান এটি বাধ্যতামূলক করেছে।</value></data>
+  <data name="Your school requires two-step sign-in for your role, so it cannot be turned off." xml:space="preserve"><value>আপনার রোলের জন্য প্রতিষ্ঠান দুই ধাপের সাইন-ইন বাধ্যতামূলক করেছে, তাই এটি বন্ধ করা যাবে না।</value></data>
+  <data name="Your school requires two-step sign-in for your role. Set it up to continue." xml:space="preserve"><value>আপনার রোলের জন্য প্রতিষ্ঠান দুই ধাপের সাইন-ইন বাধ্যতামূলক করেছে। চালিয়ে যেতে এটি সেটআপ করুন।</value></data>
+  <data name="Code from the app" xml:space="preserve"><value>অ্যাপের কোড</value></data>
+  <data name="Required for" xml:space="preserve"><value>যাদের জন্য বাধ্যতামূলক</value></data>
 </root>

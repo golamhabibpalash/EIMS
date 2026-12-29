@@ -17,6 +17,7 @@ namespace SMS_App.Utilities.Accounts;
 public class AppSignInManager : SignInManager<ApplicationUser>
 {
     private readonly IAccountAccessGate _gate;
+    private readonly TwoFactorSettingsCache _twoFactor;
 
     public AppSignInManager(
         UserManager<ApplicationUser> userManager,
@@ -26,11 +27,28 @@ public class AppSignInManager : SignInManager<ApplicationUser>
         ILogger<SignInManager<ApplicationUser>> logger,
         IAuthenticationSchemeProvider schemes,
         IUserConfirmation<ApplicationUser> confirmation,
-        IAccountAccessGate gate)
+        IAccountAccessGate gate,
+        TwoFactorSettingsCache twoFactor)
         : base(userManager, contextAccessor, claimsFactory, optionsAccessor, logger, schemes, confirmation)
     {
         _gate = gate;
+        _twoFactor = twoFactor;
     }
+
+    /// <summary>
+    /// Two-step sign-in follows the school's setting: while it is off, nobody is asked for a code, even a
+    /// user who set up an app earlier (their app is kept for when it is switched on again).
+    /// </summary>
+    protected override async Task<SignInResult> SignInOrTwoFactorAsync(ApplicationUser user, bool isPersistent, string loginProvider = null, bool bypassTwoFactor = false)
+    {
+        if (!bypassTwoFactor && !SMS.BLL.Managers.TwoFactor.TwoFactorRules.IsOn(await _twoFactor.GetAsync()))
+            bypassTwoFactor = true;
+        return await base.SignInOrTwoFactorAsync(user, isPersistent, loginProvider, bypassTwoFactor);
+    }
+
+    /// <summary>"Don't ask again on this device" counts only while the school allows it.</summary>
+    public override async Task<bool> IsTwoFactorClientRememberedAsync(ApplicationUser user) =>
+        (await _twoFactor.GetAsync()).AllowRememberDevice && await base.IsTwoFactorClientRememberedAsync(user);
 
     public override async Task<bool> CanSignInAsync(ApplicationUser user) =>
         await base.CanSignInAsync(user) && await _gate.IsActiveAsync(user);

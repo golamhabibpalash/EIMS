@@ -9,6 +9,8 @@
     var sentTo = channel == "SMS" ? "to your registered phone"
                : channel == "Email" ? "to your email address"
                : "to you";
+    // Reset with the authenticator app: nothing was sent; the app shows the code.
+    var fromApp = Microsoft.AspNetCore.Http.SessionExtensions.GetString(Context.Session, "otpMode") == "app";
 }
 
 @section Styles {
@@ -47,7 +49,14 @@
         </svg>
     </div>
     <h1>@L["Enter verification code"]</h1>
-    <p class="otp-help">We sent a 6-digit code @sentTo.</p>
+    @if (fromApp)
+    {
+        <p class="otp-help">@L["Open your authenticator app and enter the 6-digit code it shows for this school."]</p>
+    }
+    else
+    {
+        <p class="otp-help">We sent a 6-digit code @sentTo.</p>
+    }
 
     @if (ViewBag.msg != null)
     {
@@ -69,7 +78,10 @@
     </form>
 
     <div class="otp-links">
-        <div>@L["Didn't get the code?"] <a asp-action="ForgotPassword" asp-controller="Accounts">@L["Send a new code"]</a></div>
+        @if (!fromApp)
+        {
+            <div>@L["Didn't get the code?"] <a asp-action="ForgotPassword" asp-controller="Accounts">@L["Send a new code"]</a></div>
+        }
         <div class="mt-2"><a asp-action="Login" asp-controller="Accounts">&larr; Back to Login</a></div>
     </div>
 </div>

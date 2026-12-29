@@ -8,6 +8,12 @@ public class LoginRequestDto
 {
     public string UserName { get; set; }
     public string Password { get; set; }
+
+    /// <summary>
+    /// The 6-digit authenticator-app code (or a recovery code) for a login with two-step sign-in. Send the
+    /// login without it first; a <c>401</c> with <c>requiresTwoFactor: true</c> means ask for it and send again.
+    /// </summary>
+    public string Code { get; set; }
 }
 
 /// <summary>Body of <c>POST /API/Auth/refresh</c>.</summary>

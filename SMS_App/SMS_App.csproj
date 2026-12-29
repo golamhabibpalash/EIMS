@@ -59,6 +59,10 @@
 		<EmbeddedResource Include="..\Resources\sql\GeoRestriction_SqlServer.sql" LogicalName="SMS_App.sql.GeoRestriction_SqlServer.sql" />
 		<EmbeddedResource Include="..\Resources\sql\GeoRestriction_Claims_PostgreSQL.sql" LogicalName="SMS_App.sql.GeoRestriction_Claims_PostgreSQL.sql" />
 		<EmbeddedResource Include="..\Resources\sql\GeoRestriction_Claims_SqlServer.sql" LogicalName="SMS_App.sql.GeoRestriction_Claims_SqlServer.sql" />
+		<EmbeddedResource Include="..\Resources\sql\TwoFactor_PostgreSQL.sql" LogicalName="SMS_App.sql.TwoFactor_PostgreSQL.sql" />
+		<EmbeddedResource Include="..\Resources\sql\TwoFactor_SqlServer.sql" LogicalName="SMS_App.sql.TwoFactor_SqlServer.sql" />
+		<EmbeddedResource Include="..\Resources\sql\TwoFactor_Claims_PostgreSQL.sql" LogicalName="SMS_App.sql.TwoFactor_Claims_PostgreSQL.sql" />
+		<EmbeddedResource Include="..\Resources\sql\TwoFactor_Claims_SqlServer.sql" LogicalName="SMS_App.sql.TwoFactor_Claims_SqlServer.sql" />
 	</ItemGroup>
 
 	<ItemGroup>

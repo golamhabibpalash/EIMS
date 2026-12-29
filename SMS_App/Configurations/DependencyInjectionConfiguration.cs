@@ -250,6 +250,11 @@ public static class DependencyInjectionConfiguration
         services.AddScoped<SMS_App.Utilities.Reports.SignatureFileStore>();
         services.AddScoped<IGeoRestrictionManager, SMS.BLL.Managers.GeoRestriction.GeoRestrictionManager>();
         services.AddScoped<SMS_App.Utilities.GeoRestriction.GeoRestrictionSettingsCache>();
+        // Two-step sign-in (Utilities/Accounts/TwoFactor*): the school's setting, cached per school.
+        services.AddScoped<ITwoFactorSettingRepository, TwoFactorSettingRepository>();
+        services.AddScoped<ITwoFactorSettingManager, SMS.BLL.Managers.TwoFactor.TwoFactorSettingManager>();
+        services.AddScoped<SMS_App.Utilities.Accounts.TwoFactorSettingsCache>();
+        services.AddScoped<SMS_App.Utilities.Accounts.TwoFactorUserStatus>();
         services.AddSingleton<SMS_App.Utilities.GeoRestriction.GeoIpDatabase>();
         services.AddSingleton<SMS_App.Utilities.GeoRestriction.SignInThrottle>();
         services.AddSingleton<SMS_App.Utilities.GeoRestriction.GeoBlockLog>();

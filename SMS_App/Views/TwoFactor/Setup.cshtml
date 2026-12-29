@@ -1,0 +1,47 @@
+@model SMS_App.ViewModels.TwoFactor.TwoFactorSetupVM
+@{
+    ViewData["Title"] = "Two-Step Sign-in";
+}
+<partial name="_TwoFactorStyles" />
+
+<div class="tf-page acc-page">
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="fa fa-shield-alt" aria-hidden="true"></i></span> @L["Set up two-step sign-in"]</h1>
+            <div class="sub">@L["After your password, the sign-in will also ask for a 6-digit code from an authenticator app on your phone."]</div>
+        </div>
+    </div>
+
+    @if (Model.Required)
+    {
+        <div class="alert alert-warning" role="status"><i class="fa fa-exclamation-triangle"></i> @L["Your school requires two-step sign-in for your role. Set it up to continue."]</div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <ol class="steps">
+                <li>
+                    <div class="title">@L["Install an authenticator app on your phone"]</div>
+                    <div class="hint">@L["Google Authenticator or Microsoft Authenticator, free from the Play Store or the App Store."]</div>
+                </li>
+                <li>
+                    <div class="title">@L["Scan this QR code with the app"]</div>
+                    <img src="@Model.QrDataUri" class="qr my-2" alt="@L["QR code for the authenticator app"]" />
+                    <div class="hint">@L["Can't scan? Choose \"Enter a setup key\" in the app and type this key:"]</div>
+                    <div class="key mt-1" id="sharedKey">@Model.SharedKey</div>
+                    <div class="hint mt-1">@string.Format(L["The app will show it as {0} ({1})."].Value, Model.Issuer, Model.Account)</div>
+                </li>
+                <li>
+                    <div class="title">@L["Enter the 6-digit code the app shows"]</div>
+                    <form asp-action="Setup" method="post" class="mt-2" autocomplete="off">
+                        <input type="hidden" asp-for="Required" />
+                        <input asp-for="Code" class="form-control code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" autofocus required />
+                        <span asp-validation-for="Code" class="text-danger small d-block mt-1"></span>
+                        <button type="submit" class="btn btn-success mt-3"><i class="fa fa-check"></i> @L["Turn on"]</button>
+                        @if (!Model.Required) { <a asp-action="Index" class="btn btn-link mt-3">@L["Cancel"]</a> }
+                    </form>
+                </li>
+            </ol>
+        </div>
+    </div>
+</div>

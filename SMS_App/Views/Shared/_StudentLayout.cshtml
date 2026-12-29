@@ -132,9 +132,13 @@
                     </div>
                     <!-- /sidebar menu -->
                     <!-- /menu footer buttons -->
-                    <div class="sidebar-footer hidden-small">
+                    <style>.sidebar-footer.five-icons a { width: 20%; }</style>
+                    <div class="sidebar-footer hidden-small five-icons">
                         <a data-bs-toggle="tooltip" data-bs-placement="top" title="@L["Change Password"]" asp-area="Identity" asp-page="/Account/Manage/ChangePassword">
                             <i class="fa fa-key" aria-hidden="true"></i>
+                        </a>
+                        <a data-bs-toggle="tooltip" data-bs-placement="top" title="@L["Two-Step Sign-in"]" asp-area="" asp-controller="TwoFactor" asp-action="Index">
+                            <i class="fa fa-shield-alt" aria-hidden="true"></i>
                         </a>
                         <a data-bs-toggle="tooltip" data-bs-placement="top" title="@L["FullScreen"]" onclick="toggleFullScreen();return false;" href="#">
                             <i class="fa fa-expand" aria-hidden="true"></i>

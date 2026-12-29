@@ -1,0 +1,35 @@
+<partial name="_AccountsStyles" />
+<style>
+    .tf-page .page-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .tf-page .page-head h1 { font-size: 1.3rem !important; line-height: 1.3 !important; font-weight: 700; color: #0f172a; margin: 0 !important; display: flex; align-items: center; gap: 10px; }
+    .tf-page .page-head h1 .icon { width: 38px; height: 38px; border-radius: 10px; background: #ecfdf5; color: #047857; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .tf-page .page-head .sub { color: #64748b; font-size: .85rem; margin-top: 2px; max-width: 760px; }
+    .tf-page .card { margin-bottom: 16px; }
+    .tf-page .hint { color: #64748b; font-size: .82rem; margin-top: 2px; }
+    .tf-page .mode { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
+    .tf-page .mode:has(input:checked) { border-color: #10b981; background: #ecfdf5; }
+    .tf-page .mode input { margin-top: .3em; flex-shrink: 0; }
+    .tf-page .mode .title { font-weight: 600; color: #0f172a; }
+    .tf-page .roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0 28px; }
+    .tf-page .roles label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #cbd5e1; border-radius: 999px; padding: 4px 12px; font-size: .85rem; cursor: pointer; margin: 0; }
+    .tf-page .roles label:has(input:checked) { border-color: #10b981; background: #ecfdf5; }
+    .tf-page .switch-row { display: flex; gap: 14px; align-items: flex-start; padding: 6px 0; }
+    .tf-page .switch-row.form-switch { padding-left: 0; min-height: 0; }
+    .tf-page .switch-row .form-check-input { width: 2.4em; height: 1.25em; margin: .15em 0 0 0; float: none; cursor: pointer; flex-shrink: 0; }
+    .tf-page .switch-row label { font-weight: 600; color: #0f172a; cursor: pointer; margin: 0; }
+    .tf-page .status { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; }
+    .tf-page .status .dot { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .tf-page .status.on .dot { background: #dcfce7; color: #15803d; }
+    .tf-page .status.off .dot { background: #f1f5f9; color: #64748b; }
+    .tf-page .status .title { font-weight: 700; color: #0f172a; }
+    .tf-page .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+    .tf-page .steps > li { counter-increment: step; position: relative; padding: 0 0 18px 40px; }
+    .tf-page .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #10b981; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .85rem; }
+    .tf-page .steps .title { font-weight: 600; color: #0f172a; margin-bottom: 4px; }
+    .tf-page .qr { width: 220px; height: 220px; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; background: #fff; image-rendering: pixelated; }
+    .tf-page .key { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1rem; letter-spacing: .04em; background: #f1f5f9; border-radius: 6px; padding: 6px 10px; display: inline-block; word-break: break-all; }
+    .tf-page .code-input { max-width: 220px; font-size: 1.4rem; letter-spacing: .4em; text-align: center; font-weight: 600; }
+    .tf-page .codes { display: grid; grid-template-columns: repeat(2, minmax(0, 180px)); gap: 8px 18px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.05rem; margin: 10px 0 14px; }
+    .tf-page .codes span { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 6px 10px; text-align: center; }
+    @@media print { .tf-page .no-print, .page-header, .sidebar-container, .page-footer, .navbar { display: none !important; } }
+</style>

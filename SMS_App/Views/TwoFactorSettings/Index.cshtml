@@ -1,0 +1,142 @@
+@model SMS_App.ViewModels.TwoFactor.TwoFactorSettingsVM
+@using SMS.Entities.Security
+@{
+    ViewData["Title"] = "Two-Step Sign-in";
+    var s = Model.Setting;
+}
+<partial name="~/Views/TwoFactor/_TwoFactorStyles.cshtml" />
+
+<div class="tf-page acc-page">
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="fa fa-shield-alt" aria-hidden="true"></i></span> @L["Two-Step Sign-in"]</h1>
+            <div class="sub">@L["With two-step sign-in, a login also needs a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator) after the password. It is free: no SMS or email is sent."]</div>
+        </div>
+        <a asp-controller="TwoFactor" asp-action="Index" class="btn btn-outline-success btn-sm"><i class="fa fa-user-shield"></i> @L["My two-step sign-in"]</a>
+    </div>
+
+    @if (TempData["success"] != null) { <div class="alert alert-success" role="status">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger" role="alert">@TempData["error"]</div> }
+
+    <div class="row g-3">
+        <div class="col-xl-7">
+            <form asp-action="Save" method="post">
+                <div class="card">
+                    <div class="card-header"><strong>@L["Setting"]</strong></div>
+                    <div class="card-body">
+                        <label class="mode">
+                            <input type="radio" name="mode" value="@TwoFactorMode.Off" checked="@(s.Mode == TwoFactorMode.Off)" />
+                            <div>
+                                <div class="title">@L["Off"]</div>
+                                <div class="hint">@L["Nobody is asked for a code, even users who set up an app earlier. Their app is kept for when it is turned on again."]</div>
+                            </div>
+                        </label>
+                        <label class="mode">
+                            <input type="radio" name="mode" value="@TwoFactorMode.Optional" checked="@(s.Mode == TwoFactorMode.Optional)" />
+                            <div>
+                                <div class="title">@L["Optional"]</div>
+                                <div class="hint">@L["Each user may turn it on for their own login (Two-Step Sign-in in their account menu)."]</div>
+                            </div>
+                        </label>
+                        <label class="mode">
+                            <input type="radio" name="mode" value="@TwoFactorMode.Required" checked="@(s.Mode == TwoFactorMode.Required)" id="modeRequired" />
+                            <div>
+                                <div class="title">@L["Required for chosen roles"]</div>
+                                <div class="hint">@L["Users of these roles must set up the app at their next sign-in before they can use the software. Everyone else may still turn it on."]</div>
+                            </div>
+                        </label>
+                        <div class="roles" id="roleList">
+                            @foreach (var role in Model.Roles)
+                            {
+                                <label><input type="checkbox" name="requiredRoles" value="@role" checked="@Model.SelectedRoles.Contains(role, StringComparer.OrdinalIgnoreCase)" /> @L.T(role)</label>
+                            }
+                        </div>
+
+                        <hr />
+                        <div class="switch-row form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="allowRememberDevice" name="allowRememberDevice" value="true" checked="@s.AllowRememberDevice" />
+                            <div>
+                                <label for="allowRememberDevice">@L["Allow \"remember this device\""]</label>
+                                <div class="hint">@L["Users may tick \"Don't ask again on this device for 30 days\" on their own phone or computer."]</div>
+                            </div>
+                        </div>
+                        <div class="switch-row form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="allowPasswordReset" name="allowPasswordReset" value="true" checked="@s.AllowPasswordReset" />
+                            <div>
+                                <label for="allowPasswordReset">@L["Allow password reset with the app"]</label>
+                                <div class="hint">@L["On the Forgot Password page, users who set up the app can reset their password with an app code instead of SMS or email."]</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer text-end">
+                        <button type="submit" class="btn btn-success"><i class="fa fa-save"></i> @L["Save"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-xl-5">
+            <div class="card">
+                <div class="card-header"><strong>@L["Lost phone? Reset a user"]</strong></div>
+                <div class="card-body">
+                    <form asp-action="Index" method="get" class="d-flex gap-2 mb-2">
+                        <input type="search" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="@L["Username, email or phone"]" />
+                        <button type="submit" class="btn btn-sm btn-primary"><i class="fa fa-search"></i></button>
+                    </form>
+                    <div class="hint mb-2">@(string.IsNullOrEmpty(Model.Search) ? L["Users who have turned it on:"] : L["Search results:"])</div>
+                    @if (Model.Users.Count == 0)
+                    {
+                        <div class="text-muted small">@L["No users found."]</div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <tbody>
+                                    @foreach (var u in Model.Users)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="fw-semibold">@u.UserName</div>
+                                                <div class="hint">@u.Email @(string.IsNullOrEmpty(u.PhoneNumber) ? "" : " · " + u.PhoneNumber)</div>
+                                            </td>
+                                            <td class="text-nowrap">
+                                                @if (u.TwoFactorEnabled) { <span class="badge-soft b-green">@L["On"]</span> } else { <span class="badge-soft b-grey">@L["Not set up"]</span> }
+                                                @if (u.LockedOut) { <span class="badge-soft b-red">@L["Locked"]</span> }
+                                            </td>
+                                            <td class="text-end">
+                                                @if (u.TwoFactorEnabled || u.LockedOut)
+                                                {
+                                                    <form asp-action="ResetUser" method="post" class="d-inline" onsubmit="return confirm('@L["Turn off two-step sign-in for this user? They can sign in with the password and set it up again."]');">
+                                                        <input type="hidden" name="id" value="@u.Id" />
+                                                        <input type="hidden" name="search" value="@Model.Search" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger">@L["Reset"]</button>
+                                                    </form>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var list = document.getElementById('roleList');
+            function sync() {
+                var on = document.getElementById('modeRequired').checked;
+                // Dimmed, not disabled: the chosen roles are still saved, so switching back keeps them.
+                list.style.opacity = on ? '1' : '.45';
+            }
+            document.querySelectorAll('input[name=mode]').forEach(function (r) { r.addEventListener('change', sync); });
+            sync();
+        })();
+    </script>
+}

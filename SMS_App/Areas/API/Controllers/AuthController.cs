@@ -45,6 +45,7 @@ public class AuthController : ControllerBase
     private readonly IInstituteManager _instituteManager;
     private readonly IMemoryCache _cache;
     private readonly ILogger<AuthController> _logger;
+    private readonly SMS_App.Utilities.Accounts.TwoFactorSettingsCache _twoFactorSettings;
 
     public AuthController(
         UserManager<ApplicationUser> userManager,
@@ -56,8 +57,10 @@ public class AuthController : ControllerBase
         IInstituteManager instituteManager,
         IMemoryCache cache,
         ILogger<AuthController> logger,
-        SMS_App.Utilities.Accounts.IAccountAccessGate accessGate)
+        SMS_App.Utilities.Accounts.IAccountAccessGate accessGate,
+        SMS_App.Utilities.Accounts.TwoFactorSettingsCache twoFactorSettings)
     {
+        _twoFactorSettings = twoFactorSettings;
         _accessGate = accessGate;
         _userManager = userManager;
         _signInManager = signInManager;
@@ -98,6 +101,44 @@ public class AuthController : ControllerBase
                     ? "Your account is inactive. Please contact the school office."
                     : "Invalid username or password.";
             return Unauthorized(new { message });
+        }
+
+        // Two-step sign-in follows the school's setting, exactly as on the website (TwoFactorController),
+        // so the app is never a way around it.
+        var twoFactor = await _twoFactorSettings.GetAsync();
+        if (SMS.BLL.Managers.TwoFactor.TwoFactorRules.CodeRequired(twoFactor, user.TwoFactorEnabled))
+        {
+            if (string.IsNullOrWhiteSpace(dto.Code))
+                return Unauthorized(new { message = "Enter the 6-digit code from your authenticator app.", requiresTwoFactor = true });
+
+            var appCode = SMS.BLL.Managers.TwoFactor.TwoFactorRules.NormaliseAppCode(dto.Code);
+            var codeOk = appCode.Length == 6 && await _userManager.VerifyTwoFactorTokenAsync(
+                user, _userManager.Options.Tokens.AuthenticatorTokenProvider, appCode);
+            if (!codeOk)
+            {
+                var recovery = SMS.BLL.Managers.TwoFactor.TwoFactorRules.NormaliseRecoveryCode(dto.Code);
+                codeOk = recovery.Length > 6 && (await _userManager.RedeemTwoFactorRecoveryCodeAsync(user, recovery)).Succeeded;
+            }
+            if (!codeOk)
+            {
+                // Counts toward the lockout like a wrong password (5 tries, then a few minutes).
+                await _userManager.AccessFailedAsync(user);
+                var locked = await _userManager.IsLockedOutAsync(user);
+                return Unauthorized(new
+                {
+                    message = locked ? "Too many wrong codes. This account is locked for a few minutes." : "The code is not correct.",
+                    requiresTwoFactor = !locked
+                });
+            }
+            await _userManager.ResetAccessFailedCountAsync(user);
+        }
+        else if (SMS.BLL.Managers.TwoFactor.TwoFactorRules.MustSetUp(twoFactor, await _userManager.GetRolesAsync(user), user.TwoFactorEnabled))
+        {
+            return Unauthorized(new
+            {
+                message = "Your school requires two-step sign-in. Sign in on the website once to set it up, then use the app.",
+                twoFactorSetupRequired = true
+            });
         }
 
         return Ok(await BuildAuthResultAsync(user));

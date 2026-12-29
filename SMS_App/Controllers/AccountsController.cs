@@ -38,10 +38,12 @@ public class AccountsController : Controller
     private readonly IAppLogger _appLogger;
     private readonly IMemoryCache _cache;
     private readonly SMS.BLL.MultiTenancy.ITenantContext _tenant;
+    private readonly SMS_App.Utilities.Accounts.TwoFactorSettingsCache _twoFactorSettings;
     //private readonly ApplicationDbContext _context;
 
-    public AccountsController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, IStudentManager studentManager, IEmployeeManager employeeManager, RoleManager<IdentityRole> roleManager, IPhoneSMSManager phoneSMSManager, IInstituteManager instituteManager, ILogger<AccountsController> logger, ILogManager logManager, IMemoryCache cache, SMS.BLL.MultiTenancy.ITenantContext tenant, SMS_App.Utilities.Accounts.IAccountAccessGate accessGate, IAppLogger appLogger = null)
+    public AccountsController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, IStudentManager studentManager, IEmployeeManager employeeManager, RoleManager<IdentityRole> roleManager, IPhoneSMSManager phoneSMSManager, IInstituteManager instituteManager, ILogger<AccountsController> logger, ILogManager logManager, IMemoryCache cache, SMS.BLL.MultiTenancy.ITenantContext tenant, SMS_App.Utilities.Accounts.IAccountAccessGate accessGate, SMS_App.Utilities.Accounts.TwoFactorSettingsCache twoFactorSettings, IAppLogger appLogger = null)
     {
+        _twoFactorSettings = twoFactorSettings;
         _accessGate = accessGate;
         _signInManager = signInManager;
         _userManager = userManager;
@@ -281,8 +283,18 @@ public class AccountsController : Controller
             {
                 //Checking the user is entering user/mobile/email/roll
                 //01. If student enter with the currnet roll number
-                var result = await _signInManager.PasswordSignInAsync(model.AppUser, model.Password, model.RememberMe, false);
-                if (!result.Succeeded)
+                // The username that worked (password right), for the two-step and redirect below.
+                string signedInAs = null;
+                async Task<Microsoft.AspNetCore.Identity.SignInResult> TrySignIn(string userName)
+                {
+                    var attempt = await _signInManager.PasswordSignInAsync(userName, model.Password, model.RememberMe, false);
+                    if (attempt.Succeeded || attempt.RequiresTwoFactor) signedInAs = userName;
+                    return attempt;
+                }
+                static bool Done(Microsoft.AspNetCore.Identity.SignInResult r) => r.Succeeded || r.RequiresTwoFactor;
+
+                var result = await TrySignIn(model.AppUser);
+                if (!Done(result))
                 {
                     if (model.AppUser.Length == 7)
                     {
@@ -290,25 +302,40 @@ public class AccountsController : Controller
                         Student existingStudent = await _studentManager.GetStudentByClassRollAsync(Convert.ToInt32(model.AppUser));
                         if (existingStudent != null)
                         {
-                            result = await _signInManager.PasswordSignInAsync(existingStudent.UniqueId, model.Password, model.RememberMe, false);
+                            result = await TrySignIn(existingStudent.UniqueId);
                         }
                     }
 
                     //02. Student ID typed with or without its leading zero ("0901..." vs "901...") -
                     //    the login username is the stored UniqueId, which may differ only by zeros.
                     var typedId = model.AppUser?.Trim();
-                    if (!result.Succeeded && !string.IsNullOrEmpty(typedId) && typedId.All(char.IsDigit))
+                    if (!Done(result) && !string.IsNullOrEmpty(typedId) && typedId.All(char.IsDigit))
                     {
                         var studentById = await _studentManager.GetStudentByUniqueIdAsync(typedId);
                         if (studentById != null && studentById.UniqueId != typedId)
                         {
-                            result = await _signInManager.PasswordSignInAsync(studentById.UniqueId, model.Password, model.RememberMe, false);
+                            result = await TrySignIn(studentById.UniqueId);
                         }
                     }
                 }
+                // Password right and an authenticator app set up: the code is asked for next (TwoFactorController).
+                if (result.RequiresTwoFactor)
+                {
+                    await _appLogger.InfoAsync($"{model.AppUser} entered the right password; two-step sign-in code asked for.");
+                    return RedirectToAction("Verify", "TwoFactor", new { returnUrl = model.ReturnUrl, rememberMe = model.RememberMe });
+                }
                 if (result.Succeeded)
                 {
-                    var appUser = await _userManager.GetUserAsync(User);
+                    var appUser = (signedInAs == null ? null : await _userManager.FindByNameAsync(signedInAs))
+                                  ?? await _userManager.GetUserAsync(User);
+
+                    // The school requires two-step sign-in for this role and no app is set up yet.
+                    if (SMS.BLL.Managers.TwoFactor.TwoFactorRules.MustSetUp(
+                            await _twoFactorSettings.GetAsync(), await _userManager.GetRolesAsync(appUser), appUser.TwoFactorEnabled))
+                    {
+                        await _appLogger.InfoAsync($"{model.AppUser} signed in and was sent to set up two-step sign-in.");
+                        return RedirectToAction("Setup", "TwoFactor", new { required = true });
+                    }
 
                     if (appUser.UserType == 's')
                     {
@@ -329,7 +356,9 @@ public class AccountsController : Controller
                 // Right password, but the linked student / employee is inactive (AppSignInManager).
                 ModelState.AddModelError(string.Empty, result.IsNotAllowed
                     ? "Your account is inactive. Please contact the school office."
-                    : "Invalid Login Attempt");
+                    : result.IsLockedOut
+                        ? "Too many wrong codes. This account is locked for a few minutes."
+                        : "Invalid Login Attempt");
             }
             catch (Exception e)
             {
@@ -568,6 +597,33 @@ public class AccountsController : Controller
         // email confirmation is NOT required. Validate the chosen channel has a
         // destination and give the user a clear message either way.
         bool wantsSms = string.Equals(model.VerificationBy, "SMS", StringComparison.OrdinalIgnoreCase);
+        bool wantsApp = string.Equals(model.VerificationBy, "App", StringComparison.OrdinalIgnoreCase);
+        HttpContext.Session.Remove("otpAttempts");
+        HttpContext.Session.Remove("otpUserId");
+        HttpContext.Session.Remove("otpMode");
+
+        // Authenticator app: no message is sent; the code the app shows is checked on the next page.
+        if (wantsApp)
+        {
+            var twoFactor = await _twoFactorSettings.GetAsync();
+            if (!SMS.BLL.Managers.TwoFactor.TwoFactorRules.AppResetAllowed(twoFactor, user.TwoFactorEnabled))
+            {
+                ViewBag.msg = SMS.BLL.Managers.TwoFactor.TwoFactorRules.IsOn(twoFactor) && twoFactor.AllowPasswordReset
+                    ? "This account has no authenticator app set up. Try SMS or Email."
+                    : "Password reset with the authenticator app is not available. Try SMS or Email.";
+                return View(model);
+            }
+            var appToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+            HttpContext.Session.SetString("token", appToken);
+            HttpContext.Session.SetString("useremail", model.Email);
+            HttpContext.Session.SetString("otpUserId", user.Id);
+            HttpContext.Session.SetString("otpMode", "app");
+            HttpContext.Session.Remove("randomNumber");
+            await _appLogger.WarningAsync($"{model.Email} user is resetting the password with the authenticator app.");
+            TempData["OtpChannel"] = "App";
+            return RedirectToAction("OTPGenerate");
+        }
+
         if (wantsSms && string.IsNullOrWhiteSpace(user.PhoneNumber))
         {
             ViewBag.msg = "No phone number is on file for this account. Try Email instead.";
@@ -593,7 +649,8 @@ public class AccountsController : Controller
         string instituteName = instituteInfo.FirstOrDefault()?.Name;
         string text = "You are trying to reset your password. Your OTP is:" + randomNumber + " -" + instituteName;
 
-        await _appLogger.WarningAsync($"{model.Email} user OTP is {randomNumber}");
+        // The code itself is never logged (anyone who can read the logs could reset the password).
+        await _appLogger.WarningAsync($"{model.Email} user was sent a password-reset code.");
         if (wantsSms)
         {
             await _appLogger.InfoAsync($"Before SMS Send; user = {model.Email}; phone number = {user.PhoneNumber}");
@@ -649,7 +706,7 @@ public class AccountsController : Controller
 
     [HttpPost, AllowAnonymous]
     [SignInEndpoint]
-    public IActionResult OTPGenerate(OTPVM model)
+    public async Task<IActionResult> OTPGenerate(OTPVM model)
     {
         
         var email = HttpContext.Session.GetString("useremail");
@@ -658,23 +715,54 @@ public class AccountsController : Controller
         {
             var token = HttpContext.Session.GetString("token");
 
-            if (model.OTP.ToString() == HttpContext.Session.GetString("randomNumber"))
+            // A few tries per code, then the reset starts again (a 6-digit code must not be guessable).
+            var attempts = HttpContext.Session.GetInt32("otpAttempts") ?? 0;
+            if (attempts >= SMS.BLL.Managers.TwoFactor.TwoFactorRules.MaxResetCodeAttempts)
+            {
+                ClearResetSession();
+                TempData["msg"] = "Too many wrong codes. Please start again.";
+                return RedirectToAction("ForgotPassword");
+            }
+
+            bool matched;
+            if (HttpContext.Session.GetString("otpMode") == "app")
+            {
+                var resetUser = await _userManager.FindByIdAsync(HttpContext.Session.GetString("otpUserId") ?? string.Empty);
+                matched = resetUser != null && resetUser.TwoFactorEnabled
+                          && SMS.BLL.Managers.TwoFactor.TwoFactorRules.AppResetAllowed(await _twoFactorSettings.GetAsync(), true)
+                          && await _userManager.VerifyTwoFactorTokenAsync(resetUser,
+                              _userManager.Options.Tokens.AuthenticatorTokenProvider, model.OTP.ToString("D6"));
+            }
+            else
+            {
+                var expected = HttpContext.Session.GetString("randomNumber");
+                matched = !string.IsNullOrEmpty(expected) && model.OTP.ToString() == expected;
+            }
+
+            if (matched)
             {
                 ResetPasswordVM resetPasswordVM = new ResetPasswordVM();
                 resetPasswordVM.Email = model.Email;
                 resetPasswordVM.Token = token;
-                HttpContext.Session.Remove("randomNumber");
-                HttpContext.Session.Remove("token");
-                HttpContext.Session.Remove("useremail");
+                ClearResetSession();
                 return View("ResetPassword", resetPasswordVM);
             }
             else
             {
+                HttpContext.Session.SetInt32("otpAttempts", attempts + 1);
                 ViewBag.msg = "OTP is not matched";
                 return View(model);
             }
         }
         return RedirectToAction("ForgotPassword");
+    }
+
+    private void ClearResetSession()
+    {
+        foreach (var key in new[] { "randomNumber", "token", "useremail", "otpAttempts", "otpUserId", "otpMode" })
+        {
+            HttpContext.Session.Remove(key);
+        }
     }
 
     [HttpGet, AllowAnonymous]

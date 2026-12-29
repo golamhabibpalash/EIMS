@@ -23,6 +23,29 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.15.0] - 2026-12-29
+
+### Added
+- Two-step sign-in with an authenticator app (Google Authenticator, Microsoft Authenticator and
+  others): after the password, the login also asks for the 6-digit code the app shows, so a stolen
+  password alone is not enough. It is free (no SMS or email). Each user sets it up from
+  "Two-Step Sign-in" in their account menu by scanning a QR code, and gets 10 one-time recovery codes
+  for a lost phone. "Don't ask again on this device for 30 days" is available.
+- Admin › Security Setup › Two-Step Sign-in: the admin decides whether it is off (the default),
+  optional for each user, or required for chosen roles (those users must set it up at their next
+  sign-in). The admin can also turn off "remember this device" and password reset with the app, and
+  reset a user who lost their phone.
+- Forgot Password: users who set up the app can reset their password with an app code instead of
+  SMS or email. The mobile app must be updated to ask for the code; until then, users with two-step
+  sign-in sign in on the website.
+
+### Fixed
+- Forgot Password in Bangla: the SMS button sent the code by email.
+- A student or employee marked inactive is now refused at sign-in with a clear message (before, they
+  were signed in and only signed out at the next click).
+- Password reset codes can be tried 5 times before starting again, and the code is no longer written
+  to the log.
+
 ## [4.14.0] - 2026-12-29
 
 ### Added

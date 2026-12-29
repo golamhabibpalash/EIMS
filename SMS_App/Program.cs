@@ -138,10 +138,47 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.Password.RequiredLength = 5;
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
-// Inactive students / employees cannot sign in (AccountAccessGate).
-.AddSignInManager<SMS_App.Utilities.Accounts.AppSignInManager>()
+// Token rows (authenticator key, recovery codes) must be loaded tracked to be saved (AppUserStore).
+.AddUserStore<SMS_App.Utilities.Accounts.AppUserStore>()
 .AddDefaultUI()
-.AddDefaultTokenProviders();
+.AddDefaultTokenProviders()
+// AFTER AddDefaultUI: it registers Identity's plain SignInManager again, and the last registration wins.
+// AppSignInManager keeps inactive students / employees out (AccountAccessGate) and applies the school's
+// two-step sign-in setting.
+.AddSignInManager<SMS_App.Utilities.Accounts.AppSignInManager>();
+
+// Two-step sign-in: Identity keeps the half-signed-in user (password right, code still to come) and the
+// "don't ask again on this device" mark in two cookies of their own. Both get the school claim, like the
+// login cookie, so one issued by another school is refused.
+foreach (var twoFactorScheme in new[] { IdentityConstants.TwoFactorUserIdScheme, IdentityConstants.TwoFactorRememberMeScheme })
+{
+    builder.Services.PostConfigure<Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions>(twoFactorScheme, options =>
+    {
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        if (twoFactorScheme == IdentityConstants.TwoFactorRememberMeScheme)
+        {
+            options.ExpireTimeSpan = TimeSpan.FromDays(SMS.BLL.Managers.TwoFactor.TwoFactorRules.RememberDeviceDays);
+        }
+        var signingIn = options.Events.OnSigningIn;
+        var validate = options.Events.OnValidatePrincipal;
+        options.Events.OnSigningIn = async context =>
+        {
+            if (context.Principal?.Identity is ClaimsIdentity identity)
+            {
+                SMS_App.MultiTenancy.TenantClaims.AddTo(identity, context.HttpContext);
+            }
+            await signingIn(context);
+        };
+        options.Events.OnValidatePrincipal = async context =>
+        {
+            if (await SMS_App.MultiTenancy.TenantClaims.ValidateCookieAsync(context))
+            {
+                await validate(context);
+            }
+        };
+    });
+}
 
 // FIX: Huge-claims 400s. Identity's default factory bakes every permission
 // claim into the login cookie; ~250 of them overflow IIS header limits.
@@ -291,6 +328,8 @@ builder.Services.AddMvc(options =>
         .Build();
 
     options.Filters.Add(new AuthorizeFilter(policy));
+    // Roles the school requires two-step sign-in for must set it up first (Admin › Security Setup).
+    options.Filters.Add<SMS_App.Utilities.Accounts.TwoFactorEnrollmentFilter>();
 });
 
 // SESSION (Fixed)
@@ -482,6 +521,8 @@ app.UseHttpsRedirection();
 app.Use((context, next) => SMS_App.Utilities.Security.PrivateUploadsGuard.IsPrivate(context.Request.Path)
     ? SMS_App.Utilities.Security.PrivateUploadsGuard.Refuse(context)
     : next());
+// Identity's own two-step sign-in pages ignore the school's setting; send them to /TwoFactor.
+app.Use((context, next) => SMS_App.Utilities.Accounts.TwoFactorPageGuard.InvokeAsync(context, next));
 app.UseTenantStaticFiles(); // /Images, /Uploads from the current school's folder (multi-tenant only)
 app.UseStaticFiles();
 

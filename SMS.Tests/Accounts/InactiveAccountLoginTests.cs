@@ -61,7 +61,10 @@ namespace SMS.Tests.Accounts
                 new UserClaimsPrincipalFactory<ApplicationUser>(_users, options), options,
                 NullLogger<SignInManager<ApplicationUser>>.Instance,
                 new AuthenticationSchemeProvider(Options.Create(new AuthenticationOptions())),
-                new DefaultUserConfirmation<ApplicationUser>(), _gate);
+                new DefaultUserConfirmation<ApplicationUser>(), _gate,
+                new TwoFactorSettingsCache(new MemoryCache(new MemoryCacheOptions()), new FixedTenant(),
+                    new SMS.BLL.Managers.TwoFactor.TwoFactorSettingManager(new TwoFactorSettingRepository(_db)),
+                    NullLogger<TwoFactorSettingsCache>.Instance));
         }
 
         private async Task<ApplicationUser> UserAsync(string name, char type, int referenceId)

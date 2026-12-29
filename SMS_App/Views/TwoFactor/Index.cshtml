@@ -1,0 +1,88 @@
+@model SMS_App.ViewModels.TwoFactor.TwoFactorIndexVM
+@using SMS.Entities.Security
+@{
+    ViewData["Title"] = "Two-Step Sign-in";
+}
+<partial name="_TwoFactorStyles" />
+
+<div class="tf-page acc-page">
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="fa fa-shield-alt" aria-hidden="true"></i></span> @L["Two-Step Sign-in"]</h1>
+            <div class="sub">@L["After your password, the sign-in also asks for a 6-digit code from an authenticator app on your phone (Google Authenticator, Microsoft Authenticator and others). Someone who learns your password still cannot sign in without your phone."]</div>
+        </div>
+    </div>
+
+    @if (TempData["success"] != null) { <div class="alert alert-success" role="status">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger" role="alert">@TempData["error"]</div> }
+
+    <div class="card">
+        <div class="card-body">
+            @if (Model.Mode == TwoFactorMode.Off && !Model.IsEnabled)
+            {
+                <div class="status off">
+                    <span class="dot"><i class="fa fa-power-off" aria-hidden="true"></i></span>
+                    <div>
+                        <div class="title">@L["Two-step sign-in is turned off for this school."]</div>
+                        <div class="hint">@L["An administrator can turn it on in Admin › Security Setup › Two-Step Sign-in."]</div>
+                    </div>
+                </div>
+            }
+            else if (Model.IsEnabled)
+            {
+                <div class="status on">
+                    <span class="dot"><i class="fa fa-check" aria-hidden="true"></i></span>
+                    <div>
+                        <div class="title">@L["Two-step sign-in is on for your account."]</div>
+                        <div class="hint">
+                            @string.Format(L["Recovery codes left: {0}"].Value, Model.RecoveryCodesLeft)
+                            @if (Model.Mode == TwoFactorMode.Off) { <span> · @L["The school has turned it off for now, so no code is asked for."]</span> }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <form asp-action="RecoveryCodes" method="post" onsubmit="return confirm('@L["Make new recovery codes? The old ones stop working."]');">
+                        <button type="submit" class="btn btn-outline-primary btn-sm"><i class="fa fa-key"></i> @L["New recovery codes"]</button>
+                    </form>
+                    @if (Model.DeviceRemembered)
+                    {
+                        <form asp-action="ForgetDevice" method="post">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm"><i class="fa fa-laptop"></i> @L["Ask for a code on this device again"]</button>
+                        </form>
+                    }
+                </div>
+
+                @if (Model.CanTurnOff)
+                {
+                    <hr />
+                    <form asp-action="Disable" method="post" class="row g-2 align-items-end">
+                        <div class="col-sm-6 col-md-4">
+                            <label class="form-label" for="password">@L["Password"]</label>
+                            <input type="password" id="password" name="password" class="form-control form-control-sm" autocomplete="current-password" required />
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('@L["Turn off two-step sign-in for your account?"]');">@L["Turn off"]</button>
+                        </div>
+                        <div class="col-12 hint">@L["To turn it off, enter your password."]</div>
+                    </form>
+                }
+                else
+                {
+                    <div class="hint mt-3">@L["Your school requires two-step sign-in for your role, so it cannot be turned off."]</div>
+                }
+            }
+            else
+            {
+                <div class="status off">
+                    <span class="dot"><i class="fa fa-shield-alt" aria-hidden="true"></i></span>
+                    <div>
+                        <div class="title">@L["Two-step sign-in is not set up yet."]</div>
+                        <div class="hint">@(Model.IsRequired ? L["Your school requires it for your role."] : L["It takes about a minute."])</div>
+                    </div>
+                </div>
+                <a asp-action="Setup" class="btn btn-success mt-3"><i class="fa fa-mobile-alt"></i> @L["Set up the authenticator app"]</a>
+            }
+        </div>
+    </div>
+</div>

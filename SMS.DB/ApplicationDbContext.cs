@@ -179,6 +179,7 @@ namespace SMS.DB
 
         #region Inventory
         public DbSet<SMS.Entities.Security.GeoRestrictionSetting> GeoRestrictionSettings { get; set; }
+        public DbSet<SMS.Entities.Security.TwoFactorSetting> TwoFactorSettings { get; set; }
         public DbSet<ReportSignature> ReportSignatures { get; set; }
         public DbSet<StudentClassHistory> StudentClassHistories { get; set; }
         public DbSet<SMS.Entities.Inventory.InventorySetting> InventorySettings { get; set; }

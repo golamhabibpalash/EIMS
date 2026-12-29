@@ -1,0 +1,30 @@
+@model SMS_App.ViewModels.TwoFactor.TwoFactorCodesVM
+@{
+    ViewData["Title"] = "Two-Step Sign-in";
+}
+<partial name="_TwoFactorStyles" />
+
+<div class="tf-page acc-page">
+    <div class="page-head">
+        <div>
+            <h1><span class="icon"><i class="fa fa-key" aria-hidden="true"></i></span> @L["Recovery codes"]</h1>
+            @if (Model.JustEnabled) { <div class="sub text-success fw-semibold">@L["Two-step sign-in is now on for your account."]</div> }
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="alert alert-warning" role="status">
+                <i class="fa fa-exclamation-triangle"></i>
+                @L["Keep these codes somewhere safe (print or write them down). If you lose your phone, each code lets you sign in once instead of the app code. They are shown only now."]
+            </div>
+            <div class="codes">
+                @foreach (var code in Model.Codes) { <span>@code</span> }
+            </div>
+            <div class="d-flex gap-2 no-print">
+                <button type="button" class="btn btn-outline-primary" onclick="window.print()"><i class="fa fa-print"></i> @L["Print"]</button>
+                <a asp-action="Index" class="btn btn-success">@L["I have saved them"]</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -259,6 +259,7 @@ public class AuthorizationPolicies
 
         //Country access (claims: Resources/sql/GeoRestriction_Claims_*.sql)
         options.AddPolicy("ManageCountryAccessPolicy", policy => policy.RequireClaim("Manage Country Access"));
+        options.AddPolicy("ManageTwoFactorPolicy", policy => policy.RequireClaim("Manage Two-Step Sign-in"));
 
         //Signatures on admit cards and mark sheets (claims: Resources/sql/ReportSignatures_Claims_*.sql)
         options.AddPolicy("ViewReportSignaturesPolicy", policy => policy.RequireClaim("View Signatures"));
