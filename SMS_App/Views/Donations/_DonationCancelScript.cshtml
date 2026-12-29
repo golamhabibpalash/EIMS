@@ -1,0 +1,10 @@
+@* Asks why a donation is cancelled before posting the cancel form. *@
+<script>
+    document.querySelectorAll('.js-cancel-donation').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+            var reason = window.prompt(@Json.Serialize(L["Cancel this donation? Its voucher will be cancelled too. Why is it cancelled?"].Value));
+            if (reason === null || !reason.trim()) { e.preventDefault(); return; }
+            form.querySelector('input[name=reason]').value = reason.trim();
+        });
+    });
+</script>

@@ -44,6 +44,7 @@ namespace SMS_App.ViewModels.Accounting
             VoucherSource.Expense => "Expense",
             VoucherSource.InventoryPurchase => "Inventory purchase",
             VoucherSource.InventorySupplierPayment => "Supplier payment",
+            VoucherSource.Donation => "Donation",
             _ => "Manual"
         };
     }

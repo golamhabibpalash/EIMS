@@ -1,0 +1,118 @@
+@model SMS_App.ViewModels.Accounting.DonorDetailsVM
+@using SMS_App.ViewModels.Accounting
+@{
+    var d = Model.Donor;
+    ViewData["Title"] = d.Name;
+    var active = Model.Donations.Where(x => !x.IsCancelled).ToList();
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("Donations")" />
+    @if (TempData["success"] != null) { <div class="alert alert-success" role="status">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger" role="alert">@TempData["error"]</div> }
+
+    <div class="card">
+        <div class="card-header">
+            <h2>
+                <i class="fa fa-user" aria-hidden="true"></i> @d.Name <span class="muted">@d.Code</span>
+                @if (d.DonorType == SMS.Entities.Donations.DonorType.Organization) { <span class="badge-soft b-purple">@L["Organization"]</span> }
+                @if (!d.IsActive) { <span class="badge-soft b-red">@L["Inactive"]</span> }
+            </h2>
+            <div class="d-flex flex-wrap gap-2 no-print">
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@L["Donors"]</a>
+                @if (Model.CanRecord && d.IsActive)
+                {
+                    <a asp-controller="Donations" asp-action="Index" asp-route-donorId="@d.Id" class="btn btn-sm btn-success"><i class="fa fa-hand-holding-heart" aria-hidden="true"></i> @L["Record a donation"]</a>
+                }
+                @if (Model.CanManage)
+                {
+                    <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-sm btn-primary"><i class="fa fa-pen" aria-hidden="true"></i> @L["Edit"]</a>
+                    @if (!Model.Donations.Any())
+                    {
+                        <form asp-action="Delete" asp-route-id="@d.Id" method="post" class="d-inline" onsubmit="return confirm(@Json.Serialize(L["Delete this donor?"].Value));">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa fa-trash" aria-hidden="true"></i> @L["Delete"]</button>
+                        </form>
+                    }
+                }
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <table class="table table-sm mb-0">
+                        @if (!string.IsNullOrEmpty(d.NameBangla)) { <tr><th>@L["Donor Name (Bangla)"]</th><td lang="bn">@d.NameBangla</td></tr> }
+                        @if (!string.IsNullOrEmpty(d.ContactPerson)) { <tr><th>@L["Contact Person"]</th><td>@d.ContactPerson</td></tr> }
+                        <tr><th>@L["Phone"]</th><td>@d.Phone</td></tr>
+                        <tr><th>@L["Email"]</th><td>@d.Email</td></tr>
+                        <tr><th>@L["Address"]</th><td>@d.Address</td></tr>
+                        <tr><th>@L["Donor Since"]</th><td>@(d.DonorSince.HasValue ? Money.Date(d.DonorSince.Value) : "")</td></tr>
+                        @if (!string.IsNullOrEmpty(d.Note)) { <tr><th>@L["Note"]</th><td>@d.Note</td></tr> }
+                    </table>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-flex flex-wrap gap-2">
+                        <div class="stat"><div class="label">@L["Recorded donations"]</div><div class="value">@Money.Format(Model.RecordedTotal)</div></div>
+                        <div class="stat"><div class="label">@L["Given Before (not in books)"]</div><div class="value">@Money.Format(d.PriorDonations)</div></div>
+                        <div class="stat"><div class="label">@L["Total given"]</div><div class="value">@Money.Format(Model.LifetimeTotal)</div></div>
+                    </div>
+                    @foreach (var g in active.GroupBy(x => x.FundName).OrderByDescending(g => g.Sum(x => x.Amount)))
+                    {
+                        <div class="d-flex justify-content-between border-bottom py-1 mt-2"><span>@g.Key</span><span class="num strong">@Money.Format(g.Sum(x => x.Amount))</span></div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-list" aria-hidden="true"></i> @L["Donation history"]</h2>
+            <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+        </div>
+        <div class="card-body acc-print">
+            <div class="acc-print-only text-center mb-2"><h3 class="mb-0">@GlobalUI.InstituteName</h3><div>@L["Donation history"]: @d.Name (@d.Code)</div></div>
+            @if (!Model.Donations.Any())
+            {
+                <div class="alert alert-light border mb-0">@L["No donations recorded yet."]</div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Receipt No"]</th>
+                            <th>@L["Date"]</th>
+                            <th>@L["Fund / Purpose"]</th>
+                            <th>@L["Received By"]</th>
+                            <th class="num">@L["Amount"]</th>
+                            <th class="text-end no-print">@L["Action"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var x in Model.Donations)
+                        {
+                            <tr class="@(x.IsCancelled ? "cancelled" : "")">
+                                <td data-label="@L["Receipt No"]" class="text-nowrap">@x.ReceiptNo @if (x.IsCancelled) { <span class="badge-soft b-red keep">@L["Cancelled"]</span> }</td>
+                                <td data-label="@L["Date"]" class="text-nowrap">@Money.Date(x.DonationDate)</td>
+                                <td data-label="@L["Fund / Purpose"]">@x.FundName @if (!string.IsNullOrEmpty(x.Note)) { <div class="muted">@x.Note</div> }</td>
+                                <td data-label="@L["Received By"]">@L[DonationText.Method(x.Method)] <span class="muted">· @x.ReceivedIntoName</span></td>
+                                <td data-label="@L["Amount"]" class="num">@Money.Format(x.Amount)</td>
+                                <td data-label="@L["Action"]" class="text-end no-print keep">
+                                    <a asp-controller="Donations" asp-action="Receipt" asp-route-id="@x.Id" class="btn btn-sm btn-link" title="@L["Receipt"]"><i class="fa fa-print" aria-hidden="true"></i><span class="visually-hidden">@L["Receipt"]</span></a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="4" class="text-end">@L["Total"]</td>
+                            <td class="num">@Money.Format(Model.RecordedTotal)</td>
+                            <td class="no-print"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            }
+        </div>
+    </div>
+</div>

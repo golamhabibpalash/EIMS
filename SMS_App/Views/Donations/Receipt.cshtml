@@ -1,0 +1,82 @@
+@model SMS_App.ViewModels.Accounting.DonationReceiptVM
+@using SMS_App.ViewModels.Accounting
+@{
+    ViewData["Title"] = "Donation Receipt";
+    var d = Model.Donation;
+    var inst = Model.Institute;
+}
+<partial name="_AccountsStyles" />
+<style>
+    .don-receipt { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 26px 30px; position: relative; overflow: hidden; }
+    .don-receipt .head { display: flex; align-items: center; gap: 16px; border-bottom: 2px solid #1e40af; padding-bottom: 12px; margin-bottom: 14px; }
+    .don-receipt .head img { width: 64px; height: 64px; object-fit: contain; }
+    .don-receipt .head .name { font-size: 1.35rem; font-weight: 700; color: #0f172a; line-height: 1.2; }
+    .don-receipt .head .sub { color: #475569; font-size: .85rem; }
+    .don-receipt .title { text-align: center; margin: 4px 0 14px; }
+    .don-receipt .title span { display: inline-block; border: 1px solid #1e40af; color: #1e40af; border-radius: 999px; padding: 3px 18px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; }
+    .don-receipt .meta { display: flex; justify-content: space-between; font-size: .9rem; margin-bottom: 12px; }
+    .don-receipt table.rows { width: 100%; font-size: .95rem; }
+    .don-receipt table.rows th { width: 34%; color: #475569; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: .9rem; padding: 7px 0; vertical-align: top; white-space: normal; }
+    .don-receipt table.rows td { padding: 7px 0; border-bottom: 1px dotted #cbd5e1; color: #0f172a; }
+    .don-receipt .amount-box { margin-top: 16px; display: flex; align-items: center; gap: 14px; }
+    .don-receipt .amount-box .amt { border: 2px solid #0f172a; border-radius: 8px; padding: 6px 16px; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .don-receipt .thanks { margin-top: 18px; color: #166534; font-weight: 600; }
+    .don-receipt .signs { display: flex; justify-content: space-between; margin-top: 56px; gap: 40px; }
+    .don-receipt .signs div { flex: 1; text-align: center; border-top: 1px solid #64748b; padding-top: 4px; font-size: .85rem; color: #334155; }
+    .don-receipt .void { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-22deg); font-size: 5rem; font-weight: 800; color: rgba(220, 38, 38, .16); letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
+    @@media print { .don-receipt { border: 1px solid #94a3b8; } }
+</style>
+
+<div class="acc-page">
+    <div class="d-flex flex-wrap gap-2 mb-3 no-print">
+        <a asp-action="Index" class="btn btn-sm btn-outline-secondary"><i class="fa fa-arrow-left" aria-hidden="true"></i> @L["Back to donations"]</a>
+        <a asp-controller="Donors" asp-action="Details" asp-route-id="@d.DonorId" class="btn btn-sm btn-outline-secondary"><i class="fa fa-user" aria-hidden="true"></i> @L["Donor"]</a>
+        <button type="button" class="btn btn-sm btn-primary ms-auto" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+    </div>
+
+    <div class="acc-print">
+        <div class="don-receipt">
+            @if (d.IsCancelled) { <div class="void">@L["Cancelled"]</div> }
+            <div class="head">
+                @if (!string.IsNullOrEmpty(inst?.Logo)) { <img src="~/Images/Institute/@inst.Logo" alt="" /> }
+                <div>
+                    <div class="name">@Model.InstituteName</div>
+                    @if (!string.IsNullOrEmpty(inst?.Address)) { <div class="sub">@inst.Address</div> }
+                    @if (!string.IsNullOrEmpty(inst?.Phone1) || !string.IsNullOrEmpty(inst?.Email))
+                    {
+                        <div class="sub">@inst?.Phone1 @(string.IsNullOrEmpty(inst?.Email) ? "" : " · " + inst.Email)</div>
+                    }
+                </div>
+            </div>
+            <div class="title"><span>@L["Donation Receipt"]</span></div>
+            <div class="meta">
+                <div><strong>@L["Receipt No"]:</strong> @d.ReceiptNo</div>
+                <div><strong>@L["Date"]:</strong> @Money.Date(d.DonationDate)</div>
+            </div>
+            <table class="rows">
+                <tr><th>@L["Received with thanks from"]</th><td><strong>@d.Donor?.Name</strong> <span class="muted">(@d.Donor?.Code)</span></td></tr>
+                @if (!string.IsNullOrEmpty(d.Donor?.Address) || !string.IsNullOrEmpty(d.Donor?.Phone))
+                {
+                    <tr><th>@L["Address"] / @L["Phone"]</th><td>@string.Join(" · ", new[] { d.Donor?.Address, d.Donor?.Phone }.Where(x => !string.IsNullOrEmpty(x)))</td></tr>
+                }
+                <tr><th>@L["The sum of"]</th><td>@L["Taka"] @Model.AmountInWords</td></tr>
+                <tr><th>@L["Fund / Purpose"]</th><td>@d.DonationFund?.Name</td></tr>
+                <tr>
+                    <th>@L["Received By"]</th>
+                    <td>@L[DonationText.Method(d.Method)]@(string.IsNullOrEmpty(d.ReferenceNo) ? "" : " - " + d.ReferenceNo)</td>
+                </tr>
+                @if (!string.IsNullOrEmpty(d.Note)) { <tr><th>@L["Note"]</th><td>@d.Note</td></tr> }
+                @if (d.IsCancelled) { <tr><th>@L["Cancelled"]</th><td>@d.CancelReason</td></tr> }
+            </table>
+            <div class="amount-box">
+                <div class="amt">৳ @Money.Format(d.Amount)</div>
+                <div class="muted">@L["Voucher No"]: @d.Voucher?.VoucherNo</div>
+            </div>
+            <div class="thanks">@L["Thank you for your generous support."]</div>
+            <div class="signs">
+                <div>@L["Collected by"]</div>
+                <div>@L["Authorised Signature"]</div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,168 @@
+@model SMS_App.ViewModels.Accounting.DonationIndexVM
+@using SMS_App.ViewModels.Accounting
+@{
+    ViewData["Title"] = "Donations";
+    var active = Model.Donations.Where(d => !d.IsCancelled).ToList();
+    var total = active.Sum(d => d.Amount);
+    var receiptId = TempData["receiptId"] as int?;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("Donations")" />
+    @if (TempData["success"] != null)
+    {
+        <div class="alert alert-success d-flex flex-wrap gap-2 align-items-center" role="status">
+            <span>@TempData["success"]</span>
+            @if (receiptId.HasValue)
+            {
+                <a asp-action="Receipt" asp-route-id="@receiptId" class="btn btn-sm btn-success ms-auto"><i class="fa fa-print" aria-hidden="true"></i> @L["Print receipt"]</a>
+            }
+        </div>
+    }
+    @if (TempData["error"] != null) { <div class="alert alert-danger" role="alert">@TempData["error"]</div> }
+    @if (ViewData["FormError"] is string formError) { <div class="alert alert-danger" role="alert">@formError</div> }
+
+    @if (Model.CanCreate && Model.Form != null)
+    {
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fa fa-hand-holding-heart" aria-hidden="true"></i> @L["Record a donation"]</h2>
+                <div class="d-flex gap-1">
+                    <a asp-controller="Donors" asp-action="Index" class="btn btn-sm btn-link"><i class="fa fa-users" aria-hidden="true"></i> @L["Donors"]</a>
+                    <a asp-controller="DonationFunds" asp-action="Index" class="btn btn-sm btn-link"><i class="fa fa-cog" aria-hidden="true"></i> @L["Donation Setup"]</a>
+                </div>
+            </div>
+            <div class="card-body">
+                @if (!Model.Form.Funds.Any())
+                {
+                    <div class="alert alert-info mb-0">@L["Add a donation fund first."] <a asp-controller="DonationFunds" asp-action="Index">@L["Donation Setup"]</a></div>
+                }
+                else
+                {
+                    <form asp-action="Create" method="post">
+                        <partial name="_DonationFields" model="Model.Form" view-data='@(new ViewDataDictionary(ViewData) { { "Prefix", "Form." }, { "AllowNewDonor", true } })' />
+                        <div class="actions mt-3">
+                            <button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L["Save donation"]</button>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-list" aria-hidden="true"></i> @L["Donations"]</h2>
+            <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+        </div>
+        <div class="card-body acc-print">
+            <form method="get" class="filters mb-3 no-print">
+                <div><label class="form-label" for="from">@L["From"]</label><input type="date" id="from" name="from" class="form-control" value="@Money.Input(Model.From)" /></div>
+                <div><label class="form-label" for="to">@L["To"]</label><input type="date" id="to" name="to" class="form-control" value="@Money.Input(Model.To)" /></div>
+                <div>
+                    <label class="form-label" for="fundId">@L["Fund / Purpose"]</label>
+                    <select id="fundId" name="fundId" class="form-select">
+                        <option value="">@L["All"]</option>
+                        @foreach (var f in Model.Funds)
+                        {
+                            <option value="@f.Id" selected="@(f.Id == Model.DonationFundId)">@f.Name</option>
+                        }
+                    </select>
+                </div>
+                <div style="flex: 1 1 220px;"><label class="form-label" for="search">@L["Search"]</label><input type="search" id="search" name="search" class="form-control" value="@Model.Search" placeholder="@L["Donor, phone, receipt or cheque no"]" /></div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            <div class="acc-print-only text-center mb-2">
+                <h3 class="mb-0">@GlobalUI.InstituteName</h3>
+                <div>@L["Donations"]: @string.Format(L["From {0} to {1}"].Value, Money.Date(Model.From), Money.Date(Model.To))</div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="stat"><div class="label">@L["Total donations"]</div><div class="value">@Money.Format(total)</div></div>
+                <div class="stat"><div class="label">@L["Receipts"]</div><div class="value">@active.Count</div></div>
+                @foreach (var g in active.GroupBy(d => d.FundName).OrderByDescending(g => g.Sum(d => d.Amount)).Take(4))
+                {
+                    <div class="stat"><div class="label">@g.Key</div><div class="value">@Money.Format(g.Sum(d => d.Amount))</div></div>
+                }
+            </div>
+
+            @if (!Model.Donations.Any())
+            {
+                <div class="alert alert-light border mb-0">@L["No donations in this period."]</div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Receipt No"]</th>
+                            <th>@L["Date"]</th>
+                            <th>@L["Donor"]</th>
+                            <th>@L["Fund / Purpose"]</th>
+                            <th>@L["Received By"]</th>
+                            <th>@L["Voucher No"]</th>
+                            <th class="num">@L["Amount"]</th>
+                            <th class="text-end no-print">@L["Action"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var d in Model.Donations)
+                        {
+                            <tr class="@(d.IsCancelled ? "cancelled" : "")">
+                                <td data-label="@L["Receipt No"]" class="text-nowrap">
+                                    @d.ReceiptNo
+                                    @if (d.IsCancelled) { <span class="badge-soft b-red keep">@L["Cancelled"]</span> }
+                                </td>
+                                <td data-label="@L["Date"]" class="text-nowrap">@Money.Date(d.DonationDate)</td>
+                                <td data-label="@L["Donor"]">
+                                    <a asp-controller="Donors" asp-action="Details" asp-route-id="@d.DonorId" class="strong">@d.DonorName</a>
+                                    <span class="muted">@d.DonorCode</span>
+                                    @if (!string.IsNullOrEmpty(d.Note)) { <div class="muted">@d.Note</div> }
+                                </td>
+                                <td data-label="@L["Fund / Purpose"]">@d.FundName</td>
+                                <td data-label="@L["Received By"]">
+                                    @L[DonationText.Method(d.Method)] <span class="muted">· @d.ReceivedIntoName</span>
+                                    @if (!string.IsNullOrEmpty(d.ReferenceNo)) { <div class="muted">@d.ReferenceNo</div> }
+                                </td>
+                                <td data-label="@L["Voucher No"]">
+                                    @if (d.VoucherId.HasValue) { <a asp-controller="Vouchers" asp-action="Details" asp-route-id="@d.VoucherId">@d.VoucherNo</a> }
+                                </td>
+                                <td data-label="@L["Amount"]" class="num">@Money.Format(d.Amount)</td>
+                                <td data-label="@L["Action"]" class="text-end text-nowrap no-print keep">
+                                    <a asp-action="Receipt" asp-route-id="@d.Id" class="btn btn-sm btn-link" title="@L["Receipt"]"><i class="fa fa-print" aria-hidden="true"></i><span class="visually-hidden">@L["Receipt"]</span></a>
+                                    @if (!d.IsCancelled && Model.CanEdit)
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-sm btn-link" title="@L["Edit"]"><i class="fa fa-pen" aria-hidden="true"></i><span class="visually-hidden">@L["Edit"]</span></a>
+                                    }
+                                    @if (!d.IsCancelled && Model.CanCancel)
+                                    {
+                                        <form asp-action="Cancel" asp-route-id="@d.Id" method="post" class="d-inline js-cancel-donation">
+                                            <input type="hidden" name="reason" />
+                                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                            <button type="submit" class="btn btn-sm btn-link text-danger" title="@L["Cancel"]"><i class="fa fa-ban" aria-hidden="true"></i><span class="visually-hidden">@L["Cancel"]</span></button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="6" class="text-end">@L["Total"]</td>
+                            <td class="num">@Money.Format(total)</td>
+                            <td class="no-print"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_DonationScript" />
+    <partial name="_DonationCancelScript" />
+}

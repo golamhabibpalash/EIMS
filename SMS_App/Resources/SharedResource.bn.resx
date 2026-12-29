@@ -3039,4 +3039,107 @@
   <data name="This photo is too large to open." xml:space="preserve"><value>ছবিটি খোলার জন্য অনেক বড়।</value></data>
   <data name="Could not open this photo." xml:space="preserve"><value>ছবিটি খোলা যায়নি।</value></data>
   <data name="PNG or JPG. You can crop it after choosing." xml:space="preserve"><value>PNG বা JPG। বেছে নেওয়ার পর ছবিটি কেটে ঠিক করতে পারবেন।</value></data>
+  <data name="-- choose donor --" xml:space="preserve"><value>-- দাতা বাছাই করুন --</value></data>
+  <data name="-- choose fund --" xml:space="preserve"><value>-- তহবিল বাছাই করুন --</value></data>
+  <data name="A donor with this name and phone already exists." xml:space="preserve"><value>এই নাম ও ফোন নম্বরে একজন দাতা আগে থেকেই আছেন।</value></data>
+  <data name="A donor with this name and phone already exists. Choose the donor from the list." xml:space="preserve"><value>এই নাম ও ফোন নম্বরে একজন দাতা আগে থেকেই আছেন। তালিকা থেকে দাতা বাছাই করুন।</value></data>
+  <data name="A fund with this name already exists." xml:space="preserve"><value>এই নামে একটি তহবিল আগে থেকেই আছে।</value></data>
+  <data name="Add Donor" xml:space="preserve"><value>দাতা যোগ করুন</value></data>
+  <data name="Add a donation fund first." xml:space="preserve"><value>আগে একটি দানের তহবিল যোগ করুন।</value></data>
+  <data name="Add a fund" xml:space="preserve"><value>তহবিল যোগ করুন</value></data>
+  <data name="Back to donations" xml:space="preserve"><value>দানের তালিকায় ফিরুন</value></data>
+  <data name="Bank transfer" xml:space="preserve"><value>ব্যাংক ট্রান্সফার</value></data>
+  <data name="Cancel this donation? Its voucher will be cancelled too. Why is it cancelled?" xml:space="preserve"><value>এই দান বাতিল করবেন? এর ভাউচারও বাতিল হবে। কেন বাতিল করছেন?</value></data>
+  <data name="Cash" xml:space="preserve"><value>নগদ</value></data>
+  <data name="Cheque" xml:space="preserve"><value>চেক</value></data>
+  <data name="Cheque / Transaction No" xml:space="preserve"><value>চেক / লেনদেন নম্বর</value></data>
+  <data name="Choose an income account." xml:space="preserve"><value>একটি আয়ের হিসাব বাছাই করুন।</value></data>
+  <data name="Choose how the donation was received." xml:space="preserve"><value>দান কীভাবে গ্রহণ করা হয়েছে তা বাছাই করুন।</value></data>
+  <data name="Choose the cash or bank account the money was received into." xml:space="preserve"><value>টাকা যে নগদ বা ব্যাংক হিসাবে জমা হয়েছে তা বাছাই করুন।</value></data>
+  <data name="Choose the donor." xml:space="preserve"><value>দাতা বাছাই করুন।</value></data>
+  <data name="Choose the fund / purpose of the donation." xml:space="preserve"><value>দানের তহবিল / উদ্দেশ্য বাছাই করুন।</value></data>
+  <data name="Collected by" xml:space="preserve"><value>গ্রহণকারী</value></data>
+  <data name="Delete this donor?" xml:space="preserve"><value>এই দাতাকে মুছবেন?</value></data>
+  <data name="Delete this fund?" xml:space="preserve"><value>এই তহবিল মুছবেন?</value></data>
+  <data name="Donation" xml:space="preserve"><value>দান</value></data>
+  <data name="Donation Receipt" xml:space="preserve"><value>দানের রসিদ</value></data>
+  <data name="Donation Setup" xml:space="preserve"><value>দান সেটআপ</value></data>
+  <data name="Donation funds" xml:space="preserve"><value>দানের তহবিল</value></data>
+  <data name="Donation history" xml:space="preserve"><value>দানের ইতিহাস</value></data>
+  <data name="Donations" xml:space="preserve"><value>দান</value></data>
+  <data name="Donations are recorded for this donor, so it cannot be deleted. Mark it inactive instead." xml:space="preserve"><value>এই দাতার দান রেকর্ড করা আছে, তাই মোছা যাবে না। বরং নিষ্ক্রিয় করুন।</value></data>
+  <data name="Donations are recorded under this fund, so it cannot be deleted. Mark it inactive instead." xml:space="preserve"><value>এই তহবিলে দান রেকর্ড করা আছে, তাই মোছা যাবে না। বরং নিষ্ক্রিয় করুন।</value></data>
+  <data name="Donations to this fund are booked as income to this account in the chart of accounts." xml:space="preserve"><value>এই তহবিলের দান হিসাবের তালিকায় এই হিসাবে আয় হিসেবে লেখা হবে।</value></data>
+  <data name="Donor" xml:space="preserve"><value>দাতা</value></data>
+  <data name="Donor ID" xml:space="preserve"><value>দাতা আইডি</value></data>
+  <data name="Donor Name" xml:space="preserve"><value>দাতার নাম</value></data>
+  <data name="Donor Name (Bangla)" xml:space="preserve"><value>দাতার নাম (বাংলা)</value></data>
+  <data name="Donor Since" xml:space="preserve"><value>দাতা হয়েছেন</value></data>
+  <data name="Donor Type" xml:space="preserve"><value>দাতার ধরন</value></data>
+  <data name="Donor, phone, receipt or cheque no" xml:space="preserve"><value>দাতা, ফোন, রসিদ বা চেক নম্বর</value></data>
+  <data name="Donors" xml:space="preserve"><value>দাতা</value></data>
+  <data name="Each donation is posted as a receipt voucher: the cash or bank account it was received into is debited and the fund's income account is credited. It shows in the ledger and the trial balance." xml:space="preserve"><value>প্রতিটি দান একটি রসিদ ভাউচার হিসেবে লেখা হয়: যে নগদ বা ব্যাংক হিসাবে টাকা জমা হয় তা ডেবিট এবং তহবিলের আয়ের হিসাব ক্রেডিট হয়। এটি খতিয়ান ও রেওয়ামিলে দেখা যায়।</value></data>
+  <data name="Edit Donation" xml:space="preserve"><value>দান সম্পাদনা</value></data>
+  <data name="Edit Donor" xml:space="preserve"><value>দাতা সম্পাদনা</value></data>
+  <data name="Edit fund" xml:space="preserve"><value>তহবিল সম্পাদনা</value></data>
+  <data name="Enter the donation date." xml:space="preserve"><value>দানের তারিখ লিখুন।</value></data>
+  <data name="Enter the donor's name." xml:space="preserve"><value>দাতার নাম লিখুন।</value></data>
+  <data name="Enter the fund name." xml:space="preserve"><value>তহবিলের নাম লিখুন।</value></data>
+  <data name="Enter why the donation is cancelled." xml:space="preserve"><value>দান কেন বাতিল করা হচ্ছে তা লিখুন।</value></data>
+  <data name="Existing donor" xml:space="preserve"><value>পুরনো দাতা</value></data>
+  <data name="For an existing donor: what was given before donations were recorded here. It is shown on the profile only and is not posted to the accounts." xml:space="preserve"><value>পুরনো দাতার ক্ষেত্রে: এখানে রেকর্ড শুরুর আগে যা দিয়েছেন। এটি শুধু প্রোফাইলে দেখানো হয়, হিসাবে লেখা হয় না।</value></data>
+  <data name="For an organization" xml:space="preserve"><value>প্রতিষ্ঠানের ক্ষেত্রে</value></data>
+  <data name="Fund / Purpose" xml:space="preserve"><value>তহবিল / উদ্দেশ্য</value></data>
+  <data name="Given Before (not in books)" xml:space="preserve"><value>আগে দেওয়া (হিসাবে নেই)</value></data>
+  <data name="Including given before" xml:space="preserve"><value>আগে দেওয়াসহ</value></data>
+  <data name="Income Account" xml:space="preserve"><value>আয়ের হিসাব</value></data>
+  <data name="Individual" xml:space="preserve"><value>ব্যক্তি</value></data>
+  <data name="Last donation" xml:space="preserve"><value>সর্বশেষ দান</value></data>
+  <data name="Mobile banking" xml:space="preserve"><value>মোবাইল ব্যাংকিং</value></data>
+  <data name="Name, donor ID or phone" xml:space="preserve"><value>নাম, দাতা আইডি বা ফোন</value></data>
+  <data name="New donor" xml:space="preserve"><value>নতুন দাতা</value></data>
+  <data name="No donations in this period." xml:space="preserve"><value>এই সময়ে কোনো দান নেই।</value></data>
+  <data name="No donations recorded yet." xml:space="preserve"><value>এখনো কোনো দান রেকর্ড করা হয়নি।</value></data>
+  <data name="No donors yet." xml:space="preserve"><value>এখনো কোনো দাতা নেই।</value></data>
+  <data name="No donors yet. Choose New donor to add one." xml:space="preserve"><value>এখনো কোনো দাতা নেই। যোগ করতে নতুন দাতা বাছাই করুন।</value></data>
+  <data name="No funds yet. Add one to start recording donations." xml:space="preserve"><value>এখনো কোনো তহবিল নেই। দান রেকর্ড শুরু করতে একটি যোগ করুন।</value></data>
+  <data name="Organization" xml:space="preserve"><value>প্রতিষ্ঠান</value></data>
+  <data name="Print receipt" xml:space="preserve"><value>রসিদ প্রিন্ট করুন</value></data>
+  <data name="Received Into" xml:space="preserve"><value>জমা হয়েছে</value></data>
+  <data name="Received with thanks from" xml:space="preserve"><value>ধন্যবাদের সাথে গৃহীত</value></data>
+  <data name="Record a donation" xml:space="preserve"><value>দান রেকর্ড করুন</value></data>
+  <data name="Recorded donations" xml:space="preserve"><value>রেকর্ড করা দান</value></data>
+  <data name="Save donation" xml:space="preserve"><value>দান সংরক্ষণ করুন</value></data>
+  <data name="Save donor" xml:space="preserve"><value>দাতা সংরক্ষণ করুন</value></data>
+  <data name="Taka" xml:space="preserve"><value>টাকা</value></data>
+  <data name="Thank you for your generous support." xml:space="preserve"><value>আপনার উদার সহযোগিতার জন্য ধন্যবাদ।</value></data>
+  <data name="The donation date cannot be in the future." xml:space="preserve"><value>দানের তারিখ ভবিষ্যতের হতে পারে না।</value></data>
+  <data name="The donation is empty." xml:space="preserve"><value>দানের তথ্য খালি।</value></data>
+  <data name="The donation was cancelled. Its voucher is kept as cancelled." xml:space="preserve"><value>দান বাতিল করা হয়েছে। এর ভাউচার বাতিল অবস্থায় রাখা আছে।</value></data>
+  <data name="The donation was not found." xml:space="preserve"><value>দান পাওয়া যায়নি।</value></data>
+  <data name="The donation was saved and posted to the books." xml:space="preserve"><value>দান সংরক্ষণ করে হিসাবে লেখা হয়েছে।</value></data>
+  <data name="The donor was deleted." xml:space="preserve"><value>দাতাকে মুছে ফেলা হয়েছে।</value></data>
+  <data name="The donor was not found." xml:space="preserve"><value>দাতা পাওয়া যায়নি।</value></data>
+  <data name="The donor was saved." xml:space="preserve"><value>দাতা সংরক্ষণ করা হয়েছে।</value></data>
+  <data name="The fund name can be at most 100 characters." xml:space="preserve"><value>তহবিলের নাম সর্বোচ্চ ১০০ অক্ষরের হতে পারে।</value></data>
+  <data name="The fund was deleted." xml:space="preserve"><value>তহবিল মুছে ফেলা হয়েছে।</value></data>
+  <data name="The fund was not found." xml:space="preserve"><value>তহবিল পাওয়া যায়নি।</value></data>
+  <data name="The fund was saved." xml:space="preserve"><value>তহবিল সংরক্ষণ করা হয়েছে।</value></data>
+  <data name="The income account of this fund is inactive. Choose another account for the fund first." xml:space="preserve"><value>এই তহবিলের আয়ের হিসাব নিষ্ক্রিয়। আগে তহবিলের জন্য অন্য হিসাব বাছাই করুন।</value></data>
+  <data name="The sum of" xml:space="preserve"><value>কথায়</value></data>
+  <data name="This donation is already cancelled." xml:space="preserve"><value>এই দান আগেই বাতিল করা হয়েছে।</value></data>
+  <data name="This donation is cancelled and cannot be changed." xml:space="preserve"><value>এই দান বাতিল, তাই পরিবর্তন করা যাবে না।</value></data>
+  <data name="This donor is inactive." xml:space="preserve"><value>এই দাতা নিষ্ক্রিয়।</value></data>
+  <data name="This fund is inactive." xml:space="preserve"><value>এই তহবিল নিষ্ক্রিয়।</value></data>
+  <data name="Total donations" xml:space="preserve"><value>মোট দান</value></data>
+  <data name="Total given" xml:space="preserve"><value>মোট দেওয়া</value></data>
+  <data name="e.g. For the new library" xml:space="preserve"><value>যেমন: নতুন লাইব্রেরির জন্য</value></data>
+  <data name="e.g. General, Zakat, Building fund" xml:space="preserve"><value>যেমন: সাধারণ, যাকাত, ভবন তহবিল</value></data>
+  <data name="incl. {0} before" xml:space="preserve"><value>আগের {0} সহ</value></data>
+  <data name="The amount given before cannot be negative." xml:space="preserve"><value>আগে দেওয়া টাকা ঋণাত্মক হতে পারে না।</value></data>
+  <data name="The donor-since date cannot be in the future." xml:space="preserve"><value>দাতা হওয়ার তারিখ ভবিষ্যতের হতে পারে না।</value></data>
+  <data name="The donor's name can be at most 150 characters." xml:space="preserve"><value>দাতার নাম সর্বোচ্চ ১৫০ অক্ষরের হতে পারে।</value></data>
+  <data name="Choose the donor type." xml:space="preserve"><value>দাতার ধরন বাছাই করুন।</value></data>
+  <data name="The donor is empty." xml:space="preserve"><value>দাতার তথ্য খালি।</value></data>
+  <data name="Check the donation details." xml:space="preserve"><value>দানের তথ্য যাচাই করুন।</value></data>
 </root>

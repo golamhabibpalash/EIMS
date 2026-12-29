@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace SMS.DAL.Repositories
 {
-    public class AccountingRepository : Repository<AccountHead>, IAccountingRepository
+    public partial class AccountingRepository : Repository<AccountHead>, IAccountingRepository
     {
         public AccountingRepository(ApplicationDbContext context) : base(context)
         {
@@ -33,6 +33,8 @@ namespace SMS.DAL.Repositories
             await _context.VoucherLines.AnyAsync(l => l.AccountHeadId == id)
             || await _context.ExpenseTypes.AnyAsync(t => t.AccountHeadId == id)
             || await _context.Expenses.AnyAsync(e => e.PaidFromAccountId == id)
+            || await _context.DonationFunds.AnyAsync(f => f.AccountHeadId == id)
+            || await _context.Donations.AnyAsync(d => d.ReceivedIntoAccountId == id)
             || await _context.AccountingSettings.AnyAsync(s => s.FeeCashAccountId == id || s.FeeIncomeAccountId == id);
 
         public async Task<string> GetMaxCodeAsync(AccountType type)

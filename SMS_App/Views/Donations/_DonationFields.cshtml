@@ -1,0 +1,103 @@
+@* The donation fields, shared by the record form on the list and the edit page. Model: the form; ViewData["Prefix"] = "Form." on the list. ViewData["AllowNewDonor"] = true shows the new-donor choice. *@
+@model SMS_App.ViewModels.Accounting.DonationFormVM
+@using SMS_App.ViewModels.Accounting
+@using SMS.Entities.Donations
+@{
+    var p = ViewData["Prefix"] as string ?? "";
+    var allowNew = ViewData["AllowNewDonor"] as bool? ?? false;
+    string Id(string name) => (p + name).Replace(".", "_");
+}
+<div class="row g-3 donation-fields">
+    @if (allowNew)
+    {
+        <div class="col-12">
+            <div class="btn-group donor-mode" role="radiogroup" aria-label="@L["Donor"]">
+                <input type="radio" class="btn-check" name="@(p)IsNewDonor" id="@Id("DonorExisting")" value="false" @(Model.IsNewDonor ? "" : "checked") />
+                <label class="btn btn-outline-primary btn-sm" for="@Id("DonorExisting")"><i class="fa fa-user-check" aria-hidden="true"></i> @L["Existing donor"]</label>
+                <input type="radio" class="btn-check" name="@(p)IsNewDonor" id="@Id("DonorNew")" value="true" @(Model.IsNewDonor ? "checked" : "") />
+                <label class="btn btn-outline-primary btn-sm" for="@Id("DonorNew")"><i class="fa fa-user-plus" aria-hidden="true"></i> @L["New donor"]</label>
+            </div>
+        </div>
+    }
+    <div class="col-md-5 donor-existing">
+        <label class="form-label is-required" for="@Id("DonorId")">@L["Donor"]</label>
+        <select class="form-select donor-select" id="@Id("DonorId")" name="@(p)DonorId">
+            <option value="">@L["-- choose donor --"]</option>
+            @foreach (var d in Model.Donors)
+            {
+                <option value="@d.Id" selected="@(d.Id == Model.DonorId)">@d.Code - @d.Name@(string.IsNullOrEmpty(d.Phone) ? "" : " (" + d.Phone + ")")</option>
+            }
+        </select>
+        @if (allowNew && !Model.Donors.Any())
+        {
+            <small class="muted">@L["No donors yet. Choose New donor to add one."]</small>
+        }
+    </div>
+    @if (allowNew)
+    {
+        <div class="col-md-4 donor-new">
+            <label class="form-label is-required" for="@Id("NewDonorName")">@L["Donor Name"]</label>
+            <input class="form-control" id="@Id("NewDonorName")" name="@(p)NewDonorName" maxlength="150" value="@Model.NewDonorName" />
+        </div>
+        <div class="col-md-2 donor-new">
+            <label class="form-label" for="@Id("NewDonorPhone")">@L["Phone"]</label>
+            <input class="form-control" id="@Id("NewDonorPhone")" name="@(p)NewDonorPhone" maxlength="20" inputmode="tel" value="@Model.NewDonorPhone" />
+        </div>
+        <div class="col-md-2 donor-new">
+            <label class="form-label" for="@Id("NewDonorType")">@L["Donor Type"]</label>
+            <select class="form-select" id="@Id("NewDonorType")" name="@(p)NewDonorType">
+                <option value="@((int)DonorType.Individual)" selected="@(Model.NewDonorType == DonorType.Individual)">@L["Individual"]</option>
+                <option value="@((int)DonorType.Organization)" selected="@(Model.NewDonorType == DonorType.Organization)">@L["Organization"]</option>
+            </select>
+        </div>
+        <div class="col-md-4 donor-new">
+            <label class="form-label" for="@Id("NewDonorAddress")">@L["Address"]</label>
+            <input class="form-control" id="@Id("NewDonorAddress")" name="@(p)NewDonorAddress" maxlength="300" value="@Model.NewDonorAddress" />
+        </div>
+    }
+    <div class="w-100 m-0"></div>
+    <div class="col-md-2">
+        <label class="form-label is-required" for="@Id("DonationDate")">@L["Date"]</label>
+        <input type="date" class="form-control" id="@Id("DonationDate")" name="@(p)DonationDate" value="@Money.Input(Model.DonationDate == default ? null : Model.DonationDate)" required />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label is-required" for="@Id("DonationFundId")">@L["Fund / Purpose"]</label>
+        <select class="form-select" id="@Id("DonationFundId")" name="@(p)DonationFundId" required>
+            <option value="">@L["-- choose fund --"]</option>
+            @foreach (var f in Model.Funds)
+            {
+                <option value="@f.Id" selected="@(f.Id == Model.DonationFundId)">@f.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label is-required" for="@Id("Amount")">@L["Amount"]</label>
+        <input type="number" step="0.01" min="0.01" class="form-control text-end" id="@Id("Amount")" name="@(p)Amount" value="@(Model.Amount == 0 ? "" : Model.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture))" required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label is-required" for="@Id("Method")">@L["Received By"]</label>
+        <select class="form-select donation-method" id="@Id("Method")" name="@(p)Method">
+            @foreach (var m in DonationText.Methods)
+            {
+                <option value="@((int)m)" selected="@(m == Model.Method)">@L[DonationText.Method(m)]</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label is-required" for="@Id("ReceivedIntoAccountId")">@L["Received Into"]</label>
+        <select class="form-select" id="@Id("ReceivedIntoAccountId")" name="@(p)ReceivedIntoAccountId" required>
+            @foreach (var item in Model.ReceivedIntoAccounts)
+            {
+                <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3 donation-reference">
+        <label class="form-label" for="@Id("ReferenceNo")">@L["Cheque / Transaction No"]</label>
+        <input class="form-control" id="@Id("ReferenceNo")" name="@(p)ReferenceNo" maxlength="100" value="@Model.ReferenceNo" />
+    </div>
+    <div class="col-md-9">
+        <label class="form-label" for="@Id("Note")">@L["Note"]</label>
+        <input class="form-control" id="@Id("Note")" name="@(p)Note" maxlength="500" value="@Model.Note" placeholder="@L["e.g. For the new library"]" />
+    </div>
+</div>

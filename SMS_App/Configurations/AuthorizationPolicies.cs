@@ -248,6 +248,15 @@ public class AuthorizationPolicies
         options.AddPolicy("EditExpensesPolicy", policy => policy.RequireClaim("Edit Expenses"));
         options.AddPolicy("DeleteExpensesPolicy", policy => policy.RequireClaim("Delete Expenses"));
 
+        //Donations (Finance > Donations)
+        options.AddPolicy("IndexDonationsPolicy", policy => policy.RequireClaim("View Donations"));
+        options.AddPolicy("CreateDonationsPolicy", policy => policy.RequireClaim("Record Donations"));
+        options.AddPolicy("EditDonationsPolicy", policy => policy.RequireClaim("Edit Donations"));
+        options.AddPolicy("CancelDonationsPolicy", policy => policy.RequireClaim("Cancel Donations"));
+        options.AddPolicy("IndexDonorsPolicy", policy => policy.RequireClaim("View Donors"));
+        options.AddPolicy("ManageDonorsPolicy", policy => policy.RequireClaim("Manage Donors"));
+        options.AddPolicy("ManageDonationFundsPolicy", policy => policy.RequireClaim("Manage Donation Setup"));
+
         //Country access (claims: Resources/sql/GeoRestriction_Claims_*.sql)
         options.AddPolicy("ManageCountryAccessPolicy", policy => policy.RequireClaim("Manage Country Access"));
 

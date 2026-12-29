@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace SMS.BLL.Managers.Accounting
 {
-    public class AccountingManager : IAccountingManager
+    public partial class AccountingManager : IAccountingManager
     {
         private readonly IAccountingRepository _repo;
 

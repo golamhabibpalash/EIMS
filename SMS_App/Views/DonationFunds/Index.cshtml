@@ -1,0 +1,110 @@
+@model SMS_App.ViewModels.Accounting.DonationFundIndexVM
+@{
+    ViewData["Title"] = "Donation Setup";
+    var f = Model.Form;
+    var editing = f.Id != 0;
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("Donations")" />
+    @if (TempData["success"] != null) { <div class="alert alert-success" role="status">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger" role="alert">@TempData["error"]</div> }
+
+    <div class="row g-3">
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header"><h2>@L[editing ? "Edit fund" : "Add a fund"]</h2></div>
+                <div class="card-body">
+                    <form asp-action="Save" method="post">
+                        <div asp-validation-summary="All" class="text-danger mb-2"></div>
+                        <input type="hidden" name="Form.Id" value="@f.Id" />
+                        <div class="mb-3">
+                            <label class="form-label is-required" for="Form_Name">@L["Fund / Purpose"]</label>
+                            <input class="form-control" id="Form_Name" name="Form.Name" value="@f.Name" maxlength="100" required placeholder="@L["e.g. General, Zakat, Building fund"]" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="Form_AccountHeadId">@L["Income Account"]</label>
+                            <select class="form-select" id="Form_AccountHeadId" name="Form.AccountHeadId">
+                                <option value="0">@L["Create a new account with the same name"]</option>
+                                @foreach (var item in Model.IncomeAccounts)
+                                {
+                                    <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+                                }
+                            </select>
+                            <small class="muted">@L["Donations to this fund are booked as income to this account in the chart of accounts."]</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="Form_Description">@L["Description"]</label>
+                            <input class="form-control" id="Form_Description" name="Form.Description" value="@f.Description" maxlength="300" />
+                        </div>
+                        @if (editing)
+                        {
+                            <div class="form-check mb-3">
+                                <input type="checkbox" class="form-check-input" id="Form_IsActive" name="Form.IsActive" value="true" @(f.IsActive ? "checked" : "") />
+                                <input type="hidden" name="Form.IsActive" value="false" />
+                                <label class="form-check-label" for="Form_IsActive">@L["Active"]</label>
+                            </div>
+                        }
+                        <div class="actions">
+                            @if (editing) { <a asp-action="Index" class="btn btn-outline-secondary">@L["Cancel"]</a> }
+                            <button type="submit" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i> @L[editing ? "Save" : "Create"]</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body muted">
+                    <i class="fa fa-info-circle" aria-hidden="true"></i>
+                    @L["Each donation is posted as a receipt voucher: the cash or bank account it was received into is debited and the fund's income account is credited. It shows in the ledger and the trial balance."]
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fa fa-cog" aria-hidden="true"></i> @L["Donation funds"]</h2>
+                    <a asp-controller="Donations" asp-action="Index" class="btn btn-sm btn-link">@L["Donations"]</a>
+                </div>
+                <div class="card-body pt-0">
+                    @if (!Model.Funds.Any())
+                    {
+                        <div class="alert alert-light border mt-3 mb-0">@L["No funds yet. Add one to start recording donations."]</div>
+                    }
+                    else
+                    {
+                        <table class="table table-sm table-hover table-stack">
+                            <thead>
+                                <tr>
+                                    <th>@L["Fund / Purpose"]</th>
+                                    <th>@L["Income Account"]</th>
+                                    <th>@L["Description"]</th>
+                                    <th class="text-end">@L["Action"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var x in Model.Funds)
+                                {
+                                    <tr>
+                                        <td data-label="@L["Fund / Purpose"]">
+                                            <span class="strong">@x.Name</span>
+                                            @if (!x.IsActive) { <span class="badge-soft b-red">@L["Inactive"]</span> }
+                                        </td>
+                                        <td data-label="@L["Income Account"]" class="muted">@x.AccountHead?.Code - @x.AccountHead?.Name</td>
+                                        <td data-label="@L["Description"]" class="muted">@x.Description</td>
+                                        <td data-label="@L["Action"]" class="text-end text-nowrap">
+                                            <a asp-action="Index" asp-route-edit="@x.Id" class="btn btn-sm btn-link" title="@L["Edit"]"><i class="fa fa-pen" aria-hidden="true"></i><span class="visually-hidden">@L["Edit"]</span></a>
+                                            <form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline" onsubmit="return confirm(@Json.Serialize(L["Delete this fund?"].Value));">
+                                                <button type="submit" class="btn btn-sm btn-link text-danger" title="@L["Delete"]"><i class="fa fa-trash" aria-hidden="true"></i><span class="visually-hidden">@L["Delete"]</span></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

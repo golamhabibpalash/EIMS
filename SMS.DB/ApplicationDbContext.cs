@@ -172,6 +172,9 @@ namespace SMS.DB
         public DbSet<SMS.Entities.Accounting.AccountingSetting> AccountingSettings { get; set; }
         public DbSet<ExpenseType> ExpenseTypes { get; set; }
         public DbSet<Expense> Expenses { get; set; }
+        public DbSet<SMS.Entities.Donations.Donor> Donors { get; set; }
+        public DbSet<SMS.Entities.Donations.DonationFund> DonationFunds { get; set; }
+        public DbSet<SMS.Entities.Donations.Donation> Donations { get; set; }
         #endregion
 
         #region Inventory
@@ -335,6 +338,29 @@ namespace SMS.DB
                 e.HasOne(x => x.Voucher).WithMany().HasForeignKey(x => x.VoucherId).OnDelete(DeleteBehavior.Restrict);
                 e.HasIndex(x => x.ExpenseDate);
                 e.Property(x => x.Amount).HasPrecision(18, 2);
+            });
+
+            // Donations. Schema for existing databases: Resources/sql/Donations_*.sql (same names).
+            builder.Entity<SMS.Entities.Donations.Donor>(e =>
+            {
+                e.HasIndex(d => d.Code).IsUnique().HasDatabaseName("UX_Donors_Code");
+                e.HasIndex(d => d.Name);
+                e.Property(d => d.PriorDonations).HasPrecision(18, 2);
+            });
+            builder.Entity<SMS.Entities.Donations.DonationFund>(e =>
+            {
+                e.HasIndex(f => f.Name).IsUnique().HasDatabaseName("UX_DonationFunds_Name");
+                e.HasOne(f => f.AccountHead).WithMany().HasForeignKey(f => f.AccountHeadId).OnDelete(DeleteBehavior.Restrict);
+            });
+            builder.Entity<SMS.Entities.Donations.Donation>(e =>
+            {
+                e.HasIndex(d => d.ReceiptNo).IsUnique().HasDatabaseName("UX_Donations_ReceiptNo");
+                e.HasIndex(d => d.DonationDate);
+                e.HasOne(d => d.Donor).WithMany().HasForeignKey(d => d.DonorId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(d => d.DonationFund).WithMany().HasForeignKey(d => d.DonationFundId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(d => d.ReceivedIntoAccount).WithMany().HasForeignKey(d => d.ReceivedIntoAccountId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(d => d.Voucher).WithMany().HasForeignKey(d => d.VoucherId).OnDelete(DeleteBehavior.Restrict);
+                e.Property(d => d.Amount).HasPrecision(18, 2);
             });
 
             // Inventory. Schema for existing databases: Resources/sql/Inventory_*.sql (same names).

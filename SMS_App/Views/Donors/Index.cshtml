@@ -1,0 +1,104 @@
+@model SMS_App.ViewModels.Accounting.DonorIndexVM
+@using SMS_App.ViewModels.Accounting
+@{
+    ViewData["Title"] = "Donors";
+}
+<partial name="_AccountsStyles" />
+
+<div class="acc-page">
+    <partial name="_AccountsNav" model="@("Donations")" />
+    @if (TempData["success"] != null) { <div class="alert alert-success" role="status">@TempData["success"]</div> }
+    @if (TempData["error"] != null) { <div class="alert alert-danger" role="alert">@TempData["error"]</div> }
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fa fa-users" aria-hidden="true"></i> @L["Donors"]</h2>
+            <div class="d-flex gap-2 no-print">
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> @L["Print"]</button>
+                @if (Model.CanManage)
+                {
+                    <a asp-action="Create" class="btn btn-sm btn-primary"><i class="fa fa-user-plus" aria-hidden="true"></i> @L["Add Donor"]</a>
+                }
+            </div>
+        </div>
+        <div class="card-body acc-print">
+            <form method="get" class="filters mb-3 no-print">
+                <div style="flex: 1 1 260px;"><label class="form-label" for="search">@L["Search"]</label><input type="search" id="search" name="search" class="form-control" value="@Model.Search" placeholder="@L["Name, donor ID or phone"]" /></div>
+                <div style="min-width: auto;" class="form-check mb-2">
+                    <input type="checkbox" class="form-check-input" id="includeInactive" name="includeInactive" value="true" @(Model.IncludeInactive ? "checked" : "") />
+                    <label class="form-check-label" for="includeInactive">@L["Show inactive"]</label>
+                </div>
+                <div style="min-width: auto;"><button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> @L["Show"]</button></div>
+            </form>
+
+            <div class="acc-print-only text-center mb-2"><h3 class="mb-0">@GlobalUI.InstituteName</h3><div>@L["Donors"]</div></div>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="stat"><div class="label">@L["Donors"]</div><div class="value">@Model.Donors.Count</div></div>
+                <div class="stat"><div class="label">@L["Recorded donations"]</div><div class="value">@Money.Format(Model.Donors.Sum(d => d.RecordedTotal))</div></div>
+                <div class="stat"><div class="label">@L["Including given before"]</div><div class="value">@Money.Format(Model.Donors.Sum(d => d.LifetimeTotal))</div></div>
+            </div>
+
+            @if (!Model.Donors.Any())
+            {
+                <div class="alert alert-light border mb-0">@L["No donors yet."]</div>
+            }
+            else
+            {
+                <table class="table table-sm table-hover table-stack">
+                    <thead>
+                        <tr>
+                            <th>@L["Donor ID"]</th>
+                            <th>@L["Donor Name"]</th>
+                            <th>@L["Phone"]</th>
+                            <th>@L["Address"]</th>
+                            <th class="num">@L["Donations"]</th>
+                            <th>@L["Last donation"]</th>
+                            <th class="num">@L["Total given"]</th>
+                            <th class="text-end no-print">@L["Action"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var d in Model.Donors)
+                        {
+                            <tr>
+                                <td data-label="@L["Donor ID"]" class="text-nowrap">@d.Code</td>
+                                <td data-label="@L["Donor Name"]">
+                                    <a asp-action="Details" asp-route-id="@d.Id" class="strong">@d.Name</a>
+                                    @if (!string.IsNullOrEmpty(d.NameBangla)) { <div class="muted" lang="bn">@d.NameBangla</div> }
+                                    @if (d.DonorType == SMS.Entities.Donations.DonorType.Organization) { <span class="badge-soft b-purple">@L["Organization"]</span> }
+                                    @if (!d.IsActive) { <span class="badge-soft b-red">@L["Inactive"]</span> }
+                                </td>
+                                <td data-label="@L["Phone"]" class="text-nowrap">@d.Phone</td>
+                                <td data-label="@L["Address"]" class="muted">@d.Address</td>
+                                <td data-label="@L["Donations"]" class="num">@d.DonationCount</td>
+                                <td data-label="@L["Last donation"]" class="text-nowrap">@(d.LastDonationDate.HasValue ? Money.Date(d.LastDonationDate.Value) : "")</td>
+                                <td data-label="@L["Total given"]" class="num">
+                                    @Money.Format(d.LifetimeTotal)
+                                    @if (d.PriorDonations > 0) { <div class="muted" title="@L["Given Before (not in books)"]">@L["incl. {0} before", Money.Format(d.PriorDonations)]</div> }
+                                </td>
+                                <td data-label="@L["Action"]" class="text-end text-nowrap no-print">
+                                    @if (Model.CanRecord && d.IsActive)
+                                    {
+                                        <a asp-controller="Donations" asp-action="Index" asp-route-donorId="@d.Id" class="btn btn-sm btn-link" title="@L["Record a donation"]"><i class="fa fa-hand-holding-heart" aria-hidden="true"></i><span class="visually-hidden">@L["Record a donation"]</span></a>
+                                    }
+                                    @if (Model.CanManage)
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-sm btn-link" title="@L["Edit"]"><i class="fa fa-pen" aria-hidden="true"></i><span class="visually-hidden">@L["Edit"]</span></a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="6" class="text-end">@L["Total"]</td>
+                            <td class="num">@Money.Format(Model.Donors.Sum(d => d.LifetimeTotal))</td>
+                            <td class="no-print"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            }
+        </div>
+    </div>
+</div>

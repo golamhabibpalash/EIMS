@@ -1,0 +1,31 @@
+@* Existing / new donor switch, donor search box, reference field by method. *@
+<script>
+    (function () {
+        document.querySelectorAll('.donation-fields').forEach(function (box) {
+            var radios = box.querySelectorAll('.donor-mode input[type=radio]');
+            var existing = box.querySelectorAll('.donor-existing');
+            var fresh = box.querySelectorAll('.donor-new');
+            var donorSelect = box.querySelector('.donor-select');
+            var newName = box.querySelector('.donor-new input[name$="NewDonorName"]');
+            function sync() {
+                var isNew = !!box.querySelector('.donor-mode input[value=true]:checked');
+                existing.forEach(function (el) { el.style.display = isNew ? 'none' : ''; });
+                fresh.forEach(function (el) { el.style.display = isNew ? '' : 'none'; });
+                if (donorSelect) donorSelect.required = !isNew;
+                if (newName) newName.required = isNew;
+            }
+            radios.forEach(function (r) { r.addEventListener('change', sync); });
+            sync();
+
+            var method = box.querySelector('.donation-method');
+            var reference = box.querySelector('.donation-reference');
+            function syncMethod() { if (method && reference) reference.style.display = method.value === '1' ? 'none' : ''; }
+            if (method) method.addEventListener('change', syncMethod);
+            syncMethod();
+
+            if (donorSelect && window.jQuery && jQuery.fn.select2) {
+                jQuery(donorSelect).select2({ theme: 'bootstrap-5', width: '100%', placeholder: donorSelect.options[0] ? donorSelect.options[0].text : '' });
+            }
+        });
+    })();
+</script>

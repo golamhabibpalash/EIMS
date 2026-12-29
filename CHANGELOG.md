@@ -23,6 +23,20 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.14.0] - 2026-12-29
+
+### Added
+- Finance › Donations: record gifts to the institute as income. Each donation gets a money-receipt
+  number (DON-2026-00001), can be printed as a receipt, and is posted to the accounts automatically
+  (cash or bank in, the fund's income account credited), so it shows in Vouchers, the Ledger and the
+  Trial Balance. A wrong donation is cancelled with a reason; nothing is deleted.
+- Donors: keep each donor's details (name, Bangla name, individual or organization, contact, address,
+  donor since) with their full donation history and totals. A new donor can be added while recording
+  the donation. For existing donors you can also note what they gave before (shown on the profile,
+  not posted to the books).
+- Donation Setup: the funds / purposes a donation is for (General, Zakat, Building fund …), each
+  booked to its own income account. A "General Donation" fund is ready to use.
+
 ## [4.13.0] - 2026-12-28
 
 ### Added

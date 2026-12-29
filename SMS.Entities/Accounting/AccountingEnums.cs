@@ -31,6 +31,8 @@ namespace SMS.Entities.Accounting
         /// <summary>The amount paid at purchase on an Inventory › Purchases entry.</summary>
         InventoryPurchase = 3,
         /// <summary>An Inventory › Supplier payment.</summary>
-        InventorySupplierPayment = 4
+        InventorySupplierPayment = 4,
+        /// <summary>A Finance › Donations receipt.</summary>
+        Donation = 5
     }
 }

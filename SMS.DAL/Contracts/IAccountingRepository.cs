@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace SMS.DAL.Contracts
 {
     /// <summary>Data access for Finance › Accounts (chart, vouchers, ledger, trial balance) and Finance › Expenses.</summary>
-    public interface IAccountingRepository : IRepository<AccountHead>
+    public partial interface IAccountingRepository : IRepository<AccountHead>
     {
         // Chart of accounts
         Task<List<AccountHead>> GetAccountsAsync();

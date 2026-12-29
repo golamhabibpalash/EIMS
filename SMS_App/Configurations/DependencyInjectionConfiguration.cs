@@ -238,6 +238,7 @@ public static class DependencyInjectionConfiguration
         services.AddScoped<IExpenseTypeRepository, ExpenseTypeRepository>();
         services.AddScoped<IAccountingRepository, AccountingRepository>();
         services.AddScoped<IAccountingManager, SMS.BLL.Managers.Accounting.AccountingManager>();
+        services.AddScoped<IDonationManager, SMS.BLL.Managers.Accounting.AccountingManager>();
 
         // Country access check (Utilities/GeoRestriction): settings per school, one country database per process.
         services.AddScoped<IGeoRestrictionRepository, GeoRestrictionRepository>();
