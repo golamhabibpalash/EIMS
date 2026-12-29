@@ -1,0 +1,26 @@
+@model SMS_App.ViewModels.TwoFactor.TwoFactorCodesVM
+@* The recovery codes right after setup, on the same full-screen design as the setup. *@
+@{
+    ViewBag.Title = "Two-Step Sign-in";
+    Layout = "_TwoFactorFullLayout";
+    ViewData["Heading"] = L["Two-step sign-in is now on for your account."];
+    ViewData["SubHeading"] = L["One last step: save your recovery codes."];
+}
+
+@section Styles {
+    <style>
+        .tf-codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; max-width: 420px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.05rem; margin: 14px 0 18px; }
+        .tf-codes span { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 7px 10px; text-align: center; }
+    </style>
+}
+
+<div class="alert alert-warning py-2" role="status">
+    @L["Keep these codes somewhere safe (print or write them down). If you lose your phone, each code lets you sign in once instead of the app code. They are shown only now."]
+</div>
+<div class="tf-codes">
+    @foreach (var code in Model.Codes) { <span>@code</span> }
+</div>
+<div class="tf-actions no-print">
+    <button type="button" class="btn btn-outline-primary" onclick="window.print()">@L["Print"]</button>
+    <a href="@Model.ContinueUrl" class="btn btn-success px-4">@L["I have saved them"]</a>
+</div>

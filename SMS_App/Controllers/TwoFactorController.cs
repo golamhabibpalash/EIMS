@@ -111,6 +111,7 @@ public class TwoFactorController : Controller
         await _users.SetLockoutEnabledAsync(user, true);
         var codes = await _users.GenerateNewTwoFactorRecoveryCodesAsync(user, TwoFactorRules.RecoveryCodeCount);
         await AfterChangeAsync(user, "turned on two-step sign-in");
+        TempData["setupRequired"] = model.Required;
         return ShowCodes(codes, justEnabled: true);
     }
 
@@ -132,11 +133,16 @@ public class TwoFactorController : Controller
     {
         GlobalUI.PageTitle = "Two-Step Sign-in";
         if (TempData["recoveryCodes"] is not string codes) return RedirectToAction(nameof(Index));
-        return View("RecoveryCodes", new TwoFactorCodesVM
+        var justEnabled = TempData["justEnabled"] is bool on && on;
+        var model = new TwoFactorCodesVM
         {
             Codes = codes.Split(';', StringSplitOptions.RemoveEmptyEntries),
-            JustEnabled = TempData["justEnabled"] is bool on && on
-        });
+            JustEnabled = justEnabled,
+            // A setup forced at sign-in goes on into the site; one started from the menu returns to its page.
+            ContinueUrl = TempData["setupRequired"] is bool req && req ? Url.Content("~/") : Url.Action(nameof(Index))
+        };
+        // Right after setup the codes stay on the same full-screen design as the setup; new codes later are in the site.
+        return View(justEnabled ? "SetupCodes" : "RecoveryCodes", model);
     }
 
     /// <summary>
@@ -271,6 +277,7 @@ public class TwoFactorController : Controller
             QrDataUri = "data:image/png;base64," + Convert.ToBase64String(png),
             Issuer = issuer,
             Account = user.UserName,
+            OtpAuthUri = uri,
             Required = required
         };
     }

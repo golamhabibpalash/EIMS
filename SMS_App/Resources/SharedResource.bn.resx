@@ -3149,7 +3149,6 @@
   <data name="An administrator can turn it on in Admin › Security Setup › Two-Step Sign-in." xml:space="preserve"><value>অ্যাডমিন › সিকিউরিটি সেটআপ › দুই ধাপের সাইন-ইন থেকে একজন অ্যাডমিনিস্ট্রেটর এটি চালু করতে পারেন।</value></data>
   <data name="Ask for a code on this device again" xml:space="preserve"><value>এই ডিভাইসে আবার কোড চাইবে</value></data>
   <data name="Authenticator app" xml:space="preserve"><value>অথেনটিকেটর অ্যাপ</value></data>
-  <data name="Can't scan? Choose &quot;Enter a setup key&quot; in the app and type this key:" xml:space="preserve"><value>স্ক্যান করতে পারছেন না? অ্যাপে "Enter a setup key" বেছে নিয়ে এই কী লিখুন:</value></data>
   <data name="Choose at least one role that must use two-step sign-in." xml:space="preserve"><value>অন্তত একটি রোল বাছাই করুন যাদের দুই ধাপের সাইন-ইন ব্যবহার করতেই হবে।</value></data>
   <data name="Choose whether two-step sign-in is off, optional or required." xml:space="preserve"><value>দুই ধাপের সাইন-ইন বন্ধ, ঐচ্ছিক না বাধ্যতামূলক তা বাছাই করুন।</value></data>
   <data name="Don't ask again on this device for 30 days" xml:space="preserve"><value>৩০ দিন এই ডিভাইসে আর কোড চাইবে না</value></data>
@@ -3177,7 +3176,6 @@
   <data name="Recovery codes" xml:space="preserve"><value>রিকভারি কোড</value></data>
   <data name="Recovery codes left: {0}" xml:space="preserve"><value>বাকি রিকভারি কোড: {0}</value></data>
   <data name="Required for chosen roles" xml:space="preserve"><value>বাছাই করা রোলের জন্য বাধ্যতামূলক</value></data>
-  <data name="Scan this QR code with the app" xml:space="preserve"><value>অ্যাপ দিয়ে এই QR কোড স্ক্যান করুন</value></data>
   <data name="Search results:" xml:space="preserve"><value>খোঁজার ফলাফল:</value></data>
   <data name="Set up the authenticator app" xml:space="preserve"><value>অথেনটিকেটর অ্যাপ সেটআপ করুন</value></data>
   <data name="Set up two-step sign-in" xml:space="preserve"><value>দুই ধাপের সাইন-ইন সেটআপ করুন</value></data>
@@ -3219,4 +3217,13 @@
   <data name="Your school requires two-step sign-in for your role. Set it up to continue." xml:space="preserve"><value>আপনার রোলের জন্য প্রতিষ্ঠান দুই ধাপের সাইন-ইন বাধ্যতামূলক করেছে। চালিয়ে যেতে এটি সেটআপ করুন।</value></data>
   <data name="Code from the app" xml:space="preserve"><value>অ্যাপের কোড</value></data>
   <data name="Required for" xml:space="preserve"><value>যাদের জন্য বাধ্যতামূলক</value></data>
+  <data name='If the app asks you to sign in with a Google account, you can skip it: choose "Use without an account".' xml:space="preserve"><value>অ্যাপ যদি Google অ্যাকাউন্ট দিয়ে সাইন-ইন করতে বলে, তা এড়িয়ে যেতে পারেন: "Use without an account" বেছে নিন।</value></data>
+  <data name="Add this school to the app" xml:space="preserve"><value>অ্যাপে এই প্রতিষ্ঠানটি যোগ করুন</value></data>
+  <data name="Open the app, tap &lt;b&gt;+&lt;/b&gt; (or &lt;b&gt;Get started&lt;/b&gt; the first time), choose &lt;b&gt;Scan a QR code&lt;/b&gt; and point the camera at this code." xml:space="preserve"><value>অ্যাপটি খুলে &lt;b&gt;+&lt;/b&gt; চাপুন (প্রথমবার হলে &lt;b&gt;Get started&lt;/b&gt;), &lt;b&gt;Scan a QR code&lt;/b&gt; বেছে নিন এবং ক্যামেরা এই কোডের দিকে ধরুন।</value></data>
+  <data name="Open in authenticator app" xml:space="preserve"><value>অথেনটিকেটর অ্যাপে খুলুন</value></data>
+  <data name="Can't scan the code?" xml:space="preserve"><value>কোড স্ক্যান করা যাচ্ছে না?</value></data>
+  <data name='Choose "Enter a setup key" in the app and type this key:' xml:space="preserve"><value>অ্যাপে "Enter a setup key" বেছে নিয়ে এই কী লিখুন:</value></data>
+  <data name="The code changes every 30 seconds; type the one shown now." xml:space="preserve"><value>কোডটি প্রতি ৩০ সেকেন্ডে বদলায়; এখন যেটি দেখাচ্ছে সেটি লিখুন।</value></data>
+  <data name="Not now? Sign out" xml:space="preserve"><value>এখন নয়? সাইন আউট করুন</value></data>
+  <data name="One last step: save your recovery codes." xml:space="preserve"><value>শেষ ধাপ: আপনার রিকভারি কোডগুলো সংরক্ষণ করুন।</value></data>
 </root>

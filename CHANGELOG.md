@@ -23,6 +23,15 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.15.1] - 2026-12-29
+
+### Changed
+- Setting up two-step sign-in is easier the first time: a full-screen page right after the password
+  shows the QR code with three picture steps (install the app, tap + and "Scan a QR code", type the
+  code), a tip for skipping the Google account sign-in in the app, and on a phone an "Open in
+  authenticator app" button that adds the account with one tap. The recovery codes follow on the same
+  page design.
+
 ## [4.15.0] - 2026-12-29
 
 ### Added

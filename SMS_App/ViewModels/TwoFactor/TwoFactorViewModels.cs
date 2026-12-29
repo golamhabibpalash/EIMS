@@ -21,6 +21,8 @@ namespace SMS_App.ViewModels.TwoFactor
         public string QrDataUri { get; set; }
         public string Issuer { get; set; }
         public string Account { get; set; }
+        /// <summary>The otpauth:// link: on a phone, one tap adds the account to the authenticator app.</summary>
+        public string OtpAuthUri { get; set; }
         public bool Required { get; set; }
 
         [Display(Name = "Code from the app")]
@@ -31,6 +33,8 @@ namespace SMS_App.ViewModels.TwoFactor
     {
         public IReadOnlyList<string> Codes { get; set; } = new List<string>();
         public bool JustEnabled { get; set; }
+        /// <summary>Where "I have saved them" goes: the site for a forced setup at sign-in, else the 2FA page.</summary>
+        public string ContinueUrl { get; set; }
     }
 
     /// <summary>The second sign-in step: the code from the app, or a recovery code.</summary>

@@ -1,47 +1,130 @@
 @model SMS_App.ViewModels.TwoFactor.TwoFactorSetupVM
 @{
-    ViewData["Title"] = "Two-Step Sign-in";
+    ViewBag.Title = "Two-Step Sign-in";
+    Layout = "_TwoFactorFullLayout";
+    ViewData["Heading"] = L["Set up two-step sign-in"];
+    ViewData["SubHeading"] = L["After your password, the sign-in will also ask for a 6-digit code from an authenticator app on your phone."];
 }
-<partial name="_TwoFactorStyles" />
 
-<div class="tf-page acc-page">
-    <div class="page-head">
-        <div>
-            <h1><span class="icon"><i class="fa fa-shield-alt" aria-hidden="true"></i></span> @L["Set up two-step sign-in"]</h1>
-            <div class="sub">@L["After your password, the sign-in will also ask for a 6-digit code from an authenticator app on your phone."]</div>
+@section Styles {
+    <style>
+        .tf-steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+        .tf-step { counter-increment: step; display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid #e2e8f0; }
+        .tf-step:last-child { border-bottom: 0; padding-bottom: 0; }
+        .tf-step .pic { width: 72px; flex-shrink: 0; }
+        .tf-step .pic svg { width: 72px; height: 120px; display: block; }
+        .tf-step .txt { flex: 1; min-width: 0; }
+        .tf-step .num { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: #10b981; color: #fff; font-weight: 700; font-size: .85rem; align-items: center; justify-content: center; margin-right: 8px; }
+        .tf-step .num::before { content: counter(step); }
+        .tf-step .title { font-weight: 700; font-size: 1.02rem; display: flex; align-items: center; margin-bottom: 6px; }
+        .tf-step .hint { color: #475569; font-size: .9rem; margin-bottom: 6px; }
+        .tf-step .hint b { color: #0f172a; }
+        .tf-step .note { color: #64748b; font-size: .82rem; }
+        .tf-qr { width: 210px; height: 210px; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; background: #fff; image-rendering: pixelated; }
+        .tf-key { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .95rem; letter-spacing: .04em; background: #f1f5f9; border-radius: 6px; padding: 6px 10px; display: inline-block; word-break: break-all; }
+        .tf-open { display: none; }
+        .tf-code { max-width: 220px; height: 52px; font-size: 1.45rem; letter-spacing: .4em; text-align: center; font-weight: 600; }
+        details.tf-manual summary { cursor: pointer; color: #2563eb; font-size: .88rem; margin-top: 8px; }
+        /* Phones: one tap adds the account (a phone can't scan its own screen); the QR stays for another phone. */
+        @@media (hover: none) and (pointer: coarse) {
+            .tf-open { display: inline-flex; }
+            .tf-qr { width: 170px; height: 170px; }
+        }
+        @@media (max-width: 420px) { .tf-step .pic { display: none; } }
+    </style>
+}
+
+@if (Model.Required)
+{
+    <div class="alert alert-warning py-2" role="status">@L["Your school requires two-step sign-in for your role. Set it up to continue."]</div>
+}
+
+<ol class="tf-steps">
+    <li class="tf-step">
+        <div class="pic" aria-hidden="true">
+            <svg viewBox="0 0 72 120">
+                <rect x="2" y="2" width="68" height="116" rx="10" fill="#fff" stroke="#334155" stroke-width="2.5" />
+                <rect x="28" y="7" width="16" height="3" rx="1.5" fill="#cbd5e1" />
+                <rect x="20" y="26" width="32" height="32" rx="8" fill="#e0f2fe" />
+                <path d="M36 32l8 3v6c0 5-8 9-8 9s-8-4-8-9v-6z" fill="#2563eb" />
+                <rect x="16" y="70" width="40" height="5" rx="2.5" fill="#cbd5e1" />
+                <rect x="20" y="80" width="32" height="4" rx="2" fill="#e2e8f0" />
+                <rect x="18" y="92" width="36" height="14" rx="7" fill="#10b981" />
+                <path d="M36 95v7m-3-3l3 3 3-3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" />
+            </svg>
         </div>
-    </div>
-
-    @if (Model.Required)
-    {
-        <div class="alert alert-warning" role="status"><i class="fa fa-exclamation-triangle"></i> @L["Your school requires two-step sign-in for your role. Set it up to continue."]</div>
-    }
-
-    <div class="card">
-        <div class="card-body">
-            <ol class="steps">
-                <li>
-                    <div class="title">@L["Install an authenticator app on your phone"]</div>
-                    <div class="hint">@L["Google Authenticator or Microsoft Authenticator, free from the Play Store or the App Store."]</div>
-                </li>
-                <li>
-                    <div class="title">@L["Scan this QR code with the app"]</div>
-                    <img src="@Model.QrDataUri" class="qr my-2" alt="@L["QR code for the authenticator app"]" />
-                    <div class="hint">@L["Can't scan? Choose \"Enter a setup key\" in the app and type this key:"]</div>
-                    <div class="key mt-1" id="sharedKey">@Model.SharedKey</div>
-                    <div class="hint mt-1">@string.Format(L["The app will show it as {0} ({1})."].Value, Model.Issuer, Model.Account)</div>
-                </li>
-                <li>
-                    <div class="title">@L["Enter the 6-digit code the app shows"]</div>
-                    <form asp-action="Setup" method="post" class="mt-2" autocomplete="off">
-                        <input type="hidden" asp-for="Required" />
-                        <input asp-for="Code" class="form-control code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" autofocus required />
-                        <span asp-validation-for="Code" class="text-danger small d-block mt-1"></span>
-                        <button type="submit" class="btn btn-success mt-3"><i class="fa fa-check"></i> @L["Turn on"]</button>
-                        @if (!Model.Required) { <a asp-action="Index" class="btn btn-link mt-3">@L["Cancel"]</a> }
-                    </form>
-                </li>
-            </ol>
+        <div class="txt">
+            <div class="title"><span class="num"></span>@L["Install an authenticator app on your phone"]</div>
+            <div class="hint">@L["Google Authenticator or Microsoft Authenticator, free from the Play Store or the App Store."]</div>
+            <div class="note">@L["If the app asks you to sign in with a Google account, you can skip it: choose \"Use without an account\"."]</div>
         </div>
-    </div>
-</div>
+    </li>
+
+    <li class="tf-step">
+        <div class="pic" aria-hidden="true">
+            <svg viewBox="0 0 72 120">
+                <rect x="2" y="2" width="68" height="116" rx="10" fill="#fff" stroke="#334155" stroke-width="2.5" />
+                <rect x="28" y="7" width="16" height="3" rx="1.5" fill="#cbd5e1" />
+                <rect x="10" y="18" width="40" height="4" rx="2" fill="#e2e8f0" />
+                <rect x="10" y="27" width="28" height="4" rx="2" fill="#e2e8f0" />
+                <rect x="9" y="52" width="54" height="34" rx="5" fill="#fff" stroke="#94a3b8" stroke-width="1.2" />
+                <rect x="11" y="54" width="50" height="14" rx="3" fill="#dbeafe" />
+                <rect x="15" y="57.5" width="9" height="7" rx="1.5" fill="none" stroke="#2563eb" stroke-width="1.5" />
+                <circle cx="19.5" cy="61" r="1.8" fill="#2563eb" />
+                <rect x="28" y="59.5" width="28" height="3" rx="1.5" fill="#2563eb" />
+                <rect x="15" y="73" width="9" height="7" rx="1.5" fill="none" stroke="#64748b" stroke-width="1.3" />
+                <rect x="28" y="75" width="24" height="3" rx="1.5" fill="#94a3b8" />
+                <circle cx="54" cy="102" r="9" fill="#2563eb" />
+                <path d="M54 97.5v9M49.5 102h9" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </div>
+        <div class="txt">
+            <div class="title"><span class="num"></span>@L["Add this school to the app"]</div>
+            <div class="hint">@Html.Raw(L["Open the app, tap <b>+</b> (or <b>Get started</b> the first time), choose <b>Scan a QR code</b> and point the camera at this code."].Value)</div>
+            <a href="@Model.OtpAuthUri" class="btn btn-primary tf-open mb-2">@L["Open in authenticator app"]</a>
+            <div><img src="@Model.QrDataUri" class="tf-qr" alt="@L["QR code for the authenticator app"]" /></div>
+            <details class="tf-manual">
+                <summary>@L["Can't scan the code?"]</summary>
+                <div class="hint mt-2">@L["Choose \"Enter a setup key\" in the app and type this key:"]</div>
+                <div class="tf-key" id="sharedKey">@Model.SharedKey</div>
+            </details>
+            <div class="note mt-2">@string.Format(L["The app will show it as {0} ({1})."].Value, Model.Issuer, Model.Account)</div>
+        </div>
+    </li>
+
+    <li class="tf-step">
+        <div class="pic" aria-hidden="true">
+            <svg viewBox="0 0 72 120">
+                <rect x="2" y="2" width="68" height="116" rx="10" fill="#fff" stroke="#334155" stroke-width="2.5" />
+                <rect x="28" y="7" width="16" height="3" rx="1.5" fill="#cbd5e1" />
+                <rect x="9" y="40" width="54" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <rect x="14" y="45" width="30" height="3" rx="1.5" fill="#94a3b8" />
+                <text x="14" y="66" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">123 456</text>
+                <circle cx="56" cy="47" r="3.5" fill="none" stroke="#10b981" stroke-width="2" />
+            </svg>
+        </div>
+        <div class="txt">
+            <div class="title"><span class="num"></span>@L["Enter the 6-digit code the app shows"]</div>
+            <div class="hint">@L["The code changes every 30 seconds; type the one shown now."]</div>
+            <form asp-action="Setup" method="post" class="mt-2" autocomplete="off">
+                <input type="hidden" asp-for="Required" />
+                <input asp-for="Code" class="form-control tf-code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" required />
+                <span asp-validation-for="Code" class="text-danger small d-block mt-1"></span>
+                <div class="tf-actions mt-3">
+                    <button type="submit" class="btn btn-success px-4">@L["Turn on"]</button>
+                    @if (!Model.Required)
+                    {
+                        <a asp-action="Index" class="btn btn-link">@L["Cancel"]</a>
+                    }
+                </div>
+            </form>
+        </div>
+    </li>
+</ol>
+
+@if (Model.Required)
+{
+    <form asp-action="LogOut" asp-controller="Accounts" method="post" class="text-center mt-4">
+        <button type="submit" class="btn btn-link btn-sm text-secondary">@L["Not now? Sign out"]</button>
+    </form>
+}

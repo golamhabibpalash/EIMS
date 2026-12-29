@@ -1,0 +1,61 @@
+@* Full-screen layout for setting up two-step sign-in (and the recovery codes right after it): one centred
+   card, so a first-time user sees only the steps, not the site around them. *@
+<!doctype html>
+<html lang="@AppLanguages.Current">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="~/Images/Institute/favicon.ico">
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <title>@L.T(ViewBag.Title as string)</title>
+    <style>
+        body { background: #e9eef3; min-height: 100vh; color: #0f172a; }
+        .tf-wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+        .tf-card { background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(15, 23, 42, .08); overflow: hidden; }
+        .tf-head { background: #346689; color: #fff; padding: 20px 24px; display: flex; gap: 14px; align-items: center; }
+        .tf-head .tf-icon { width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .tf-head h1 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+        .tf-head .sub { font-size: .88rem; opacity: .85; margin-top: 2px; }
+        .tf-head .tf-lang { margin-left: auto; align-self: flex-start; }
+        .tf-body { padding: 22px 24px 26px; }
+        .tf-actions { display: flex; flex-wrap: wrap; align-items: center; }
+        .tf-actions > * { margin: 0 10px 8px 0; }
+        @@media (max-width: 575px) {
+            .tf-wrap { padding: 0; }
+            .tf-card { border-radius: 0; box-shadow: none; min-height: 100vh; }
+            .tf-head, .tf-body { padding-left: 16px; padding-right: 16px; }
+        }
+        @@media print {
+            body { background: #fff; }
+            .tf-card { box-shadow: none; }
+            .no-print { display: none !important; }
+        }
+    </style>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="tf-wrap">
+        <div class="tf-card">
+            <div class="tf-head">
+                <div class="tf-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1>@ViewData["Heading"]</h1>
+                    @if (ViewData["SubHeading"] != null) { <div class="sub">@ViewData["SubHeading"]</div> }
+                </div>
+                <div class="tf-lang no-print">
+                    <partial name="_LanguageSwitcher" view-data='@(new ViewDataDictionary(ViewData) { { "LanguageSwitcherClass", "btn btn-sm btn-outline-light" } })' />
+                </div>
+            </div>
+            <div class="tf-body">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
