@@ -23,6 +23,12 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.15.2] - 2026-12-31
+
+### Fixed
+- The footer of the teacher pages showed an old name. The staff, teacher and student pages now all
+  show the same "Powered By SchoolBD" with the SchoolBD logo, linking to the Hekzor Systems website.
+
 ## [4.15.1] - 2026-12-29
 
 ### Changed

@@ -1,0 +1,5 @@
+@* Product branding shown in every layout footer. The logo lives in wwwroot/img because deploys never ship wwwroot/Images. *@
+<span class="powered-by text-nowrap">
+    &copy; @DateTime.Today.Year @L["Powered By"]
+    <a href="https://hekzorsystems.com/" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-bold"><img src="~/img/schoolbd-logo.png" alt="" style="height:20px;width:auto;vertical-align:text-bottom" asp-append-version="true" /> SchoolBD</a>
+</span>

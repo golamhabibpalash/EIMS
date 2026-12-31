@@ -3226,4 +3226,5 @@
   <data name="The code changes every 30 seconds; type the one shown now." xml:space="preserve"><value>কোডটি প্রতি ৩০ সেকেন্ডে বদলায়; এখন যেটি দেখাচ্ছে সেটি লিখুন।</value></data>
   <data name="Not now? Sign out" xml:space="preserve"><value>এখন নয়? সাইন আউট করুন</value></data>
   <data name="One last step: save your recovery codes." xml:space="preserve"><value>শেষ ধাপ: আপনার রিকভারি কোডগুলো সংরক্ষণ করুন।</value></data>
+  <data name="Powered By" xml:space="preserve"><value>কারিগরি সহায়তায়</value></data>
 </root>
