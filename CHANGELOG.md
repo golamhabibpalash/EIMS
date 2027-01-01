@@ -23,6 +23,13 @@ longer goes wrong, naming the screen. Rules the dialog relies on:
 - One `- ` bullet per task; wrap onto lines indented by two spaces. `**bold**` is allowed.
 - Entries starting with `CI` are internal (deploy pipeline) and are hidden from users.
 
+## [4.15.3] - 2027-01-01
+
+### Fixed
+- Add New Employee refused a date of birth for anyone older than about 60. It now accepts ages up to
+  100. The date of birth box also starts empty instead of showing today's date, and keeps the date
+  you chose if the form comes back with an error.
+
 ## [4.15.2] - 2026-12-31
 
 ### Fixed
